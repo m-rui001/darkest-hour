@@ -1,0 +1,128 @@
+# 1940-07-16 下午 · 地下地图室
+# 希特勒第 16 号指令"海狮"；本土防御：二十七个师、不到两百辆坦克；"海岸硬壳"与地方军的长矛。
+# 史料：Hitler Directive No. 16（1940-07-16）；艾伦·布鲁克《War Diaries 1939–1945》（1940 年 7 月防御报告）；
+#       丘吉尔《Their Finest Hour》第 20 章；CAB 65/8；地方防卫志愿军 1940 年 7 月编制表。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 1940 年 7 月中旬本土军师数（27 个师为通行说法，另有 28 个师之说）与坦克数量（"不到两百辆"）。
+# TODO-VERIFY: 丘吉尔 1940 年 6 月订购长矛的数量（通行说法为二十五万支）。
+
+@scene 1940-07-16-sealion
+@kind decision
+@level B
+@date 1940-07-16
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast alan_brooke ismay attlee greenwood pound portal
+@once
+@priority 90
+
+@text
+地下地图室里潮气很重，墙角的通风机呜呜低吼。皮姆正把一幅全尺寸不列颠海岸防务图重新钉上挂板，红蓝图钉一直排到苏格兰最北端。
+
+> 伊斯梅：首相，情报处刚送来绝密破译电。希特勒今日签发了第十六号作战指令，代号“海狮”——宣称鉴于英国军事上已无指望却顽固不肯媾和，德军决定着手准备跨海登陆，八月中旬完成集结，九月择机抢滩。
+> 丘吉尔：戈林的空军和雷德尔的海军各领了什么差事？
+> 伊斯梅：空军先夺制空权，海军扫雷封锁海峡，陆军随后强渡。
+
+屋里安静了三秒，头顶换气扇嗡嗡声骤然放大。
+
+> 艾伦·布鲁克：首相，这是本土防御司令部手里的硬底细：统共二十七个师；现役坦克不到两百辆，真正拉得动、能机动作战的只有一个装甲师外加几个混成坦克旅。野战重炮、军用无线电台和载重卡车缺口更大。
+> 丘吉尔：依你看，他们最可能在哪几片海滩登岸？
+> 艾伦·布鲁克：肯特郡和苏塞克斯郡鹅卵石滩，或者偏北的诺福克郡。海峡最窄处才二十海里，天气一稳，拖船趁黑夜就能摸过来。
+> 丘吉尔：英伦岛的海岸线有多长？
+> 艾伦·布鲁克：连湾带岬两千英里出头。二十七个师撒胡椒面一样铺过去，平均一英里不到一个步兵营。
+
+布鲁克拿手里那支硬铅笔顺手敲了敲肯特郡南端，笔尖朝南指着海面。
+
+> 艾伦·布鲁克：我主张“海岸硬壳”——沿着滩头每隔几英里筑一道碉堡据点，把反坦克炮、铁丝网和混凝土全钉在岸边；德军一旦抢滩就先撞碎在硬壳上，后头的机动预备队立刻扑上去碾死他们。
+> 丘吉尔：问题是你那层壳有多厚？
+> 艾伦·布鲁克：不够厚，这正是要命之处。海岸碉堡摆得太薄，德军装甲兵一冲就透；可要是把主力全填进战壕里，后方就没有机动预备队了。
+> 格林伍德：地方防卫志愿军呢？听说报名人数早突破一百万了。
+> 艾伦·布鲁克：人头倒是凑了一百多万，手里却凑不齐步枪。好些人扛的是打野鸡用的双管猎枪——上个月首相您亲自批条子赶制的那批铁长矛，这几天刚陆续发到各村。
+> 丘吉尔：长矛管用吗？
+> 艾伦·布鲁克：长矛、长柄砍刀，外加从乡绅门厅壁炉架上摘下来的古董火枪，还有老头儿拎着高尔夫球杆在村口站岗。
+
+六月里你在军工部报告上批过那笔二十五万支铁矛订单，当时还在边角龙飞凤舞划了道“火速赶造”。
+
+> 艾德礼：首相，我并非在挑刺。志愿军里大半是上回大战从佛兰德斯泥坑里爬出来的六旬老兵。他们心里比谁都敞亮，铁长矛戳不穿德国坦克钢板。
+> 丘吉尔：他们当然敞亮。
+> 艾德礼：可这帮老家伙一个个还是按时来村口点卯站岗。
+
+{mood:manic}
+你阔步凑到海图桌前。二十七个师防两千英里海滩，撒开纯粹送死——倒不如反手捏紧拳头！把唯一那个装甲师和精锐步兵师全摁在伦敦与伯明翰之间的铁路枢纽上，只管放德国人先踩上沙滩，三天之内十个师坐火车同时压下去，叫他们连船都来不及掉头！
+{/mood}
+{mood:depressive}
+两千英里弯曲绵长的海岸线此刻摊在灯下，像一道缝也缝不拢的深伤口。二十七个缺炮少车的师，外加一百万手里握着双管猎枪与铁长矛的白发老兵——你在心里飞快排了一遍兵力部署，越排越像一份阵亡顺序表。
+{/mood}
+
+> 庞德：首相，海军绝不袖手旁观，可多佛尔海峡太窄，大型战列舰开不进去，晚上全靠驱逐舰顶着鱼雷艇和岸炮摸黑截杀，折损率高得吓人。
+> 波特尔：所以真要砸碎“海狮”，头一关还得靠天上。德军总得在安特卫普、加来和勒阿弗尔港口里挤满驳船装油装人——那些泊位正蹲在轰炸机司令部的航程正中。
+> 艾伦·布鲁克：首相，前线各师都等着定盘子——究竟依“海岸硬壳”固守，还是把重兵收回腹地，全听您拍板。
+
+红皮文件箱就搁在你身后半步远的长凳上。墙面大挂图最下端，参谋不知何时已经用红铅笔在肯特郡与多佛尔海滩边圈出了几个刺眼的登录点。
+
+@end
+
+@option coastal_crust
+@label 海岸硬壳：据点加上机动预备队
+@hint 布鲁克的海岸防线方案虽然老实，却是眼下唯一能把本土护住的笨办法。
+@effects
+  flag.sealion_crust = true
+  mind.stress += 6
+  mind.valence += 0.01
+  mind.meaning_sources.duty += 0.04
+  mind.sleep_debt += 0.5
+  people.alan_brooke.trust += 5
+  people.ismay.trust += 2
+  people.attlee.trust += 1
+  people.greenwood.trust += 1
+  politics.generals += 3
+  politics.air_defense += 2
+  headline.national_will += 1
+  diary.add "七月十六日。希特勒下了第十六号指令：海狮。二十七个师，不到两百辆坦克。我批准了艾伦·布鲁克的海岸硬壳。"
+  toast "1940年7月16日：希特勒下令准备“海狮”登陆作战"
+@end
+
+@option mobile_reserve
+@label 机动预备队：把主力收在岛中央
+@hint 海岸只留哨兵，等德军上岸三天内把十个师压过去——全凭我临阵赌这一把。
+@effects
+  flag.sealion_mobile = true
+  war.theater.home.posture = "counter"
+  mind.stress += 8
+  mind.valence += 0.02
+  mind.meaning_sources.destiny += 0.04
+  mind.meaning_sources.duty -= 0.02
+  mind.sleep_debt += 1.0
+  people.alan_brooke.resentment += 5
+  people.pound.trust += 2
+  people.portal.trust += 1
+  people.attlee.trust -= 1
+  politics.generals -= 2
+  headline.national_will -= 1
+  headline.political_capital += 1
+  diary.add "七月十六日。海狮。我把主力收在岛中央。艾伦·布鲁克不同意。我告诉他：硬壳挡不住一个装甲师。"
+  toast "1940年7月16日：希特勒下令准备“海狮”登陆作战"
+@end
+
+@option more_home_guard
+@label 武装地方军：再发十万支长矛
+@hint 一百多万拿着猎枪和长矛的家乡卫队，挡不住坦克，可也许能挡住德国人的胆子。
+@effects
+  flag.sealion_home_guard = true
+  mind.stress += 5
+  mind.valence += 0.03
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.family += 0.02
+  mind.sleep_debt += 0.5
+  people.greenwood.trust += 4
+  people.attlee.trust += 3
+  people.alan_brooke.resentment += 3
+  people.bevin.trust += 2
+  politics.manpower += 0.4
+  politics.national_will += 3
+  headline.public += 2
+  diary.add "七月十六日。再发十万支长矛。艾伦·布鲁克说这是绝望的武器。我说是的，而且我们正处在绝望的境地。"
+  toast "1940年7月16日：希特勒下令准备“海狮”登陆作战"
+@end

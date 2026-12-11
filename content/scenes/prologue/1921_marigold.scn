@@ -1,0 +1,118 @@
+# 序章 · 荒野岁月（一）1921-08-17 · 玛丽戈德
+# 史料：Martin Gilbert《丘吉尔传》第 4 卷；Mary Soames《Winston and Clementine: The Personal Letters》；
+#       Sonia Purnell《Clementine Churchill》；丘吉尔《我的早年生活》之后的书信。
+# 玛丽戈德（1918-11-15 — 1921-08-17）死于扁桃体感染引发的败血症，时年两岁九个月。
+# 丘吉尔与克莱门汀的私人信件中关于此事的直接材料有限；本场对话为基于史料的文学再现。
+# 下葬：1921 年葬于伦敦肯萨尔绿地公墓；2020 年遗骸迁葬牛津郡布莱登圣迈克尔教堂，与父母同处。
+# TODO-VERIFY: 卒日。墓碑铭文为 1921-08-17，但《泰晤士报》1921 年 8 月的讣告写"卒于 8 月 23 日"，部分传记从后者。本作取 17 日。
+# TODO-VERIFY: 染病地点。多数传记记她当时随保姆在外地度假（可能为肯特郡布罗德斯泰斯），父母不在场；本场写为在苏塞克斯广场家中，是文学再现。
+# TODO-VERIFY: 克莱门汀当时是否已患重病（多数传记记她此前数周因病卧床，由保姆照料孩子）。
+
+@scene 1921-08-17-marigold
+@kind setpiece
+@level A
+@date 1921-08-17
+@phase morning
+@place sussex_square
+@cg sussex_square
+@illust marigold
+@music theme_black_dog
+@cast clementine
+@when flag.prologue
+@once
+@priority 300
+
+@text
+一九二一年八月十七日。苏塞克斯广场十一号。
+
+早晨七点，保姆在书房门框边站了很久，围裙角被她攥成一团。你刚从殖民部的爱尔兰急电里抬起头。
+
+> 保姆：先生……玛丽戈德。
+
+她声音卡在喉咙里，没再往下说。
+
+你上楼时一步步数着台阶——十七级，红木扶手凉得像铁。顶楼儿童室的百叶窗拉着半边，晨光把地毯切开一道灰白的口子。那张小铁床上的被子只隆起一点点，床头歪着一只掉毛的布兔子，左边耳朵被嚼得发硬。
+
+四天前只是扁桃体红肿，昨夜热退下去，你还松了口气。天亮时败血症进了血里。
+
+> 克莱门汀：温斯顿。
+
+克莱门汀自己也拖了三周的病，披着法兰绒晨衣坐在藤椅上，脸色和枕套一样白。她没有抬头，只把左手往外递了一寸。
+
+> 克莱门汀：她天亮前一直在叫“达达”。
+
+你弯下腰握住她的手。她的手指冰凉，而你自己的右手正沿着袖口往外发颤，连带着肩胛骨也跟着一抽。
+@page
+{mood:depressive}
+胸口像压进一块湿透的铅，呼吸短得够不着肺底。那股冷意顺着脊柱爬上来，在后颈盘成一团，沉得抬不起头。
+{/mood}
+{mood:manic}
+你的太阳穴突突跳得厉害，反倒比平时更清醒。脑子里忽然转起殖民部今天上午的会议议程——只要手头还有十件事排着队，悲伤就插不进来。
+{/mood}
+
+窗外街面渐渐喧闹起来。送奶工的木轮手推车轧过石板路，玻璃瓶叮叮当当磕碰着，一路往东去了。伦敦的早晨照常开张，门厅里的挂钟敲过八下，谁也没有去拨停它。
+
+> 克莱门汀：去告诉孩子们吧。
+> 丘吉尔：……好。
+> 克莱门汀：黛安娜和伦道夫在楼下早餐厅。莎拉在婴儿室。玛丽还小，先别说。
+> 丘吉尔：……嗯。
+
+你站在原地没有动。你记得她生下来那天有多轻，卷在羊毛毯里像一只刚睁眼的小猫；她学会的第一个词是“车”，前几天还抓着你的雪茄盒问什么时候坐火车去肯特。
+@page
+下午两点，白漆小棺材抬进了门厅。
+
+它太窄、太短，摆在伞架和硬呢大衣中间，像一只装贵重帽子的木箱。楼上传来克莱门汀压在枕头里的哭声，断断续续，怕惊动楼下的孩子。
+
+你扶着门柱站了很久。达达尼尔的舰炮、法国战壕里的泥浆、下院的嘘声与报馆的漫骂——半生积攒下的全部雄辩与算计，此刻换不回楼上那一口停下来的呼吸。
+
+这团沉重的东西第一次这样实打实地蹲在胸口，不吵不闹，只把整座屋子的光都吸了进去。
+
+> 克莱门汀：温斯顿？
+> 丘吉尔：……我上来了。
+
+你重新踩上楼梯。十七级。每一步都像踩在棉絮里。
+@end
+
+@option stay_with_clemmie
+@label 留在家里
+@hint 克莱米一个人待在楼上，她也病着。这时候把她丢下，我算什么丈夫。
+@effects
+  mind.meaning_sources.family += 0.08
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 10
+  mind.valence -= 0.15
+  people.clementine.intimacy += 6
+  people.clementine.trust += 4
+  people.clementine.resentment -= 4
+  mind.loss += 2.0
+  diary.add "玛丽戈德走了。两岁九个月。我握着克莱门汀的手，她没有看我。"
+  toast "1921年8月17日：玛丽戈德·丘吉尔去世"
+@end
+
+@option go_to_work
+@label 去殖民部
+@hint 爱尔兰那摊子事和孩子们都在等我……可楼梯上面，克莱米的咳嗽声还没停。
+@tone manic
+@effects
+  mind.meaning_sources.duty += 0.06
+  mind.meaning_sources.family -= 0.05
+  mind.stress += 14
+  mind.sleep_debt += 2.0
+  mind.valence -= 0.10
+  people.clementine.resentment += 8
+  people.clementine.intimacy -= 4
+  mind.loss += 2.0
+  headline.political_capital += 2
+  diary.add "玛丽戈德走了。我去了殖民部。爱尔兰的谈判还在等我。"
+  toast "1921年8月17日：玛丽戈德·丘吉尔去世"
+@end
+
+@option skip_prologue
+@label 跳过序章
+@hint 别翻那些旧事了，直接去一九四〇年五月十日——历史正等着我开门呢。
+@effects
+  flag.prologue = false
+  jump "1940-05-10"
+  diary.add "（序章已跳过）"
+  toast "1940年5月10日：德军入侵低地国家"
+@end

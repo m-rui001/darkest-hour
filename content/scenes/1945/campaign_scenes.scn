@@ -1,0 +1,160 @@
+# 1945 年竞选期：由玩家的竞选动作触发的两场戏
+# 触发条件绑在玩家自己的行为上（跑过几场、说错一句话），不是纯日期。
+# 史料：丘吉尔 1945 年竞选（Gilbert《丘吉尔传》第 8 卷；John Colville《The Fringes of Power》）；
+#       1945-06-04 广播（"某种形式的盖世太保"）；工党 1945 年竞选宣言《让我们面向未来》。
+# 对话与内心活动为基于史料的文学再现；丘吉尔演说只作短句引用。
+# TODO-VERIFY: 1945 年 6 月丘吉尔在伦敦竞选集会的具体地点与到场人数。
+# TODO-VERIFY: 丘吉尔 1945 年竞选期间与艾德礼的公开辩论次数与场合。
+
+# ---------------- 一、报界抓住把柄 ----------------
+
+@scene campaign_gaffe
+@when flag.campaign_gaffe && date >= "1945-05-01" && date <= "1945-07-26"
+@kind decision
+@level B
+@place no10_study
+@music theme_black_dog
+@cast colville
+@once
+@priority 80
+@cooldown 9999
+
+@brief "你昨天在话筒前说错了一句话。"
+@brief "报界今天把它印在了头版。"
+
+@text
+书房。早上。
+
+（昨天的广播里，你说了一句关于工党的话。说完你就知道坏了。）
+
+（今天早上，报纸把它印在头版。）
+
+> 柯尔维尔：首相，《每日镜报》和《新闻纪事报》都登了。工党说您把英国选民比作了盖世太保。
+> 丘吉尔：我说的是"某种形式的盖世太保"。
+> 柯尔维尔：他们没有引"某种形式"。
+
+（你把报纸拿过来看。标题比你说的那句话短，也比它难听。）
+
+（楼下已经有记者等着了。）
+
+@page
+（你想的是：这句话其实不是随口说的。你在战时说过更狠的话，那时没有人敢反驳，因为国家在打仗。）
+
+（现在仗快打完了。）
+
+> 柯尔维尔：首相，要不要发一个更正？
+> 丘吉尔：更正什么？
+> 柯尔维尔：更正您没有那个意思。
+
+（你看着窗外。街上有人在排队买面包。盖世太保离他们很远，更正离他们更远。）
+
+@end
+
+@option gaffe_clarify
+@label 发一个更正：把话说圆
+@hint 花 2 小时。竞选资本会掉一点，报界会松口。
+@effects
+  stat.election_support += 1.5
+  stat.press += 2
+  stat.political_capital -= 2
+  mind.hubris -= 0.03
+  mind.stress += 4
+  diary.add "我为昨天那句话发了一个更正。"
+  toast "竞选：丘吉尔就广播失言发表更正"
+
+@option gaffe_double_down
+@label 不更正：把话说到底
+@hint 报界会骂。喜欢你的人会更喜欢你。
+@effects
+  stat.election_support -= 2
+  stat.press -= 4
+  stat.public += 2
+  mind.hubris += 0.05
+  mind.stress += 3
+  diary.add "那句话我不更正。"
+  toast "竞选：丘吉尔拒绝更正广播失言"
+
+@option gaffe_silence
+@label 不说话：等它过去
+@hint 不花时间。三天后没人记得。
+@effects
+  stat.election_support -= 1
+  mind.hubris -= 0.01
+  diary.add "那句话我没有更正，也没有再提。"
+  toast "竞选：丘吉尔对失言保持沉默"
+
+# ---------------- 二、竞选集会 ----------------
+
+@scene campaign_rally
+@when stat.campaign_actions >= 8 && date >= "1945-05-20" && date <= "1945-07-26"
+@kind decision
+@level B
+@place london_rooftops
+@music theme_home
+@cast colville clementine
+@once
+@priority 70
+@cooldown 9999
+
+@brief "你跑了一个多月的选区。今天有人问你：打完仗，你要什么？"
+@brief "台下有一万个人。他们刚从工厂和兵营里出来。"
+
+@text
+伦敦东区。一处广场。下午。
+
+（台子是临时搭的，木板还带着新刨的茬。台下站着一万个人，有穿工装的，有穿旧军装的。）
+
+（你讲了四十分钟。讲的是房子、工作、配给、养老金。讲完，掌声比战时任何一次集会都短。）
+
+（有人在台下举手。主持人把话筒递过去。）
+
+> 提问的人：首相先生，打完仗，您要什么？
+
+（你想说：我要一个强大的英国。）
+
+（你看了看台下的人。他们的鞋是破的。）
+
+@page
+（你换了一个说法。）
+
+> 丘吉尔：我要你们能回到自己的家里，有一扇门能锁上，锅里有一块肉。
+> 丘吉尔：至于英国强大不强大——那要看你们过得怎么样。
+
+（台下安静了一会儿。然后有人鼓掌，掌声比刚才长。）
+
+（克莱门汀在台侧站着。她没有看你，她在看台下。）
+
+> 柯尔维尔：首相，该走了。下一场在三点。
+
+（你上车的时候，回头看了一眼那个台子。木板已经有人在拆了。）
+
+@end
+
+@option rally_housing
+@label 加一句：战后要盖房子
+@hint 公众会记住这句。资本要花。
+@effects
+  stat.election_support += 2.5
+  stat.public += 2
+  stat.political_capital -= 2
+  diary.add "我在东区说：战后要盖房子。"
+  toast "竞选：丘吉尔承诺战后住房建设"
+
+@option rally_jobs
+@label 加一句：战后要人人有工做
+@hint 工党会说你抢了他们的词。有效。
+@effects
+  stat.election_support += 2.0
+  stat.press -= 1
+  stat.political_capital -= 1
+  diary.add "我在东区说：战后要人人有工做。"
+  toast "竞选：丘吉尔承诺战后充分就业"
+
+@option rally_no_promise
+@label 不加：话已经说完了
+@hint 不花资本。台下的掌声会停。
+@effects
+  stat.election_support += 0.5
+  mind.hubris -= 0.02
+  diary.add "我在东区讲完了。没有再多许什么。"
+  toast "竞选：丘吉尔结束东区集会"

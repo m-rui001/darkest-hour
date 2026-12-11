@@ -1,0 +1,100 @@
+// 战争后勤与人力数值表（war_logistics.cpp 读取；缺项用内置默认）
+// 单位约定：师满编 = 10000 人；国库点 1 = 一千万英镑量级（0..100，clamp）。
+{
+  "division_men": 10000,
+
+  // 撤退：人回来 60–80%，装备丢 40–70%，骨干（经验）全留
+  "retreat": { "men_keep": 0.70, "equipment_keep": 0.45, "org": 0.50 },
+  // 敦刻尔克式海上撤离：人几乎全回来，装备几乎全丢
+  "evacuation": { "men_keep": 0.92, "equipment_keep": 0.25, "org": 0.55, "veterancy_gain": 0.05 },
+
+  // 伤亡去向（合计 1.0）
+  "casualty_split": { "killed": 0.24, "wounded": 0.52, "captured": 0.08, "missing": 0.16 },
+  "retreat_split":   { "killed": 0.15, "wounded": 0.35, "captured": 0.28, "missing": 0.22 },
+  "air_split":       { "killed": 0.35, "wounded": 0.65, "captured": 0.00, "missing": 0.00 },
+  "sea_split":       { "killed": 0.40, "wounded": 0.20, "captured": 0.00, "missing": 0.40 },
+
+  // 医院：占床位，N 天后出院；一部分康复归队，一部分永久伤残
+  "hospital": { "beds": 60000, "days": 45, "recover_rate": 0.72 },
+
+  // 失踪：N 天后结案
+  "missing": { "days": 60, "dead": 0.45, "pow": 0.30, "returned": 0.25 },
+
+  // 抚恤（国库点）：遗属与伤残按月领，人数逐年累积——仗打得越久，这份负担越重
+  "pension": {
+    "gratuity_per_killed": 0.0005,        // 一次性阵亡抚恤
+    "dependents_per_killed": 1.2,         // 遗属人数
+    "monthly_per_dependent": 0.00008,     // 遗属按月抚恤
+    "monthly_per_disabled": 0.00015,      // 伤残按月抚恤
+    "civilian_compensation": 0.0005       // 平民伤亡赔偿（每人）
+  },
+
+  // 国库：只有抚恤、赔偿在往外走；收入靠税与租借
+  "treasury": { "start": 60, "income_per_day": 0.15, "lend_lease_bonus": 0.05, "arrears_below": 15 },
+
+  // 整补：按日补员额与装备，装备要吃库存，员额要吃人力池
+  "refit": {
+    "men_per_day": 0.035,
+    "equipment_per_day": 0.040,
+    "equipment_cost": 45,                 // 每天补一个师吃掉的步兵装备库存
+    "manpower_cost": 0.02,                // 补满一个师的人力池消耗
+    "ready_men": 0.95,
+    "ready_equipment": 0.90
+  },
+
+  // 补给线
+  "supply": {    "stock_days": 14,
+    "max_days": 30,
+    "base_delivery": 1.15,                // 补给线畅通时每天补的天数
+    "contested_burn": 1.12,               // 接敌时每天消耗的天数
+    "cut_below": 3,                       // 存量低于它算"断"
+    "threatened_below": 8,                // 低于它算"受威胁"
+    "cut_attrition": 0.004,               // 断供时每天掉的员额
+    "landing_days": 12,                   // 敌军登陆部队随行补给
+    "landing_strike_air": 0.015,          // 我方每个战斗机中队对敌船团的打击
+    "landing_strike_escort": 0.012,       // 每支护航舰队
+    "landing_strike_superiority": 0.25,   // 制空权
+    "landing_strike_bombers": 0.0002      // 每架轰炸机
+  },
+
+  // 厌战（war_weariness，0..100）
+  // 增量 = 当日加权伤亡 × base_per_casualty × (1 + 累计阵亡 × cumulative_rate)，单日增量封顶 daily_cap
+  "weariness": {
+    "start": 8,                            // 1940-05-10：刚宣战，民众还在亢奋里
+    "weight_killed": 1.0,                  // 阵亡权重
+    "weight_wounded": 0.35,
+    "weight_captured": 0.5,
+    "weight_missing": 0.6,
+    "weight_civilian": 2.4,                // 轰炸伦敦比前线阵亡更伤民心
+    "base_per_casualty": 0.0050,
+    "cumulative_rate": 0.000025,           // 累计阵亡 2 万 → 同样的伤亡多出 50% 厌战
+    "daily_cap": 1.2,                      // 单日增量上限：一次战役不能把厌战顶满
+    "ceiling": 90,                         // 饱和上限：越接近它，同样的伤亡越难再推高
+    "decay": 0.04,                         // 每日自然衰减
+    "arrears": 0.12,                       // 抚恤欠饷期间每日额外增量
+    "victory_flag": 1.5,                   // 年度脚本的胜利旗标首次出现
+    "territory": 1.5,                      // 收复一个战略区
+    "uboat": 0.25,                         // 击沉一艘潜艇
+    "uboat_cap": 0.75,
+    "mild": 30, "clear": 50, "severe": 70, "alarm": 90,
+    "mild_public": 0.03, "mild_support": 0.03, "mild_will": 0.02,
+    "clear_public": 0.07, "clear_support": 0.06, "clear_will": 0.04, "clear_opposition": 0.08,
+    "severe_public": 0.12, "severe_support": 0.10, "severe_will": 0.06, "severe_opposition": 0.15,
+    "severe_unity": 0.10,                  // >70：内阁每天裂一点
+    "severe_stress": 2.0,                  // >70：首相压力
+    "loss_per_point": 0.006,               // 超过 50 的部分按点加重首相的抑郁
+
+    // 胜败有别：同样阵亡 1,000 人，胜仗里是"值得的牺牲"，败仗里是"白死的人"。
+    // 胜负按当日敌我损失比判（海战按击沉潜艇 / 沉船吨位）；我方下令撤退的战区一律算败仗。
+    "outcome": {
+      "win_ratio": 1.5,                     // 敌我损失比 >= 它：胜仗
+      "lose_ratio": 0.62,                   // 敌我损失比 <= 它：败仗
+      "victory_mult": 0.35,                 // 胜仗的伤亡只算三成五厌战
+      "stalemate_mult": 1.0,                // 僵持：原样
+      "defeat_mult": 1.9,                   // 败仗的伤亡快翻倍——没人会认一场败仗的牺牲
+      "defeat_cap_mult": 2.0,               // 单日封顶作用在"不分胜负"的账上；败仗可以越过它到这个倍数
+      "sea_victory_sunk": 0.05,             // 击沉了潜艇且当日沉船 < 5 万吨：海战胜仗
+      "sea_defeat_sunk": 0.08               // 沉船 >= 8 万吨且一艘潜艇都没击沉：海战败仗
+    }
+  }
+}

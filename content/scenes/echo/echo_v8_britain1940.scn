@@ -1,0 +1,756 @@
+# 分支回响（八）：不列颠之战与本土（1940 年 7 月—9 月）
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天到若干周之后演它的后果。
+# 说明：对话为基于史料的文学再现；每场只演玩家那一个选项的后果，不重述选择本身。
+
+# ---------------- 折中的命令 ----------------
+# 玩家在 7 月 10 日让第 11 大队照旧、第 12 大队试大翼：后果是两份战报、两个答案。
+
+@scene echo_bob_split_command
+@kind daily
+@level B
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast dowding leigh_mallory portal sinclair ismay
+@when flag.bob_split_command && flagdays.bob_split_command >= 14 && flagdays.bob_split_command <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你让两个大队各打各的，三周以后空军部收到两份战报。"
+@brief "两份战报里的击落数对不上。"
+
+@text
+地下战时内阁室。空军部送来两份战报，一份来自第 11 大队，一份来自第 12 大队。
+
+> 辛克莱：第 11 大队报，三周击落一百八十架，损失一百一十架。第 12 大队报，击落一百四十架，损失六十架。
+> 丘吉尔：两边数的不是同一批飞机？
+> 波特尔：有一部分重叠。第 12 大队那六十几架里，有一半是第 11 大队的飞行员打下来的，报到了自己名下。
+
+道丁没有去看那两份文件。
+
+> 道丁：首相，照这样打下去，到九月我手里会有两套打法、两套记录，哪一套都回答不了同一个问题。
+> 丘吉尔：哪个问题？
+> 道丁：哪一套能撑过这个夏天。
+
+利-马洛里把第 12 大队那份翻到最后一页。
+
+> 利-马洛里：我的飞行员在剑桥郡上空等的是一句话，首相。
+> 伊斯梅：帕克没有催。他只是每天把机场的照片送到您桌上。
+
+@end
+
+@option one_system
+@label 收口：两个大队合用一套打法
+@hint 道丁会松一口气。利-马洛里会记住这一回。
+@effects
+  people.dowding.trust += 3
+  people.park.trust += 2
+  people.leigh_mallory.resentment += 3
+  stat.generals += 1
+  stat.whitehall += 1
+  mind.stress -= 1
+  diary.add "两份战报摆在桌上。我下令两个大队合用一套打法。利-马洛里没有再争。"
+@end
+
+@option keep_both_reports
+@label 不收口：两份战报照旧送
+@hint 到九月你手里还是两份战报，没有人能替你比较。
+@effects
+  people.leigh_mallory.trust += 2
+  people.dowding.resentment += 2
+  stat.whitehall -= 1.5
+  mind.stress += 2
+  diary.add "两份战报摆在桌上。我没有收口。两套打法各打各的。"
+@end
+
+# ---------------- 战斗机不间断升空 ----------------
+# 玩家在鹰日下令战斗机不间断升空：后果是飞行员和地勤先于飞机见底。
+
+@scene echo_adler_fighters_up
+@kind daily
+@level B
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast dowding park beaverbrook
+@when flag.adler_fighters_up && flagdays.adler_fighters_up >= 14 && flagdays.adler_fighters_up <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "战斗机一天也没有停过，三个星期后缺的不再是飞机。"
+@brief "比弗布鲁克说，飞机他造得出来，人他造不出来。"
+
+@text
+阿克斯布里奇。帕克把中队名单摊在台面上，缺员的地方用红笔圈着。
+
+> 帕克：首相，这是今早能升空的人数。
+> 丘吉尔：缺多少？
+> 帕克：缺四成。飞机一架没少，飞行员少了。
+> 道丁：从七月十日到现在，我们损失了二百四十名飞行员。补充进来的一百四十个，只在教练机上飞过喷火。
+
+比弗布鲁克站在门口，手里是一份出厂清单。
+
+> 比弗布鲁克：飞机我造得出来，首相。上个月出厂的数字在这儿，仓库是满的。
+> 丘吉尔：那就把人补上。
+> 比弗布鲁克：人我造不出来。训练学校已经缩短到不能再短。
+
+> 帕克：还有一桩。地勤一天只能给一架飞机换两次油、补一次弹。中队一天飞四趟，机场已经追不上。
+> 道丁：所以只能挑着打。德国人来一百架，我们放一个中队上去。
+
+@end
+
+@option rotate_squadrons
+@label 撤两个中队去北边休整十天
+@hint 南岸会薄一层。飞行员能喘口气。
+@effects
+  people.park.trust += 2
+  people.dowding.trust += 2
+  war.theater.home.strength -= 0.2
+  stat.national_will += 1
+  mind.stress -= 1
+  diary.add "飞行员见底了。我把两个中队撤到北边休整十天。帕克说南岸会薄一层。"
+@end
+
+@option no_rotation
+@label 不撤：南岸一个中队也不动
+@hint 缺口由新人填。他们飞得慢。
+@effects
+  people.beaverbrook.respect += 1
+  people.park.resentment += 2
+  stat.generals += 1
+  mind.stress += 2
+  diary.add "飞行员见底了。我没有撤中队。缺口由刚出训练学校的新人填。"
+@end
+
+# ---------------- 鹰日的大翼 ----------------
+# 玩家在鹰日准了大翼出击：后果是机群到晚了，战果报多了。
+
+@scene echo_adler_big_wing
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_war
+@cast dowding leigh_mallory park portal
+@when flag.adler_big_wing && flagdays.adler_big_wing >= 5 && flagdays.adler_big_wing <= 45
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你准了大翼出击，五个中队从剑桥郡飞到肯特时炸弹已经落完。"
+@brief "报上来的战果是二十六架，核对下来是九架。"
+
+@text
+白厅。空军部的一间会议室。利-马洛里带来一份出击报告。
+
+> 利-马洛里：五个中队，六十一架，从达克斯福德起飞。
+> 丘吉尔：打下了多少？
+> 利-马洛里：报的是二十六架。
+> 道丁：核对下来是九架。
+
+利-马洛里的手指压住纸边。
+
+> 利-马洛里：飞行员在空中报的是他们看见的。
+> 帕克：我的中队在肯特上空等他们。德国人扔完炸弹往回走的时候，第 12 大队的喷火才到。
+> 利-马洛里：从剑桥飞到多佛尔要二十分钟。编队还要十五分钟。
+> 帕克：这三十五分钟里，我的机场在挨炸。
+
+道丁把报告合上。
+
+> 道丁：首相，大翼有用。等德国人改炸伦敦，机场的压力小了，它会起作用。今天它在肯特没有用。
+
+@end
+
+@option wing_forward
+@label 把大翼前推到泰晤士河口一线
+@hint 离肯特近十几分钟。帕克会少一支预备队。
+@effects
+  people.leigh_mallory.trust += 3
+  people.park.resentment += 3
+  war.theater.home.strength -= 0.2
+  stat.generals -= 1
+  diary.add "大翼的出击报告核完了。我把第 12 大队的机群前推到泰晤士河口。"
+@end
+
+@option wing_stays_north
+@label 大翼留在剑桥郡，等敌人过泰晤士河再出动
+@hint 利-马洛里会失望。南岸还是靠帕克。
+@effects
+  people.park.trust += 3
+  people.leigh_mallory.resentment += 2
+  stat.generals += 1
+  mind.stress -= 1
+  diary.add "大翼的出击报告核完了。我让它留在剑桥郡，只在敌人过泰晤士河时出动。"
+@end
+
+# ---------------- "总体战"段落照念 ----------------
+# 玩家在 8 月 20 日把"总体战"段落一字不改念完：后果是秘密会议漏了出去。
+
+@scene echo_few_full_text
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast bracken martin portal
+@when flag.few_full_text && flagdays.few_full_text >= 4 && flagdays.few_full_text <= 40
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你照稿念完了总体战那一段，布拉肯把三份晚报清样摊在你桌上。"
+@brief "秘密会议只防得住铅字，防不住三百个听过的人。"
+
+@text
+唐宁街书房。布拉肯把三份晚报清样摊在桌上，同一段话在三张纸上都被圈了出来。
+
+> 布拉肯：首相，秘密会议那一段，明天见报。
+> 丘吉尔：谁漏出去的？
+> 布拉肯：三百个人听过。昨晚在卡尔顿俱乐部喝酒的就有四十个。
+
+马丁站在桌角，手里是一份电话记录。
+
+> 马丁：空军部今天接了十一个电话，问的是同一件事。
+> 丘吉尔：问什么？
+> 马丁：问您说的让柏林尝尝，是不是已经下了令。
+> 波特尔：首相，轰炸机司令部今天也在问。我还没有答复他们。
+
+你看着那三张清样。
+
+> 布拉肯：这句话讲得痛快，首相。从明天起，戈林也会照着报纸做准备。
+
+@end
+
+@option confirm_the_list
+@label 让波特尔按现有清单答复报界
+@hint 目标清单照旧，不因演说增减。报界会自己解读。
+@effects
+  people.portal.trust += 2
+  stat.press += 1
+  stat.national_will += 1
+  mind.stress += 2
+  diary.add "秘密会议那一段见报了。我让波特尔照现有目标清单答复报界，不加不减。"
+@end
+
+@option say_nothing_more
+@label 不再解释：一句也不多说
+@hint 猜测会更多。德国人也会猜。
+@effects
+  people.bracken.resentment += 2
+  stat.press -= 1
+  mind.stress -= 1
+  diary.add "秘密会议那一段见报了。我没有再解释一句。"
+@end
+
+# ---------------- 删去"总体战"段落 ----------------
+# 玩家在 8 月 20 日删掉了总体战那一段：后果是工会自己递来保证，报纸却少了头条。
+
+@scene echo_few_omit_total_war
+@kind daily
+@level B
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast bevin attlee bracken
+@when flag.few_omit_total_war && flagdays.few_omit_total_war >= 4 && flagdays.few_omit_total_war <= 40
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你删掉了总体战那一段，贝文带来的是工会大会的决议。"
+@brief "他说这句话要是讲出去，这张纸今天就过不了。"
+
+@text
+下院前厅。贝文在门柱旁边等你，手里捏着一张对折的纸。
+
+> 贝文：首相，这是工会大会今天上午通过的决议。
+> 丘吉尔：念。
+> 贝文：战时工业里不罢工。争议交仲裁。执行由工会自己管。
+
+他把纸递过来。
+
+> 贝文：那句话您要是讲出去，这张纸今天就过不了。现在它过了。
+> 艾德礼：工党席位上的人今早都在议论一件事，首相。
+> 丘吉尔：什么事？
+> 艾德礼：秘密会议开了四十分钟，报纸一个字也拿不到。他们说首相把话留给了下院。
+
+布拉肯从走廊那头过来，手里是空的。
+
+> 布拉肯：明天的头条还是那一句如此之多，首相。第二版空着。
+> 丘吉尔：空着就空着。
+> 布拉肯：空着也是位置。别人会去填。
+
+@end
+
+@option read_the_pledge
+@label 在下院宣读工会的决议
+@hint 工党会高兴。保守党后排会说工会管起工厂来了。
+@effects
+  people.bevin.trust += 2
+  people.bracken.resentment += 1.5
+  stat.commons += 1.5
+  mind.stress += 1
+  diary.add "工会大会通过了战时工业不罢工的决议。我在下院宣读了它。"
+@end
+
+@option file_the_pledge
+@label 不宣读：决议存档
+@hint 工会知道你知道。报纸什么都没有。
+@effects
+  people.bevin.trust += 1
+  people.bracken.trust += 1.5
+  stat.commons -= 1
+  diary.add "工会大会通过了战时工业不罢工的决议。我把它存了档，没有念。"
+@end
+
+# ---------------- 加了罢工那句话 ----------------
+# 玩家在 8 月 20 日临时加了一句罢工者应被枪决：后果是话漏了出去，工会来讨说法。
+
+@scene echo_few_strikers_line
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast bevin attlee martin colville
+@when flag.few_strikers_line && flagdays.few_strikers_line >= 4 && flagdays.few_strikers_line <= 40
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你加了那一句话，四天以后它登在报纸上。"
+@brief "贝文把报纸放在你桌上，没有坐下。"
+
+@text
+唐宁街书房。贝文把一份工党报纸放在你桌上，没有坐下。
+
+> 贝文：首相，在战时工业里罢工的人，应该被枪决。
+> 丘吉尔：是我说的。
+> 贝文：知道是您说的。今天上午码头工人代表来见我，问这句话说的是谁。
+
+他把手按在报纸上。
+
+> 贝文：泰晤士河船坞上个月有三起停工，每一起都是为了加班费。工人一天干十二个钟头，星期天也干。您这句话现在归到他们头上了。
+> 艾德礼：工会大会的秘书今天打电话到我办公室，首相。工党席位上有十几个人打算下周提问。
+> 马丁：首相府今天收到四十一封电报，其中三十七封是工会支部拍来的。
+
+柯尔维尔把电报按发报地分成两摞，多的那一摞压在台灯底下。
+
+@end
+
+@option write_to_the_unions
+@label 给工会大会写一封公开信
+@hint 解释那句话指的是谁。你的话会被人摘出来再读一遍。
+@effects
+  people.bevin.trust += 2
+  stat.commons += 1
+  stat.public -= 0.5
+  mind.stress += 3
+  diary.add "那句话登了报。我给工会大会写了一封公开信，说明那句话指的是谁。"
+@end
+
+@option stand_by_it
+@label 不解释：这句话不算错
+@hint 报界会接着骂。贝文不会再提。
+@effects
+  people.bevin.resentment += 3
+  stat.press -= 2
+  stat.commons -= 1
+  mind.meaning_sources.destiny += 0.03
+  diary.add "那句话登了报。我没有解释。贝文把报纸留在桌上就走了。"
+@end
+
+# ---------------- 驱逐舰讨价还价 ----------------
+# 玩家在 9 月 5 日要求增派军舰并保留基地主权：后果是华盛顿停了手续，船停在港口。
+
+@scene echo_destroyers_demanded_more
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_politics
+@cast pound martin colville
+@when flag.destroyers_demanded_more && flagdays.destroyers_demanded_more >= 10 && flagdays.destroyers_demanded_more <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你给罗斯福加了条件，洛锡安从华盛顿拍来电报。"
+@brief "他说白宫不喜欢在报纸宣布之后重新谈价。"
+
+@text
+海军部地图室。马丁把洛锡安的电报抄本放在海图桌角。
+
+> 马丁：洛锡安勋爵说，白宫对您的复信很不满意。
+> 丘吉尔：总统自己先把交易捅给了报界。
+> 马丁：他说正因为这样，现在改口就更难看。总统已经对国会说过五十艘。
+
+庞德用铅笔点着北大西洋那条航线。
+
+> 庞德：首相，头一批六艘已经停在贝尔法斯特，其余的在哈利法克斯等着办手续。手续一停，船就停在那里。
+> 丘吉尔：停多久？
+> 庞德：华盛顿不松口，一天也动不了。
+
+柯尔维尔把两张报纸的社论并排摊开。
+
+> 柯尔维尔：报馆的说法今天换了。上星期骂您卖帝国，这星期夸您守住了主权。
+
+@end
+
+@option settle_as_offered
+@label 不再争：按原来的条件签
+@hint 美国人会松一口气。基地的主权写不进文件。
+@effects
+  stat.usa += 2
+  war.theater.atlantic.strength += 0.3
+  people.pound.trust += 2
+  stat.press -= 2
+  mind.stress -= 1
+  diary.add "华盛顿嫌我加价。我不再争了，按原来的条件签。庞德当天就发电报催手续。"
+@end
+
+@option hold_the_conditions
+@label 条件不改：主权必须写进文件
+@hint 船会晚到。白宫会记住这一回。
+@effects
+  stat.usa -= 2
+  stat.press += 1
+  people.pound.resentment += 2
+  mind.stress += 2
+  diary.add "华盛顿嫌我加价。我没有改条件：主权必须写进文件。庞德说船得等。"
+@end
+
+# ---------------- 拒绝驱逐舰换基地 ----------------
+# 玩家在 9 月 5 日拒绝了这笔交易：后果是北大西洋只剩自己的船，报馆却很高兴。
+
+@scene echo_destroyers_refused
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_darkest_hour
+@cast pound ismay colville
+@when flag.destroyers_refused && flagdays.destroyers_refused >= 10 && flagdays.destroyers_refused <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你拒绝了驱逐舰换基地，庞德把护航舰的名单摊在海图上。"
+@brief "他说北大西洋上，我们还是只有自己那几条船。"
+
+@text
+海军部地图室。庞德把护航舰名单摊在海图上，名字用铅笔划成三列。
+
+> 庞德：首相，这是现有的护航舰。海峡对岸的船队要盯，挪威峡湾要盯，本土西岸的船队要护。
+> 丘吉尔：美国那五十艘呢？
+> 庞德：还封存在美国海军的船坞里。洛锡安来电说，白宫不打算再提这件事。
+
+伊斯梅翻到名单第二页。
+
+> 伊斯梅：上个月靠这个数字，我们护住了七成船队。德国潜艇换了新的护航战术，大西洋中段的缺口在扩大。
+> 柯尔维尔：报馆今天很高兴，首相。《泰晤士报》说帝国领土不能拿去换旧船。
+> 庞德：旧船是旧船，首相。三十艘能用的旧船，抵得上我们等三个月的新舰。
+
+@end
+
+@option strip_the_channel
+@label 从海峡抽调驱逐舰去大西洋
+@hint 本土防御会薄一层。船队的损失会小一些。
+@effects
+  war.theater.atlantic.strength += 0.3
+  war.theater.home.strength -= 0.3
+  stat.tonnage += 0.2
+  people.pound.trust += 2
+  diary.add "美国那五十艘没有来。我从海峡抽了一批驱逐舰去大西洋。登陆的滩头薄了一层。"
+@end
+
+@option keep_the_fleet_home
+@label 不抽调：海峡优先
+@hint 登陆的风险你担着。船队会接着沉。
+@effects
+  war.theater.home.strength += 0.2
+  stat.tonnage -= 0.3
+  people.pound.resentment += 2
+  mind.stress += 2
+  diary.add "美国那五十艘没有来。我没有从海峡抽船。庞德把名单收起来的时候没有说话。"
+@end
+
+# ---------------- 九月十五日走访机场 ----------------
+# 玩家在 9 月 15 日离开作战室去了机场：后果是飞行员看见了首相，帕克一个人下了最后那道令。
+
+@scene echo_airfield_tour
+@kind daily
+@level B
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast park colville ismay
+@when flag.airfield_tour && flagdays.airfield_tour >= 3 && flagdays.airfield_tour <= 45
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在九月十五日离开了作战室，帕克把那天傍晚的日志翻给你看。"
+@brief "五点钟他把最后两个中队派了上去，下令的时候你不在。"
+
+@text
+阿克斯布里奇。帕克翻着一本作战日志，手指压在下午五点那一行。
+
+> 帕克：五点整，诺索尔特剩下的一切都上去了。加拿大第 1 中队和波兰第 303 中队。
+> 丘吉尔：那时我在诺索尔特。
+> 帕克：我知道。令是我在这里下的。
+
+他把日志合上。
+
+> 帕克：我不说您不该去。飞行员看见首相站在跑道边上，那天他们多飞了一趟。我只是告诉您，下令的时候屋里只有我一个人。
+> 柯尔维尔：波兰人那天用很差的英语跟您说了一句话，首相。
+> 丘吉尔：他说今天不欠英国什么。
+> 伊斯梅：这句话现在传遍了第十一大队。飞行员在食堂里学他的口音。
+
+@end
+
+@option write_to_park
+@label 给帕克写一张便条
+@hint 写与不写，他都记得那天下午。
+@effects
+  people.park.trust += 2
+  stat.generals += 1
+  mind.stress += 1
+  diary.add "帕克把九月十五日的日志翻给我看。我给他写了一张便条。"
+@end
+
+@option sit_through_another
+@label 再去一次作战室，这次从头坐到尾
+@hint 一个下午。帕克会知道你的意思。
+@effects
+  people.park.trust += 3
+  stat.generals += 1
+  mind.stress += 2
+  mind.sleep_debt += 0.5
+  diary.add "我又去了一次阿克斯布里奇。这一回从第一波到最后一批返航，我都在。"
+@end
+
+# ---------------- 作战室向报界开放 ----------------
+# 玩家在 9 月 15 日放记者和摄影机进了作战室：后果是照片登在所有报纸上，墙上那套东西也登了出去。
+
+@scene echo_press_uxbridge
+@kind daily
+@level B
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_politics
+@cast park portal ismay
+@when flag.press_at_uxbridge && flagdays.press_at_uxbridge >= 2 && flagdays.press_at_uxbridge <= 45
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你让记者进了作战室，照片第二天登在所有报纸上。"
+@brief "空军部认出了照片里的东西：标图台、指示板、专线电话。"
+
+@text
+阿克斯布里奇。波特尔把三张报纸摊在台面上，照片上那间屋子的每个角落都看得清。
+
+> 波特尔：首相，这三张是同一间屋子。标图台、托特指示板、无拨号盘的电话，还有墙上的防区钟。
+> 丘吉尔：报纸要的是那群姑娘。
+> 波特尔：报纸要的是那群姑娘。德国人要的是墙上那套东西。
+
+伊斯梅翻到其中一张。
+
+> 伊斯梅：这里拍到了两名标图女兵的脸和胸牌。内政部今早接到电话，其中一个的家里人已经认出来了。
+> 帕克：我的电话那天响个不停，首相。姑娘们问，以后是不是每天都有记者来。
+
+@end
+
+@option close_the_room
+@label 从今天起作战室不再接待记者
+@hint 报界会失望。空军部会松一口气。
+@effects
+  people.park.trust += 3
+  people.portal.trust += 2
+  stat.press -= 2
+  stat.generals += 1
+  diary.add "作战室的照片登报了。我下令从今天起不再接待记者。帕克说，姑娘们会记着这一句。"
+@end
+
+@option keep_the_door_open
+@label 继续开放：每周一次
+@hint 公众会继续看见这间屋子。德国人也会继续看。
+@effects
+  stat.press += 2
+  stat.public += 1
+  people.park.resentment += 3
+  people.portal.respect -= 2
+  diary.add "作战室的照片登报了。我没有关门，每周仍放记者进来一次。"
+@end
+
+# ---------------- 增援中东 ----------------
+# 玩家在 9 月 17 日趁海狮推迟把兵和船调往中东：后果是船队绕好望角走了两个多月，高炮没有跟去。
+
+@scene echo_middle_east_reinforced
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay pound portal alan_brooke
+@when flag.middle_east_reinforced && flagdays.middle_east_reinforced >= 60 && flagdays.middle_east_reinforced <= 80
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你把兵和船调往中东，船队绕好望角走了两个多月。"
+@brief "韦维尔来电：人到了，高炮没到。"
+
+@text
+地下地图室。伊斯梅用图钉把一张船队航路图按在地图台角。
+
+> 伊斯梅：首相，船队昨天进苏伊士。从德文波特出发，绕好望角，走了两个多月。
+> 丘吉尔：到了多少？
+> 伊斯梅：步兵一个师，运输车一批。地中海那条线太窄，我们没敢走。
+
+庞德用红铅笔在挪威峡湾那一段画了个圈。
+
+> 庞德：本土舰队抽了一条战列舰和一批驱逐舰南下。挪威峡湾里，德国人的战列巡洋舰还停着。
+> 波特尔：战斗机也抽了一个中队。首相，埃及的机场现在没有雷达，高炮也凑不出一个完整的团。
+
+韦维尔的电报只有两行：人到，物资到，高炮不到。
+
+> 艾伦·布鲁克：意大利人在西迪拜拉尼修了工事。韦维尔说，他要么现在打，要么等德国人把飞机调过来。
+
+@end
+
+@option send_the_guns
+@label 再抽一批高炮南下
+@hint 伦敦的防空会薄。沙漠里的部队能少挨炸。
+@effects
+  war.theater.middle_east.strength += 0.3
+  war.theater.home.strength -= 0.2
+  people.alan_brooke.trust += 2
+  people.portal.resentment += 2
+  diary.add "中东的援兵到了，高炮没到。我又从本土抽了一批高炮南下。"
+@end
+
+@option no_more_guns
+@label 不抽：本土的炮一门也不动
+@hint 韦维尔会抱怨。他得靠手里的东西打。
+@effects
+  war.theater.home.strength += 0.2
+  people.wavell.resentment += 3
+  people.alan_brooke.respect -= 1.5
+  mind.stress += 2
+  diary.add "中东的援兵到了，高炮没到。我没有再抽本土的炮。韦维尔得靠手里的东西打。"
+@end
+
+# ---------------- 勋章只给军人 ----------------
+# 玩家在 9 月 24 日主张勋章只发给军人：后果是民防队拿到的是地方议会印的奖状。
+
+@scene echo_gc_military_only
+@kind daily
+@level B
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_darkest_hour
+@cast george_vi bevin attlee
+@when flag.gc_military_only && flagdays.gc_military_only >= 25 && flagdays.gc_military_only <= 85
+@once
+@weight 400
+@cooldown 9999
+
+@brief "勋章只发给军人，一个月后贝文抱来一摞地方议会印的奖状。"
+@brief "他说这些纸是给消防员和防空警报员的。"
+
+@text
+白金汉宫。国王没有提勋章的事。他把桌上那张设计图卷起来，放回抽屉。
+
+> 贝文：首相，这是各地民防队自己印的奖状。一个月发了四千多张。
+> 丘吉尔：发给了谁？
+> 贝文：消防员、防空警报员、抬担架的街坊。名字由地方议会填，章由市长盖。
+> 艾德礼：议会里有人问，首相，为什么民防队的名单没有一份送到国王手里。
+> 国王：我也想知道，首相。
+
+东区一个消防站的墙上现在贴满了这种奖状。贝文说，消防员把它们和殉职同事的照片钉在一起。
+
+@end
+
+@option reopen_the_medal
+@label 重新议：给平民设一枚勋章
+@hint 国王会立刻同意。贝文会记着这一回。
+@effects
+  people.george_vi.trust += 4
+  people.bevin.trust += 3
+  stat.public += 1.5
+  stat.crown += 1
+  mind.stress += 2
+  diary.add "民防队的奖状堆在我面前。我同意重新议，给平民设一枚勋章。国王当场就点了头。"
+@end
+
+@option hold_the_line
+@label 不改：军人有军人的章
+@hint 国王会失望。民防队的奖状会接着发下去。
+@effects
+  people.george_vi.resentment += 2
+  people.bevin.resentment += 2
+  stat.public -= 1.5
+  mind.meaning_sources.duty += 0.03
+  diary.add "民防队的奖状堆在我面前。我没有改口。国王把设计图收进了抽屉。"
+@end
+
+# ---------------- 给孩子的奖章 ----------------
+# 玩家在 9 月 24 日加了一枚给孩子的奖章：后果是名单上有四个名字，最小的十一岁，其中一个的父亲没有消息。
+
+@scene echo_gc_children_medal
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_family
+@cast bevin martin clementine
+@when flag.gc_children_medal && flagdays.gc_children_medal >= 14 && flagdays.gc_children_medal <= 80
+@once
+@weight 400
+@cooldown 9999
+
+@brief "给孩子的奖章定下来了，贝文带来一张写着四个名字的名单。"
+@brief "最小的一个十一岁，他父亲在商船上，上个月没有消息。"
+
+@text
+唐宁街书房。贝文从口袋里掏出一张折了两折的纸。
+
+> 贝文：四个名字，首相。最小的一个十一岁。
+> 丘吉尔：他们做了什么？
+> 贝文：两个给消防队引路，一个背着妹妹跑了两条街，一个在废墟里递水桶。
+
+马丁把名单抄了一份，抄到第四个名字时笔尖停住。
+
+> 马丁：首相，这个孩子的父亲在商船上，上个月没有消息。
+> 克莱门汀：温斯顿，奖章发给谁？
+> 丘吉尔：发给孩子。
+> 克莱门汀：那他母亲拿什么去换面包？
+> 贝文：内政部对这张名单有意见。他们说授勋要有服役。
+> 丘吉尔：那就把这个孩子记作服役。
+
+@end
+
+@option fund_the_families
+@label 名单上的家庭从市长救济基金里拨一笔钱
+@hint 钱不多。贝文会觉得这比勋章实在。
+@effects
+  people.bevin.trust += 2
+  stat.public += 1
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 1
+  diary.add "孩子的奖章名单定了。我让市长救济基金给这四家各拨一笔钱。"
+@end
+
+@option medal_only
+@label 只发奖章：钱的事归地方
+@hint 干净。孩子的母亲还是得自己想办法。
+@effects
+  people.bevin.respect -= 1.5
+  stat.crown += 1
+  mind.meaning_sources.civilization += 0.03
+  diary.add "孩子的奖章名单定了。我只发了奖章，钱的事交给地方去办。"
+@end

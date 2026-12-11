@@ -1,0 +1,390 @@
+# 抑郁发作时身边的人（心理分支）
+# 规则同 mania_reactions.scn：@once_episode 每次发作只演一次。
+# 史料：柯尔维尔日记；艾伦·布鲁克《战争日记》；克莱门汀 1941 年 4 月致丘吉尔信；
+#       乔治六世与丘吉尔每周觐见（王室内廷记录）；莫兰《生存之战》（可靠性有争议）。
+# 说明：具体对话为基于史料的文学再现。
+
+# ---------------- 克莱门汀：不起床 ----------------
+
+@scene psych_depression_clementine
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_depression
+@cast clementine
+@when attack == "depression" && mind.episode_days <= 8
+@once_episode
+@weight 300
+@cooldown 30
+
+@brief "九点你还躺着。红盒子在门口放了两个钟头，没有人敢送进来。"
+@brief "她把窗帘拉开一半，又拉回去。她说今天不叫醒你。"
+@brief "她说她已经给莫兰打了电话。"
+
+@text
+上午九点，你仍仰面躺在被窝里。红皮文件箱在卧室门外地板上孤零零搁了两个钟头，值班秘书谁也不敢推门送进来。
+
+克莱门汀走进来，把厚绒窗帘拉开一半，望了望床头又拉回去。
+
+> 克莱门汀：今天不叫早了，由着你多躺一会儿。
+> 丘吉尔：……几点钟了？
+> 克莱门汀：九点整。
+
+她在床沿坐下来，瘦削的手背隔着羊毛毯搭上你的手腕，没怎么用力。
+
+> 克莱门汀：昨天整个下午你枯坐在书房皮椅里，整整三个钟头连一页电报都没翻。
+> 丘吉尔：我在想事情。
+> 克莱门汀：想哪一件事？
+> 丘吉尔：……想不真切。
+
+她没再追问下去，只起身去门边把那只沉甸甸的红皮箱拎进来，稳稳放到床头柜上，铜扣合得死紧，半点没打算替你掀开。
+
+> 克莱门汀：莫兰大夫十点钟到。
+> 丘吉尔：用不着折腾他来。
+> 克莱门汀：清早七点我就把电话拨去诊所了。
+
+她走到紫檀房门前停住脚，回过头打量着被子底下缩成一团的你。
+
+> 克莱门汀：温斯顿，我不指望你今儿一天就精神抖擞站起来。我只要你今天老老实实吃下一顿饭。
+
+@end
+
+@option eat_something
+@label 答应她：吃一点东西
+@hint 抓紧画上十分钟素描，手是生了点，可心总算静下来了。
+@effects
+  body.energy += 6
+  mind.stress -= 3
+  mind.insight += 0.04
+  people.clementine.intimacy += 4
+  people.clementine.resentment -= 4
+  diary.add "九点还躺着。克莱门汀要我今天吃饭。我吃了。"
+@end
+
+@option stay_in_bed
+@label 翻个身：今天什么也不做
+@hint 把画架盖上吧，颜料可以等，这场仗可等不得。
+@effects
+  mind.stress -= 2
+  mind.sleep_debt -= 0.5
+  body.energy += 4
+  people.clementine.resentment += 3
+  headline.political_capital -= 1
+  diary.add "九点还躺着。今天什么也没做。"
+@end
+
+@option push_her_away
+@label 让她出去："我想一个人待着"
+@hint 就一小块吐司、一杯热茶，克莱米正看着我吃呢，别让她担心。
+@effects
+  mind.stress += 3
+  people.clementine.intimacy -= 5
+  people.clementine.resentment += 7
+  diary.add "我让克莱门汀出去。她把门带上了。"
+@end
+
+# ---------------- 内阁：艾德礼代班 ----------------
+
+@scene psych_depression_cabinet
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast attlee alan_brooke
+@when attack == "depression" && mind.episode_days >= 2 && mind.episode_days <= 16
+@once_episode
+@weight 220
+@cooldown 30
+
+@brief "艾德礼在主持。他把议程念了一遍，没有人反对。布鲁克在记。"
+@brief "你坐在角落里，一句话也没有说。茶凉了。"
+
+@text
+地下战时内阁室。艾德礼端坐一侧主持议程，一条接一条平平淡淡念着清单，桌边谁也没有打岔。你独自缩在长桌最末一端，面前那杯浓红茶早凉得浮起一层白膜。
+
+> 艾德礼：第二项议程，海军部海运报损。庞德海军上将请讲。
+> 庞德：本周北大西洋商船击沉吨位较上周回落一成二；只是护航驱逐舰眼下还硬生生缺六艘。
+> 艾伦·布鲁克：那六艘驱逐舰几时能出坞？
+> 庞德：还在克莱德河船台上敲铆钉呢，下个月中旬才下得了水。
+
+艾德礼抬起眼皮朝桌尾望过来，你只盯着桌布纹路没吐出半个音节。
+
+> 艾德礼：首相，关于海军造舰排期，您可有指示补充？
+
+长桌左右七个人一齐转头看着你。瓷杯里的冷茶纹丝不动。
+
+> 艾伦·布鲁克：既无异议，我建议照海军部原案记录在案。
+
+艾德礼顺从地点了点头，翻过这一页。散会之后，阁员们鱼贯退出，唯独这位工党副首相留在门廊边安静候着你。
+
+> 艾德礼：首相，这礼拜的内阁例会您不必天天硬撑着下楼坐班。每晚会议纪要，我差马丁亲手送上二楼。
+
+@end
+
+@option accept_attlee
+@label 接受：这一周不上会
+@hint 红盒子就让它堆到明天吧，克莱米会替我挡掉一半电话的。
+@effects
+  mind.stress -= 4
+  mind.sleep_debt -= 0.5
+  people.attlee.trust += 5
+  people.attlee.respect += 3
+  people.alan_brooke.trust += 2
+  stat.opposition_threat += 1.5
+  diary.add "内阁由艾德礼主持。我这星期不上会。"
+  toast "艾德礼代理内阁会议"
+@end
+
+@option attend_silently
+@label 照常出席：坐在桌尾听
+@hint 把她推开……她会走出去，然后在楼下一个人坐很久。
+@effects
+  mind.stress += 3
+  body.energy -= 5
+  people.attlee.respect += 2
+  people.alan_brooke.respect += 1
+  stat.opposition_threat -= 0.5
+  diary.add "内阁照常出席。我坐在桌尾，一句话没说。"
+@end
+
+# ---------------- 柯尔维尔：不敢送文件 ----------------
+
+@scene psych_depression_colville
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_depression
+@cast colville
+@when attack == "depression" && mind.episode_days >= 1 && mind.episode_days <= 20
+@once_episode
+@weight 180
+@cooldown 30
+
+@brief "他在门口站了一会儿，才把文件夹放在桌上。他把最上面那份翻了过去。"
+@brief "他说今天只有三件事需要你签字。其余的他替我压着。"
+
+@text
+书房门虚掩着，柯尔维尔在门外走廊立了足足两分钟才轻手轻脚推门进来，把几只薄文件夹小心摆在台灯旁边。
+
+> 柯尔维尔：首相，今早挑出来必须由您亲笔签字的急件一共只有三份。
+> 丘吉尔：剩下的呢？
+> 柯尔维尔：其余的常规公函，我暂且压在秘书室了。
+
+他顺手把压在最上头的那份护航申请书翻了过去，免得繁冗表格烦着你。
+
+> 柯尔维尔：这份海军部急件其实庞德爵士昨儿个已经代核过一轮。
+> 丘吉尔：先搁在这儿吧。
+> 柯尔维尔：……您真不用赶着今天批完。
+
+可这年轻人搁下文件却迟迟没退出去，只垂手立在书桌对角。
+
+> 柯尔维尔：对了首相，花园西边那堵红砖墙还差最后三层压顶。我早上路过摸了一把，灰浆还湿润软和呢。
+
+说着，他小心翼翼把那叠只有三页纸的薄文件夹往你手肘边挪近半寸。
+
+> 柯尔维尔：统共三份。您签完，我立时端走，谁也不放进来打扰。
+
+@end
+
+@option sign_three
+@label 签掉那三份
+@hint 让艾德礼先顶着，内阁照常运转，至于反对派爱记我缺席几天随他们去。
+@effects
+  mind.stress -= 2
+  mind.insight += 0.02
+  people.colville.trust += 4
+  people.colville.respect += 2
+  diary.add "柯尔维尔只让我签三份。签完了。"
+@end
+
+@option ask_about_wall
+@label 问墙的事："还差三层？"
+@hint 哪怕累得要死也去坐着，只要我人在那儿，就没人能嚼舌根说我缺席。
+@effects
+  mind.stress -= 4
+  mind.valence += 0.03
+  people.colville.trust += 5
+  people.colville.intimacy += 3
+  diary.add "柯尔维尔说花园的墙还差三层砖。我们聊了十分钟。"
+@end
+
+# ---------------- 莫兰：休息 ----------------
+
+@scene psych_depression_moran
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_darkest_hour
+@cast moran
+@when attack == "depression" && mind.episode_days >= 4
+@once_episode
+@weight 160
+@cooldown 30
+
+@brief "莫兰没有开药箱。他先问你这星期吃了几顿饭。"
+@brief "他说他不能替你决定休息几天。他说这件事得你自己批。"
+
+@text
+上午十点，莫兰拎着药箱进门，今天却罕见地连箱盖铜扣都没按开。
+
+> 莫兰医生：先别提药片，这一礼拜正经坐上餐桌吃过几顿饭？
+> 丘吉尔：哪记得清。
+> 莫兰医生：夫人替您记着数——统共三顿，里头还有一顿光喝了碗清肉汤。
+
+他从容抬手按上你的左手脉门，垂眼盯着腕表秒针数了半分钟。
+
+> 莫兰医生：首相，我这个大夫没权限替大英帝国批假条。但这道休养令，今天非得您自个儿签字不可。
+> 丘吉尔：批什么假条？
+> 莫兰医生：批您彻底歇上四天。红盒子锁起来，长途电话掐断，地图室的台阶也别踩。
+> 丘吉尔：我一撒手四天，前线和海上得白白赔进去多少条命？
+> 莫兰医生：前线的数我算不准。我只敢拿行医三十年的名声打包票——照您此刻这副精疲力竭的模样硬熬下去，四天里您签出来的糊涂字只会比歇着更误事。
+
+莫兰直起身，拎起压根没动过的黑皮药箱。
+
+> 莫兰医生：睡前红色安眠丸照旧吞一颗。白药片先停着，别动。
+
+@end
+
+@option rest_four_days
+@label 批准自己歇四天
+@hint 签完这三份也就十分钟的事，做完了，屋里就能彻底安静下来。
+@effects
+  flag.rest_ordered = true
+  mind.sleep_debt -= 2.0
+  mind.stress -= 8
+  body.energy += 12
+  mind.insight += 0.06
+  people.moran.trust += 6
+  people.clementine.trust += 5
+  people.clementine.resentment -= 6
+  headline.political_capital -= 3
+  diary.add "莫兰要我歇四天。我批了。"
+  toast "批准休息四天"
+@end
+
+@option refuse_rest
+@label 不批："四天里会死人的"
+@hint 拉着他聊十分钟砌砖头的事吧——这十分钟，绝不算浪费。
+@effects
+  mind.stress += 4
+  mind.insight -= 0.03
+  people.moran.trust -= 3
+  people.clementine.resentment += 4
+  diary.add "莫兰要我歇四天。我没有批。"
+@end
+
+# ---------------- 国王 ----------------
+
+@scene psych_depression_king
+@kind daily
+@level C
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_politics
+@cast george_vi
+@when attack == "depression" && mind.episode_days >= 6
+@once_episode
+@weight 120
+@cooldown 30
+
+@brief "国王照例每周见你一次。今天他先问的是你的睡眠。"
+@brief "他说他见过很多人这样。他说这话的时候在看窗外。"
+
+@text
+白金汉宫二楼觐见室。照惯例是每周一次的君臣私谈，今日乔治六世却破天荒头一句没问北非与大西洋战局。
+
+> 乔治六世：首相，这几宿夜里合得上眼吗？
+> 丘吉尔：托陛下洪福，还算勉强撑得住。
+> 乔治六世：温斯顿，你上一回一口气睡满六个钟头究竟是哪天？
+
+你垂下眼避开他，国王也知趣地没继续追逼。
+
+> 乔治六世：我见过好几起这样的光景。一九一六年索姆河正惨烈那阵子，我父亲在位时内阁里便有大臣熬成这副模样——天天准时来御前坐着，一语不发，枯等旁人替他把话头收尾。
+> 丘吉尔：那几位阁臣后来……可还缓过来了？
+> 乔治六世：有几个咬牙熬过来了。也有几个再没缓过劲儿。
+
+瘦削的国王起身踱到高大落地窗旁，望着宫苑外头冬日干枯的树枝。
+
+> 乔治六世：这一句我不是以君主身分下旨，权当一个老朋友跟你讨个主意——往后不必每逢礼拜二都硬撑着礼服进宫禀报。哪天实在想喘口气歇一天，打发秘书递个话就行。
+
+@end
+
+@option thank_the_king
+@label 谢过他：下周照常来
+@hint 歇四天吧，红盒子堆起来就堆起来，地图室离了我也照样转。
+@effects
+  stat.crown += 2
+  mind.stress -= 2
+  mind.insight += 0.03
+  diary.add "国王问我睡得怎么样。他说下周不必照常去。"
+@end
+
+@option skip_next_week
+@label 接受：下周不进宫
+@hint 莫兰那老头肯定会把我的拒绝记进本子里，药片照旧留着。
+@effects
+  stat.crown += 0.5
+  mind.stress -= 4
+  body.energy += 5
+  diary.add "国王准我下周不进宫。"
+@end
+
+# ---------------- 玛丽 ----------------
+
+@scene psych_depression_mary
+@kind daily
+@level C
+@place no10_garden
+@cg no10_garden
+@music theme_family
+@cast mary
+@when attack == "depression" && mind.episode_days >= 3
+@once_episode
+@weight 100
+@cooldown 30
+
+@brief "玛丽休假两天。她在花园里把画架搬出来，摆在墙边。"
+@brief "她没有劝你。她只是把颜料挤在调色板上。"
+
+@text
+唐宁街十号后花园。玛丽难得批了两天短假回家，一早便把你那只落灰的木画架搬出来架在红砖花墙边，调色板上早挤好了钴蓝、镉黄与一大坨钛白。
+
+> 玛丽：爸爸，今儿天气爽利，你来添几笔？
+> 丘吉尔：手沉得紧，懒得抬画笔。
+> 玛丽：那你就坐在藤椅里晒会儿太阳，看我画。
+> 玛丽：妈妈前天写信说，你整整一礼拜连后花园的石阶门坎都没跨出来过。
+> 丘吉尔：外头风凉。
+> 玛丽：一点也不凉，晒得人背心直暖呢。
+
+年轻姑娘全神贯注画了二十分钟，画布上渐渐浮出晒暖的红砖墙、爬满墙头的常春藤，还有一只不知从哪家院墙翻过来晒太阳的三花野猫。
+
+> 玛丽：爸爸，你晓得我从小最爱跟你学油画哪一点吗？油彩画歪了、脏了，随时拿刮刀抹平盖上新颜色就行，用不着慌张撕画布。
+
+说着，她把那支蘸满暖黄色颜料的猪鬃画笔稳稳递到你手里。你迟疑两秒，终究攥紧了笔杆。
+
+@end
+
+@option paint_with_her
+@label 拿起笔：画那面墙
+@hint 谢谢国王陛下的体恤——王室的这份信任，都是一点一滴攒出来的。
+@effects
+  mind.valence += 0.06
+  mind.stress -= 5
+  mind.anhedonia -= 0.04
+  people.mary.intimacy += 6
+  people.mary.trust += 3
+  diary.add "玛丽把画笔递给我。我画了那面墙。"
+@end
+
+@option watch_her
+@label 只是坐着看
+@hint 他会点头的，这样我下周就能多出一整天喘口气。
+@effects
+  mind.stress -= 3
+  people.mary.intimacy += 3
+  diary.add "玛丽在花园里画画。我坐着看了半小时。"
+@end

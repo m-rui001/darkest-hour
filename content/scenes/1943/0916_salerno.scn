@@ -1,0 +1,129 @@
+# 1943-09-16 白天 · 唐宁街十号地图室
+# 史料：丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》第 16–17 章；Alexander 回忆录；
+#       Clark《Calculated Risk》；Cunningham《A Sailor's Odyssey》；Atkinson《The Day of Battle》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Kimball 编通信集第 2 卷。
+# 本场为基于史料的文学再现：地图室内的对话措辞、人物站位与先后次序均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明：09-09 第 5 集团军（美军第 6 军、英军第 10 军）在萨莱诺登陆；德军第 16 装甲师等部反扑，
+#           09-13 前后克拉克一度考虑撤离滩头；09-14 起盟军空海军全力支援，09-16 第 5 集团军与自卡拉布里亚北上的
+#           第 8 集团军会师，危机解除。09-16 前后英国战列舰"厌战"号在萨莱诺外海被德军制导炸弹命中。
+# 伦理标记：本场不写成英美互相埋怨。岛上美军与英军同在一个滩头，海军与空军同一天在同一个天空下挨打；
+#           每一个选项都要从别处抽血：预备队、船、空中掩护、或者意大利半岛上其他地段的时间。
+# 丘吉尔演说只作短句引用。
+# TODO-VERIFY: 克拉克考虑撤离滩头的日期（一般记 09-13）与当时的往来电报。
+# TODO-VERIFY: 09-16 会师的确切地点与时刻。
+# TODO-VERIFY: "厌战"号被制导炸弹命中的日期（一般记 09-16）与舰艇损失清单。
+# TODO-VERIFY: 丘吉尔 09-13 至 09-16 期间致亚历山大与艾森豪威尔的电报内容。
+
+@scene 1943-09-16-salerno
+@kind decision
+@level B
+@date 1943-09-16
+@phase day
+@place map_room
+@cg map_room
+@music theme_black_dog
+@cast alexander montgomery cunningham ismay
+@once
+@priority 80
+
+@text
+九月十六日，白天。地图室。意大利半岛的图上，萨莱诺一带钉着密集的标记。
+
+（登陆是九月九日。今天是第八天。这八天里，滩头最窄的时候只有几公里宽，德国的装甲师从北面压过来，差一点把第 5 集团军赶下海。）
+
+> 亚历山大：首相，滩头守住了。美国人这两天打得很好，英国第 10 军也守住了自己的地段。德国人的反击从昨天起在退。
+> 蒙哥马利：我的第 8 集团军从卡拉布里亚往北走了三个星期。公路被炸毁，桥梁被拆掉，德国人在每一个山口留一个营。
+> 坎宁安：海军在滩头外海日夜开火，掩护步兵。德国人把新式制导炸弹用在舰船上。舰艇停在离岸那么近的地方，我们一条"厌战"号已经挨了一枚。
+> 伊斯梅：空军从西西里和北非的机场起飞，机场离这里三百公里，每天的出动量已经到顶。
+
+（你在图上量萨莱诺到那不勒斯的距离：五十多公里。到罗马：两百三十公里。）
+
+（从登陆到现在，德军在半岛上的兵力从八个师增加到十几个师。德国人在把兵力从东线和法国往意大利调。）
+
+> 亚历山大：首相，预备队还有两个师，在西西里和北非。调过来需要一个星期。
+> 坎宁安：调过来要用船。船队现在一半在给意大利送补给，一半在护航大西洋。地中海的驱逐舰上个月已经损失了几条。
+> 蒙哥马利：我这边没有多余的东西可以给。我在意大利的脚尖上一步一步走，德国人在我前面挖断了每一条路。
+> 伊斯梅：首相，岛上现在缺的是时间。德国人在增兵，我们在抢滩头。
+
+（你知道这一刻像什么。像一九四〇年敦刻尔克之后的那些天，像一九四一年希腊之后的那些天：兵力处于劣势，靠海和空撑住局面，等敌人犯错。）
+
+（你也知道这场仗里有两支军队，美国人和英国人，在同一个滩头上共用一条补给线。海军在同一个海湾里挨同样的炸弹。）
+
+> 亚历山大：首相，命令很简单：守住，增援，或者打出去。第三条要船和飞机，第四条要时间。
+> 丘吉尔：打出去要多久？
+> 亚历山大：到那不勒斯，四个星期。
+
+（你在图上按着那条往北的公路。那不勒斯有港口，罗马有机场。德国人不会让我们轻易拿到。）
+
+（你还记得自己给艾森豪威尔的信里写过：意大利是欧洲柔软的下腹部。柔软的意思是德国人守不住。现在德国人在这里堆了十几个师。）
+
+{mood:manic}
+你把图上萨莱诺北面的公路描了一遍。滩头守住了，德国人的反击在退。增援上去，打到那不勒斯，罗马就在前面。
+{/mood}
+{mood:depressive}
+你在图前站着。德国人在八天里多调来五六个师。我们在岛上只有两个集团军，海军在海湾里被制导炸弹追着打。往北的每一条路都要用人去量。
+{/mood}
+
+@end
+
+@option hold
+@label 死守滩头，把预备队留在西西里
+@hint 岛上的兵不用再抽血。德国人也在增兵，时间在对方那边。
+@effects
+  flag.salerno_hold = true
+  stat.salerno_crisis += 10
+  war.theater.mediterranean.strength -= 0.05
+  war.theater.mediterranean.morale += 0.03
+  stat.italy_progress += 0.02
+  mind.stress += 8
+  diary.add "萨莱诺。我下令死守滩头，预备队不动。德国人每天往半岛上多调一个师。"
+  toast "1943年9月16日：第5集团军与第8集团军在意大利南部会师"
+@end
+
+@option reinforce
+@label 把西西里与北非的预备队全部压上
+@hint 兵到了，滩头就宽了。船和护航要从别处抽，地中海的船队要变薄。
+@effects
+  flag.salerno_reinforced = true
+  stat.salerno_crisis -= 10
+  stat.italy_progress += 0.08
+  war.theater.mediterranean.strength += 0.15
+  war.naval.escorts -= 6
+  war.naval.sinkings_week += 0.01
+  mind.stress += 7
+  mind.positive += 3
+  diary.add "萨莱诺。我把预备队全部压上。坎宁安提醒我，地中海的护航舰要变薄。"
+  toast "1943年9月16日：第5集团军与第8集团军在意大利南部会师"
+@end
+
+@option evacuate
+@label 撤出萨莱诺，改在别处登陆
+@hint 船要用来接人，士兵要重新上船。罗马会知道我们退过一次。
+@effects
+  flag.salerno_evacuated = true
+  stat.salerno_crisis += 25
+  war.theater.mediterranean.strength -= 0.25
+  war.naval.tonnage += 0.05
+  stat.italy_progress -= 0.1
+  stat.usa -= 4
+  mind.loss += 0.6
+  mind.stress += 12
+  diary.add "萨莱诺。我下令撤出滩头。德国人今天就会知道我们退了一次。"
+  toast "1943年9月16日：第5集团军与第8集团军在意大利南部会师"
+@end
+
+@option counterattack
+@label 立刻向北反击，抢在德军增援到位之前
+@hint 兵力不足，补给线靠海港支撑。海军与空军要连轴转，舰船暴露在制导炸弹下。
+@effects
+  flag.salerno_counterattack = true
+  stat.salerno_crisis -= 5
+  stat.italy_progress += 0.12
+  war.theater.mediterranean.strength -= 0.15
+  war.naval.tonnage -= 0.05
+  war.air.losses_week += 8
+  mind.stress += 10
+  mind.activation += 0.03
+  diary.add "萨莱诺。我要他们今天就往北打。船和飞机连轴转，坎宁安说海湾里的舰船会暴露在制导炸弹下。"
+  toast "1943年9月16日：第5集团军与第8集团军在意大利南部会师"
+@end

@@ -1,0 +1,132 @@
+# 1943-12-20 白天 · 唐宁街十号地图室
+# 史料：Slim《Defeat into Victory》；Wingate《Wingate's Raiders》与关于钦迪特行动的战史；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Mansergh《Transfer of Power》第 2–4 卷；
+#       Kirby《The War Against Japan》第 3 卷；Callahan《Churchill: Retreat from Empire》；
+#       关于孟加拉饥荒，见 Sen《Poverty and Famines》与 Mansergh 的文献汇编。
+# 本场为基于史料的文学再现：地图室内的对话措辞、人物站位与先后次序均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明：第一次若开攻势自 1942 年 12 月起，至 1943 年 5 月以撤退告终；第二次若开攻势（"鲨鱼"行动）
+#           1943 年 11 月发起，在马尤山脉一线受阻。钦迪特第一次行动（"长布衣"）1943 年 2 月进入缅甸、5 月撤回，
+#           约三千人中三分之一以上伤亡、患病或失踪。1943 年底温盖特提出扩大后的第二次行动方案。
+# 史实说明：韦维尔 1943-10-20 在德里就任印度总督；斯利姆 1943 年 11 月起指挥第 14 集团军。
+# 伦理标记：1943 年的缅甸是失败之年。本场不写奇迹，不写"以少胜多"，不写钦迪特的战果被夸大：
+#           第一次行动在军事上的成果有限，代价是丛林、疾病和三分之一的人。
+# 丘吉尔演说只作短句引用。
+# TODO-VERIFY: 第一次若开攻势的起止日期与撤退的经过。
+# TODO-VERIFY: 第二次若开攻势发起的日期（一般记 11 月中旬）与受阻的位置。
+# TODO-VERIFY: 钦迪特第一次行动的兵力（约 3,000 人）、伤亡与疾病减员的具体数字。
+# TODO-VERIFY: 丘吉尔批准扩大后的钦迪特行动的日期（一般记 1943 年底）与兵力规模。
+# TODO-VERIFY: 1943 年 12 月孟加拉饥荒的报告送达伦敦的渠道与丘吉尔本人的知情程度（学界有争论）。
+# TODO-VERIFY: 丘吉尔 12-19 前后离开开罗回国的日期与本场"12-20 在伦敦"的安排。
+
+@scene 1943-12-20-arakan
+@kind decision
+@level B
+@date 1943-12-20
+@phase day
+@place map_room
+@cg map_room
+@music theme_black_dog
+@cast slim wingate wavell ismay
+@once
+@priority 80
+
+@text
+十二月二十日，白天。地图室。缅甸的图铺在长桌上，图上那几道山脉用褐色一层一层地堆着。
+
+（你刚从开罗回来。飞机在突尼斯和直布罗陀各停了一次，你在大西洋上空睡了不到三个钟头。）
+
+> 伊斯梅：首相，印度来的两份电报。斯利姆在若开，韦维尔在德里，温盖特在印度中部训练他的部队。
+> 斯利姆：首相，若开的第二次攻势上个月开始，现在停在马尤山脉。雨水过去了，日本人守在山脊上，我们的补给线沿着海岸只有一条路。
+> 温盖特：首相，我的旅二月进缅甸，五月回来。三千人进去，回来的时候少了三分之一。有的是打死的，有的是病倒的，有的是在丛林里走散的。
+
+（你在图上找马尤山脉。它在缅甸的西海岸，南北走向，把若开的海岸平原切成两半。）
+
+> 斯利姆：第一次若开是今年春天撤的。教训很简单：我们的兵力分散在一条线上，日本人从侧后绕过来，印度兵在孤立无援的时候崩溃。问题出在训练和指挥上。我正在第 14 集团军里改。
+> 韦维尔：首相，德里还有事。孟加拉的粮价从七月起一直在涨，加尔各答的街上每天有人饿死。报告我按期送往伦敦。
+
+（你记得那些报告。数字一封比一封大，印度事务部在处理，议会有人问过。）
+
+> 温盖特：首相，我向您要的是飞机。第一次行动我证明了，一支不靠公路的部队可以在缅甸的丛林里活下来。前提是每一颗子弹、每一口饭都从天上掉下来。
+> 伊斯梅：飞机是有的，在驼峰航线上，在意大利，在太平洋。金上将昨天还在抱怨运输机不够。
+> 斯利姆：首相，若开要不要继续，我等您的命令。停下来，日本人会认为我们只想守印度；打下去，我需要空运和增援。
+
+（你在图上量了量从加尔各答到若开的距离：三百多公里。从加尔各答到昆明：一千多公里，全是山。）
+
+（两条线在抢同一批运输机。驼峰那条线通向中国，若开这条线通向缅甸的海岸。）
+
+（温盖特上一次的报告：他的旅在伊洛瓦底江的丛林里破坏了铁路，然后走回来。战报上写的是"打了就跑"，走回来的人少了一千。）
+
+（缅甸的日军是第 28 军和第 15 军的主力，兵员充足，工事修了两年。印度兵在丛林里得过疟疾，得过痢疾，脚上烂过。补给靠骡子和人力挑担。空中补给是英国人在这次战争里才开始学的一门手艺。）
+
+{mood:manic}
+你在图上把缅甸的山脉一道道划开。温盖特已经证明部队能在丛林里活着，剩下的是飞机。把飞机给他，缅甸的铁路就断了。
+{/mood}
+{mood:depressive}
+你在图前坐着。缅甸打了两年，地图上褐色的山一道都没有动过。印度那边的街上有人在饿死，加尔各答的粮价每个月都在涨。飞机只有这么多，每一架都有主人。
+{/mood}
+
+@end
+
+@option chindit
+@label 支持温盖特：扩大钦迪特，靠空运在缅甸作战
+@hint 运输机要从驼峰航线和地中海抽。第一次行动的代价是三分之一的人。
+@effects
+  flag.chindit_expanded = true
+  stat.chindit_strength += 0.25
+  stat.burma_arakan -= 0.05
+  war.theater.far_east.strength += 0.05
+  stat.india += 1
+  war.air.fighters -= 15
+  mind.stress += 7
+  mind.activation += 0.02
+  people.wingate.trust += 3
+  diary.add "缅甸。我支持温盖特扩大钦迪特。飞机从驼峰航线抽，他的旅第一次进缅甸回来时少了三分之一的人。"
+  toast "1943年12月20日：缅甸与印度的战报送达"
+@end
+
+@option arakan_push
+@label 加码若开：增援斯利姆，把海岸线打通
+@hint 兵和船都要从别处抽。缅甸的山脊已经吃掉了我们一个师。
+@effects
+  flag.arakan_push = true
+  stat.burma_arakan += 0.2
+  war.theater.far_east.strength += 0.1
+  stat.india -= 1
+  war.theater.mediterranean.strength -= 0.05
+  people.slim.respect += 2
+  mind.stress += 8
+  diary.add "若开。我给斯利姆增援，让他把海岸线打通。缅甸的山脊去年春天已经吃掉我们一个师。"
+  toast "1943年12月20日：缅甸与印度的战报送达"
+@end
+
+@option hold_india
+@label 收缩：守住印度，把资源留给欧洲
+@hint 中国人在等缅甸的公路。缅甸的日军会腾出手来。
+@effects
+  flag.arakan_hold = true
+  stat.burma_arakan -= 0.1
+  war.theater.far_east.strength -= 0.1
+  stat.india -= 3
+  stat.usa -= 2
+  war.theater.mediterranean.strength += 0.05
+  mind.stress += 6
+  mind.meaning_sources.duty -= 0.02
+  diary.add "缅甸。我让斯利姆收缩，守住印度边境。委员长会认为我们放弃了缅甸。"
+  toast "1943年12月20日：缅甸与印度的战报送达"
+@end
+
+@option air_supply
+@label 优先空运：加码驼峰航线与若开前线补给
+@hint 运输机要美国工厂增产。德国的空袭不会因为我们要飞机就停。
+@effects
+  flag.arakan_air_supply = true
+  stat.burma_arakan += 0.08
+  stat.chindit_strength += 0.08
+  stat.india += 2
+  stat.usa -= 2
+  stat.ic -= 2
+  mind.stress += 5
+  mind.sleep_debt += 1
+  diary.add "缅甸。我把运输机排在最前面：驼峰航线和若开前线都要补给。美国人要多造飞机，我们在欧洲的工厂也在造。"
+  toast "1943年12月20日：缅甸与印度的战报送达"
+@end

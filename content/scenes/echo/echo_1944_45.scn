@@ -1,0 +1,417 @@
+# 分支回响（十）：霸王行动与终局
+# 规则同 echo_people.scn。1944–45 年的决定，几周之后演它的后果。
+
+# ---------------- 霸王行动：1944 年 5 月 ----------------
+
+@scene echo_overlord_may
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.overlord_may_1944 && flagdays.overlord_may_1944 >= 14 && flagdays.overlord_may_1944 <= 200
+@once
+@weight 440
+@cooldown 9999
+
+@brief "登陆日定在五月。布鲁克把潮汐表摊在桌上。"
+@brief "他说五月的海峡有六天可用。过了就要等到六月。"
+
+@text
+内阁会议室。登陆日定在五月。
+
+布鲁克把潮汐表摊在桌上。
+
+> 艾伦·布鲁克：五月的海峡有六天可用。
+> 丘吉尔：哪六天？
+> 艾伦·布鲁克：五月四日到九日。过了就要等到六月六日。
+
+伊斯梅把另一张纸推过来。
+
+> 伊斯梅：还有一个条件。艾森豪威尔将军要当最高统帅。
+> 丘吉尔：英国人当不了？
+> 伊斯梅：美国人出的船和飞机比我们多。
+
+@end
+
+@option accept_eisenhower
+@label 接受：让艾森豪威尔指挥
+@hint 英国将领会失望。盟国会更团结。
+@effects
+  flag.torch_eisenhower = true
+  stat.usa += 2
+  people.alan_brooke.respect -= 2
+  diary.add "登陆日定在五月。我接受让艾森豪威尔当最高统帅。"
+@end
+
+@option insist_british
+@label 坚持由英国将领指挥
+@hint 美军会不高兴。登陆会推迟。
+@effects
+  people.alan_brooke.trust += 3
+  stat.usa -= 2
+  mind.stress += 3
+  diary.add "登陆日定在五月。我坚持要英国将领指挥。"
+@end
+
+# ---------------- 霸王行动：推迟到秋天 ----------------
+
+@scene echo_overlord_autumn
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke
+@when flag.overlord_autumn_1944 && flagdays.overlord_autumn_1944 >= 14 && flagdays.overlord_autumn_1944 <= 200
+@once
+@weight 420
+@cooldown 9999
+
+@brief "登陆推迟到秋天。布鲁克说这是正确的决定。"
+@brief "他说斯大林不会这么看。"
+
+@text
+内阁会议室。登陆推迟到秋天。
+
+> 艾伦·布鲁克：这是正确的决定。
+> 丘吉尔：斯大林不会这么看。
+> 艾伦·布鲁克：斯大林不需要看。他需要的是我们打。
+
+他把一份文件放在桌上。
+
+> 艾伦·布鲁克：首相，推迟有一个代价。东线的苏军会在夏天推进得更快。
+> 丘吉尔：那就让他们推。
+> 艾伦·布鲁克：我不是这个意思。我是说，战后的地图会不一样。
+
+@end
+
+@option accept_the_consequence
+@label 接受：先把登陆准备做足
+@hint 战后的欧洲会更多属于苏联。
+@effects
+  stat.ussr += 2
+  people.alan_brooke.trust += 3
+  mind.stress += 3
+  diary.add "登陆推迟到秋天。布鲁克说战后的地图会不一样。"
+@end
+
+@option rush_forward
+@label 提前：夏天就动手
+@hint 准备不足。风险很大。
+@effects
+  people.alan_brooke.trust -= 3
+  mind.stress += 5
+  diary.add "登陆推迟到秋天。我要求提前到夏天。"
+@end
+
+# ---------------- 1943 年 5 月的登陆方案 ----------------
+
+@scene echo_overlord_1943
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke
+@when flag.overlord_1943_may && flagdays.overlord_1943_may >= 10 && flagdays.overlord_1943_may <= 180
+@once
+@weight 400
+@cooldown 9999
+
+@brief "1943 年 5 月的登陆方案被总参谋部标成了红色。"
+@brief "布鲁克说登陆艇只够一半。"
+
+@text
+内阁会议室。1943 年 5 月的登陆方案被总参谋部标成了红色。
+
+> 艾伦·布鲁克：登陆艇只够一半。
+> 丘吉尔：另一半呢？
+> 艾伦·布鲁克：在船台上。
+
+他把方案翻到最后一页。
+
+> 艾伦·布鲁克：首相，如果按这个方案打，我们会在诺曼底海滩上有一个师，然后没有后续。
+> 丘吉尔：那就改方案。
+> 艾伦·布鲁克：改方案就是推迟。推迟就是 1944。
+
+@end
+
+@option postpone_officially
+@label 正式推迟到 1944
+@hint 斯大林会发火。登陆会稳。
+@effects
+  flag.overlord_may_1944 = true
+  stat.ussr -= 2
+  people.alan_brooke.trust += 4
+  diary.add "1943 年 5 月的登陆方案不可行。我正式推迟到 1944。"
+@end
+
+@option keep_the_date_secret
+@label 对外仍说 1943
+@hint 斯大林会继续等。压力会在你身上。
+@effects
+  stat.ussr += 1
+  mind.stress += 4
+  people.alan_brooke.respect -= 2
+  diary.add "1943 年 5 月的登陆方案不可行。我对外仍说 1943。"
+@end
+
+# ---------------- 安齐奥 ----------------
+
+@scene echo_anzio
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.anzio_landing && flagdays.anzio_landing >= 10 && flagdays.anzio_landing <= 150
+@once
+@weight 420
+@cooldown 9999
+
+@brief "安齐奥的滩头被围了。布鲁克说德军反应比预想的快。"
+@brief "他说现在只有两条路：增援，或者撤。"
+
+@text
+地图室。安齐奥的滩头被围了。
+
+> 艾伦·布鲁克：德军的反应比预想的快。
+> 丘吉尔：滩头还在吗？
+> 艾伦·布鲁克：还在。但只有十英里深。
+
+他用铅笔在地图上画了一个圈。
+
+> 艾伦·布鲁克：首相，现在只有两条路：增援，或者撤。
+> 丘吉尔：撤是什么样子？
+> 艾伦·布鲁克：撤就是承认这次登陆失败。
+
+@end
+
+@option reinforce_anzio
+@label 增援：把滩头守住
+@hint 兵力从别处抽。卡西诺会更难。
+@effects
+  war.theater.mediterranean.strength += 0.3
+  people.alan_brooke.trust -= 2
+  mind.stress += 4
+  diary.add "安齐奥被围。我下令增援。"
+@end
+
+@option hold_without_reinforcement
+@label 不增援：就地死守
+@hint 滩头会更险。兵力留给卡西诺。
+@effects
+  people.alan_brooke.respect += 2
+  mind.stress += 3
+  diary.add "安齐奥被围。我决定不增援，就地死守。"
+@end
+
+# ---------------- 卡西诺修道院 ----------------
+
+@scene echo_cassino
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.cassino_abbey_destroyed && flagdays.cassino_abbey_destroyed >= 7 && flagdays.cassino_abbey_destroyed <= 150
+@once
+@weight 420
+@cooldown 9999
+
+@brief "卡西诺修道院被炸了。布鲁克说里面没有德军。"
+@brief "他说现在废墟成了德军的掩体。"
+
+@text
+地图室。卡西诺修道院被炸了。
+
+> 艾伦·布鲁克：里面没有德军。
+> 丘吉尔：情报说没有？
+> 艾伦·布鲁克：情报说没有。炸完之后，我们在废墟里发现了德军的观察哨。
+
+他把照片放在桌上。
+
+> 艾伦·布鲁克：首相，这座修道院是六世纪建的。现在它成了德军最好的掩体。
+> 丘吉尔：那就再炸一次。
+> 艾伦·布鲁克：再炸也是废墟。废墟更好守。
+
+@end
+
+@option stop_bombing_abbey
+@label 下令停止轰炸修道院
+@hint 舆论会好转。卡西诺会更难打。
+@effects
+  stat.press += 1.5
+  stat.public += 1
+  people.alan_brooke.respect -= 1
+  diary.add "卡西诺修道院被炸。我下令停止轰炸修道院。"
+@end
+
+@option continue_the_assault
+@label 继续强攻
+@hint 伤亡会更大。
+@effects
+  mind.stress += 4
+  people.alan_brooke.trust += 1
+  diary.add "卡西诺修道院被炸。我下令继续强攻。"
+@end
+
+# ---------------- 德累斯顿 ----------------
+
+@scene echo_dresden
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast portal
+@when flag.dresden_raid && flagdays.dresden_raid >= 5 && flagdays.dresden_raid <= 120
+@once
+@weight 440
+@cooldown 9999
+
+@brief "德累斯顿的轰炸报告到了。波特尔没有附照片。"
+@brief "他说他不知道该怎么写这份报告。"
+
+@text
+地图室。德累斯顿的轰炸报告到了。
+
+波特尔没有附照片。
+
+> 波特尔：首相，这份报告我不知道该怎么写。
+> 丘吉尔：照实写。
+> 波特尔：照实写，就是"一座没有军事目标的城市被烧了"。
+
+他把报告放在桌上。
+
+> 波特尔：苏联人要求我们炸的。他们说那里是德军的后勤枢纽。
+> 丘吉尔：那里是德军的后勤枢纽吗？
+> 波特尔：不是。
+
+@end
+
+@option own_the_decision
+@label 承担：这是我的决定
+@hint 历史会记住。你的心里也会。
+@effects
+  mind.stress += 6
+  mind.meaning_sources.civilization -= 0.03
+  mind.insight += 0.03
+  diary.add "德累斯顿。我对波特尔说：这是我的决定。"
+@end
+
+@option blame_the_request
+@label 记下是苏联人要求的
+@hint 波特尔会照办。这句话会留在档案里。
+@effects
+  people.portal.trust += 2
+  mind.stress += 2
+  diary.add "德累斯顿。我让波特尔在报告里记下是苏联人要求的。"
+@end
+
+# ---------------- 纽伦堡 ----------------
+
+@scene echo_nuremberg
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.nuremberg_raid && flagdays.nuremberg_raid >= 5 && flagdays.nuremberg_raid <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "纽伦堡被炸了。波特尔说那是纳粹党集会的地方。"
+@brief "他说现在那里只剩火。"
+
+@text
+地图室。纽伦堡被炸了。
+
+> 波特尔：那是纳粹党集会的地方。
+> 丘吉尔：现在呢？
+> 波特尔：现在那里只剩火。
+
+他把照片收起来。
+
+> 波特尔：首相，有一件事我想说。这座城市在战后会被审判。如果它先被烧光，审判会少一些证人。
+> 丘吉尔：你是说我们不该炸？
+> 波特尔：我是说，我不确定我们该炸。
+
+@end
+
+@option stop_nuremberg
+@label 停止轰炸纽伦堡
+@hint 战后审判会更完整。
+@effects
+  people.portal.trust += 4
+  mind.meaning_sources.civilization += 0.03
+  diary.add "纽伦堡被炸。我下令停止轰炸这座城市。"
+@end
+
+@option continue_nuremberg
+@label 继续：它是德国的象征
+@hint 战果会继续。证人会被烧掉。
+@effects
+  mind.stress += 3
+  people.portal.respect -= 2
+  diary.add "纽伦堡被炸。我下令继续。"
+@end
+
+# ---------------- 原子弹 ----------------
+
+@scene echo_atomic
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast ismay
+@when flag.atomic_used && flagdays.atomic_used >= 3 && flagdays.atomic_used <= 120
+@once
+@weight 440
+@cooldown 9999
+
+@brief "广岛的消息到了。伊斯梅把电报放在你面前，没有说话。"
+@brief "他说杜鲁门总统要你发表一项声明。"
+
+@text
+书房。广岛的消息到了。
+
+伊斯梅把电报放在你面前，没有说话。
+
+> 伊斯梅：首相，杜鲁门总统要您发表一项声明。
+> 丘吉尔：什么声明？
+> 伊斯梅：关于这种武器的。
+
+你看着电报。电报上有一个数字。
+
+> 伊斯梅：这东西现在是美国人的。
+> 丘吉尔：我知道。
+> 伊斯梅：我的意思是，从今天起，英国说话的分量变了。
+
+@end
+
+@option issue_statement
+@label 发表声明：这是结束战争的东西
+@hint 世界会知道。你会记住那个数字。
+@effects
+  stat.usa += 2
+  mind.stress += 5
+  mind.meaning_sources.civilization -= 0.02
+  diary.add "广岛。我发表了声明。"
+@end
+
+@option stay_silent
+@label 不说话：让美国人去说
+@hint 伊斯梅会照办。沉默也会被记住。
+@effects
+  people.ismay.trust += 2
+  mind.stress += 3
+  diary.add "广岛。我没有发表声明。"
+@end

@@ -1,0 +1,124 @@
+# 1940-05-10 夜 · 海军部
+# 风格基准场景（A 级）。所有 A 级场景以此为文学与结构标准。
+
+@scene 1940-05-10-night
+@kind setpiece
+@level A
+@date 1940-05-10
+@phase evening
+@place admiralty_boardroom
+@cg admiralty_boardroom
+@music theme_darkest_hour
+@cast colville thompson
+@when !flag.pm_appointed
+@once
+@priority 100
+
+@text
+夜深了，海军部大楼的窗帘拉得严严实实，只剩台灯把半张海图照亮。
+
+你站在厚绒窗帘后撩开一条缝。灯火管制把整座伦敦抹成一片浓黑，连大本钟的轮廓也融进雾里，只剩远处防空探照灯偶尔划过云底。指间夹着半截烧歪了的雪茄，烟灰积得老长，一抖就落上袖口。
+
+下午五点在白金汉宫，国王握着你的手问你愿不愿意组阁。你俯身说“愿意”。
+
+等了整整三十年，等到所有人都走投无路了，这副担子才终于推到你怀里。胸口本该烧起一团老兵遇上大仗时的热火，可站在这间空荡荡的房间里，最先翻上来的念头竟然只是胃里饿得发慌，想找两片冷火腿夹面包。
+
+门轻响一声，柯尔维尔夹着硬皮笔记本走进来，衬衣领子还是早上的那一圈，扣得一丝不苟。
+
+> 柯尔维尔：首相？
+
+{mood:depressive}
+你听见自己开口回应，嗓音平稳得连自己都觉得生疏，倒像在旁听另一个人接管这间屋子。
+{/mood}
+{mood:manic}
+你猛地转过身，半截雪茄在昏暗里划出一道亮红的弧。连这二十四岁的年轻人喊出那两个字时，声音里都带着藏不住的微颤。
+{/mood}
+
+> 丘吉尔：去发通知。请张伯伦先生、哈利法克斯勋爵、艾德礼先生、格林伍德先生，明天上午十一点在唐宁街开首次战时内阁。
+> 柯尔维尔：是，首相。
+
+“首相”两个字落在屋里，沉甸甸的，带着一点陌生又滚烫的分量。父亲伦道夫勋爵没等到这一天——他过世那年才四十五岁，比你此刻整整小了二十一岁；这辈子他没对你说过几句贴心话。
+@page
+书桌上乱摊着下午陆续译出的十来份加急电报：荷兰鹿特丹机场遭空降，比利时艾伯特运河告急，德军装甲纵队正钻进阿登的浓密森林。
+
+> 汤普森：楼下备好车了，首相。过白厅去唐宁街只需五分钟。
+> 丘吉尔：让他们再等半刻钟。把晚饭的盘子端上来先垫一口。
+
+你重新拎起那份阿登情报，扫了两眼又拍回桌面。这一夜过后，你不再只是管军舰的温斯顿，也再不能由着自己那点脾气与好恶了；往后整个帝国能不能撑过这年夏天，全压在这张桌面与你这把老骨头上。
+
+壁炉里最后一块煤“噼啪”崩开，火星滚到铁栅前灭了。
+
+> 柯尔维尔：首相。外交部刚刚递话过来，哈利法克斯勋爵下午同部里同僚私下聊起，说罗马那边的意大利人或许愿意出面“调停”。
+
+他把“调停”两个字念得很轻，避开了“求和”那个更刺耳的词。
+
+> 丘吉尔：他原话怎么讲？
+> 柯尔维尔：他说……“法国人完了。”
+
+法国人完了。
+
+你把烧剩的雪茄头按进黄铜烟灰缸，按得极慢，直到最后一点暗红彻底熄灭在灰里。
+
+> 丘吉尔：柯尔维尔，在笔记本最前头记一笔。五月十日，夜。
+> 柯尔维尔：写什么话，首相？
+> 丘吉尔：先留着日期，其余的，等明天内阁散了再说。
+@end
+
+@option accept
+@label 接受国王的任命
+@hint 该来的总算来了，这副担子重得吓人——可除了我，还能指望谁？
+@effects
+  flag.pm_appointed = true
+  mind.meaning_sources.destiny += 0.10
+  mind.meaning_sources.duty += 0.05
+  mind.stress += 8
+  mind.valence += 0.04
+  people.clementine.trust += 3
+  people.colville.trust += 4
+  people.halifax.resentment += 6
+  politics.cabinet_unity += 2
+  headline.political_capital += 6
+  diary.add "国王召见。丘吉尔组阁。哈利法克斯在外交部说法国人完了。"
+  toast "1940年5月10日：丘吉尔出任首相"
+@end
+
+@option defer_halifax
+@label 请国王改任哈利法克斯
+@hint 哈利法克斯稳重、温和，国王本来就想要他……可真把国家交给他，他敢打吗？
+@effects
+  flag.pm_refused_once = true
+  scene.open 1940-05-10-night-second-thought
+  stat.pm_refusals += 1
+  mind.meaning_sources.destiny -= 0.10
+  mind.meaning_sources.duty += 0.05
+  mind.stress += 4
+  mind.valence -= 0.06
+  people.halifax.trust += 6
+  people.halifax.respect += 4
+  people.clementine.resentment += 6
+  people.attlee.trust -= 4
+  politics.cabinet_unity += 1
+  headline.political_capital -= 6
+  headline.national_will -= 2
+  diary.add "国王召见。我说了不愿意。"
+  toast "丘吉尔推辞了首相的任命"
+@end
+
+@option delay
+@label 先回海军部，天亮再答复
+@hint 我需要时间喘口气，可海峡对面的荷兰人，连一小时都等不起了。
+@effects
+  flag.pm_appointed = true
+  flag.pm_delayed = true
+  mind.stress += 12
+  mind.valence -= 0.06
+  mind.sleep_debt += 1.5
+  people.george_vi.trust -= 10
+  people.chamberlain.trust -= 8
+  people.halifax.resentment += 10
+  politics.cabinet_unity -= 6
+  headline.political_capital -= 8
+  headline.national_will -= 3
+  diary.add "国王召见。丘吉尔没有立刻答复。"
+  toast "国王在白金汉宫等到了夜里"
+@end

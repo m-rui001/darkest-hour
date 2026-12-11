@@ -1,0 +1,494 @@
+# 1943 日常片段（C 级）—— D1–D7
+# 规格：docs/12_1943时间线与场景清单.md §二 2.3；效果路径与 lint 规则见同文件 §0.1、docs/08 §0.1/§0.3。
+# 规则：带 @date 的日常不写 @weight/@cooldown；无 @date 的必须写 @weight 与 @cooldown。
+#       D2（玛丽戈德忌日）引擎已内建 loss，场景内不再加 mind.loss。
+# 史料出处：
+#   丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》（Closing the Ring）；
+#   Martin Gilbert《Winston S. Churchill》第 7 卷下册与第 8 卷；
+#   John Colville《The Fringes of Power》；Alan Brooke《War Diaries》；Ismay《Memoirs》；
+#   Kimball 编《Churchill & Roosevelt: The Complete Correspondence》第 2–3 卷；
+#   Mary Soames《A Daughter's Tale》；Sarah Churchill《Keep on Dancing》；
+#   Webster & Frankland《The Strategic Air Offensive against Germany》第 2–3 卷；
+#   Sebastian Cox《The Strategic Air War Against Germany 1939-1945》。
+# 说明：以下对话、书信内容与细节为基于上述史料的文学再现，不照录原始文件；日期、人名、事件梗概与
+#       效果数值依据 docs/12 §二 2.3。丘吉尔的演说与公开言论只作短句引用，不整段转述。
+# TODO-VERIFY: D1 克莱门汀访美的抵达日（清单记 04-16 前后）与是否在白宫下榻、是否见过埃莉诺·罗斯福；
+#              本篇按"电话从华盛顿转过来"处理，未断言丘吉尔本人在美国（05-08 他在伦敦，05-12 前后才赴美开三叉戟会议）。
+# TODO-VERIFY: D1 罗斯福接过话筒的那几句为本篇虚构，史料未见 05-08 有这样一次通话。
+# TODO-VERIFY: D2 玛丽戈德的忌日是 08-17 还是 08-18（按 1921 年 8 月计）；1943-08-17 丘吉尔本人在魁北克参加"四分仪"会议，
+#              清单指定地点为 no10_bedroom，本篇按"在伦敦读到魁北克的开幕电报"处理，两者需要核对后统一。
+# TODO-VERIFY: D3 清单把马拉喀什的画架写成全年可触发的日常，但 1943 年 1 月之后丘吉尔没有再去马拉喀什；
+#              地点按清单保留 marrakech_villa，是否改为查特韦尔画室待定。
+# TODO-VERIFY: D4 温斯顿（伦道夫与帕梅拉之子）生于 1943-10-09；医院名称与出生体重为本篇细节，未查证。
+# TODO-VERIFY: D5 玛丽在 ATS 的具体岗位与驻地（信中的"测高仪换算表"为文学再现）；她 1943 年的休假与通信频率未查证。
+# TODO-VERIFY: D6 "机组给你写信"整封为文学再现，史料中未见这样一封信；名单页码、战俘营转信路径同为虚构。
+# TODO-VERIFY: D7 萨拉与维克·奥利弗分居的时间（清单只给了 date > 1943-03-01 的下限）；分居的导火索未查证。
+
+# ---------------- D1 克莱门汀在美国 ----------------
+
+@scene daily_1943_clementine_america
+@kind daily
+@level C
+@date 1943-05-08
+@phase day
+@place washington
+@cg washington
+@music theme_darkest_hour
+@cast clementine roosevelt
+
+@text
+五月八日。电话是从华盛顿转过来的。
+
+线路先响了三声，接线员报了一遍地名，然后是她的声音。
+
+> 克莱门汀：温斯顿。
+> 丘吉尔：你在华盛顿。
+> 克莱门汀：在华盛顿。三个星期了。
+
+她四月中旬受埃莉诺·罗斯福之邀动身，一别已经快一个月。
+
+> 克莱门汀：昨天的报纸我看了。突尼斯。
+> 丘吉尔：两个城都拿下来了。
+> 克莱门汀：你听起来很累。
+> 丘吉尔：我这边是下午四点。
+
+线路里有一段空音。她没有挂。
+
+> 克莱门汀：埃莉诺问你好。白宫上下都在谈下周的会。
+> 丘吉尔：我下星期上船。
+> 克莱门汀：我知道。
+
+听得出来，她的嗓音比上个月在伦敦时稳当了不少——离了空袭与配给烦扰睡了几个安稳觉，总归见效。
+
+话筒换了手。
+
+> 罗斯福：温斯顿，你把她借给我三个星期，划算吗？
+> 丘吉尔：不划算。
+> 罗斯福：那就这样。
+
+挂断以后，书房里只剩红盒子。外交部的电话会议排在四点半。
+@end
+
+@option ask_about_her
+@label 问她怎么样
+@hint 让柯尔维尔再去跑一趟吧，他去过一回，熟门熟路。
+@effects
+  people.clementine.intimacy += 4
+  people.clementine.trust += 2
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 3
+  diary.add "克莱门汀从华盛顿打来电话。我问了她怎么样。"
+@end
+
+@option tell_her_to_rest
+@label 让她多休息
+@hint 整整三百页的报告，今晚能读到哪一页算哪一页吧。
+@effects
+  people.clementine.intimacy += 3
+  people.roosevelt.trust += 2
+  mind.meaning_sources.family += 0.03
+  mind.sleep_debt -= 1
+  diary.add "克莱门汀从华盛顿打来电话。我让她在那边多睡几天。"
+@end
+
+@option back_to_work
+@label 继续办公
+@hint 整整三个星期，我只在电话里听过她的声音，得好好问问她近况。
+@effects
+  mind.stress += 3
+  headline.political_capital += 1
+  people.clementine.resentment += 2
+  mind.sleep_debt += 1
+  diary.add "克莱门汀从华盛顿打来电话。说了两句，我接着开会。"
+@end
+
+# ---------------- D2 玛丽戈德忌日 ----------------
+
+@scene daily_1943_marigold_anniversary
+@kind daily
+@level C
+@date 1943-08-17
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_black_dog
+
+@text
+八月十七日。
+
+二十二年前的今天，玛丽戈德走了，才两岁九个月。那四个星期败血症的煎熬，至今闭上眼还记得一清二楚。
+
+床头柜上那只小银杯还在，是她受洗时的礼物。杯沿有一处磕痕，是她两岁时从桌上碰下来的。擦银器的人每周都擦它，磕痕擦不掉。
+
+下午的信箱里有一封电报，魁北克发来的：四分仪会议今天开幕。议程第一项是缅甸，第二项是“合金管”。一个是在大西洋地图上，一个在二十二年前，偏偏撞在了同一天。你坐在这张床边把它读完。
+
+窗户开着一条缝。楼下有人在工作，打字机一行一停。
+
+床头的钟指着两点十分。跟去年一样。
+@end
+
+@option paint
+@label 画一张小画
+@hint 叫她多歇着——虽说我知道她肯定又会嘴硬说自己不累。
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.meaning_sources.family += 0.03
+  mind.valence += 0.02
+  diary.add "玛丽戈德的忌日。我画了一张小画。"
+@end
+
+@option write_to_clementine
+@label 给克莱门汀写一封短信
+@hint 四点半还有个电话会议，专门谈意大利战局，得回去准备了。
+@effects
+  people.clementine.intimacy += 4
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 2
+  diary.add "玛丽戈德的忌日。我给克莱门汀写了一封短信。"
+@end
+
+@option work_through_it
+@label 继续工作到天亮
+@hint 就剩一支铅笔和一张信纸，随便勾勒两笔也比干坐着强。
+@effects
+  mind.sleep_debt += 2.5
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.02
+  mind.valence -= 0.02
+  diary.add "玛丽戈德的忌日。我工作到天亮。"
+@end
+
+# ---------------- D3 马拉喀什的画架 ----------------
+
+@scene daily_1943_paint_marrakech
+@kind daily
+@level C
+@phase day
+@place marrakech_villa
+@cg marrakech_villa
+@music theme_darkest_hour
+@when date > "1943-01-01"
+@weight 7
+@cooldown 18
+
+@brief "露台上的画架朝着阿特拉斯山，山现在是赭石色，带一点蓝。你拿起调色板，颜料干了一半，松节油的气味很冲。矮桌上放着一只红盒子，管家放下就退了出去。"
+@brief "画布上铺好了底色：赭石，镉橙，一道钴蓝的天。露台外面有人在换地毯，抖开的时候有一声一声的闷响。你站在画架前，笔还没有蘸颜料，藤椅就在手边。"
+@brief "侍从把窗全部推开了，风里有橘子树的味道。花园里的橘子树今年结得早，枝条压得很低。你在矮桌边站了一会儿，红盒子和洗笔用的松节油摆在一起。"
+@text
+马拉喀什。下午有两个钟头是空的。
+
+画架支在露台上，朝向阿特拉斯山。雪线六月就退了，山现在是赭石色，带一点蓝。画布上铺好了底色：赭石，镉橙，一道钴蓝的天。一月你曾在这里画过泰勒别墅前的柏树与同一道山脊，眼下又支起这幅新画布。
+
+调色板上的颜料干了一半。松节油的气味很冲，侍从把窗全部推开。
+
+管家把红盒子放在藤椅旁边的矮桌上，没有说话，退了出去。
+
+矮桌上现在有两样东西：一只红盒子，一罐洗笔用的松节油。
+
+露台外面有人在换地毯，抖开的时候有一声一声的闷响。
+@end
+
+@option paint
+@label 画画
+@hint 她今天照样没提，等着我先低头呢——写封信过去吧。
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.stress -= 5
+  mind.regularity += 0.03
+  mind.valence += 0.03
+  diary.pick "我在露台上画了一个下午。阿特拉斯山的雪线六月就退了。|第二层颜色我上完了。赭石，镉橙，还有一道钴蓝的天。|画到天色发暗我才停笔。松节油的气味沾在我袖子上。|我画了一下午的山。侍从把窗全推开，风是暖的。|颜料得省着用，我这幅要分三个下午。|画到一半，管家把红盒子放在矮桌上。我没有打开它。"
+@end
+
+@option walk
+@label 出去走一走
+@hint 楼下还有文件等着批，红盒子不会自己变空。
+@effects
+  mind.stress -= 4
+  body.energy += 0.03
+  mind.regularity += 0.03
+  diary.pick "我在花园里走了一个钟头。橘子树今年结得早。|我绕着橘园走了两圈。地毯还在抖，尘土在太阳里飘。|出去走了半个钟头就回来了。露台上的画还等着我。"
+@end
+
+@option work
+@label 回去批文件
+@hint 底色总算干透了，正好趁现在上去第二层油彩。
+@effects
+  mind.meaning_sources.art -= 0.01
+  mind.stress += 4
+  headline.political_capital += 1
+  diary.pick "我放下画笔，回屋批文件。松节油在矮桌上挥发。|红盒子里的东西比颜料要紧。我签了一下午的字。|画笔泡在松节油里。我批了一下午的文件。"
+@end
+
+# ---------------- D4 伦道夫的儿子 ----------------
+
+@scene daily_1943_randolph_baby
+@kind daily
+@level C
+@date 1943-10-09
+@phase evening
+@place sussex_square
+@cg sussex_square
+@music theme_darkest_hour
+@cast randolph clementine
+
+@text
+十月九日。帕梅拉生了一个男孩。
+
+苏塞克斯广场的客厅里，伦道夫站在壁炉前，手里捏着一封电报。
+
+> 伦道夫：七磅四盎司。
+> 克莱门汀：名字呢？
+> 伦道夫：温斯顿。
+
+用的是你的名字。你没有说同意，也没有多问别的。
+
+> 克莱门汀：帕梅拉怎么样？
+> 伦道夫：她睡过去了。她母亲在楼上。
+> 克莱门汀：我明天上午过去。
+> 伦道夫：别都去。她不想见一屋子人。
+
+> 丘吉尔：孩子在哪家医院？
+> 伦道夫：海德公园角那边。
+> 丘吉尔：那就先别惊动记者。
+
+伦道夫三十二岁了。他出生那年你正满世界忙着海军法案和议会辩论，转眼倒是自己手里攥着长孙的消息发怔。
+
+壁炉里的火响了一声。伦道夫把电报折起来，放进上衣口袋，拍了拍。
+@end
+
+@option congratulate
+@label 祝贺他
+@hint 去花园里走走吧，听说今年的橘子树结得比往年早。
+@effects
+  people.randolph.trust += 4
+  people.randolph.intimacy += 3
+  mind.meaning_sources.family += 0.05
+  mind.positive += 5
+  diary.add "帕梅拉生了个男孩，取名温斯顿。我向伦道夫道了贺。"
+@end
+
+@option send_money
+@label 给一笔钱
+@hint 松节油放着会挥发，可文件也会在那儿等着我，还是去干活吧。
+@effects
+  people.randolph.trust += 2
+  mind.meaning_sources.family += 0.02
+  mind.stress -= 2
+  diary.add "帕梅拉生了个男孩。我给伦道夫寄了一笔钱。"
+@end
+
+@option visit
+@label 明天去医院看孩子
+@hint 去恭喜他吧，这句话他可足足等了九个月。
+@effects
+  people.randolph.resentment += 2
+  people.clementine.intimacy += 2
+  mind.meaning_sources.family += 0.04
+  mind.sleep_debt += 1
+  diary.add "帕梅拉生了个男孩。我打算明天去医院看一眼。"
+@end
+
+# ---------------- D5 玛丽的信 ----------------
+
+@scene daily_1943_mary_letters
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast mary
+@when date > "1943-01-01"
+@weight 6
+@cooldown 20
+
+@brief "军邮的信封，邮戳是某个郡的兵营。你把信纸抽出来，字迹很密，页边还添了两行小字。书房的钟指着八点四十，红盒子最上面一份是海军部的。"
+@brief "一封 ATS 的军邮信躺在红盒子上面。你把信读出了声，纸很薄，折痕是新的。信里问了池塘，问了她母亲，第三件写得很轻，你读了两遍。"
+@brief "她刚二十出头，信里没有提战局。同屋的姑娘教她织袜子，她只织了一只，另一只还没开始。食堂星期三有苹果派，你记得她小时候也爱吃。"
+@text
+玛丽从 ATS 寄来的信。
+
+信封是军邮的，邮戳是某个郡的兵营。字迹很密，页边还添了两行小字。你把信读出了声。
+
+> 玛丽：爸爸，我们现在做的是测高仪的换算表。一张表要算三个钟头，错一个数就要重算。
+> 玛丽：同屋的姑娘是格拉斯哥来的，她教我织袜子。我织了一只，另一只还没开始。
+> 玛丽：食堂星期三有苹果派。星期三我总去得早。
+
+信里她问了三件事：查特韦尔的池塘今年有没有水；她母亲从美国回来没有；第三件写得很轻，问你晚上是不是还睡在两点以后。家里最小的孩子刚二十出头，整封信里没问半句战局。
+
+书房的钟指着八点四十。红盒子最上面一份是海军部的。
+@end
+
+@option write_back
+@label 当晚回信
+@hint 伦敦的房租、产科医生的诊费，哪一样不要花钱？我得给他们寄点去。
+@effects
+  people.mary.intimacy += 4
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 3
+  diary.pick "玛丽的信当晚就回了。三页纸，我写得比她快。|我给玛丽回信，告诉她查特韦尔的池塘今年有水。|回信写到十一点。我没有提战局，她也没有问。|给玛丽写了三页。袜子的事我没有多问。|回玛丽的信。写到第二页，我听见钟敲了十下。"
+@end
+
+@option send_parcel
+@label 寄一个包裹
+@hint 让车队停在侧门，千万别带记者，我只想去看看。
+@effects
+  people.mary.trust += 3
+  people.mary.intimacy += 2
+  mind.meaning_sources.family += 0.03
+  diary.pick "我让人给玛丽寄了一个包裹：袜子，巧克力，一双靴子。|玛丽的信来了。我让人去办包裹，靴子要挑她穿的码。|我寄了包裹去兵营。里面有一双靴子和两块巧克力。"
+@end
+
+@option file_it
+@label 收进抽屉
+@hint 三页纸的信，我写回信可比她写得快多了。
+@effects
+  people.mary.resentment += 2
+  mind.stress += 3
+  mind.meaning_sources.family -= 0.01
+  diary.pick "我把玛丽的信收进了抽屉。明天再说。|我把玛丽的信放进了抽屉最底下那一层。|信我没有回。抽屉里多了一封军邮的信。"
+@end
+
+# ---------------- D6 机组来信 ----------------
+
+@scene daily_1943_bomber_crew_letter
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast colville
+@when date > "1943-02-14" && flag.area_bombing_official
+@weight 8
+@cooldown 14
+
+@brief "柯尔维尔把一封信放在桌上。信纸是军邮的格子纸，铅笔字，信封是从中立国转回来的。你把台灯往这边拨了拨，窗外有风，钟指着十一点四十。"
+@brief "信里写的是一次出击：飞了多远，机尾炮手怎么在零下二十度里脱掉手套记日志，返航时左发动机停了。你读到一半，铅笔字写得很挤，有一处涂改。"
+@brief "名单每个月都有一份，这个月的在桌上，比上个月厚一点。写信的人现在在德国。你翻到第十一页，柯尔维尔站在桌边，等你的回话，没有催。"
+@text
+一个机组给你写了一封信。
+
+柯尔维尔把信放在桌上。信封是从中立国转回来的，信纸是军邮的格子纸，铅笔字。
+
+> 柯尔维尔：先生，写信的人现在在德国。
+> 丘吉尔：念。
+
+信里写的是一次出击。写他们飞了多远，写机尾炮手怎么在零下二十度里脱掉手套记日志，写返航时左发动机停了，他们把能扔的都扔了。
+
+> 柯尔维尔：最后一段是写给您的。“我们不后悔。请不要把我们的名字从名单上划掉。”
+> 丘吉尔：他们的名字在名单上吗？
+> 柯尔维尔：在。第十一页。
+
+这份失踪与阵亡名单每个月都有一份，每个月都更厚一些。
+
+窗外有风。书房的钟指着十一点四十。
+@end
+
+@option reply
+@label 亲笔回信
+@hint 袜子、巧克力、再配一双结实的靴子——交代秘书处赶紧寄过去。
+@effects
+  mind.stress += 6
+  mind.meaning_sources.duty += 0.04
+  mind.meaning_sources.civilization += 0.02
+  stat.bomber_crew_loss += 0.01
+  diary.pick "一个机组从战俘营写信来。我亲笔回了信，要走日内瓦。|给战俘营的一个机组回了信。铅笔字，我写得很慢。|我亲笔回了一封信。路上要走几个星期。|回信写了两页。柯尔维尔问要不要打字，我说不用。|我给那个机组回了信。他们的名字在名单第十一页。"
+@end
+
+@option read_to_cabinet
+@label 拿到内阁去念
+@hint 明天再回吧，信又不会长腿跑了，今晚实在累了。
+@effects
+  mind.stress += 8
+  politics.cabinet_unity += 1
+  mind.meaning_sources.civilization += 0.03
+  stat.bomber_crew_loss += 0.01
+  diary.pick "我把机组的信带到内阁去念。桌边没有人说话。|在内阁念了那封信。念到最后一段，我停了一下。|机组的信我在内阁念了一遍。没有人插话。"
+@end
+
+@option file_it
+@label 归档
+@hint 这封信得绕道日内瓦，路上怕是要走好几个星期。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 1
+  diary.pick "机组的信我归了档。名单上他们的名字还在。|把信放进档案柜。那份指令是我批准的。|信归档了。第十一页上的名字我没有划掉。"
+@end
+
+# ---------------- D7 萨拉分居 ----------------
+
+@scene daily_1943_sarah_separation
+@kind daily
+@level C
+@phase day
+@place sussex_square
+@cg sussex_square
+@music theme_black_dog
+@cast sarah clementine
+@when date > "1943-03-01"
+@weight 5
+@cooldown 30
+
+@brief "苏塞克斯广场的客厅。萨拉坐在长沙发上，帽子还别着别针。克莱门汀坐在她旁边，手放在她手背上。你进门的时候，她们都没有抬头。楼上的空房间还空着。"
+@brief "萨拉昨晚搬来的，只有一只箱子。楼上的空房间朝南，冬天有太阳。维克的东西她一件都没拿。你问她上一次和维克说话是什么时候，她没有马上回答。"
+@brief "她二十九岁，结婚那年也是这个岁数上下。客厅里只有三个人，壁炉还没有生火。你站在门口没有坐下，帽子还在她头上别着。你想起一九三六年看着她嫁人。"
+@text
+苏塞克斯广场。上午。
+
+萨拉坐在客厅的长沙发上，帽子还别着别针。克莱门汀坐在她旁边，手放在她手背上。
+
+> 萨拉：我搬出来了。
+> 丘吉尔：搬到哪里？
+> 萨拉：先住这里。
+
+> 克莱门汀：她昨晚来的。
+> 萨拉：维克的东西我一件都没拿。
+
+维克·奥利弗——那个奥地利出身的喜剧演员。一九三六年她不顾家里反对，才二十二岁就嫁了过去。
+
+> 丘吉尔：你们上一次说话是什么时候？
+> 萨拉：上个月。
+> 丘吉尔：为了什么？
+> 萨拉：为了他的演出，为了我的工作。他要我别再上台。
+
+她马上快二十九岁了。当年结婚时的冲劲，如今全折在这间客厅里。
+
+> 克莱门汀：楼上的空房间可以收拾出来。
+> 萨拉：我不要人可怜。
+> 丘吉尔：没人可怜你。房间空着就是空着。
+@end
+
+@option take_her_in
+@label 让她住下
+@hint 拿到内阁会议上去念，让桌边那帮人都听一听！
+@effects
+  people.sarah.trust += 4
+  people.sarah.intimacy += 3
+  people.clementine.trust += 2
+  mind.meaning_sources.family += 0.05
+  mind.stress += 3
+  diary.pick "萨拉搬回苏塞克斯广场了。我让管家把楼上的房间收拾出来。|让萨拉住下。她不要人可怜，我说房间空着就是空着。|萨拉和维克分居了。我把楼上的空房间收拾了出来。|萨拉住进了朝南的那间。我看克莱门汀松了一口气。|萨拉的东西不多。我看着她一只箱子就搬完了。"
+@end
+
+@option money
+@label 给她一笔钱
+@hint 那份指令是我亲手批的，把信归档，不代表我就会忘了这件事。
+@effects
+  people.sarah.trust += 2
+  people.sarah.resentment += 2
+  mind.meaning_sources.family += 0.02
+  diary.pick "萨拉和维克分居了。我给了她一笔钱。|我给了萨拉一笔钱。她会自己找房子。|钱比房间容易给。我给萨拉开了一张支票。"
+@end
+
+@option stay_out
+@label 不表态
+@hint 把她接来住吧，楼上那间朝南的屋子，冬天晒太阳最舒服。
+@effects
+  people.sarah.resentment += 4
+  people.clementine.resentment += 2
+  mind.meaning_sources.family -= 0.02
+  mind.stress += 4
+  diary.pick "萨拉和维克分居了。我没有表态。|夫妻的事不该由我插手。萨拉没有再问。|萨拉搬出来了。我什么也没有说。"
+@end

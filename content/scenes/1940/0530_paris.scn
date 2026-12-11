@@ -1,0 +1,130 @@
+# 1940-05-30 下午 · 巴黎奥赛码头
+# 再访巴黎：敦刻尔克仍在进行，法国政府动摇。
+# 史料：CAB 65/8；丘吉尔《风云紧急》第 10 章；雷诺《战争回忆录》；"布列塔尼堡垒/无敌舰队计划"。
+# 对话为基于史料的文学再现。雷诺、魏刚、贝当未登记于 people.json，以转述出现。
+# TODO-VERIFY: 5 月 30 日巴黎会谈的与会者与议题（是否含贝当）各回忆录说法不一；
+#              "布列塔尼计划"（Armada plan）正式提出日期一般记为 5 月 31 日至 6 月初，本场作提前铺陈。
+
+@scene 1940-05-30-paris
+@kind decision
+@level B
+@date 1940-05-30
+@phase day
+@place paris_quai_dorsay
+@cg paris_quai_dorsay
+@music theme_darkest_hour
+@cast ismay colville
+@when !flag.halifax_peace
+@once
+@priority 100
+
+@text
+短短十四天里，你第二次钻进冷风灌耳的专机飞往巴黎。这一回走得匆忙，连厚大衣都忘在唐宁街门廊里。
+
+奥赛码头外交部的偏厅里很静，钢琴不知被谁搬走了，只剩壁炉上方旧战争年代的挂毯还在，高大落地窗玻璃上贴满了防震碎的“米”字牛皮纸条。
+
+雷诺才隔两周就瘦脱了一圈，眼眶深凹。他哑着嗓子跟你说两件事：敦刻尔克海面上接人还没断，可他那间内阁里头，已经有一多半部长公开在议论停战。
+
+> 丘吉尔：总理先生，截至今日午时，从敦刻尔克抢运回岸的盟军人数是多少？
+> 伊斯梅：十六万五千人，而且码头上的轮船还在装人。
+
+雷诺对着桌面用干涩的法语慢吞吞重复了一遍这个数字。十六万五千——念完以后，屋子里静了足有四五秒钟。
+
+> 丘吉尔：那么法兰西政府，究竟打算怎么往下打？
+
+雷诺避开你的逼问，先扯了一通魏刚的南撤布防，又吞吞吐吐提到贝当元帅的主张；直到他嘴里说出“内阁决心坚守巴黎”时，眼皮忽然往下垂了一分——老练政客那点心虚劲儿根本瞒不住人，他分明已经在替各部部长安排撤往图尔和波尔多的专列了。
+
+{mood:depressive}
+从伦敦飞过来的路上，你脑子里就一直转着哈利法克斯五月十日丢出来的那句话——“法国人完了”。两个星期前它还是一句叫人拍桌的废话，眼下却穿着双排扣西装、手里夹着烟卷坐在你对面。
+{/mood}
+{mood:manic}
+“巴黎守不住，咱们就索性别耗在巴黎！”你霍地离座，声音撞在空大厅里嗡嗡作响，“退去布列塔尼！把法国剩下来的主力全收拢到那个半岛上去，三面环海，由英国海军护着运粮食运炮弹，那地方能做成铜墙铁壁！”
+{/mood}
+
+> 丘吉尔：总理先生，我有一个顶管用的主意——布列塔尼半岛。
+
+你几步跨到墙边那幅大法国全图前，手指用力划过西部那只伸进大西洋的尖角。
+
+> 丘吉尔：就在这里！法国南部军团往西北收，从敦刻尔克救回来的英国远征军也歇两口气直接乘船南下登陆布列塔尼！咱们两家合兵一处死守半岛，海军从海上喂饱咱们，皇家空军从康沃尔基地起飞盖住天灵盖！
+
+雷诺凑到地图前盯了半晌，干裂的嘴唇微微动了一下，反问英国人是不是真肯把九死一生逃出来的队伍再送回法国泥潭。
+
+> 丘吉尔：我温斯顿·丘吉尔从不拿士兵的命开空头支票。
+
+雷诺咽了口唾沫，说这么大的方略他得回去跟元帅和内阁好好盘算盘算。在白厅混了半辈子，你比谁都懂政客说“回去盘算”是什么成色——那意思就是他早打定主意不干了。
+
+傍晚登车赶往机场时，天色已经沉下来。车轮碾过塞纳河石桥，伊斯梅低声从公文包里抽出一份伦敦刚刚转发过来的电文：今日敦刻尔克又运出了三万余人。
+
+> 伊斯梅：首相，临出门时还有一件怪事。雷诺总理的私人机要秘书趁您去洗手间的工夫拦住我问：万一法国签了停战书，大英帝国愿不愿意继续承认贝当元帅的新政府？
+> 丘吉尔：谁敢问这种话？
+> 伊斯梅：就是他最贴身的秘书，瞧那架势，八成是替背后什么人探风，雷诺本人兴许还蒙在鼓里。
+
+你扭头隔着蒙尘的车窗往桥下看。暮色里的塞纳河泛着铁灰色的波纹，一条旧驳船正慢悠悠贴岸滑过，船头竹椅上坐着个戴头巾的巴黎妇人，借着最后一点天光低头织毛衣。
+
+> 丘吉尔：回头给那位打探口风的先生递句话——大不列颠永远只承认继续对德作战的法兰西合法政府。
+> 伊斯梅：这种话一出口，半个钟头内准会传进雷诺耳朵里。
+> 丘吉尔：传进去才好，省得他今夜睡得太踏实。
+
+@end
+
+@option urge_reynaud_to_hold
+@label 劝雷诺守住：法国一停战，英国就独力作战
+@hint 去巴黎劝雷诺再顶一顶——哪怕我心里清楚，这老家伙多半撑不过六月中旬。
+@effects
+  flag.paris_visit_two = true
+  flag.reynaud_urged_to_hold = true
+  mind.stress += 10
+  mind.valence -= 0.04
+  mind.meaning_sources.duty += 0.05
+  mind.meaning_sources.civilization += 0.04
+  mind.sleep_debt += 2.0
+  people.ismay.trust += 3
+  people.colville.trust += 3
+  people.attlee.trust += 2
+  headline.national_will += 2
+  headline.political_capital += 2
+  diary.add "再访巴黎。敦刻尔克已运出十六万五千。雷诺的政府里有一半人在谈停战。我劝他守住。"
+  toast "1940年5月30日：丘吉尔再访巴黎"
+@end
+
+@option propose_brittany
+@label 提出布列塔尼方案：英军从敦刻尔克直接南下
+@hint 布列塔尼半岛、一支舰队、一个要塞……把这张牌摊在桌上，法国人总得动心吧。
+@effects
+  flag.paris_visit_two = true
+  flag.brittany_plan_proposed = true
+  mind.stress += 12
+  mind.valence += 0.03
+  mind.meaning_sources.destiny += 0.05
+  mind.meaning_sources.duty += 0.04
+  mind.impulsivity += 0.04
+  mind.sleep_debt += 2.5
+  people.alan_brooke.resentment += 8
+  people.pound.resentment += 6
+  people.ismay.trust += 2
+  people.colville.trust += 2
+  headline.national_will += 1
+  headline.generals -= 4
+  diary.add "我向雷诺提出布列塔尼方案：敦刻尔克的军队不回英国，直接运到半岛上守。雷诺说要想想。"
+  toast "丘吉尔提出布列塔尼堡垒设想"
+@end
+
+@option prepare_for_defection
+@label 不再劝：开始为法国退出战争作准备
+@hint 劝不动就得先把得失算清：法国人要是真倒了，他们那支舰队绝对不能落进德国人手里。
+@effects
+  flag.paris_visit_two = true
+  flag.french_defection_prepared = true
+  mind.stress += 8
+  mind.valence -= 0.08
+  mind.meaning_sources.civilization -= 0.03
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.5
+  people.ismay.trust += 3
+  people.pound.trust += 4
+  people.halifax.trust += 3
+  headline.national_will -= 2
+  headline.generals += 2
+  diary.add "再访巴黎。我不再劝雷诺。我让庞德去算另一件事：法国舰队停在哪里，由谁指挥。"
+  toast "英方开始评估法国退出战争的后果"
+@end

@@ -1,0 +1,625 @@
+# 分支回响（八）：主和派与罗马渠道
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 这里的十个决定都出在 1940 年 5–6 月的内阁会议室与唐宁街书房：组阁那一夜怎么答复国王、
+# 要不要让外交部去敲罗马的门、敲了以后怎么收场。每一条演它后来买到了什么、赔掉了什么。
+# 说明：对话为基于史料的文学再现。史实上哈利法克斯 1940 年 12 月才离开外交部，1941 年 2 月出任驻华盛顿大使。
+# TODO-VERIFY: 1940 年 5–6 月经西班牙、瑞典、梵蒂冈传话的具体渠道，各家回忆录说法不一，本文件只取其大意。
+
+# ---------------- 国王等到了夜里 ----------------
+
+@scene echo_v8med_pm_delayed
+@kind daily
+@level B
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_politics
+@cast george_vi colville
+@when flag.pm_delayed && flagdays.pm_delayed >= 7 && flagdays.pm_delayed <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "国王在例行觐见时提起了五月十日那一夜。"
+@brief "柯尔维尔说，那一夜的事在白厅已经传开了。"
+
+@text
+白金汉宫。例行觐见还剩十分钟，国王把茶杯推到一边。
+
+> 国王：温斯顿，五月十日夜里，我等到十一点。
+> 丘吉尔：陛下，那天夜里荷兰人已经过了边境。
+> 国王：我知道。电话就在我手边。
+
+他起身去关窗，雨声小了一半。
+
+> 国王：第二天张伯伦先生来宫里。他说你要了一夜的时间考虑。
+> 丘吉尔：他原话怎么讲？
+> 国王：他说你历来如此，要先想一夜才开口。
+
+柯尔维尔在走廊里接过红盒子，压低了声音。
+
+> 柯尔维尔：首相，这句话在白厅已经传开了。
+> 丘吉尔：谁传出去的？
+> 柯尔维尔：查不出来。外交部那边有人在问，您那一夜是不是在等哈利法克斯勋爵先表态。
+
+国王在门口站住。
+
+> 国王：温斯顿，我问这一句，只为弄明白一件事。你那一夜想的是打，还是和。
+
+@end
+
+@option answer_plainly
+@label 把话说到底：那一夜想的是打
+@hint 国王会记住这一句。白厅那边也会。
+@effects
+  people.george_vi.trust += 3
+  stat.crown += 1.5
+  people.colville.trust += 1
+  mind.stress += 2
+  diary.add "国王问起五月十日那一夜。我说我想的是打。"
+@end
+
+@option keep_it_short
+@label 只说：那一夜在看荷兰的电报
+@hint 省下一刻钟。国王不会再问第二次。
+@effects
+  people.george_vi.trust += 1
+  stat.political_capital -= 1
+  mind.stress += 1
+  diary.add "国王问起五月十日那一夜。我说我那夜在看荷兰的电报。"
+@end
+
+# ---------------- 第一次内阁就回绝了 ----------------
+
+@scene echo_v8med_first_refusal
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_politics
+@cast cadogan colville
+@when flag.mediation_rejected_first && flagdays.mediation_rejected_first >= 5 && flagdays.mediation_rejected_first <= 13
+@once
+@weight 420
+@cooldown 9999
+
+@brief "卡多根说，罗马那条门缝没有关，只是换了敲法。"
+@brief "有位一等秘书自己回了一句"我们不拒绝谈"。"
+
+@text
+白厅外交部。卡多根把一个牛皮纸卷宗放在桌上，页角贴着红签。
+
+> 卡多根：首相，五月十一日那份会议录里，您拒绝了试探罗马。部里照办。
+> 丘吉尔：照办了没有？
+> 卡多根：照办了。可意大利使馆这阵子没停过。
+
+他把卷宗翻开，每一页只念抬头。
+
+> 卡多根：头一回是他们的参赞去找葡萄牙公使。第二回是瑞典公使。第三回是记者，在晚宴上问我们的新闻司。
+> 丘吉尔：他们想听什么？
+> 卡多根：想听伦敦有没有改口。没有哪一句是求和，全是试探。
+
+柯尔维尔在门边记，笔尖没停。
+
+> 卡多根：首相，没有训令，下面的人只能自己拿捏。前几天有位一等秘书自己回了一句"我们不拒绝谈"。他以为这是分寸。
+> 丘吉尔：这句话传回罗马要多长时间？
+> 卡多根：三天。
+
+@end
+
+@option write_the_instruction
+@label 下书面训令：只听不答
+@hint 外交部有了准绳。罗马也会知道伦敦听见了。
+@effects
+  people.cadogan.respect += 2
+  stat.whitehall += 1.5
+  stat.national_will -= 1
+  people.halifax.resentment += 1
+  mind.stress += 2
+  diary.add "意大利人绕道试探。我给外交部下了书面训令：只听不答。"
+@end
+
+@option leave_it_to_the_office
+@label 不下训令：让外交部自己拿捏
+@hint 省下一道手令。罗马会拿到更多零碎口风。
+@effects
+  people.cadogan.respect -= 2
+  stat.whitehall -= 1
+  stat.national_will += 1
+  mind.stress -= 1
+  diary.add "意大利人绕道试探。我没有下训令，让外交部自己拿捏。"
+@end
+
+# ---------------- 搁到巴黎战报出来 ----------------
+
+@scene echo_v8med_probe_deferred
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast colville chamberlain
+@when flag.halifax_probe_deferred && flagdays.halifax_probe_deferred >= 6 && flagdays.halifax_probe_deferred <= 14
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你把意大利的事搁下了。外交部这阵子照旧给罗马发报。"
+@brief "张伯伦问：巴黎的战报到了，那条线呢？"
+
+@text
+唐宁街十号。柯尔维尔把外交部送来的一份抄件摊在桌上，页边有哈利法克斯的铅笔字。
+
+> 柯尔维尔：首相，从那天起，外交部给罗马发过三封例行电报。
+> 丘吉尔：谁签的？
+> 柯尔维尔：次官代签。勋爵那天下午不在部里。
+> 丘吉尔：电报里提没提意大利那条线？
+> 柯尔维尔：第三封提了一句。写的是"英王陛下政府正在考虑"。
+
+张伯伦坐在窗边，手里没有那把裁纸刀。
+
+> 张伯伦：首相，那天您说等巴黎的战报。战报早到了。
+> 丘吉尔：到了。
+> 张伯伦：默兹河没守住。意大利那条线呢？
+
+> 柯尔维尔：勋爵在页边还写了一行。
+> 丘吉尔：念。
+> 柯尔维尔：写的是"未获指示，暂按旧例"。
+
+@end
+
+@option answer_now
+@label 现在就答：那条线关掉
+@hint 内阁会记住你拖过这几天。工党会松一口气。
+@effects
+  people.attlee.trust += 2
+  people.halifax.resentment += 2
+  stat.national_will += 1.5
+  stat.cabinet_unity += 1
+  mind.stress += 2
+  diary.add "巴黎的战报早到了。我告诉外交部，意大利那条线关掉。"
+@end
+
+@option let_it_run
+@label 照旧：等巴黎再报一次
+@hint 再拖几天。外交部会继续按旧例办事。
+@effects
+  people.halifax.trust += 1.5
+  people.attlee.respect -= 2
+  stat.cabinet_unity -= 1.5
+  stat.national_will -= 1
+  mind.stress += 1
+  diary.add "巴黎的战报早到了。我没有就意大利那条线表态。"
+@end
+
+# ---------------- 禁令之后 ----------------
+
+@scene echo_v8med_forbidden
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_politics
+@cast cadogan colville
+@when flag.mediation_forbidden && flagdays.mediation_forbidden >= 5 && flagdays.mediation_forbidden <= 40
+@once
+@weight 420
+@cooldown 9999
+
+@brief "禁令把罗马那条路堵死了。话头挪到了三个中立国手里。"
+@brief "卡多根说，这三条路我们一条也听不见。"
+
+@text
+白厅外交部。卡多根把三份电报并排摊开。
+
+> 卡多根：首相，禁令下去以后，罗马这条路是断了。
+> 丘吉尔：断得干净。
+> 卡多根：干净。可话头挪了地方。
+
+他逐份点过去。
+
+> 卡多根：西班牙大使问我们，愿不愿意由马德里转话。瑞典公使问的是同一句。梵蒂冈那边，我们的公使报告说，教廷里有人愿意替双方传话。
+> 丘吉尔：三个中间人。
+> 卡多根：三条路，我们一条也听不见。禁令写的是"任何形式的接触"。下面的人照字面办，连中立国的转述也一并挡了。
+
+柯尔维尔在门边补了一句。
+
+> 柯尔维尔：首相，《泰晤士报》今天有位记者从马德里发稿，说伦敦对罗马关上了门。
+> 丘吉尔：这话哪里错了？
+> 柯尔维尔：没错。后半句是记者自己加的。他说伦敦什么也不肯听。
+
+@end
+
+@option narrow_the_ban
+@label 改禁令：只禁直接接触，中立国转述照收
+@hint 耳朵会回来。罗马也会知道门还留一条缝。
+@effects
+  people.cadogan.respect += 2
+  stat.whitehall += 1.5
+  stat.national_will -= 1
+  people.halifax.resentment += 1
+  mind.stress += 1
+  diary.add "禁令把中立国的转述也挡了。我改成只禁直接接触。"
+@end
+
+@option keep_the_ban
+@label 维持原样：一个字不改
+@hint 罗马拿不到我们的底牌。我们也听不见他们。
+@effects
+  stat.national_will += 1
+  people.halifax.resentment += 1.5
+  people.cadogan.respect -= 1.5
+  mind.stress += 1
+  diary.add "禁令一个字没改。卡多根说三条路我们一条也听不见。"
+@end
+
+# ---------------- 允许他继续谈 ----------------
+
+@scene echo_v8med_authorized
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast attlee colville
+@when flag.mediation_authorized && flagdays.mediation_authorized >= 5 && flagdays.mediation_authorized <= 15
+@once
+@weight 420
+@cooldown 9999
+
+@brief "罗马的报纸说，伦敦的绅士们这几天一直在听罗马讲话。"
+@brief "艾德礼说，下院有三位工党议员在问外交部跟意大利人谈什么。"
+
+@text
+唐宁街十号书房。艾德礼把一张剪报放在桌上，没有坐下。
+
+> 艾德礼：首相，这是罗马《人民报》昨天的社论。
+> 丘吉尔：念。
+> 艾德礼：他们说，伦敦的绅士们这几天一直在听罗马讲话。
+
+他把剪报翻过来，指着第二段。
+
+> 艾德礼：他们还加了一句，说哈利法克斯勋爵是英国唯一讲道理的人。
+> 丘吉尔：这是他们的老把戏。
+> 艾德礼：我知道。今天下院有三位工党议员问我，首相知不知道外交部在跟意大利人谈什么。
+
+柯尔维尔递上外交部送来的会谈摘要。
+
+> 柯尔维尔：勋爵这几次会谈都记了摘要。摘要里没有一个承诺。
+> 丘吉尔：摘要里有什么？
+> 柯尔维尔：有我们的问话。每一次都问到了边界和条件。
+> 丘吉尔：问话也是记录。罗马手里现在有一张清单，清单上写着英国人关心哪几块地。
+
+@end
+
+@option close_the_summary
+@label 收走摘要：以后不再书面记录
+@hint 罗马手里的清单会停在今天。外交部会不痛快。
+@effects
+  people.halifax.resentment += 2
+  people.cadogan.respect -= 1.5
+  stat.political_capital += 1
+  stat.national_will += 1
+  mind.stress += 2
+  diary.add "罗马的报纸拿会谈做文章。我收走了会谈摘要，以后不再书面记录。"
+@end
+
+@option show_the_cabinet
+@label 把摘要给内阁全体看
+@hint 艾德礼会满意。哈利法克斯会觉得被推到了台前。
+@effects
+  people.attlee.trust += 2.5
+  people.halifax.resentment += 2.5
+  stat.cabinet_unity += 1.5
+  stat.national_will += 1
+  mind.stress += 1
+  diary.add "罗马的报纸拿会谈做文章。我把会谈摘要给内阁全体看了。"
+@end
+
+# ---------------- 那一夜没有答复 ----------------
+
+@scene echo_v8med_silence
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_darkest_hour
+@cast cadogan colville
+@when flag.mediation_silence && flagdays.mediation_silence >= 5 && flagdays.mediation_silence <= 15
+@once
+@weight 400
+@cooldown 9999
+
+@brief "卡多根说，您那夜没有答复，部里照惯例记成了"未获指示"。"
+@brief "记录末尾还有一句，是勋爵自己加的。"
+
+@text
+白厅外交部。卡多根把一份会谈记录放在桌上，记录只有两页。
+
+> 卡多根：首相，这是勋爵这几次会谈的记录。他见过巴斯蒂亚尼尼两回。
+> 丘吉尔：我没有批过。
+> 卡多根：您也没有驳过。那天夜里您没有答复，部里照惯例记成了"未获指示"。
+> 丘吉尔：这四个字在外交部是什么意思？
+> 卡多根：意思是照旧例办。旧例是听着，不答应。
+
+> 丘吉尔：他答应过什么没有？
+> 卡多根：一个字也没有。可记录末尾有一句，是勋爵自己加的。
+> 丘吉尔：哪一句？
+> 卡多根：写的是"首相未置可否"。
+
+柯尔维尔在门边把笔记本合上。
+
+> 柯尔维尔：首相，这句话要是传出去，明天白厅会说您默许了。
+> 丘吉尔：会传出去吗？
+> 卡多根：记录不外传。可经手的有三四个。
+
+@end
+
+@option correct_the_record
+@label 补一句：未获批准，不作承诺
+@hint 白纸黑字压住。哈利法克斯会记恨。
+@effects
+  people.halifax.resentment += 2.5
+  people.cadogan.respect += 2
+  stat.whitehall += 1
+  stat.political_capital += 1
+  mind.stress += 2
+  diary.add "记录末尾写着"首相未置可否"。我补了一句：未获批准，不作承诺。"
+@end
+
+@option leave_the_record
+@label 不改：让它留在卷宗里
+@hint 少一场争吵。那四个字会一直跟着这份卷宗。
+@effects
+  people.halifax.trust += 1.5
+  people.cadogan.respect -= 1.5
+  stat.political_capital -= 1.5
+  mind.stress += 1
+  diary.add "记录末尾写着"首相未置可否"。我没有改。"
+@end
+
+# ---------------- 海滩之后 ----------------
+
+@scene echo_v8med_beaches
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast cadogan colville
+@when flag.halifax_peace_rejected && flagdays.halifax_peace_rejected >= 16 && flagdays.halifax_peace_rejected <= 70
+@once
+@weight 420
+@cooldown 9999
+
+@brief "罗马宣了战，中间人还等着伦敦一句话。"
+@brief "外交部那位一等秘书递了辞呈。"
+
+@text
+唐宁街十号书房。卡多根带来三个信封，都没有拆。
+
+> 卡多根：首相，罗马那条线在六月十日断了。中间人还在。
+> 丘吉尔：哪几个？
+> 卡多根：西班牙大使、瑞典公使，还有驻梵蒂冈的公使。三个人上星期问的是同一句话。
+> 丘吉尔：什么话？
+> 卡多根：伦敦还听不听。
+
+他把三个信封排开。
+
+> 卡多根：五月里他们替我们递过话，也替罗马递过话。罗马宣了战，这三家现在都等伦敦一句话。
+> 丘吉尔：告诉他们，伦敦不递话了。
+> 卡多根：这句回话明天就能到柏林。
+
+柯尔维尔在门边翻着另一份文件。
+
+> 柯尔维尔：首相，外交部那位一等秘书，五月里自己回过意大利参赞一句"我们不拒绝谈"。他这星期递了辞呈。
+> 丘吉尔：辞呈在哪里？
+> 柯尔维尔：在您桌上，压在红盒子底下。
+
+@end
+
+@option shut_the_umbrella
+@label 明说：不再经中立国传话
+@hint 柏林会知道伦敦不打算谈。三位中间人会难堪。
+@effects
+  stat.national_will += 2
+  stat.whitehall -= 1
+  people.cadogan.respect += 1.5
+  people.halifax.resentment += 1
+  mind.stress += 1
+  diary.add "三家中间人还在等回话。我明说：不再经中立国传话。"
+@end
+
+@option keep_listening
+@label 留着：让中间人继续听
+@hint 耳朵还留着。罗马的报纸会写英国人在找台阶。
+@effects
+  stat.national_will -= 1.5
+  stat.political_capital -= 1
+  people.halifax.trust += 1.5
+  mind.stress += 2
+  diary.add "三家中间人还在等回话。我让他们继续听。"
+@end
+
+# ---------------- 问了价 ----------------
+
+@scene echo_v8med_terms_asked
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_darkest_hour
+@cast cadogan colville
+@when flag.peace_terms_asked && flagdays.peace_terms_asked >= 12 && flagdays.peace_terms_asked <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "问过罗马具体条件，回话从里斯本转来了，数目比原来多两条。"
+@brief "今天有位专栏作家写了一句：唐宁街六月里问过价。"
+
+@text
+白厅外交部。卡多根把一份回电放在桌上，电文只有五行。
+
+> 卡多根：首相，六月五日我们向罗马问了具体条件。回话到了。
+> 丘吉尔：谁回的？
+> 卡多根：经里斯本转来，署名是他们的外长。
+> 丘吉尔：念。
+> 卡多根：三条口风照旧，另加两条：马耳他由意大利驻防，苏伊士运河由意英共管。
+
+> 丘吉尔：我们问了一句，他们加了码。
+> 卡多根：还有一层。问话是我们发的，回话也是给我们的。这份电报的抄件，里斯本、马德里、梵蒂冈三处都经手过。
+> 丘吉尔：他们会怎么讲？
+> 卡多根：会讲伦敦问过价。
+
+柯尔维尔拿着一张报纸进来。
+
+> 柯尔维尔：首相，今天有位专栏作家写了一句，说唐宁街六月里问过价。
+> 丘吉尔：他从哪里听来的？
+> 柯尔维尔：从中立国那边绕回来的。
+
+@end
+
+@option lock_the_file
+@label 把这份回电锁进档案室
+@hint 数字会留在纸上。报上那句话没人能驳。
+@effects
+  stat.political_capital -= 1.5
+  stat.national_will -= 1
+  people.cadogan.respect += 1
+  mind.stress += 2
+  diary.add "罗马的回话加了码。我把回电锁进档案室。"
+@end
+
+@option answer_the_price
+@label 公开回一句：伦敦问过价，也拒绝了这个价
+@hint 报上那句话会当场断掉。内阁里会有人翻旧话。
+@effects
+  stat.national_will += 2
+  stat.political_capital += 1
+  people.attlee.trust += 2
+  people.halifax.resentment += 2
+  mind.stress += 2
+  diary.add "罗马的回话加了码。我公开回了一句：问过价，也拒绝了这个价。"
+@end
+
+# ---------------- 拖了三个星期 ----------------
+
+@scene echo_v8med_terms_stalled
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast cadogan halifax
+@when flag.peace_stalled && flagdays.peace_stalled >= 20 && flagdays.peace_stalled <= 70
+@once
+@weight 400
+@cooldown 9999
+
+@brief "卡多根问了三回细节，回执上写着三个日期。"
+@brief "哈利法克斯说，罗马不给细节，是因为没有人催。"
+
+@text
+唐宁街十号书房。卡多根把一份卷宗放在桌上，卷宗里只夹着一张回执。
+
+> 卡多根：首相，我们照您的吩咐向罗马问了细节。问了三回。
+> 丘吉尔：回话呢？
+> 卡多根：头一回是"正在研究"。第二回没有回。第三回，他们把话岔到欧洲文明的未来去了。
+> 丘吉尔：那就是没有细节。
+> 卡多根：没有细节。可这张回执上写着我们问话的日期，三次都写着。
+
+> 卡多根：拖是拖住了。部里经手的人心里都清楚，问一次，罗马手里的纸就多一张。
+> 丘吉尔：他们会拿它做什么？
+> 卡多根：眼下什么都不做。等哪天他们想讲和，就会说伦敦问过三回。
+
+哈利法克斯站在窗边，没有回头。
+
+> 哈利法克斯：首相，我照您的意思等到了今天。
+> 丘吉尔：勋爵，罗马没有给细节。
+> 哈利法克斯：罗马不给细节，是因为没有人催。从六月五日起，柏林把法国签了停战，把意大利拉进了战争。
+
+@end
+
+@option close_the_file
+@label 结案：把三次问话封存，不再追问
+@hint 罗马手里那三张纸还在。至少我们不再添第四张。
+@effects
+  people.cadogan.respect += 2
+  people.halifax.resentment += 2
+  stat.whitehall += 1
+  mind.stress += 1
+  diary.add "三回问话都没有细节。我下令结案，不再追问。"
+@end
+
+@option keep_the_file_open
+@label 留着卷宗：等他们来找我们
+@hint 主动权落在罗马手里。外交部会一直等着。
+@effects
+  people.halifax.trust += 1.5
+  people.cadogan.respect -= 1.5
+  stat.whitehall -= 1.5
+  mind.stress += 1.5
+  diary.add "三回问话都没有细节。我把卷宗留着，等罗马来找我们。"
+@end
+
+# ---------------- 三比二进了会议录 ----------------
+
+@scene echo_v8med_vote_forced
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast colville halifax
+@when flag.cabinet_vote_forced && flagdays.cabinet_vote_forced >= 5 && flagdays.cabinet_vote_forced <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "三比二进了会议录。记录上没写谁举手。"
+@brief "哈利法克斯来问：外交部往后还管不管欧洲那条线。"
+
+@text
+唐宁街十号。柯尔维尔把一份会议录抄件放在桌上，翻到最后一页。
+
+> 柯尔维尔：首相，六月十四日那场表决进了会议录。
+> 丘吉尔：记了票数？
+> 柯尔维尔：记了。三比二。后面只写"否决"两个字，前面没有写谁举手。
+> 丘吉尔：没有写名字？
+> 柯尔维尔：会议录从来不记谁举手。可那天在座的五个人都记得。
+
+> 柯尔维尔：今天上午有两位保守党后排议员来问，那天到底投了几票。
+> 丘吉尔：他们听谁说的？
+> 柯尔维尔：听外交部的人说的。部里有人觉得，票数一旦记下来，外相就站在少数那一头了。
+
+哈利法克斯在门口站了一会儿才进来。
+
+> 哈利法克斯：首相，那一票我认。
+> 丘吉尔：勋爵。
+> 哈利法克斯：我今天来，只问一件事。外交部往后还管不管欧洲那条线。
+
+@end
+
+@option keep_the_line
+@label 交给他：欧洲那条线照旧归外交部管
+@hint 内阁会稳住。工党会记得你今天没换人。
+@effects
+  people.halifax.trust += 2.5
+  people.attlee.resentment += 1.5
+  stat.cabinet_unity += 2
+  stat.national_will -= 1
+  mind.stress += 1.5
+  diary.add "表决之后，哈利法克斯问外交部还管不管欧洲那条线。我说照旧归他管。"
+@end
+
+@option take_the_line
+@label 收回来：那条线以后直接报到我这里
+@hint 工党会痛快。哈利法克斯会明白这是什么意思。
+@effects
+  people.attlee.trust += 2
+  people.halifax.resentment += 3
+  stat.cabinet_unity -= 2
+  stat.political_capital += 1
+  mind.stress += 2
+  diary.add "表决之后，我把欧洲那条线收到自己手里。哈利法克斯没有争。"
+@end

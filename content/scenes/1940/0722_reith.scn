@@ -1,0 +1,150 @@
+# 1940-07-22 上午 · 唐宁街十号书房
+# 解除里斯新闻大臣职务（"慕尼黑的人"清洗）。里斯转任卫生大臣，库珀接掌新闻部。
+# 史料：里斯日记（The Reith Diaries，1940-07-22）；CAB 65/8；丘吉尔《Their Finest Hour》第 14 章；
+#       Andrew Roberts《The Holy Fox》；Harold Nicolson《Diaries and Letters 1939–1945》。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 里斯日记中"是因为慕尼黑吗？""当然。"这一问答的确切措辞与日期。
+# TODO-VERIFY: 里斯在慕尼黑协定后日记里"我们都有罪"一语的原文与日期（1938 年 10 月）。
+# TODO-VERIFY: 布拉肯出任新闻大臣的时间（史实为 1941 年 2 月）；本场"提拔布拉肯"为架空分支。
+# TODO-VERIFY: 泽克《罐头食品》漫画的刊发日期（通行说法为 1940 年 7 月 6 日《每日镜报》）。
+
+@scene 1940-07-22-reith
+@kind decision
+@level B
+@date 1940-07-22
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast reith bracken colville martin duff_cooper
+@once
+@priority 90
+
+@text
+唐宁街十号书房，上午十点。朝花园那扇木窗开了条窄缝，庭院草坪上传来园丁修剪草皮的咔嚓剪响。
+
+新闻大臣里斯端端正正立在书桌对面。这人个子高挑、脊背绷得像一根电线杆，在 BBC 当了十六年铁腕总经理，今年一月才刚进内阁，从没学会过在白厅低声下气地寒暄。
+
+> 里斯：首相，您召我来？
+> 丘吉尔：里斯先生，先坐下说话。
+> 里斯：不必，我站着听差就好。
+
+你也没勉强他，顺手把一份折了角的宣传小册子推到台灯下。
+
+> 丘吉尔：新闻部这一个月印下去的东西，我叫马丁一份份收齐过目了。锡尔弗敦东区才刚挨过炸，新闻部急着印传单教市民在家囤罐头——可偏偏德军伞兵在荷兰也用罐头口粮。
+> 丘吉尔：结果《每日镜报》那位叫泽克的漫画家画了一幅讽刺画：一只撬开的罐头盒里伸出一只带纳粹袖标的爪子，全国上下茶馆里笑成一片。
+> 里斯：那漫画专挑我的毛病戳。
+> 丘吉尔：漫画戳的是糊涂官僚，可老百姓看完只会把笑话记在政府头上。
+
+里斯颧骨一动不动，只把原本就扬着的下巴又抬高了半分。
+
+> 里斯：首相，新闻部既没足额预算又缺老练笔杆子，外交部每天递过来的宣传底稿自相矛盾。柏林电台一天连轴骂十二个钟头，伦敦却只肯给两个钟点。
+> 丘吉尔：这些难处纸面上都写着呢。
+> 里斯：既然您体谅难处，今天特地把我单独叫进书房，究竟所为何事？
+
+你定定打量着这位高个子苏格兰人。前几年你在政治荒野里被封杀广播话筒时，门户把得最死的就是他掌舵的 BBC。
+
+> 丘吉尔：里斯先生，内阁卫生大臣的位置眼下腾出来了。医院床位、磺胺药品、冬天的地下室防潮与传染病——入冬以后，这些事比印防空小册子更要命。
+> 里斯：这是明升暗降。
+> 丘吉尔：这是急需实干家的平调。
+> 里斯：首相，请容我只问一句实底——是因为慕尼黑那档子旧事吗？
+
+屋子里静了一秒，只剩窗外花园修草剪刀一下下轻响。
+
+> 丘吉尔：当然是因为慕尼黑。
+
+里斯点了一下头，他早在踏进大门前就猜着了这个字。
+
+> 里斯：首相，一九三八年十月慕尼黑协定墨迹未干时，我在私房日记里写过四个字：“我们都有罪。”当时还自以为是一句光明磊落的忏悔，谁料被首相足足记了两年。
+> 丘吉尔：我并没有特地记仇，只是有些事忘不掉。
+
+他一言不发转身朝门口走去，手在黄铜门把上停住。
+
+> 里斯：临出门前敢问一句，谁来接我的摊子？
+> 丘吉尔：达夫·库珀。
+> 里斯：达夫·库珀。好歹，他当初没替张伯伦递过伞。
+
+厚木门合上了。
+
+{mood:manic}
+你脑子里立刻划过下一批名字。“清洗”——这词听着尖锐，办起来却痛快利落。凡是两年前在欧洲大陆上点头哈腰的人，总算一个个挪出了核心圈子：塞缪尔·霍尔打发去马德里看门，霍勒斯·威尔逊卸了差事，今儿轮到里斯。名单还没翻到头，上午还能再签完三份调令！
+{/mood}
+{mood:depressive}
+你闷坐在皮椅里没起身。刚才那句“当然”吐得又轻又硬，心里明知非这么办不可，嘴里却仍泛着点铁锈味。三十岁出头那年你被人从海军部撵出大门时，大约也是这样挺直了脖子走出去的。
+{/mood}
+
+> 柯尔维尔：首相，里斯大臣出门时连声音都没发，没有摔门。
+> 丘吉尔：他早晚会摔的，只不过不是在十号走廊里。
+> 布拉肯：首相，既然新闻部转交给库珀，那我呢？
+> 丘吉尔：你留在下院替我盯紧后排议员。在议事厅走廊抓人比坐部里批条子管用得多。
+> 布拉肯：首相，等局面再稳当些，我早晚得讨一个正经部长的座位。
+> 丘吉尔：少不了你的。
+
+你拉过红盒子，翻开最顶头一页《新闻部下周对欧宣传纲要》——那是里斯亲手用铅笔写的草稿，蝇头小楷工整得像一份工程蓝图。
+
+@end
+
+@option dismiss
+@label 解除职务：调里斯去卫生部
+@hint 把里斯调去卫生部，让库珀接手新闻部——“慕尼黑的人”又少了一个，痛快。
+@effects
+  flag.reith_dismissed = true
+  mind.stress += 5
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 0.5
+  people.reith.resentment += 12
+  people.reith.trust -= 8
+  people.duff_cooper.trust += 5
+  people.bracken.trust += 1
+  people.colville.trust += 1
+  politics.press += 3
+  politics.whitehall += 2
+  politics.opposition_threat -= 2
+  headline.political_capital += 2
+  diary.add "七月二十二日。里斯调任卫生大臣。他问我是不是因为慕尼黑。我说：当然。他走的时候没有摔门。"
+  toast "1940年7月22日：里斯被解除新闻大臣职务"
+@end
+
+@option keep
+@label 留任：里斯继续做新闻大臣
+@hint 里斯在广播和审查上确实有两把刷子，可他是慕尼黑的人，报纸不会放过他。
+@effects
+  flag.reith_kept = true
+  mind.stress += 4
+  mind.valence += 0.01
+  mind.meaning_sources.duty += 0.02
+  people.reith.trust += 8
+  people.reith.resentment -= 3
+  people.bracken.resentment += 4
+  people.duff_cooper.resentment += 3
+  politics.press -= 2
+  politics.whitehall -= 1
+  politics.opposition_threat += 2
+  headline.political_capital -= 1
+  diary.add "七月二十二日。我留下了里斯。他问我是不是因为慕尼黑。我说不是。他不信。"
+  toast "1940年7月22日：里斯留任新闻大臣"
+@end
+
+@option promote_bracken
+@label 让布拉肯接掌新闻部
+@hint 布雷肯是我的心腹，可他树敌太多，议会里有一半人正等着看他出丑。
+@effects
+  flag.reith_bracken = true
+  mind.stress += 6
+  mind.valence += 0.04
+  mind.meaning_sources.destiny += 0.03
+  mind.sleep_debt += 0.5
+  people.reith.resentment += 14
+  people.bracken.trust += 8
+  people.duff_cooper.resentment += 5
+  people.attlee.trust -= 2
+  people.colville.trust -= 1
+  politics.press += 5
+  politics.commons -= 3
+  politics.whitehall -= 2
+  headline.political_capital += 1
+  diary.add "七月二十二日。里斯调走，新闻部给了布拉肯。他在下院有一百个敌人，在报纸上有一百个朋友。"
+  toast "1940年7月22日：布拉肯接掌新闻部"
+@end

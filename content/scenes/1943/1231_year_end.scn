@@ -1,0 +1,99 @@
+# 1943-12-31 晚 · 契克斯
+# 1943 年结束。年度回顾。
+# 史料：丘吉尔《紧缩包围圈》；Gilbert《丘吉尔传》第 7 卷；柯尔维尔《权力边缘》1943-12-31 条。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 丘吉尔 1943 年 12 月 19 日自开罗飞突尼斯、26 日前后返英，除夕是否在契克斯。
+# TODO-VERIFY: 1943 年除夕丘吉尔是否发表过新年文告。
+
+@scene 1943-12-31-year-end
+@kind decision
+@level B
+@date 1943-12-31
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine moran colville
+@once
+@priority 100
+
+@text
+十二月三十一日。契克斯。夜里十一点。
+
+你十天前还在开罗的床上。莫兰给你用了磺胺，烧退了。
+
+（桌上一张纸，是你自己列的。）
+
+国家意志：{var:headline.national_will}。内阁团结：{var:politics.cabinet_unity}。商船吨位：{var:stat.tonnage} 百万吨。战后愿景：{var:stat.postwar_vision}。
+
+{flag:italy_armistice}
+九月八日，意大利停战。萨莱诺差点被赶下海。
+{/flag}
+{flag:gomorrah}
+七月二十四日，汉堡。火风暴。四万人。
+{/flag}
+{flag:tehran}
+十一月二十八日，德黑兰。霸王行动定在明年五月。你在会场上被排除在一次谈话之外。
+{/flag}
+{flag:churchill_pneumonia}
+十二月十一日，你得了肺炎。报纸上说你感冒了。
+{/flag}
+
+> 莫兰医生：首相，今年您得早点睡。
+> 丘吉尔：去年你也这么说。
+> 莫兰医生：去年您没有肺炎。
+
+> 克莱门汀：温斯顿。
+> 丘吉尔：嗯。
+> 克莱门汀：明年这个时候，战争还在打吗？
+> 丘吉尔：……在。
+
+（她没有再问。）
+
+> 柯尔维尔：首相，电台问您要不要说几句。
+
+（窗外没有钟声。战争期间，教堂的钟只在入侵警报时才敲。）
+
+（你想的是：这一年是赢的一年。你赢了北非，赢了意大利，赢了一个会开完又一个会。）
+
+（你丢的是力气。）
+@end
+
+@option new_year_message
+@label 新年文告
+@hint 稿子你自己写。写得很短。
+@effects
+  headline.public += 3
+  headline.national_will += 2
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.0
+  mind.stress += 3
+  diary.add "一九四三年最后一天。向全国发新年文告。"
+  toast "1943年12月31日：丘吉尔新年文告"
+@end
+
+@option letter_to_roosevelt
+@label 给罗斯福写信
+@hint 谈霸王行动，谈船，谈那些还没定的事。
+@effects
+  stat.usa += 2
+  stat.second_front_pressure -= 3
+  mind.meaning_sources.friendship += 0.02
+  mind.sleep_debt += 1.0
+  diary.add "一九四三年最后一天。给罗斯福写信。"
+  toast "1943年12月31日：丘吉尔致信罗斯福"
+@end
+
+@option obey_moran
+@label 听莫兰的，早点睡
+@hint 钟不敲。火还旺。
+@effects
+  body.health += 0.04
+  mind.stress -= 5
+  mind.sleep_debt -= 2.0
+  people.moran.trust += 2
+  people.clementine.intimacy += 3
+  mind.meaning_sources.family += 0.03
+  diary.add "一九四三年最后一天。听莫兰的，十一点半就上楼了。"
+  toast "1943年12月31日"
+@end

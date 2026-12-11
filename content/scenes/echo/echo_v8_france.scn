@@ -1,0 +1,946 @@
+# 分支回响（八）：法国战役与远征军（1940-05-13 → 05-27）
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 这里的十六个决定都出在 1940 年 5 月的法国：战斗机中队给几个、巴黎许了什么、换不换主帅、
+# 远征军往哪边走、加来守不守、敦刻尔克先保人还是先保船。每一条演它后来买到了什么、赔掉了什么。
+# 说明：对话为基于史料的文学再现。甘末林、尼科尔森、达拉第未登记于 people.json，只以转述出现。
+# 史实边界：战役进程由战役脚本固定，本卷不改写胜负；英国远征军的最终撤离、法国停战的日期都照史实。
+# TODO-VERIFY: 5 月 13 日内阁同意派往法国的中队数与这些中队的实际损耗，各回忆录说法不一，本卷按"十个/五个/不给"三档处理。
+# TODO-VERIFY: 魏刚 5 月 21 日作战计划所定的夹击日期（一般记为 5 月 26 日）与该计划下达前线的实际情况。
+# TODO-VERIFY: 戈特勋爵收到南下命令后转向海岸的具体时间与回电措辞（5 月 25–26 日间）。
+# TODO-VERIFY: 加来守军放下武器的日期与被俘人数（约三千人，含第 30 旅与后来增援的部队）。
+# TODO-VERIFY: 1st Canadian Division 1940 年 6 月在布雷斯特上岸与随后撤离的细节。
+
+# ---------------- 十个中队去了法国 ----------------
+# 玩家把十个战斗机中队全部拨给法国；这条回响演它们在法国机场上被追着打、本土防空留下窟窿的后果。
+
+@scene echo_fr_ten_squadrons
+@kind daily
+@level B
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast dowding portal ismay
+@when flag.ten_squadrons_france && flagdays.ten_squadrons_france >= 10 && flagdays.ten_squadrons_france <= 38
+@once
+@weight 420
+@cooldown 9999
+
+@brief "派去法国的十个中队，现在只有一半还能起飞。"
+@brief "道丁把本土防空网上的缺口一条条念给你听。"
+
+@text
+阿克斯布里奇。战斗机司令部的作战室里挂着一面木牌，牌上用粉笔写着今天能出动的中队番号。
+
+> 道丁：首相，十个中队里，能起飞的有五个。
+> 丘吉尔：其余五个呢？
+> 道丁：两个在法国的机场上等引擎，引擎要从英国运。还有三个跟着法国人从北边撤下来，飞机落在草地上，轮子陷进了泥里。
+
+波特尔把一份电报推到桌边。
+
+> 波特尔：法国人还在往下撤机场。敦刻尔克以南能用的跑道，一天比一天少。
+> 伊斯梅：我们的地勤跟着跑，零件车堵在公路上，飞行员自己扛着弹药箱加油。
+> 道丁：肯特郡那边也一样紧。有两个中队昨天只飞了半场。
+
+他用粉笔在木牌上擦掉一个番号。
+
+> 道丁：十个中队走了以后，伦敦南边的巡逻线每天空出两个钟头。这两个钟头，我拿不出飞机来填。
+
+@end
+
+@option recall_them_now
+@label 现在就把剩下的撤回来
+@hint 法国人会说我们在他们最难的时候抽身。本土的窟窿能补上。
+@effects
+  people.dowding.trust += 3
+  people.portal.trust += 2
+  war.theater.home.strength += 0.2
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "派去法国的十个中队只剩一半能飞。道丁说本土每天有两个钟头补不上。我下令把剩下的撤回来。"
+@end
+
+@option keep_them_in_france
+@label 留在法国：那边的天空不能空
+@hint 法国人还在打。本土的巡逻线要继续空着。
+@effects
+  people.dowding.resentment += 4
+  people.portal.respect -= 2
+  stat.free_france += 1.5
+  war.theater.home.strength -= 0.2
+  mind.stress += 3
+  diary.add "十个中队在法国被打散了一半。道丁把本土的缺口念给我听，我没有撤。"
+@end
+
+# ---------------- 只给五个中队 ----------------
+# 玩家先给五个、其余留着看战况；这条回响演巴黎觉得英国抠门、接着来要另外五个的后果。
+
+@scene echo_fr_five_squadrons
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_politics
+@cast ismay portal colville
+@when flag.five_squadrons_france && flagdays.five_squadrons_france >= 10 && flagdays.five_squadrons_france <= 38
+@once
+@weight 400
+@cooldown 9999
+
+@brief "巴黎的报纸登了一幅漫画：英国人把喷火式锁在多佛尔的机库里数数。"
+@brief "雷诺又来要另外五个中队。"
+
+@text
+地图室。柯尔维尔把一份法国报纸的剪报按在图板上。
+
+> 柯尔维尔：首相，巴黎今天登了一幅漫画。画的是多佛尔的机库，一个英国人拿着本子数飞机。
+> 伊斯梅：雷诺总理的照会也跟着到了，还是要另外五个中队。
+> 丘吉尔：达拉第开口要十个，我给了五个。这也值得翻出来讲？
+> 波特尔：给出去的那五个已经飞了三个星期。留在肯特郡的五个也轮转了三个星期，飞行员没有一天歇。
+
+伊斯梅把照会翻到第二页。
+
+> 伊斯梅：法国人还加了一句：他们在色当上空数过英国飞机，数出来的数目比我们答应他们的少。
+> 波特尔：首相，这一句是冲着我们的发动机来的。法国人自己缺的是零件。
+> 柯尔维尔：雷诺的秘书私下说，巴黎现在觉得我们抠门。
+
+@end
+
+@option send_the_other_five
+@label 把另外五个也派过去
+@hint 巴黎会消气。本土防空只剩一半。
+@effects
+  stat.free_france += 2
+  war.theater.home.strength -= 0.3
+  people.portal.respect -= 2
+  people.ismay.trust -= 1
+  mind.stress += 2
+  diary.add "巴黎登漫画说我们抠门。我把留在本土的五个中队也派去了法国。"
+@end
+
+@option hold_the_five
+@label 不给：五个已经是极限
+@hint 巴黎会记着这句话。本土的轮转能撑下去。
+@effects
+  people.portal.trust += 2
+  war.theater.home.strength += 0.2
+  stat.free_france -= 1.5
+  mind.stress += 1
+  diary.add "雷诺又来要另外五个中队。我回绝了。"
+@end
+
+# ---------------- 一个中队也不给 ----------------
+# 玩家拒绝把战斗机派去法国；这条回响演法国人独自顶着天空、巴黎把这件事记下的后果。
+
+@scene echo_fr_no_squadrons
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast attlee greenwood ismay
+@when flag.no_squadrons_france && flagdays.no_squadrons_france >= 10 && flagdays.no_squadrons_france <= 38
+@once
+@weight 420
+@cooldown 9999
+
+@brief "法国大使馆的照会只有一页，措辞客气，里面没有一个请求。"
+@brief "艾德礼把它念完了。格林伍德说，那一页纸上写的是别的意思。"
+
+@text
+内阁会议室。艾德礼手里是一页法国大使馆的照会。
+
+> 艾德礼：首相，巴黎没有再要飞机。
+> 丘吉尔：那他们要什么？
+> 艾德礼：什么都没有要。照会里只说，法军正在独自承担默兹河上空的任务。
+
+格林伍德把椅子往后推开半尺。
+
+> 格林伍德：首相，那句话是写给我们看的。法国人在自己那边数过了，头顶上一架英国飞机也没有。
+> 伊斯梅：本土三十九个中队全部满编，道丁将军昨天报的就是这个数。
+> 艾德礼：巴黎把这件事记下了。以后他们不会再来要第二次。
+
+伊斯梅把照会翻到背面。
+
+> 伊斯梅：还有一行小字。他们问，皇家空军在法国的地勤人员是不是也归英国自己管。
+
+@end
+
+@option send_two_now
+@label 现在补派两个中队过去
+@hint 话要说得圆。巴黎会记得我们先拒绝、后松口。
+@effects
+  stat.free_france += 2
+  war.theater.home.strength -= 0.15
+  people.attlee.trust += 2
+  people.portal.respect -= 2
+  mind.stress += 2
+  diary.add "巴黎照会里一个字也没要。我补派了两个中队过去。"
+@end
+
+@option refuse_again
+@label 不补：本土的飞机一架也不动
+@hint 不列颠空战还没开始，这三十九个中队要留到那时候。
+@effects
+  war.theater.home.strength += 0.25
+  people.greenwood.respect -= 1.5
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "巴黎没有再来要飞机。我一架也没有补派。"
+@end
+
+# ---------------- 请威廉明娜女王来伦敦 ----------------
+# 玩家请女王和荷兰政府来英国；这条回响演这位六十岁的女王到了伦敦以后要过问些什么。
+
+@scene echo_fr_wilhelmina
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_politics
+@cast cadogan ismay
+@when flag.wilhelmina_invited && flagdays.wilhelmina_invited >= 5 && flagdays.wilhelmina_invited <= 30
+@once
+@weight 380
+@cooldown 9999
+
+@brief "女王到了伦敦，住进荷兰政府租下的房子，当天下午就要见首相。"
+@brief "卡多根说，她每天上午都要一份战报，首相得安排人送去。"
+
+@text
+白厅。卡多根把一份会面安排放在你桌上。
+
+> 卡多根：女王陛下到了伦敦，住在荷兰政府租下的那栋房子里。她今天下午要见您。
+> 丘吉尔：她要谈什么？
+> 卡多根：三件事。荷兰船队归谁指挥；东印度群岛的石油和橡胶怎么运；还有一条——英国要是哪天去跟德国人谈和，荷兰算不算数。
+
+伊斯梅在窗边翻着另一份文件。
+
+> 伊斯梅：她带来的荷兰政府一共四十三个人，办公室和电台都安排好了。
+> 丘吉尔：她自己有什么要求？
+> 伊斯梅：她不要王室规格的接待。她每天上午要一份战报，由我们这边的人送去。
+
+卡多根把眼镜摘下来。
+
+> 卡多根：首相，她是被您请来的。这份战报怎么写，她会记着是谁写的。
+
+@end
+
+@option daily_briefing
+@label 每天送一份战报原文给她
+@hint 她会看得很细。白厅多一桩事。
+@effects
+  people.cadogan.respect += 2
+  stat.free_france += 1.5
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 2
+  diary.add "女王到了伦敦。我让地图室每天给她送一份战报原文。"
+@end
+
+@option routine_reception
+@label 按惯例接待：不给战报
+@hint 省事。她会记住这一次的冷淡。
+@effects
+  people.cadogan.trust += 1.5
+  stat.free_france -= 1
+  mind.stress += 1
+  diary.add "女王到了伦敦。我按惯例接待，没有给她战报。"
+@end
+
+# ---------------- 逼甘末林南北夹击 ----------------
+# 玩家在巴黎逼甘末林从南北两翼掐断德军走廊；这条回响演那道命令没有传到前线、走廊一天也没断的后果。
+
+@scene echo_fr_counterattack
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay pim colville
+@when flag.counterattack_demanded && flagdays.counterattack_demanded >= 4 && flagdays.counterattack_demanded <= 14
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在奥赛码头画下的那两道红铅笔线，还留在法北作战图上。"
+@brief "伊斯梅念了一份送达回执：命令到的时候，部队已经在往北退。"
+
+@text
+地图室。皮姆用指腹抹了抹法北作战图上那两道红铅笔线，印子擦不掉。
+
+> 伊斯梅：首相，甘末林那道南北夹击的命令，送达回执到了。
+> 丘吉尔：送到哪一级？
+> 伊斯梅：送到法国第一集团军司令部。签收的时候，部队已经离开阿拉斯往北走了。
+> 丘吉尔：有没有哪一支回头？
+> 伊斯梅：有一个师掉头往南走了六公里，被打散在公路上。
+
+皮姆把一枚图钉插进阿拉斯那个圆圈。
+
+> 皮姆：德军的补给走廊还在原处，一天也没有断过。
+> 柯尔维尔：首相，您在巴黎画的那两条线，法军那边有人抄了一份。
+> 丘吉尔：抄去做什么？
+> 柯尔维尔：夹在甘末林留下的文件里。他已经不在任上了。
+
+@end
+
+@option cable_reynaud_again
+@label 再发电给雷诺：走廊还来得及掐
+@hint 法国人已经换了主帅。这封电报不会受欢迎。
+@effects
+  people.ismay.trust += 2
+  stat.free_france += 1
+  mind.stress += 3
+  people.pim.trust += 1
+  diary.add "南北夹击的命令没有传到前线。我又给雷诺发了一封电报。"
+@end
+
+@option leave_the_lines
+@label 不发电：把这两道线留在图上
+@hint 图钉还在，命令已经作废。
+@effects
+  people.ismay.respect -= 1
+  mind.stress += 2
+  mind.meaning_sources.duty -= 0.02
+  diary.add "甘末林那道夹击命令的送达回执到了。走廊一天也没断。我没有再发电。"
+@end
+
+# ---------------- 答应再送一支英国部队 ----------------
+# 玩家在巴黎答应再送一支部队；这条回响演这支部队在布雷斯特上岸、本土军又少一层皮的后果。
+
+@scene echo_fr_reinforcements
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay colville
+@when flag.british_reinforcements_promised && flagdays.british_reinforcements_promised >= 16 && flagdays.british_reinforcements_promised <= 36
+@once
+@weight 400
+@cooldown 9999
+
+@brief "答应法国人的那支部队，在布雷斯特上岸了。"
+@brief "布鲁克把本土军的花名册摊开，用红铅笔圈出少掉的那两个旅。"
+
+@text
+地图室。布鲁克把一份花名册摊在长桌上。
+
+> 艾伦·布鲁克：首相，您在巴黎答应法国人的那支部队，加拿大人在布雷斯特上岸了。
+> 丘吉尔：装备跟上了没有？
+> 艾伦·布鲁克：火炮跟上了，坦克没有。船运排不过来。
+
+他用红铅笔在名册上圈了两处。
+
+> 艾伦·布鲁克：本土军少了两个旅。肯特郡的海岸防线上，现在有三个营是临时凑的。
+> 伊斯梅：法国人拿到这支部队以后，并没有在原地停下来。他们的军团还在往南撤。
+> 柯尔维尔：首相，雷诺的秘书今天又问了一遍：能不能再要一批。
+
+布鲁克把铅笔放下。
+
+> 艾伦·布鲁克：首相，本土剩下的这几个营，是这座岛最后一层皮。
+
+@end
+
+@option tell_paris_no_more
+@label 回电：这是最后一批
+@hint 法国人会记住这句话。本土的防线能留住。
+@effects
+  people.alan_brooke.trust += 3
+  war.theater.home.strength += 0.15
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "加拿大人在布雷斯特上岸。雷诺又来要部队。我回电说这是最后一批。"
+@end
+
+@option promise_another
+@label 再答应一批：法国人不能散
+@hint 布鲁克会把铅笔放下。本土会更薄。
+@effects
+  people.alan_brooke.resentment += 4
+  war.theater.home.strength -= 0.2
+  stat.free_france += 1.5
+  mind.stress += 3
+  diary.add "加拿大人在布雷斯特上岸。雷诺又要一批，我答应了。布鲁克把铅笔放下了。"
+@end
+
+# ---------------- 只答应空中支援 ----------------
+# 玩家在巴黎只许了空中支援；这条回响演法国军事代表团不再提飞机、只提地面上的东西的后果。
+
+@scene echo_fr_air_only
+@kind daily
+@level B
+@place whitehall
+@cg whitehall
+@music theme_politics
+@cast ismay alan_brooke colville
+@when flag.paris_air_only && flagdays.paris_air_only >= 5 && flagdays.paris_air_only <= 35
+@once
+@weight 380
+@cooldown 9999
+
+@brief "法国军事代表团在白厅坐了一上午，一个字也没有提飞机。"
+@brief "布鲁克说，他们要的不是飞机。"
+
+@text
+白厅。伊斯梅把法国军事代表团的会客记录放在桌上。
+
+> 伊斯梅：首相，他们今天坐了一上午。法国人没有再提战斗机。
+> 丘吉尔：那他们提了什么？
+> 伊斯梅：提了阿拉斯以北的公路。提了他们自己的炮兵没有牵引车。提了英国远征军的补给线断了三天。
+
+布鲁克用铅笔尾端敲着桌面。
+
+> 艾伦·布鲁克：首相，我在巴黎跟甘末林谈过一次。他要的是地面上的东西。
+> 柯尔维尔：您带回来的那句承诺，巴黎那边抄了一份，钉在总司令部的墙上。
+> 丘吉尔：他们怎么讲？
+> 柯尔维尔：讲的是：英国人给了我们飞机，我们的步兵还是得自己走。
+
+@end
+
+@option add_ground_troops
+@label 补一支地面部队过去
+@hint 话要收回一半。布鲁克会反对。
+@effects
+  people.alan_brooke.resentment += 3
+  war.theater.home.strength -= 0.2
+  stat.free_france += 1.5
+  mind.stress += 3
+  diary.add "法国代表团在白厅坐了一上午，一个字没提飞机。我补派了一支地面部队。"
+@end
+
+@option air_only_still
+@label 坚持只给空中
+@hint 天空是我们给得起的。地面上的东西要给，本土就空了。
+@effects
+  people.alan_brooke.trust += 2
+  people.colville.respect -= 1
+  stat.free_france -= 1
+  mind.stress += 1
+  diary.add "法国代表团不再提飞机。我坚持只给空中支援。"
+@end
+
+# ---------------- 支持雷诺换魏刚 ----------------
+# 玩家支持雷诺用魏刚换掉甘末林；这条回响演这位新总司令交出来的计划和报上的口风。
+
+@scene echo_fr_weygand_backed
+@kind daily
+@level B
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast ismay alan_brooke colville
+@when flag.weygand_backed && flagdays.weygand_backed >= 3 && flagdays.weygand_backed <= 8
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你支持换来的那位总司令，把反击计划送到了伦敦。"
+@brief "计划定的日子是五月二十六日。报上说他要保存法军。"
+
+@text
+战时内阁会议室。伊斯梅把一份法文文件放在绿呢桌上。
+
+> 伊斯梅：魏刚将军的反击计划。十二页，附一张图。
+> 丘吉尔：他要什么？
+> 伊斯梅：南北两翼同时压下去，掐断德军那条走廊。动手的日子定在五月二十六日。
+
+布鲁克把图拉到自己面前，看了很久。
+
+> 艾伦·布鲁克：这一路要戈特先打阿拉斯。他手里的坦克已经不到二十辆。
+> 柯尔维尔：首相，巴黎今天的报纸说，新任总司令要把法军保存下来。
+> 丘吉尔：保存下来做什么？
+> 柯尔维尔：报纸没有往下写。
+
+伊斯梅把文件翻到最后一页。
+
+> 伊斯梅：计划里没有写后备。也没有写北面的法国第一集团军已经被围在里尔城外。
+
+@end
+
+@option press_weygand_to_attack
+@label 发电催魏刚：按计划动手
+@hint 你支持过他，这份支持现在要兑现成命令。
+@effects
+  people.ismay.trust += 2
+  stat.free_france += 1
+  people.alan_brooke.respect -= 1.5
+  mind.stress += 3
+  diary.add "魏刚的反击计划到了，定在五月二十六日。我发电催他按计划动手。"
+@end
+
+@option stop_waiting_for_him
+@label 不再等他的计划
+@hint 支持已经给出去了。现在要把希望收回来。
+@effects
+  people.alan_brooke.trust += 3
+  stat.free_france -= 1.5
+  mind.stress += 2
+  mind.meaning_sources.duty -= 0.02
+  diary.add "魏刚的计划里没有后备，也没有写里尔。我不再等他的方案。"
+@end
+
+# ---------------- 反对换帅 ----------------
+# 玩家反对雷诺撤换甘末林；这条回响演那封电文没有回音、巴黎反过来猜疑英国干预法军指挥的后果。
+
+@scene echo_fr_gamelin
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast halifax attlee ismay
+@when flag.gamelin_defended && flagdays.gamelin_defended >= 5 && flagdays.gamelin_defended <= 25
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你反对换帅的那封电文，巴黎没有回。"
+@brief "魏刚照常在巴黎接过了总司令的印。"
+
+@text
+内阁会议室。哈利法克斯把一份没有回音的电报抄件推到你面前。
+
+> 哈利法克斯：首相，我们反对换帅的那封电文，巴黎没有回。
+> 丘吉尔：一句话也没有？
+> 哈利法克斯：没有。雷诺改组了内阁，魏刚已经在巴黎接印。
+
+艾德礼靠在椅背上。
+
+> 艾德礼：首相，法国人现在知道我们不赞成他们的总司令。这句话迟早会被他们拿出来用。
+> 伊斯梅：巴黎的报纸今天说，英国人想替法国人选将军。
+> 哈利法克斯：这句话要是传到华盛顿，美国人会以为我们在替法国人当家。
+
+伊斯梅翻到第二页。
+
+> 伊斯梅：还有一条。雷诺的秘书私下问我们的人：英国是不是打算对法国军队的指挥说三道四。
+
+@end
+
+@option reassure_reynaud
+@label 给雷诺去电：英方不干预法军指挥
+@hint 一封电报能把话说开。巴黎未必肯信。
+@effects
+  stat.free_france += 1.5
+  people.halifax.trust += 2
+  mind.stress += 1
+  diary.add "反对换帅的电文巴黎没有回。我给雷诺去电，说明英方不干预法军指挥。"
+@end
+
+@option say_nothing_more
+@label 不再解释：把话咽下去
+@hint 省一封电报。巴黎的猜疑会留在那里。
+@effects
+  people.attlee.trust -= 1
+  people.halifax.respect -= 1
+  stat.free_france -= 1
+  mind.stress += 2
+  diary.add "反对换帅的电文没有回音。我没有再解释。"
+@end
+
+# ---------------- 限魏刚二十四小时交计划 ----------------
+# 玩家要魏刚立刻拿出反击方案；这条回响演计划按时送到、而图上的兵已经不在图上的位置。
+
+@scene echo_fr_weygand_plan
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay alan_brooke pim
+@when flag.weygand_plan_demanded && flagdays.weygand_plan_demanded >= 3 && flagdays.weygand_plan_demanded <= 10
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你限他二十四小时交卷。计划按时到了。"
+@brief "布鲁克看完只说了一句：这张图上的兵，已经不在图上的位置。"
+
+@text
+地图室。伊斯梅把一份文件放在长桌上，纸边还带着巴黎的电传纸卷。
+
+> 伊斯梅：魏刚将军的反击计划。十二页，附图一张。
+> 丘吉尔：他倒是按时交了。
+> 伊斯梅：法国人不喜欢"二十四小时"这个词，不过他们照办了。
+
+布鲁克把图拉到面前，从阿拉斯一路看到海边。
+
+> 艾伦·布鲁克：首相，这张图上的英国远征军还在阿拉斯东边。
+> 丘吉尔：现在呢？
+> 艾伦·布鲁克：现在有一半在往西走。另一半被法国第一集团军夹在中间。
+> 皮姆：计划里写的夹击日子是五月二十六日。
+
+布鲁克把图推回去。
+
+> 艾伦·布鲁克：到二十六日，我们的人会退到离敦刻尔克不到三十公里的地方。这张图作废了。
+
+@end
+
+@option answer_with_the_plan
+@label 回电：英国远征军会按计划打
+@hint 计划还剩几天寿命。法国人需要听见这一句。
+@effects
+  stat.free_france += 1.5
+  people.alan_brooke.resentment += 3
+  mind.stress += 3
+  diary.add "魏刚的反击计划按时送到。我回电说英国远征军会按计划打。布鲁克说这张图作废了。"
+@end
+
+@option tell_paris_it_is_void
+@label 回电：这份计划已经用不上
+@hint 诚实。法国人会觉得我们先催后撤。
+@effects
+  people.alan_brooke.trust += 3
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "魏刚的计划按时送到，图上的兵已经不在图上的位置。我回电说这份计划用不上了。"
+@end
+
+# ---------------- 命令戈特南下突围 ----------------
+# 玩家命令戈特掉头向南与法军会合；这条回响演那道命令被前线指挥员当场顶回来的后果。
+
+@scene echo_fr_bef_south
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay colville
+@when flag.bef_ordered_south && flagdays.bef_ordered_south >= 5 && flagdays.bef_ordered_south <= 14
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你下给戈特的那道南下命令，原文回来了。"
+@brief "回电只有一行：南面走不通，我已经转向海岸。"
+
+@text
+地图室。伊斯梅把一份战地电报放在图板上，电文很短。
+
+> 伊斯梅：首相，您下给戈特勋爵的那道南下命令，回电到了。
+> 丘吉尔：他怎么说？
+> 伊斯梅：他说南面走不通。德国人的装甲师已经压到公路上，他手里没有坦克。
+> 艾伦·布鲁克：他还说了一句——他已经转向海岸。
+
+布鲁克用铅笔在图上从阿拉斯划到敦刻尔克。
+
+> 艾伦·布鲁克：首相，从军事上讲，他是对的。南下要把三个德国装甲师撞开。
+> 柯尔维尔：巴黎那边会怎么讲？
+> 艾伦·布鲁克：巴黎会讲英国人自己先跑了。
+
+伊斯梅把电文翻过来。
+
+> 伊斯梅：戈特在末尾请求：首相不要再下第二道同样的命令。
+
+@end
+
+@option endorse_gort
+@label 追认戈特的判断：收回命令
+@hint 布鲁克会松一口气。巴黎会说我们背弃了协同。
+@effects
+  people.alan_brooke.trust += 4
+  people.alan_brooke.respect += 2
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "戈特回电说南面走不通，他已经转向海岸。我收回了南下命令。"
+@end
+
+@option repeat_the_order
+@label 再下一道严令：必须南下
+@hint 命令压在前线指挥员身上。布鲁克不会同意。
+@effects
+  people.alan_brooke.resentment += 4
+  people.alan_brooke.trust -= 3
+  stat.free_france += 1
+  mind.stress += 3
+  diary.add "戈特回电拒绝南下。我又下了一道严令。"
+@end
+
+# ---------------- 维持联军协同，等魏刚的方案 ----------------
+# 玩家选择按兵不动、等法军统帅部的方案；这条回响演前线三天里电报越写越短的后果。
+
+@scene echo_fr_channel_delay
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pim ismay alan_brooke
+@when flag.channel_delay && flagdays.channel_delay >= 4 && flagdays.channel_delay <= 14
+@once
+@weight 420
+@cooldown 9999
+
+@brief "魏刚的方案还没有到。皮姆把戈特的三封电报钉在一起，一封比一封短。"
+@brief "布鲁克说，我们等的是一张纸。"
+
+@text
+地图室。皮姆把三份战地电报并排钉在图板上。
+
+> 皮姆：首相，戈特勋爵这三天的电报，一封比一封短。
+> 伊斯梅：魏刚将军的方案还没有到伦敦。巴黎说还在拟。
+> 艾伦·布鲁克：首相，我们等的是一张纸。前线等的是命令。
+
+他用铅笔在敦刻尔克外围画了一道弧线。
+
+> 艾伦·布鲁克：每等一天，口袋就收紧一圈。今天早上德军的先头部队离海滩只剩几十公里。
+> 伊斯梅：法国人也在等。第一集团军昨天来电，说他们会配合英国人的行动。
+> 艾伦·布鲁克：他们会配合，前提是我们先动。
+
+皮姆把最后一封电报按平。
+
+> 皮姆：戈特最后一句是：我部仍在原地坚守。
+
+@end
+
+@option stop_waiting
+@label 不再等：现在就下命令
+@hint 协同已经等不起了。巴黎会说我们单干。
+@effects
+  people.alan_brooke.trust += 3
+  people.pim.trust += 1
+  stat.free_france -= 1.5
+  mind.stress += 2
+  diary.add "魏刚的方案没有到。我不再等，直接给前线下了命令。"
+@end
+
+@option keep_waiting
+@label 继续等：不能让法国人觉得我们单干
+@hint 协同的名分保住了。口袋还在收紧。
+@effects
+  people.alan_brooke.resentment += 3
+  people.ismay.resentment += 2
+  stat.free_france += 1
+  mind.stress += 3
+  diary.add "魏刚的方案没有到。戈特的电报一封比一封短。我继续等。"
+@end
+
+# ---------------- 授权尼科尔森相机行事 ----------------
+# 玩家没有下死守命令，授权尼科尔森弹药将尽时自行决定；这条回响演守军放下武器、纸条带出一句话的后果。
+
+@scene echo_fr_calais_surrender
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay alan_brooke colville
+@when flag.calais_surrender_allowed && flagdays.calais_surrender_allowed >= 5 && flagdays.calais_surrender_allowed <= 20
+@once
+@weight 400
+@cooldown 9999
+
+@brief "加来守军放下了武器。尼科尔森准将托人带出一张纸条。"
+@brief "布鲁克说，敦刻尔克少了一天。"
+
+@text
+地图室。伊斯梅把一张折了四折的纸条放在桌上。
+
+> 伊斯梅：首相，加来守军已经放下武器。尼科尔森准将托人带出这张纸条。
+> 丘吉尔：上面写什么？
+> 伊斯梅：写的是：弹药打完了，坦克烧完了，他按授权自行停火。
+
+布鲁克把伤亡表摊开。
+
+> 艾伦·布鲁克：三千人进了战俘营。敦刻尔克那边，我们少了一天。
+> 柯尔维尔：首相，巴黎的电台今天早上说，加来是英国人自己放掉的。
+> 艾伦·布鲁克：他们会这么说的。
+
+伊斯梅把纸条推到你面前。
+
+> 伊斯梅：纸条末尾还有一句。他问首相，敦刻尔克的人上船了没有。
+
+@end
+
+@option reply_to_nicholson
+@label 回话：敦刻尔克的人上船了
+@hint 这句话要穿过战俘营才能到。他会等很久。
+@effects
+  people.alan_brooke.trust += 3
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 3
+  diary.add "尼科尔森托人带出纸条，问敦刻尔克的人上船了没有。我让人回话：上船了。"
+@end
+
+@option file_the_note
+@label 把纸条收进档案
+@hint 不回话。布鲁克会照办。
+@effects
+  people.alan_brooke.respect += 1
+  mind.stress += 2
+  diary.add "加来守军放下武器。尼科尔森的纸条我收进了档案，没有回话。"
+@end
+
+# ---------------- 再送一个营进加来 ----------------
+# 玩家下令再往加来填一个营；这条回响演多出来的一千二百人跟着第 30 旅一起进了战俘营的后果。
+
+@scene echo_fr_calais_reinforced
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast alan_brooke ismay colville
+@when flag.calais_reinforced && flagdays.calais_reinforced >= 5 && flagdays.calais_reinforced <= 20
+@once
+@weight 420
+@cooldown 9999
+
+@brief "您后来送进加来的那个营，也进了战俘营。"
+@brief "布鲁克把两份名单并排放在桌上，没有说话。"
+
+@text
+地图室。布鲁克把两份名单并排放在长桌上。
+
+> 艾伦·布鲁克：第 30 旅，加上您后来送进去的那个营。全部被俘。
+> 伊斯梅：比原来多了一千二百人。
+> 丘吉尔：敦刻尔克多撤了多少？
+> 艾伦·布鲁克：多撤了两千人上下。
+
+他把名单翻过去。
+
+> 艾伦·布鲁克：首相，我要求在作战记录里写明：增援那道命令是首相下的，前线没有要求。
+> 柯尔维尔：首相，加来的法国守军也在城里。他们跟英国人一起放下了武器。
+> 伊斯梅：巴黎今天没有提这件事。
+
+布鲁克把铅笔搁在名单上。
+
+> 艾伦·布鲁克：三千人换两千人。这笔数字我不替您算。
+
+@end
+
+@option sign_the_record
+@label 照他要求的写进作战记录
+@hint 记录会留下来。布鲁克会记住你签了字。
+@effects
+  people.alan_brooke.respect += 3
+  people.alan_brooke.trust += 2
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 4
+  diary.add "增援加来的那个营也进了战俘营。我照布鲁克的要求，把命令记在了作战记录里。"
+@end
+
+@option record_the_numbers_only
+@label 记录只写番号，不写命令
+@hint 干净利落。布鲁克会记住。
+@effects
+  people.alan_brooke.resentment += 3
+  mind.stress += 2
+  diary.add "增援加来的那个营也进了战俘营。作战记录里我只写了番号。"
+@end
+
+# ---------------- 发电机行动：人先上船 ----------------
+# 玩家要人不惜代价运回来；这条回响演驱逐舰一条接一条沉在海峡里、大西洋护航跟着吃紧的后果。
+
+@scene echo_fr_dynamo_army
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_war
+@cast pound ismay colville
+@when flag.priority_army && flagdays.priority_army >= 4 && flagdays.priority_army <= 8
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你说人先上船，船沉了再说。庞德把损失表铺在海图上。"
+@brief "他报的第一项是船的损失。"
+
+@text
+海军部地图室。庞德把一张表铺在海图上。
+
+> 庞德：首相，您说人先上船，船沉了再说。船在沉。
+> 丘吉尔：报数。
+> 庞德：驱逐舰一条接一条地沉在海峡里。扫雷艇每天出海两趟，回来的时候没有几条是完整的。
+
+伊斯梅把另一份表放在旁边。
+
+> 伊斯梅：上岸的人比昨天又多了一万多。照这个势头，再有几天就能把海滩清空。
+> 庞德：首相，还有一层。大西洋的船队现在靠老式驱逐舰顶着，护航舰不够分。
+> 柯尔维尔：船主们今天在泰晤士河上排队签字。有人说他的船是祖父传下来的。
+
+庞德摘下眼镜。
+
+> 庞德：我没有反对您的命令。我只是要您知道，捞回来的每一个人，都是拿一条船换的。
+
+@end
+
+@option keep_pressing_the_navy
+@label 继续压：船沉了再征
+@hint 海滩上的人还在挨炸。海军部会更紧。
+@effects
+  people.pound.resentment += 3
+  stat.war_support += 1
+  mind.stress += 2
+  diary.add "驱逐舰一条接一条沉在海峡里。我告诉海军部：船沉了再征。"
+@end
+
+@option hold_some_escorts_back
+@label 让海军部留几条护航舰
+@hint 大西洋的船队能喘一口气。滩头会更挤。
+@effects
+  people.pound.trust += 3
+  mind.stress += 1
+  stat.war_support -= 0.5
+  diary.add "庞德报了大西洋护航的缺口。我让他留几条护航舰下来。"
+@end
+
+# ---------------- 发电机行动：战斗机先过海峡 ----------------
+# 玩家要战斗机司令部优先掩护敦刻尔克；这条回响演飞行员连轴转、本土防空网只剩三分之二的后果。
+
+@scene echo_fr_dynamo_air
+@kind daily
+@level B
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast portal dowding ismay
+@when flag.priority_air_cover && flagdays.priority_air_cover >= 4 && flagdays.priority_air_cover <= 8
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你把战斗机司令部压过了海峡。波特尔带来两张表。"
+@brief "一张是滩头上空的架次，一张是本土防空网的缺口。"
+
+@text
+阿克斯布里奇。波特尔把两张表并排放在作战室的桌子上。
+
+> 波特尔：首相，这一个星期，战斗机司令部没有一天歇过。
+> 伊斯梅：滩头上的士兵抬头能看见我们的机徽了。
+> 波特尔：他们看见的是我们在天上待的那二十分钟。
+
+道丁用粉笔在木牌上添了一个番号。
+
+> 道丁：本土东南角的防空网，现在只剩平时的三分之二。肯特郡有两个机场昨天夜里没有飞机。
+> 波特尔：飞行员也是人。飞完一趟过海峡，回来要睡够四个钟头才起得来。
+> 伊斯梅：法国那边的机场已经没有了。再过几天，我们只能从多佛尔起飞。
+
+道丁把粉笔放下。
+
+> 道丁：首相，不列颠空战还没有开始。到那时候，我拿什么飞。
+
+@end
+
+@option keep_the_squadrons_over_dunkirk
+@label 继续压：剩下的中队也派过海峡
+@hint 滩头需要头顶的伞。本土的网会更薄。
+@effects
+  people.portal.trust += 3
+  people.dowding.resentment += 3
+  war.theater.home.strength -= 0.2
+  stat.war_support += 1
+  mind.stress += 2
+  diary.add "战斗机司令部过海峡掩护敦刻尔克。我下令剩下的中队也压上去。"
+@end
+
+@option rotate_the_pilots
+@label 轮换：让飞行员歇一天
+@hint 滩头的伞会薄一点。飞行员能撑到不列颠空战。
+@effects
+  people.dowding.trust += 3
+  people.portal.respect += 1
+  war.theater.home.strength += 0.15
+  stat.war_support -= 1
+  mind.stress += 1
+  diary.add "波特尔说飞行员连轴转。我下令轮换，让飞行员歇一天。"
+@end

@@ -1,0 +1,110 @@
+# 1942-02-22 白天 · 唐宁街十号书房
+# 阿瑟·哈里斯接任轰炸机司令部司令。他带来的是一份"一次出动一千架轰炸机"的设想，
+# 以及把城市中心当作目标的区域轰炸思路。皮尔斯此前已任职轰炸机司令部。
+# 史料：Webster & Frankland《The Strategic Air Offensive against Germany》第 1–2 卷；
+#       Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；Harris《Bomber Offensive》；
+#       丘吉尔《命运的关键》第 4 章。
+# 本场为基于史料的文学再现：书房内的会面、文件的摆放与对话措辞均为虚构；
+#       事件轮廓与取舍结构取自史料。丘吉尔演说只作短句引用。
+# 伦理说明：本场不把"一千架"写成胜利，也不把区域轰炸写成"更有效所以更对"。
+#       哈里斯的设想在技术上极有说服力，代价落在地面上的德国人身上，也落在机组身上。
+#       "德国人先炸了伦敦"在文中只作为情绪出现，标明它是情绪。
+# TODO-VERIFY: 哈里斯上任日期（02-22）与"一千架"构想的首次提出时间。
+# TODO-VERIFY: 皮尔斯被解职的日期与原因（一般记为 1942 年 2 月，因轰炸机司令部战果不佳）。
+# TODO-VERIFY: 1942 年初轰炸机司令部可用的轰炸机数量与"一千架"的实际构成（本土训练机转用等）。
+
+@scene 1942-02-22-harris
+@kind decision
+@level B
+@date 1942-02-22
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast harris sinclair portal lindemann
+@once
+@priority 80
+
+@text
+二月二十二日，书房。新任轰炸机司令部司令站在桌前，手里没有文件。
+
+（他四十九岁，个子不高，说话很慢。皮尔斯已经交出了指挥权。）
+
+> 哈里斯：首相，我今天不谈精确轰炸。我们的飞机炸不准，炸不准就说明这条路走不通。
+> 辛克莱：空军部的指令上个月已经写明了。整体削弱德国的战争努力。
+> 哈里斯：那么就给我一次证明的机会。一次出动一千架。
+
+（林德曼在椅子上动了一下。）
+
+> 教授：一千架。空军现在没有一千架。
+> 哈里斯：作战中队七百多架。训练中队、工厂试飞、海岸航空兵能转过来的，加起来够。只需要一个晚上。
+> 波特尔：他算过。数字站得住。
+
+（你在脑子里过了一遍：四个发动机，一架七个人，一千架就是七千个机组。）
+
+> 丘吉尔：目标呢？
+> 哈里斯：一个大城市。不挑工厂，不挑车站。城中心，密集的街区。德国人管这叫"去住房化"，我们的说法是打掉他们干活的地方和睡觉的地方。
+> 教授：首相，从数字上看，炸掉一座城市的中心比炸一座工厂容易得多。
+> 丘吉尔：数字上看。
+
+（你想到了考文垂，想到了伦敦东区。德国人先炸了我们的城市——这句话在你心里响了一下。它是情绪。你把它按下去，没有说出口。）
+
+> 哈里斯：首相，我还需要您一件事。成功以后，别让报纸和议会来问为什么炸的是住宅区。问的人多了，飞行员会犹豫。
+> 辛克莱：他们已经在问了。
+
+> 波特尔：首相，补充机组比补充飞机慢。损失一旦上去，补充跟不上，出击规模会自己掉下来。
+> 哈里斯：所以要快。一次把德国的城市打疼，他们就得把高炮和战斗机从东线调回本土。调回来，苏联人的压力就小。
+> 教授：这一条有数字支持。德国人现在把七成以上的防空力量放在本土。
+
+（窗外是唐宁街。街上很平常，一个送奶的马车拐过路口。）
+
+{mood:manic}
+一千架。七千个人同时上天。整座城市的中心在一夜之间翻过来。你喜欢这个数字，数字大到可以盖住一切细小的嘀咕。
+{/mood}
+{mood:depressive}
+你在桌后坐着，听他们报数字。德国人的城市里有八十万居民，我们有七千个机组。两种人，都用同一个词：消耗。
+{/mood}
+
+@end
+
+@option back_harris
+@label 支持"一千架"与区域轰炸
+@hint 史实。5 月 30 日科隆，一千零四十七架。
+@effects
+  flag.harris_backed = true
+  war.air.bombers += 30
+  stat.bombing_area_level += 0.2
+  people.harris.trust += 4
+  mind.meaning_sources.civilization -= 0.03
+  mind.stress += 6
+  people.lindemann.respect += 2
+  diary.add "哈里斯要一千架，我给了他。一千零四十七架在五月三十日飞去了科隆。"
+  toast "1942年2月22日：哈里斯接掌轰炸机司令部"
+@end
+
+@option back_with_conditions
+@label 支持，但要求优先保机组
+@hint 轰炸机司令部每损失一架，就少七个人。
+@effects
+  war.air.bombers += 15
+  stat.bomber_crew_loss -= 0.05
+  people.harris.resentment += 2
+  mind.stress += 6
+  people.sinclair.trust += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "我给哈里斯开了条件：出击规模可以上去，机组补充排第一。他答应了，脸拉得很长。"
+  toast "轰炸规模扩大，机组补充优先"
+@end
+
+@option keep_peirse
+@label 留任皮尔斯：维持原状
+@hint 你把轰炸机司令部当成一支正在成熟的战术力量，而不是一次示范。
+@effects
+  people.harris.resentment += 6
+  stat.bombing_area_level -= 0.1
+  mind.stress += 8
+  politics.generals -= 2
+  people.sinclair.resentment += 2
+  diary.add "我把哈里斯的事压下了。皮尔斯继续带轰炸机司令部，空军部很不满意。"
+  toast "轰炸机司令部维持原指挥"
+@end

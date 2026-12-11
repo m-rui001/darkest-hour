@@ -1,0 +1,131 @@
+# 1943-08-24 夜 · 轰炸机司令部
+# 史料：Webster & Frankland《The Strategic Air Offensive against Germany》第 2 卷；
+#       Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；Harris《Bomber Offensive》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Atkinson《The Guns at Last Light》；
+#       Kimball 编通信集第 2 卷（魁北克会议期间与之后的往返电报）。
+# 本场为基于史料的文学再现：司令部内的对话措辞、人物站位与先后次序均为虚构；事件轮廓、数字与取舍结构取自史料。
+# 史实说明：08-17/18 美军"施韦因富特—雷根斯堡"空袭（"双簧管"行动），约 376 架 B-17 出动，60 架被击落；
+#           同夜英国皇家空军空袭佩内明德（"九头蛇"行动）。10-14 第二次施韦因富特空袭（"黑色星期四"），
+#           291 架出动、60 架被击落。远程战斗机护航（P-51 野马式加挂副油箱）在 1943 年秋才逐步成熟。
+# 史实说明："直瞄"指令 06-10 下达，优先目标为德国战斗机工业、轴承工业与合成燃料。
+# 丘吉尔演说只作短句引用。
+# TODO-VERIFY: 08-17 出动架次（常见说法 376 架）与损失（60 架）的确切数字。
+# TODO-VERIFY: 佩内明德空袭的日期（08-17/18 夜）与英军损失。
+# TODO-VERIFY: 丘吉尔在 1943 年 8 月下旬就美军昼间精确轰炸损失向美方提出的意见或电报。
+# TODO-VERIFY: P-51 野马式挂副油箱首次为 B-17 护航至德国腹地的日期（一般记 1943 年 10 月前后）。
+
+@scene 1943-08-24-schweinfurt
+@kind decision
+@level B
+@date 1943-08-24
+@phase night
+@place bomber_command
+@cg bomber_command
+@music theme_black_dog
+@cast harris portal sinclair
+@once
+@priority 80
+
+@text
+八月二十四日，夜里。轰炸机司令部。墙上的德国图钉着一排新标记：雷根斯堡、施韦因富特。
+
+（你刚从魁北克回来。跨过大西洋的飞机上，你一直在看美国人的损失表。）
+
+> 波特尔：首相，八月十七日那一趟，美国人出动了三百七十六架，六十架没有回来。轴承厂停工了几个星期，战斗机工厂也炸了。
+> 哈里斯：六十架换几个星期的停工。首相，这笔美国人自己在算。
+> 辛克莱：他们还要再飞。施韦因富特的轴承厂是德国人所有滚珠轴承的来源，百分之五十以上。他们打算每个月去一次，直到炸平。
+> 丘吉尔：他们的护航战斗机飞多远？
+> 波特尔：飞过英吉利海峡就得回去。德国人的战斗机从本土起飞，在自己的国土上等着。
+
+（你在图上找施韦因富特。它在德国中部，纽伦堡的西北。美国的轰炸机要从英国南部起飞，穿过整个德国的防空网。）
+
+（这是"直瞄"指令的核心：打掉德国的战斗机工业、轴承工业和合成燃料。指令是六月份下的，签发的时候你在看意大利。）
+
+> 哈里斯：首相，我的飞行员每个晚上都在德国上空。月光好的时候去，坏的时候也去。精确轰炸要靠目视，目视要靠好天气，好天气要靠运气。
+> 辛克莱：白天的精确轰炸有精确轰炸的好处。德国人把他们的工厂搬到哪儿，我们都能找到。
+> 哈里斯：找到，然后六十架换一次。
+
+（你知道哈里斯的意思。他的司令部在夜里把一座座城市抹掉，损失是每千架次几十架。白天无护航的精确轰炸，损失是它的两三倍。）
+
+（你也知道辛克莱的意思。白天的精确轰炸能打掉德国人的工业，夜里炸城市烧掉的是房子和住在房子里的人。两条路的代价不同。）
+
+（德国人的轴承厂在施韦因富特、斯图加特、沃尔施塔特，工人多半是女工和学徒。美国的轰炸机在白天飞到那里，工厂里的工人正在上班。）
+
+> 波特尔：首相，美国人问我们的看法。他们想知道英国人有没有办法替他们护航。
+> 丘吉尔：我们的喷火式飞不到那里。
+> 波特尔：飞不到。战斗机要加挂副油箱，要航程更远的机型。这些美国人有，正在研制。
+> 辛克莱：在那之前，每一次白天行动都是拿机组去换。
+
+（汉堡。上个月，汉堡的夜空里有七百架轰炸机。那次是夜里的区域轰炸，四万人死在一场火里。）
+
+（这一次是白天，目标是轴承厂。两种做法都要还，落在不同的人身上：一次落在德国城市里的居民身上，一次落在美国的机组身上。）
+
+（你在图前站着。辛克莱在等一句话，哈里斯也在等。）
+
+{mood:manic}
+你把施韦因富特的标记圈起来。德国人的坦克、自行车、飞机起落架都要轴承。炸掉这里，德国人的机器就转不动。代价是美国的年轻人要飞过整个德国。
+{/mood}
+{mood:depressive}
+你在损失表上数了一遍：六十架，每架十个人，六百个美国家庭在等电报。轴承厂停工几个星期，然后德国人会把它修好。
+{/mood}
+
+@end
+
+@option continue_precision
+@label 支持继续精确轰炸：每月去一次
+@hint 轴承是德国工业的关节。护航跟不上之前，每一次都是拿机组换。
+@effects
+  flag.schweinfurt_continue = true
+  stat.bombing_area_level -= 0.1
+  war.air.losses_week += 20
+  stat.bomber_crew_loss += 0.02
+  war.air.air_superiority += 0.03
+  mind.stress += 8
+  mind.meaning_sources.duty += 0.02
+  diary.add "施韦因富特。我支持美国人继续白天炸轴承厂。六十架换一个月的停工，这笔他们自己也在算。"
+  toast "1943年8月24日：美英就昼间精确轰炸的损失进行评估"
+@end
+
+@option switch_to_area
+@label 劝美国人改走夜间的区域轰炸
+@hint 损失小，代价落在德国城市里的居民身上。哈里斯等这句话等了很久。
+@effects
+  flag.schweinfurt_area = true
+  stat.bombing_area_level += 0.15
+  war.air.losses_week -= 10
+  people.harris.respect += 3
+  people.sinclair.resentment += 3
+  mind.meaning_sources.civilization -= 0.03
+  mind.stress += 7
+  diary.add "施韦因富特。我劝美国人把他们的重轰炸机拿到夜里来用。哈里斯很赞成，辛克莱不赞成。"
+  toast "1943年8月24日：美英就昼间精确轰炸的损失进行评估"
+@end
+
+@option escort_fighters
+@label 要求优先解决远程护航战斗机
+@hint 航程更远的战斗机和副油箱要时间、要工厂。德国人的防线不会等。
+@effects
+  flag.schweinfurt_escort = true
+  war.air.fighters += 20
+  stat.ic -= 3
+  war.air.losses_week -= 5
+  people.portal.respect += 2
+  mind.stress += 6
+  diary.add "施韦因富特。我要工厂优先造远程战斗机和副油箱。没有护航，白天去德国腹地就是送人。"
+  toast "1943年8月24日：美英就昼间精确轰炸的损失进行评估"
+@end
+
+@option pause
+@label 建议暂停白天行动，等护航成熟
+@hint 德国人的轴承厂会恢复生产。斯大林会问你们在等什么。
+@effects
+  flag.schweinfurt_pause = true
+  war.air.losses_week -= 15
+  war.air.air_superiority -= 0.03
+  stat.second_front_pressure += 4
+  stat.usa -= 2
+  mind.stress += 5
+  mind.sleep_debt += 1
+  diary.add "施韦因富特。我建议美国人等护航战斗机能飞到德国腹地再去。德国人的工厂不会一直停工。"
+  toast "1943年8月24日：美英就昼间精确轰炸的损失进行评估"
+@end

@@ -1,0 +1,627 @@
+# 分支回响（九）：其余重要分支
+# 规则同 echo_people.scn。
+
+# ---------------- 海狮计划：本土防御 ----------------
+
+@scene echo_sealion_home_guard
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke
+@when flag.sealion_home_guard && flagdays.sealion_home_guard >= 14 && flagdays.sealion_home_guard <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "海狮计划推迟以后，国民自卫军的装备表被送到你面前。"
+@brief "布鲁克说步枪还差一半。"
+
+@text
+内阁会议室。
+
+> 艾伦·布鲁克：首相，国民自卫军现在有一百五十万人。
+> 丘吉尔：步枪呢？
+> 艾伦·布鲁克：还差一半。
+
+他把装备表推过来。
+
+> 艾伦·布鲁克：他们现在拿的是铁管、扫帚柄和旧猎枪。
+> 丘吉尔：那就造。
+> 艾伦·布鲁克：造步枪要机床，机床要工人，工人现在在造喷火。
+
+@end
+
+@option take_from_army
+@label 从陆军调拨步枪
+@hint 正规军会少。国民自卫军会像样一点。
+@effects
+  war.theater.home.strength += 0.4
+  people.alan_brooke.trust -= 2
+  diary.add "我让陆军调拨步枪给国民自卫军。"
+@end
+
+@option accept_the_shortage
+@label 接受短缺：优先空军和海军
+@hint 布鲁克会记下来。海岸线会更虚。
+@effects
+  people.alan_brooke.respect += 2
+  stat.national_will -= 0.5
+  diary.add "国民自卫军缺步枪。我决定优先空军和海军。"
+@end
+
+# ---------------- 圣保罗大教堂 ----------------
+
+@scene echo_st_pauls
+@kind daily
+@level C
+@place st_pauls
+@cg st_pauls
+@music theme_darkest_hour
+@cast clementine
+@when flag.st_pauls_broadcast && flagdays.st_pauls_broadcast >= 3 && flagdays.st_pauls_broadcast <= 90
+@once
+@weight 420
+@cooldown 9999
+
+@brief "你在圣保罗大教堂的废墟旁做了圣诞讲话。回来以后，克莱门汀在等你。"
+@brief "她说 BBC 的技术员告诉她，你的声音是清楚的。"
+
+@text
+你在圣保罗大教堂的废墟旁做了圣诞讲话。
+
+回来以后，克莱门汀在书房等你。
+
+> 克莱门汀：BBC 的技术员给我打了电话。
+> 丘吉尔：他说什么？
+> 克莱门汀：他说你的声音是清楚的。
+
+她把你的大衣接过去。
+
+> 克莱门汀：温斯顿，你今天在教堂里说的那句话，是说给谁听的？
+> 丘吉尔：说给德国人听。
+> 克莱门汀：那说给英国人的呢？
+
+@end
+
+@option broadcast_again
+@label 元旦再讲一次：对英国人讲
+@hint 一次广播。伦敦人会听。
+@effects
+  stat.public += 2
+  stat.national_will += 1
+  mind.meaning_sources.duty += 0.03
+  diary.add "圣诞节在圣保罗讲了话。元旦我决定再讲一次，对英国人讲。"
+@end
+
+@option let_it_stand
+@label 不再讲：一次就够了
+@hint 克莱门汀会同意。
+@effects
+  people.clementine.intimacy += 3
+  diary.add "圣诞节在圣保罗讲了话。克莱门汀问我要不要再讲一次，我说一次就够了。"
+@end
+
+# ---------------- 托布鲁克 ----------------
+
+@scene echo_tobruk
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast auchinleck
+@when flag.tobruk_stay && flagdays.tobruk_stay >= 7 && flagdays.tobruk_stay <= 120
+@once
+@weight 420
+@cooldown 9999
+
+@brief "托布鲁克的守军投降了。奥金莱克的电报只有三行。"
+@brief "他说守军已经断粮三天。"
+
+@text
+地图室。托布鲁克的守军投降了。
+
+奥金莱克的电报只有三行。
+
+> 奥金莱克：守军断粮三天。弹药尽。
+> 丘吉尔：为什么不撤？
+> 奥金莱克：海上撤不了。空中撤不了。
+
+伊斯梅把地图上的那个点圈起来。
+
+> 伊斯梅：首相，三万三千人被俘。这是我们今年最大的一次损失。
+> 丘吉尔：把这件事原样告诉下院。
+> 伊斯梅：包括您的命令？
+
+@end
+
+@option tell_parliament_all
+@label 全部告诉下院：包括我的命令
+@hint 下院会震动。你会失去一点资本。
+@effects
+  stat.commons -= 1
+  stat.opposition_threat += 2
+  mind.stress += 4
+  mind.insight += 0.03
+  diary.add "托布鲁克陷落。我让下院知道了全部经过，包括我的命令。"
+@end
+
+@option sack_the_commander
+@label 撤换指挥官
+@hint 奥金莱克会走。蒙哥马利会来。
+@effects
+  flag.tobruk_sack_auchinleck = true
+  people.auchinleck.trust -= 6
+  people.auchinleck.resentment += 8
+  people.montgomery.trust += 3
+  diary.add "托布鲁克陷落。我撤换了奥金莱克。"
+@end
+
+# ---------------- 新加坡陷落 ----------------
+
+@scene echo_singapore_fall
+@kind daily
+@level C
+@place commons_chamber
+@cg commons_chamber
+@music theme_darkest_hour
+@cast attlee
+@when flag.singapore_silent && flagdays.singapore_silent >= 5 && flagdays.singapore_silent <= 120
+@once
+@weight 420
+@cooldown 9999
+
+@brief "新加坡投降了。下院在等你说话。"
+@brief "艾德礼说，有人在问为什么没有人被追究。"
+
+@text
+下院。新加坡投降了。
+
+艾德礼在走廊里拦住你。
+
+> 艾德礼：首相，有人在问为什么没有人被追究。
+> 丘吉尔：追究谁？
+> 艾德礼：派去的人，签字的人，还有下令的人。
+
+他压低声音。
+
+> 艾德礼：我不是在说您。我是在说，下院需要一个交代。
+> 丘吉尔：什么交代？
+> 艾德礼：一个调查。
+
+@end
+
+@option open_inquiry
+@label 成立调查委员会
+@hint 会有人被处分。也有人会说你在找替罪羊。
+@effects
+  flag.singapore_inquiry = true
+  stat.commons += 1
+  stat.opposition_threat -= 1
+  people.attlee.trust += 4
+  mind.stress += 3
+  diary.add "新加坡陷落。我同意成立调查委员会。"
+@end
+
+@option refuse_inquiry
+@label 不成立：现在不是追究的时候
+@hint 下院会记住。艾德礼会沉默。
+@effects
+  people.attlee.respect -= 3
+  stat.opposition_threat += 1.5
+  diary.add "新加坡陷落。我拒绝成立调查委员会。"
+@end
+
+# ---------------- 斯大林格勒 ----------------
+
+@scene echo_stalingrad
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.stalingrad_congrats && flagdays.stalingrad_congrats >= 5 && flagdays.stalingrad_congrats <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "斯大林格勒的德军投降了。伊斯梅问要不要发贺电。"
+@brief "他说斯大林会把这封电报给全世界看。"
+
+@text
+书房。斯大林格勒的德军投降了。
+
+> 伊斯梅：首相，要不要发贺电？
+> 丘吉尔：发。
+> 伊斯梅：用什么措辞？
+
+他把笔递过来。
+
+> 伊斯梅：斯大林会把这封电报给全世界看。英国人会看，罗斯福会看，德国人也会看。
+> 丘吉尔：那就写短一点。
+
+@end
+
+@option short_and_warm
+@label 写短而热的贺电
+@hint 斯大林会满意。丘吉尔式的克制。
+@effects
+  stat.ussr += 2
+  people.ismay.trust += 2
+  diary.add "斯大林格勒陷落。我给斯大林发了一封简短的贺电。"
+@end
+
+@option add_second_front_pledge
+@label 在贺电里加上第二战场的承诺
+@hint 他会拿这句话去催你。
+@effects
+  flag.second_front_promised_1943 = true
+  stat.ussr += 3
+  mind.stress += 3
+  diary.add "斯大林格勒陷落。我在贺电里加了第二战场的承诺。"
+@end
+
+# ---------------- 施韦因富特 ----------------
+
+@scene echo_schweinfurt
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.schweinfurt_escort && flagdays.schweinfurt_escort >= 10 && flagdays.schweinfurt_escort <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "施韦因富特的轴承厂炸了。波特尔说这次护航起了作用。"
+@brief "他说损失比上次少了一半。"
+
+@text
+地图室。施韦因富特的轴承厂炸了。
+
+> 波特尔：首相，这次护航起了作用。
+> 丘吉尔：损失多少？
+> 波特尔：二十四架。上次是六十架。
+
+他把战报放下。
+
+> 波特尔：美国的轰炸机这次是白天来的，没有护航。
+> 丘吉尔：他们损失多少？
+> 波特尔：六十架。
+
+@end
+
+@option share_escort_tactics
+@label 把我们的护航经验给美国
+@hint 美国人会感激。这件事会有用。
+@effects
+  stat.usa += 2
+  people.portal.trust += 3
+  diary.add "施韦因富特之后，我把护航经验交给了美国。"
+@end
+
+@option press_for_escorts
+@label 要求美国把战斗机改成远程型
+@hint 他们会改。需要时间。
+@effects
+  people.portal.respect += 2
+  stat.usa += 1
+  diary.add "施韦因富特之后，我要求美国把战斗机改成远程型。"
+@end
+
+# ---------------- 圣纳泽尔 ----------------
+
+@scene echo_st_nazaire
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.st_nazaire && flagdays.st_nazaire >= 10 && flagdays.st_nazaire <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "圣纳泽尔的船坞被炸了。布鲁克说这次是英国人自己干的。"
+@brief "他说用一条船换了一个船坞。"
+
+@text
+地图室。圣纳泽尔的船坞被炸了。
+
+> 艾伦·布鲁克：首相，这次是英国人自己干的。
+> 丘吉尔：损失？
+> 艾伦·布鲁克：一条驱逐舰，一百六十九人。
+
+他把照片放在桌上。
+
+> 艾伦·布鲁克：用一条船换了一个船坞。提尔皮茨号以后只能进这个船坞，现在它进不去了。
+> 丘吉尔：那些人的名字要记下来。
+> 艾伦·布鲁克：已经记了。
+
+@end
+
+@option publish_the_names
+@label 公布名单：让全国知道他们
+@hint 舆论会好。家属会得到安慰。
+@effects
+  stat.public += 1.5
+  stat.press += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "圣纳泽尔之后，我公布了阵亡者的名单。"
+@end
+
+@option keep_it_secret
+@label 不公布：这次行动本身是保密的
+@hint 布鲁克会同意。
+@effects
+  people.alan_brooke.trust += 2
+  diary.add "圣纳泽尔之后，我没有公布名单。"
+@end
+
+# ---------------- 塔拉瓦 ----------------
+
+@scene echo_tarawa
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.tarawa_caution && flagdays.tarawa_caution >= 10 && flagdays.tarawa_caution <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "塔拉瓦的伤亡数字到了。庞德说美国人在一个礁盘上损失了一千人。"
+@brief "他说这是两栖登陆的教科书。"
+
+@text
+地图室。塔拉瓦的伤亡数字到了。
+
+> 庞德：首相，美国人在一个礁盘上损失了一千多人。
+> 丘吉尔：四天？
+> 庞德：四天。
+
+他把海图铺开。
+
+> 庞德：这是两栖登陆的教科书。潮水、礁盘、登陆艇，每一样都出了问题。
+> 丘吉尔：他们会改。
+> 庞德：他们会改。但要有人告诉他们。
+
+@end
+
+@option share_our_experience
+@label 把我们的两栖经验送过去
+@hint 美国人会接受。丘吉尔式的主动。
+@effects
+  stat.usa += 2
+  people.pound.trust += 3
+  diary.add "塔拉瓦之后，我把英国的两栖登陆经验送给了美国。"
+@end
+
+@option say_nothing
+@label 不说：别显得我们在教训人
+@hint 庞德会理解。
+@effects
+  people.pound.respect += 2
+  diary.add "塔拉瓦之后，我决定不说什么。"
+@end
+
+# ---------------- 超级机密：不告诉内阁 ----------------
+
+@scene echo_ultra_cabinet
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast attlee alan_brooke
+@when flag.ultra_cabinet_briefed && flagdays.ultra_cabinet_briefed >= 10 && flagdays.ultra_cabinet_briefed <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你把超级机密告诉了战时内阁。艾德礼问了一个问题。"
+@brief "他说：如果我们能读他们的电报，为什么还要死人。"
+
+@text
+内阁会议室。你把超级机密告诉了战时内阁。
+
+艾德礼问了一个问题。
+
+> 艾德礼：首相，如果我们能读他们的电报，为什么还要死人？
+> 丘吉尔：不是每一封都能读。
+> 艾德礼：那读到的那一部分呢？
+
+布鲁克在记笔记。他没有抬头。
+
+> 艾伦·布鲁克：读到的那一部分，有时候不能用。因为用了他们就知道我们能读。
+> 艾德礼：所以我们有时候明明知道，却要装作不知道。
+> 艾伦·布鲁克：是。
+
+@end
+
+@option accept_the_cost
+@label 接受这个代价：保密高于一切
+@hint 艾德礼会沉默。这是丘吉尔的答案。
+@effects
+  people.attlee.respect += 2
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "我把超级机密告诉了内阁。艾德礼问：为什么还要死人。"
+@end
+
+@option widen_the_circle
+@label 扩大知情范围：让更多阁员知道
+@hint 保密会变差。内阁会更团结。
+@effects
+  stat.cabinet_unity += 1.5
+  stat.ultra -= 1
+  people.attlee.trust += 3
+  diary.add "我把超级机密的知情范围扩大了。"
+@end
+
+# ---------------- 无条件投降 ----------------
+
+@scene echo_unconditional
+@kind daily
+@level C
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee
+@when flag.unconditional_surrender && flagdays.unconditional_surrender >= 14 && flagdays.unconditional_surrender <= 300
+@once
+@weight 380
+@cooldown 9999
+
+@brief "无条件投降这句话已经说了两年。艾德礼说下院有人觉得它太绝对。"
+@brief "他说这句话本来是说给苏联人听的。"
+
+@text
+下院。无条件投降这句话已经说了两年。
+
+> 艾德礼：首相，后排有人觉得这句话太绝对。
+> 丘吉尔：它不绝对。
+> 艾德礼：它听起来绝对。
+
+他停了一下。
+
+> 艾德礼：这句话本来是说给斯大林听的。现在斯大林不需要它了，德国人却把它当真了。
+> 丘吉尔：那就让它当真。
+> 艾德礼：德国人会因此打到底。
+> 丘吉尔：他们本来就会打到底。
+
+@end
+
+@option keep_the_formula
+@label 维持原话：不改
+@hint 简单。艾德礼会记着。
+@effects
+  people.attlee.respect += 1
+  mind.meaning_sources.destiny += 0.02
+  diary.add "无条件投降这句话，我决定不改。"
+@end
+
+@option add_a_clause
+@label 加一句：投降后各国人民自决
+@hint 斯大林会警觉。美国人会喜欢。
+@effects
+  stat.usa += 1
+  stat.ussr -= 1
+  people.attlee.trust += 3
+  diary.add "我在无条件投降后面加了一句：各国人民自决。"
+@end
+
+# ---------------- 雅尔塔 ----------------
+
+@scene echo_yalta
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.yalta_signed && flagdays.yalta_signed >= 7 && flagdays.yalta_signed <= 200
+@once
+@weight 420
+@cooldown 9999
+
+@brief "雅尔塔的公报发表了。艾登把波兰那一段指给你看。"
+@brief "他说我们答应了苏联人。"
+
+@text
+书房。雅尔塔的公报发表了。
+
+艾登把波兰那一段指给你看。
+
+> 艾登：首相，波兰这一段。
+> 丘吉尔：怎么了？
+> 艾登：我们答应让苏联人主持波兰的选举。
+
+他把公报放下。
+
+> 艾登：罗斯福总统要的是联合国，斯大林要的是波兰。我们两个都要了。
+> 丘吉尔：我们得到了什么？
+> 艾登：我们得到了三票。在联合国里。
+
+@end
+
+@option defend_yalta
+@label 为雅尔塔辩护：这是能拿到的最好结果
+@hint 艾登不会同意。工党会记住波兰。
+@effects
+  stat.ussr += 1
+  people.eden.respect -= 3
+  stat.public -= 1
+  diary.add "雅尔塔公报发表。我为它辩护：这是能拿到的最好结果。"
+@end
+
+@option distance_from_poland_clause
+@label 与波兰那一段保持距离
+@hint 艾登会赞成。斯大林会记着。
+@effects
+  people.eden.trust += 4
+  stat.ussr -= 2
+  stat.public += 1
+  diary.add "雅尔塔公报发表。我与波兰那一段保持了距离。"
+@end
+
+# ---------------- 印度：镇压还是释放 ----------------
+
+@scene echo_quit_india_crushed
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast amery
+@when flag.quit_india_crushed && flagdays.quit_india_crushed >= 14 && flagdays.quit_india_crushed <= 300
+@once
+@weight 400
+@cooldown 9999
+
+@brief "退出印度运动被镇压了。甘地和尼赫鲁都在狱中。"
+@brief "阿默里说孟买在罢工。"
+
+@text
+书房。退出印度运动被镇压了。
+
+> 艾默里：甘地、尼赫鲁、帕特尔，都进去了。
+> 丘吉尔：孟买呢？
+> 艾默里：孟买在罢工。纺织厂停了。
+
+他把一份电报放在桌上。
+
+> 艾默里：首相，印度现在有两件事同时在发生：我们在打仗，他们在罢工。
+> 丘吉尔：那就先打完仗。
+> 艾默里：打完仗以后呢？
+
+@end
+
+@option release_the_leaders
+@label 释放甘地与尼赫鲁
+@hint 印度会平静一些。保守党会骂。
+@effects
+  flag.quit_india_released = true
+  stat.india += 4
+  stat.opposition_threat += 1
+  people.amery.trust += 3
+  diary.add "我释放了甘地和尼赫鲁。"
+@end
+
+@option hold_them
+@label 继续关押
+@hint 印度会更乱。帝国的秩序会保住。
+@effects
+  stat.india -= 3
+  stat.imperial_integrity += 1
+  people.amery.respect -= 2
+  diary.add "我决定继续关押甘地和尼赫鲁。"
+@end

@@ -1,0 +1,509 @@
+{
+ "items": [
+  {
+   "id": "admiralty_boardroom",
+   "queries": [
+    "Admiralty building London 1940",
+    "Admiralty Board Room",
+    "Whitehall Admiralty"
+   ],
+   "require": [
+    "Admiralty"
+   ]
+  },
+  {
+   "id": "admiralty_map_room",
+   "queries": [
+    "Admiralty map room",
+    "Admiralty building interior"
+   ],
+   "require": [
+    "Admiralty"
+   ]
+  },
+  {
+   "id": "admiralty_exterior",
+   "queries": [
+    "Admiralty building London",
+    "Whitehall London 1940"
+   ],
+   "require": [
+    "Admiralty"
+   ]
+  },
+  {
+   "id": "cabinet_room",
+   "queries": [
+    "Cabinet Room 10 Downing Street",
+    "Downing Street Cabinet Room"
+   ],
+   "require": [
+    "Cabinet"
+   ]
+  },
+  {
+   "id": "no10_study",
+   "queries": [
+    "10 Downing Street interior",
+    "Downing Street study"
+   ],
+   "require": [
+    "No."
+   ]
+  },
+  {
+   "id": "no10_bedroom",
+   "queries": [
+    "10 Downing Street bedroom",
+    "Downing Street interior"
+   ],
+   "require": [
+    "No."
+   ]
+  },
+  {
+   "id": "no10_bathroom",
+   "queries": [
+    "bathroom 1940",
+    "bath tub 1940"
+   ],
+   "require": [
+    "Bathroom"
+   ]
+  },
+  {
+   "id": "no10_garden",
+   "queries": [
+    "10 Downing Street garden",
+    "Downing Street garden"
+   ],
+   "require": [
+    "No."
+   ]
+  },
+  {
+   "id": "no10_dining",
+   "queries": [
+    "10 Downing Street dining room",
+    "Downing Street interior"
+   ],
+   "require": [
+    "No."
+   ]
+  },
+  {
+   "id": "storeys_gate",
+   "queries": [
+    "Storey's Gate London",
+    "Board of Trade building London"
+   ],
+   "require": [
+    "Storey's"
+   ]
+  },
+  {
+   "id": "map_room",
+   "queries": [
+    "Churchill War Rooms map room",
+    "Cabinet War Rooms map"
+   ],
+   "require": [
+    "Map"
+   ]
+  },
+  {
+   "id": "war_cabinet_room",
+   "queries": [
+    "Churchill War Rooms",
+    "Cabinet War Rooms interior"
+   ],
+   "require": [
+    "Cabinet"
+   ]
+  },
+  {
+   "id": "chequers_drawing",
+   "queries": [
+    "Chequers drawing room",
+    "Chequers house interior"
+   ],
+   "require": [
+    "Chequers"
+   ]
+  },
+  {
+   "id": "chequers_dining",
+   "queries": [
+    "Chequers dining room",
+    "Chequers house"
+   ],
+   "require": [
+    "Chequers"
+   ]
+  },
+  {
+   "id": "chequers_garden",
+   "queries": [
+    "Chequers garden",
+    "Chequers Buckinghamshire"
+   ],
+   "require": [
+    "Chequers"
+   ]
+  },
+  {
+   "id": "chartwell_garden",
+   "queries": [
+    "Chartwell garden",
+    "Chartwell Kent"
+   ],
+   "require": [
+    "Chartwell"
+   ]
+  },
+  {
+   "id": "chartwell_pond",
+   "queries": [
+    "Chartwell lake",
+    "Chartwell garden pond"
+   ],
+   "require": [
+    "Chartwell"
+   ]
+  },
+  {
+   "id": "chartwell_studio",
+   "queries": [
+    "Chartwell studio",
+    "Chartwell house interior"
+   ],
+   "require": [
+    "Chartwell"
+   ]
+  },
+  {
+   "id": "chartwell_swing",
+   "queries": [
+    "Chartwell garden",
+    "Chartwell Kent"
+   ],
+   "require": [
+    "Chartwell"
+   ]
+  },
+  {
+   "id": "chartwell_terrace",
+   "queries": [
+    "Chartwell terrace",
+    "Chartwell house"
+   ],
+   "require": [
+    "Chartwell"
+   ]
+  },
+  {
+   "id": "marrakech_villa",
+   "queries": [
+    "Marrakech 1940",
+    "Marrakech Koutoubia",
+    "Marrakech street"
+   ],
+   "require": [
+    "La"
+   ]
+  },
+  {
+   "id": "commons_chamber",
+   "queries": [
+    "House of Commons chamber 1940",
+    "House of Commons interior"
+   ],
+   "require": [
+    "House"
+   ]
+  },
+  {
+   "id": "commons_lobby",
+   "queries": [
+    "Members' Lobby House of Commons",
+    "House of Commons lobby"
+   ],
+   "require": [
+    "Members'"
+   ]
+  },
+  {
+   "id": "buckingham_palace",
+   "queries": [
+    "Buckingham Palace 1940",
+    "Buckingham Palace front"
+   ],
+   "require": [
+    "Buckingham"
+   ]
+  },
+  {
+   "id": "whitehall",
+   "queries": [
+    "Whitehall 1940",
+    "Whitehall street London"
+   ],
+   "require": [
+    "Whitehall"
+   ]
+  },
+  {
+   "id": "east_end_street",
+   "queries": [
+    "East End London 1940",
+    "London Blitz street 1940",
+    "bombed street London"
+   ],
+   "require": [
+    "East"
+   ]
+  },
+  {
+   "id": "st_pauls",
+   "queries": [
+    "St Paul's Cathedral 1940",
+    "St Paul's Survives",
+    "St Paul's Cathedral London"
+   ],
+   "require": [
+    "St"
+   ]
+  },
+  {
+   "id": "coventry_cathedral",
+   "queries": [
+    "Coventry Cathedral ruins",
+    "Coventry Blitz 1940"
+   ],
+   "require": [
+    "Coventry"
+   ]
+  },
+  {
+   "id": "dunkirk_beach",
+   "queries": [
+    "Dunkirk 1940 evacuation",
+    "Dunkirk beach"
+   ],
+   "require": [
+    "Dunkirk"
+   ]
+  },
+  {
+   "id": "calais",
+   "queries": [
+    "Calais 1940",
+    "Calais harbour"
+   ],
+   "require": [
+    "Calais"
+   ]
+  },
+  {
+   "id": "paris_quai_dorsay",
+   "queries": [
+    "Quai d'Orsay Paris",
+    "Paris 1940 street"
+   ],
+   "require": [
+    "Quai"
+   ]
+  },
+  {
+   "id": "bordeaux",
+   "queries": [
+    "Bordeaux 1940",
+    "Bordeaux harbour"
+   ],
+   "require": [
+    "Bordeaux"
+   ]
+  },
+  {
+   "id": "mers_el_kebir",
+   "queries": [
+    "Mers-el-Kébir 1940",
+    "French battleship 1940"
+   ],
+   "require": [
+    "Mers-el-Kébir"
+   ]
+  },
+  {
+   "id": "uxbridge_ops",
+   "queries": [
+    "RAF operations room 1940",
+    "Uxbridge RAF",
+    "fighter command operations room"
+   ],
+   "require": [
+    "Uxbridge"
+   ]
+  },
+  {
+   "id": "bletchley_hut",
+   "queries": [
+    "Bletchley Park hut",
+    "Bletchley Park"
+   ],
+   "require": [
+    "Bletchley"
+   ]
+  },
+  {
+   "id": "hospital",
+   "queries": [
+    "British hospital ward 1940",
+    "wartime hospital"
+   ],
+   "require": [
+    "Hospital"
+   ]
+  },
+  {
+   "id": "nursing_home",
+   "queries": [
+    "English country house 1930s",
+    "nursing home 1940"
+   ],
+   "require": [
+    "Nursing"
+   ]
+  },
+  {
+   "id": "train",
+   "queries": [
+    "British train compartment 1940",
+    "steam train interior"
+   ],
+   "require": [
+    "Train"
+   ]
+  },
+  {
+   "id": "plane",
+   "queries": [
+    "Avro York aircraft",
+    "RAF transport aircraft"
+   ],
+   "require": [
+    "Aircraft"
+   ]
+  },
+  {
+   "id": "cairo",
+   "queries": [
+    "Cairo 1940",
+    "Cairo street"
+   ],
+   "require": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "alexandria",
+   "queries": [
+    "Alexandria harbour 1940",
+    "Alexandria Egypt"
+   ],
+   "require": [
+    "Alexandria"
+   ]
+  },
+  {
+   "id": "gibraltar",
+   "queries": [
+    "Gibraltar 1940",
+    "Gibraltar harbour"
+   ],
+   "require": [
+    "Gibraltar"
+   ]
+  },
+  {
+   "id": "washington",
+   "queries": [
+    "White House 1940",
+    "Washington 1940"
+   ],
+   "require": [
+    "Washington"
+   ]
+  },
+  {
+   "id": "berlin",
+   "queries": [
+    "Berlin 1940",
+    "Reichstag"
+   ],
+   "require": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "rome",
+   "queries": [
+    "Rome 1940",
+    "Piazza Venezia"
+   ],
+   "require": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "dublin",
+   "queries": [
+    "Dublin 1940",
+    "Dublin street"
+   ],
+   "require": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "london_rooftops",
+   "queries": [
+    "London rooftops 1940",
+    "London night Blitz searchlights"
+   ],
+   "require": [
+    "London"
+   ]
+  },
+  {
+   "id": "countryside",
+   "queries": [
+    "English countryside 1940",
+    "Kent countryside"
+   ],
+   "require": [
+    "English"
+   ]
+  },
+  {
+   "id": "stanmore",
+   "queries": [
+    "Stanmore London",
+    "RAF Stanmore"
+   ],
+   "require": [
+    "Stanmore"
+   ]
+  },
+  {
+   "id": "london",
+   "queries": [
+    "London 1940 street",
+    "London street 1940"
+   ],
+   "require": [
+    "London"
+   ]
+  }
+ ]
+}

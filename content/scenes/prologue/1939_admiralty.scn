@@ -1,0 +1,72 @@
+# 序章 · 荒野岁月（四）1939-09-03 · 重回海军部
+# 史料：丘吉尔《风云紧急》；Colville 日记；"Winston is back" 信号（海军部向舰队发出，1939-09-03）。
+# TODO-VERIFY: "Winston is back" 信号的原始措辞与发报时间。
+
+@scene 1939-09-03-admiralty
+@kind decision
+@level B
+@date 1939-09-03
+@place admiralty_boardroom
+@cg admiralty_boardroom
+@music theme_darkest_hour
+@cast colville thompson
+@when flag.prologue
+@once
+@priority 270
+
+@text
+一九三九年九月三日。白厅，海军部。
+
+上午十一点十五分，张伯伦在广播里用颤抖而干涩的嗓音向全国宣布：英国对德宣战。不到半个钟头，你的汽车已经停在了海军部大楼的石头台阶下。
+
+整整二十四年了。一九一五年从这里被赶出去时，你才四十出头；随后是十年旷野，被老派保守党人骂作好战狂与江湖骗子。如今防空警报刚刚拉响过第一声误报，他们把这座插满海图的房子又递回你手里。
+
+走廊里传着海军官兵压低了声音的议论：“温斯顿回来了。”连发报房的小伙子都听见了。
+
+> 柯尔维尔：大臣先生，作战室已经清理妥当，旧档都按您的规矩排好了。
+> 丘吉尔：你是新调来的？看着还不到二十五。
+> 柯尔维尔：约翰·柯尔维尔，刚从外交部调来担任您的私人秘书。
+> 丘吉尔：私人秘书。我又有私人秘书了。
+
+你推开那扇熟悉的红木大门。长桌、墨水台、壁炉上方那幅标着北海水雷区的巨幅海图，和四分之一世纪前几乎一模一样。唯一添上的东西，是你鬓角稀疏的白发，和六十四岁沉甸甸的腰背。
+
+> 汤普森：大臣，唐宁街的车还停在院子里等急件。
+> 丘吉尔：先让司机歇着。
+
+你走到海图前，伸出粗短的食指，点在斯卡帕湾与挪威峡湾之间那片狭长的灰色海域。大西洋的护航船队要从这里过，德国袖珍战列舰会从那里钻出来——这盘棋你想了整整七年，比满白厅任何人都算得更细。
+
+肩膀后面那股熟悉的阴沉重量并没因为披上官服就散去，反倒像条耐心的老狗，稳稳伏在椅背阴影里打量你。可这回不一样了：你手里握着铅笔、红色图钉和一支皇家海军。
+@end
+
+@option take_command
+@label 接过指挥权
+@hint 海军部只是第一步，我心里清楚，迟早要把这整艘大船的舵柄抓在手里。
+@effects
+  flag.prologue = false
+  mind.meaning_sources.destiny += 0.10
+  mind.meaning_sources.duty += 0.05
+  mind.stress += 4
+  mind.valence += 0.06
+  people.colville.trust += 4
+  people.thompson.trust += 3
+  jump "1940-05-10"
+  diary.add "重回海军部。Winston is back."
+  toast "1939年9月3日：丘吉尔出任海军大臣"
+@end
+
+@option one_condition
+@label 提一个条件
+@hint 张伯伦必须给我准话：不许再提什么“和平”，否则这差事我宁可不接。
+@effects
+  flag.prologue = false
+  flag.prologue_condition = true
+  mind.meaning_sources.duty += 0.08
+  mind.meaning_sources.destiny += 0.05
+  mind.stress += 6
+  people.chamberlain.trust -= 5
+  people.chamberlain.resentment += 6
+  headline.political_capital -= 2
+  jump "1940-05-10"
+  diary.add "重回海军部。我提了一个条件：不许再谈和平。"
+  toast "1939年9月3日：丘吉尔出任海军大臣"
+@end

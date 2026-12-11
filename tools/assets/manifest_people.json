@@ -1,0 +1,675 @@
+{
+ "items": [
+  {
+   "id": "churchill",
+   "queries": [
+    "Winston Churchill 1941 portrait",
+    "Winston Churchill 1940 Karsh",
+    "Churchill portrait 1943"
+   ],
+   "require": [
+    "churchill"
+   ]
+  },
+  {
+   "id": "clementine",
+   "queries": [
+    "Clementine Churchill portrait",
+    "Clementine Spencer-Churchill 1915",
+    "Clementine Churchill photograph"
+   ],
+   "require": [
+    "clementine"
+   ]
+  },
+  {
+   "id": "mary",
+   "queries": [
+    "Mary Churchill Soames 1941",
+    "Mary Churchill daughter Winston",
+    "Mary Soames portrait"
+   ],
+   "require": [
+    "mary"
+   ]
+  },
+  {
+   "id": "sarah",
+   "queries": [
+    "Sarah Churchill actress 1936",
+    "Sarah Churchill daughter Winston portrait",
+    "Sarah Churchill Vic Oliver"
+   ],
+   "require": [
+    "sarah"
+   ]
+  },
+  {
+   "id": "randolph",
+   "queries": [
+    "Randolph Churchill 1930s",
+    "Randolph Churchill portrait",
+    "Randolph Churchill MP"
+   ],
+   "require": [
+    "randolph"
+   ]
+  },
+  {
+   "id": "diana",
+   "queries": [
+    "Diana Churchill daughter Winston",
+    "Diana Mitford 1920s",
+    "Diana Churchill portrait"
+   ],
+   "require": [
+    "diana"
+   ]
+  },
+  {
+   "id": "chamberlain",
+   "queries": [
+    "Neville Chamberlain 1939 portrait",
+    "Neville Chamberlain photograph",
+    "Chamberlain 1938 Munich"
+   ],
+   "require": [
+    "chamberlain"
+   ]
+  },
+  {
+   "id": "halifax",
+   "queries": [
+    "Lord Halifax 1940 portrait",
+    "Edward Halifax photograph",
+    "Halifax foreign secretary 1939"
+   ],
+   "require": [
+    "halifax"
+   ]
+  },
+  {
+   "id": "attlee",
+   "queries": [
+    "Clement Attlee 1945 portrait",
+    "Clement Attlee photograph",
+    "Attlee 1942 deputy prime minister"
+   ],
+   "require": [
+    "attlee"
+   ]
+  },
+  {
+   "id": "bevin",
+   "queries": [
+    "Ernest Bevin 1940s",
+    "Ernest Bevin portrait",
+    "Ernest Bevin labour minister"
+   ],
+   "require": [
+    "bevin"
+   ]
+  },
+  {
+   "id": "greenwood",
+   "queries": [
+    "Arthur Greenwood 1940",
+    "Arthur Greenwood portrait",
+    "Arthur Greenwood Labour"
+   ],
+   "require": [
+    "greenwood"
+   ]
+  },
+  {
+   "id": "eden",
+   "queries": [
+    "Anthony Eden 1940s portrait",
+    "Anthony Eden photograph",
+    "Eden 1937 foreign secretary"
+   ],
+   "require": [
+    "eden"
+   ]
+  },
+  {
+   "id": "sinclair",
+   "queries": [
+    "Archibald Sinclair 1940s",
+    "Archibald Sinclair portrait",
+    "Archibald Sinclair air minister"
+   ],
+   "require": [
+    "sinclair"
+   ]
+  },
+  {
+   "id": "amery",
+   "queries": [
+    "Leo Amery 1940",
+    "Leo Amery portrait",
+    "Leopold Amery photograph"
+   ],
+   "require": [
+    "amery"
+   ]
+  },
+  {
+   "id": "cripps",
+   "queries": [
+    "Stafford Cripps 1940s portrait",
+    "Stafford Cripps photograph",
+    "Cripps 1942 India mission"
+   ],
+   "require": [
+    "cripps"
+   ]
+  },
+  {
+   "id": "duff_cooper",
+   "queries": [
+    "Duff Cooper 1940s",
+    "Duff Cooper portrait",
+    "Alfred Duff-Cooper photograph"
+   ],
+   "require": [
+    "duff"
+   ]
+  },
+  {
+   "id": "woolton",
+   "queries": [
+    "Lord Woolton 1940s",
+    "Frederick Marquis Woolton portrait",
+    "Woolton food minister"
+   ],
+   "require": [
+    "woolton"
+   ]
+  },
+  {
+   "id": "lloyd_george",
+   "queries": [
+    "David Lloyd George 1918 portrait",
+    "Lloyd George photograph",
+    "David Lloyd George 1940"
+   ],
+   "require": [
+    "lloyd"
+   ]
+  },
+  {
+   "id": "mosley",
+   "queries": [
+    "Oswald Mosley 1930s portrait",
+    "Oswald Mosley photograph",
+    "Mosley British Union Fascists"
+   ],
+   "require": [
+    "mosley"
+   ]
+  },
+  {
+   "id": "reith",
+   "queries": [
+    "John Reith 1930s portrait",
+    "John Reith BBC photograph",
+    "Reith 1940 minister"
+   ],
+   "require": [
+    "reith"
+   ]
+  },
+  {
+   "id": "alan_brooke",
+   "queries": [
+    "Alan Brooke 1942 portrait",
+    "Alan Brooke photograph",
+    "Brooke chief imperial general staff"
+   ],
+   "require": [
+    "brooke"
+   ]
+  },
+  {
+   "id": "pound",
+   "queries": [
+    "Dudley Pound admiral portrait",
+    "Dudley Pound photograph",
+    "Pound first sea lord"
+   ],
+   "require": [
+    "pound"
+   ]
+  },
+  {
+   "id": "portal",
+   "queries": [
+    "Charles Portal 1940s portrait",
+    "Charles Portal air marshal photograph",
+    "Portal chief of air staff"
+   ],
+   "require": [
+    "portal"
+   ]
+  },
+  {
+   "id": "ismay",
+   "queries": [
+    "Hastings Ismay 1940s",
+    "Hastings Ismay portrait",
+    "Ismay Churchill staff"
+   ],
+   "require": [
+    "ismay"
+   ]
+  },
+  {
+   "id": "montgomery",
+   "queries": [
+    "Bernard Montgomery 1943 portrait",
+    "Bernard Montgomery photograph",
+    "Montgomery Eighth Army 1942"
+   ],
+   "require": [
+    "montgomery"
+   ]
+  },
+  {
+   "id": "wavell",
+   "queries": [
+    "Archibald Wavell 1940s portrait",
+    "Archibald Wavell photograph",
+    "Wavell commander in chief"
+   ],
+   "require": [
+    "wavell"
+   ]
+  },
+  {
+   "id": "auchinleck",
+   "queries": [
+    "Claude Auchinleck 1940s portrait",
+    "Claude Auchinleck photograph",
+    "Auchinleck commander Middle East"
+   ],
+   "require": [
+    "auchinleck"
+   ]
+  },
+  {
+   "id": "dowding",
+   "queries": [
+    "Hugh Dowding 1940 portrait",
+    "Hugh Dowding photograph",
+    "Dowding Fighter Command"
+   ],
+   "require": [
+    "dowding"
+   ]
+  },
+  {
+   "id": "park",
+   "queries": [
+    "Keith Park 1940 portrait",
+    "Keith Park air vice marshal photograph",
+    "Park 11 Group"
+   ],
+   "require": [
+    "park"
+   ]
+  },
+  {
+   "id": "leigh_mallory",
+   "queries": [
+    "Trafford Leigh-Mallory portrait",
+    "Leigh-Mallory photograph",
+    "Trafford Leigh Mallory 1944"
+   ],
+   "require": [
+    "leigh"
+   ]
+  },
+  {
+   "id": "harris",
+   "queries": [
+    "Arthur Harris 1940s portrait",
+    "Arthur Harris air marshal photograph",
+    "Harris Bomber Command"
+   ],
+   "require": [
+    "harris"
+   ]
+  },
+  {
+   "id": "somerville",
+   "queries": [
+    "James Somerville admiral portrait",
+    "James Somerville photograph",
+    "Somerville Force H"
+   ],
+   "require": [
+    "somerville"
+   ]
+  },
+  {
+   "id": "cunningham",
+   "queries": [
+    "Andrew Cunningham admiral portrait",
+    "Andrew Cunningham photograph",
+    "Cunningham Mediterranean fleet"
+   ],
+   "require": [
+    "cunningham"
+   ]
+  },
+  {
+   "id": "mountbatten",
+   "queries": [
+    "Louis Mountbatten 1943 portrait",
+    "Louis Mountbatten photograph",
+    "Mountbatten 1940s"
+   ],
+   "require": [
+    "mountbatten"
+   ]
+  },
+  {
+   "id": "o_connor",
+   "queries": [
+    "Richard O'Connor general portrait",
+    "Richard O'Connor photograph",
+    "O'Connor Western Desert"
+   ],
+   "require": [
+    "connor"
+   ]
+  },
+  {
+   "id": "roosevelt",
+   "queries": [
+    "Franklin D. Roosevelt 1941 portrait",
+    "Franklin Roosevelt 1933 photograph",
+    "Roosevelt 1944 portrait"
+   ],
+   "require": [
+    "roosevelt"
+   ]
+  },
+  {
+   "id": "de_gaulle",
+   "queries": [
+    "Charles de Gaulle 1942 portrait",
+    "Charles de Gaulle photograph",
+    "De Gaulle Free French"
+   ],
+   "require": [
+    "gaulle"
+   ]
+  },
+  {
+   "id": "george_vi",
+   "queries": [
+    "George VI 1940 portrait",
+    "King George VI photograph",
+    "George VI 1937 coronation"
+   ],
+   "require": [
+    "george"
+   ]
+  },
+  {
+   "id": "queen_elizabeth",
+   "queries": [
+    "Queen Elizabeth 1940s portrait",
+    "Elizabeth Bowes-Lyon photograph",
+    "Queen Elizabeth consort 1937"
+   ],
+   "require": [
+    "elizabeth"
+   ]
+  },
+  {
+   "id": "hitler",
+   "queries": [
+    "Adolf Hitler 1937 portrait",
+    "Adolf Hitler photograph",
+    "Hitler 1940 portrait"
+   ],
+   "require": [
+    "hitler"
+   ]
+  },
+  {
+   "id": "mussolini",
+   "queries": [
+    "Benito Mussolini 1930s portrait",
+    "Benito Mussolini photograph",
+    "Mussolini 1940"
+   ],
+   "require": [
+    "mussolini"
+   ]
+  },
+  {
+   "id": "goring",
+   "queries": [
+    "Hermann Göring 1940s portrait",
+    "Hermann Goering photograph",
+    "Goering 1937"
+   ],
+   "require": [
+    "göring"
+   ]
+  },
+  {
+   "id": "de_valera",
+   "queries": [
+    "Éamon de Valera 1930s portrait",
+    "Eamon de Valera photograph",
+    "De Valera 1940"
+   ],
+   "require": [
+    "valera"
+   ]
+  },
+  {
+   "id": "colville",
+   "queries": [
+    "John Colville 1940s",
+    "John Colville private secretary Churchill",
+    "John Colville photograph"
+   ],
+   "require": [
+    "colville"
+   ]
+  },
+  {
+   "id": "martin",
+   "queries": [
+    "John Martin private secretary Churchill",
+    "John Martin 1940s Churchill",
+    "John Martin principal private secretary"
+   ],
+   "require": [
+    "martin"
+   ]
+  },
+  {
+   "id": "thompson",
+   "queries": [
+    "Walter Thompson Churchill bodyguard",
+    "Walter Thompson detective photograph",
+    "Walter Thompson Churchill"
+   ],
+   "require": [
+    "thompson"
+   ]
+  },
+  {
+   "id": "mcgowan",
+   "queries": [
+    "Norman McGowan Churchill valet",
+    "Norman McGowan photograph",
+    "Churchill valet McGowan"
+   ],
+   "require": [
+    "mcgowan"
+   ]
+  },
+  {
+   "id": "landemare",
+   "queries": [
+    "Georgina Landemare",
+    "Mrs Landemare Churchill cook",
+    "Landemare photograph"
+   ],
+   "require": [
+    "landemare"
+   ]
+  },
+  {
+   "id": "pim",
+   "queries": [
+    "Richard Pim Churchill map room",
+    "Richard Pim photograph",
+    "Major Richard Pim"
+   ],
+   "require": [
+    "pim"
+   ]
+  },
+  {
+   "id": "moran",
+   "queries": [
+    "Charles McMoran Wilson portrait",
+    "Lord Moran doctor Churchill",
+    "Charles Wilson Moran photograph"
+   ],
+   "require": [
+    "moran"
+   ]
+  },
+  {
+   "id": "bracken",
+   "queries": [
+    "Brendan Bracken 1940s",
+    "Brendan Bracken portrait",
+    "Brendan Bracken MP"
+   ],
+   "require": [
+    "bracken"
+   ]
+  },
+  {
+   "id": "beaverbrook",
+   "queries": [
+    "Max Aitken Beaverbrook 1940s",
+    "Lord Beaverbrook portrait",
+    "Beaverbrook photograph"
+   ],
+   "require": [
+    "beaverbrook"
+   ]
+  },
+  {
+   "id": "lindemann",
+   "queries": [
+    "Frederick Lindemann 1940s",
+    "Frederick Lindemann portrait",
+    "Lindemann Cherwell photograph"
+   ],
+   "require": [
+    "lindemann"
+   ]
+  },
+  {
+   "id": "tizard",
+   "queries": [
+    "Henry Tizard 1940s portrait",
+    "Henry Tizard photograph",
+    "Tizard committee"
+   ],
+   "require": [
+    "tizard"
+   ]
+  },
+  {
+   "id": "watson_watt",
+   "queries": [
+    "Robert Watson-Watt portrait",
+    "Robert Watson Watt photograph",
+    "Watson Watt radar"
+   ],
+   "require": [
+    "watt"
+   ]
+  },
+  {
+   "id": "wallis",
+   "queries": [
+    "Barnes Wallis 1940s portrait",
+    "Barnes Wallis photograph",
+    "Wallis bouncing bomb"
+   ],
+   "require": [
+    "wallis"
+   ]
+  },
+  {
+   "id": "whittle",
+   "queries": [
+    "Frank Whittle 1940s portrait",
+    "Frank Whittle photograph",
+    "Whittle jet engine"
+   ],
+   "require": [
+    "whittle"
+   ]
+  },
+  {
+   "id": "turing",
+   "queries": [
+    "Alan Turing 1936 photograph",
+    "Alan Turing portrait",
+    "Turing 1951"
+   ],
+   "require": [
+    "turing"
+   ]
+  },
+  {
+   "id": "dalton",
+   "queries": [
+    "Hugh Dalton 1940s portrait",
+    "Hugh Dalton photograph",
+    "Dalton minister economic warfare"
+   ],
+   "require": [
+    "dalton"
+   ]
+  },
+  {
+   "id": "zec",
+   "queries": [
+    "Philip Zec cartoonist",
+    "Philip Zec Daily Mirror",
+    "Zec cartoonist photograph"
+   ],
+   "require": [
+    "zec"
+   ]
+  },
+  {
+   "id": "beveridge",
+   "queries": [
+    "William Beveridge 1942 portrait",
+    "William Beveridge photograph",
+    "Beveridge report"
+   ],
+   "require": [
+    "beveridge"
+   ]
+  }
+ ]
+}

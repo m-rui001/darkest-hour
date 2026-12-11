@@ -1,0 +1,3655 @@
+{
+  "people": [
+    {
+      "id": "churchill",
+      "name": "温斯顿·丘吉尔",
+      "short": "丘吉尔",
+      "role": "首相",
+      "route": false,
+      "portrait": "churchill",
+      "born": "1874-11-30",
+      "bio": "第六十五任英国首相。六十五岁才等来真正属于自己的战场，习惯在凌晨两点用雪茄和口授把幕僚熬垮。",
+      "init": {
+        "trust": 100,
+        "respect": 100,
+        "intimacy": 100,
+        "resentment": 0,
+        "where": "admiralty",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "clementine",
+      "name": "克莱门汀·丘吉尔",
+      "short": "克莱门汀",
+      "role": "妻子",
+      "route": true,
+      "portrait": "clementine",
+      "born": "1885-04-01",
+      "bio": "丘吉尔的妻子。自由党人，一辈子厌恶托利党，却是唯一敢在深夜把他的领结解开、让他少说两句的人。",
+      "init": {
+        "trust": 72,
+        "respect": 76,
+        "intimacy": 78,
+        "resentment": 26,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "schedule": {
+        "default": "no10",
+        "weekend": "chartwell"
+      },
+      "traits": [
+        "warm",
+        "proud"
+      ]
+    },
+    {
+      "id": "mary",
+      "name": "玛丽·丘吉尔",
+      "short": "玛丽",
+      "role": "幼女",
+      "route": true,
+      "portrait": "mary",
+      "born": "1922-09-10",
+      "bio": "家中最小的孩子。十七岁，爱骑马也爱跟父亲在查特韦尔喂金鱼，正悄悄打听着怎么去穿卡其色制服。",
+      "init": {
+        "trust": 84,
+        "respect": 72,
+        "intimacy": 86,
+        "resentment": 3,
+        "where": "chartwell",
+        "mood": "bright"
+      },
+      "schedule": {
+        "default": "chartwell",
+        "weekend": "chartwell"
+      },
+      "traits": [
+        "warm"
+      ]
+    },
+    {
+      "id": "sarah",
+      "name": "莎拉·丘吉尔",
+      "short": "莎拉",
+      "role": "次女",
+      "route": true,
+      "portrait": "sarah",
+      "born": "1914-10-07",
+      "bio": "演员。1936 年嫁给维克·奥利弗，伤了父母的心。敏感，骄傲，脆弱。",
+      "init": {
+        "trust": 42,
+        "respect": 50,
+        "intimacy": 44,
+        "resentment": 38,
+        "where": "london",
+        "mood": "restless"
+      },
+      "traits": [
+        "restless"
+      ]
+    },
+    {
+      "id": "randolph",
+      "name": "伦道夫·丘吉尔",
+      "short": "伦道夫",
+      "role": "独子",
+      "route": true,
+      "portrait": "randolph",
+      "born": "1911-05-13",
+      "bio": "家中唯一的男孩。赌徒，酗酒，聪明，冲动。一生都在等父亲的一句认可。",
+      "init": {
+        "trust": 60,
+        "respect": 56,
+        "intimacy": 64,
+        "resentment": 30,
+        "where": "london",
+        "mood": "restless"
+      },
+      "traits": [
+        "ambitious",
+        "prickly"
+      ]
+    },
+    {
+      "id": "diana",
+      "name": "黛安娜·丘吉尔",
+      "short": "黛安娜",
+      "role": "长女",
+      "route": true,
+      "portrait": "diana",
+      "born": "1909-07-11",
+      "bio": "长女。1939 年精神崩溃。家里最沉默的那一个。",
+      "init": {
+        "trust": 44,
+        "respect": 46,
+        "intimacy": 38,
+        "resentment": 30,
+        "where": "london",
+        "mood": "low"
+      },
+      "traits": [
+        "restless"
+      ]
+    },
+    {
+      "id": "marigold",
+      "name": "玛丽戈德",
+      "short": "玛丽戈德",
+      "role": "幼女（1921 年卒）",
+      "route": false,
+      "portrait": "marigold",
+      "born": "1918-11-15",
+      "bio": "两岁九个月时死于扁桃体感染。她是这个家里最短的名字。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 0,
+        "where": "gone",
+        "mood": "gone"
+      },
+      "alive": false,
+      "traits": [
+        "warm"
+      ]
+    },
+    {
+      "id": "winston_jr",
+      "name": "小温斯顿",
+      "short": "小温斯顿",
+      "role": "孙子",
+      "route": false,
+      "portrait": "winston_jr",
+      "born": "1940-10-10",
+      "bio": "伦道夫的长子。出生在闪电战里。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 0,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "warm"
+      ]
+    },
+    {
+      "id": "chamberlain",
+      "name": "内维尔·张伯伦",
+      "short": "张伯伦",
+      "role": "枢密院议长",
+      "route": true,
+      "portrait": "chamberlain",
+      "born": "1869-03-18",
+      "bio": "前任首相。慕尼黑的人。他把伞带进了历史。",
+      "init": {
+        "trust": 42,
+        "respect": 50,
+        "intimacy": 30,
+        "resentment": 22,
+        "where": "no10",
+        "mood": "tired"
+      },
+      "traits": [
+        "stubborn",
+        "tired"
+      ]
+    },
+    {
+      "id": "halifax",
+      "name": "哈利法克斯勋爵",
+      "short": "哈利法克斯",
+      "role": "外交大臣",
+      "route": true,
+      "portrait": "halifax",
+      "born": "1881-04-16",
+      "bio": "上院领袖。国王更想要他当首相。温和，有野心，有原则。",
+      "init": {
+        "trust": 38,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 30,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "ambitious",
+        "prickly"
+      ]
+    },
+    {
+      "id": "attlee",
+      "name": "克莱门特·艾德礼",
+      "short": "艾德礼",
+      "role": "工党领袖",
+      "route": true,
+      "portrait": "attlee",
+      "born": "1883-10-03",
+      "bio": "工党领袖。安静，瘦削，从不提高嗓门。1942 年起任副首相。",
+      "init": {
+        "trust": 50,
+        "respect": 58,
+        "intimacy": 25,
+        "resentment": 14,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "bevin",
+      "name": "欧内斯特·贝文",
+      "short": "贝文",
+      "role": "劳工大臣",
+      "route": true,
+      "portrait": "bevin",
+      "born": "1881-03-09",
+      "bio": "码头工人领袖。1926 年大罢工时与丘吉尔是对头。嗓门比内阁任何人都大。",
+      "init": {
+        "trust": 30,
+        "respect": 45,
+        "intimacy": 12,
+        "resentment": 38,
+        "where": "no10",
+        "mood": "blunt"
+      },
+      "traits": [
+        "stubborn",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "greenwood",
+      "name": "阿瑟·格林伍德",
+      "short": "格林伍德",
+      "role": "工党副领袖",
+      "route": false,
+      "portrait": "greenwood",
+      "born": "1880-02-08",
+      "bio": "工党副领袖。挪威辩论后第一个说“我们必须打“的人。",
+      "init": {
+        "trust": 52,
+        "respect": 50,
+        "intimacy": 20,
+        "resentment": 10,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal"
+      ]
+    },
+    {
+      "id": "eden",
+      "name": "安东尼·艾登",
+      "short": "艾登",
+      "role": "自治领大臣",
+      "route": true,
+      "portrait": "eden",
+      "born": "1897-06-12",
+      "bio": "保守党的继承人。英俊，谨慎，被丘吉尔的光芒挡在身后。",
+      "init": {
+        "trust": 60,
+        "respect": 62,
+        "intimacy": 40,
+        "resentment": 10,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "proud",
+        "restless"
+      ]
+    },
+    {
+      "id": "sinclair",
+      "name": "阿奇博尔德·辛克莱",
+      "short": "辛克莱",
+      "role": "空军大臣",
+      "route": false,
+      "portrait": "sinclair",
+      "born": "1890-10-22",
+      "bio": "自由党领袖。丘吉尔的老朋友，1916 年曾一同辞职。",
+      "init": {
+        "trust": 66,
+        "respect": 60,
+        "intimacy": 45,
+        "resentment": 6,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "proud"
+      ]
+    },
+    {
+      "id": "amery",
+      "name": "利奥·艾默里",
+      "short": "艾默里",
+      "role": "印度事务大臣",
+      "route": false,
+      "portrait": "amery",
+      "born": "1873-11-22",
+      "bio": "哈罗公学同窗。挪威辩论上说“以神的名义，走吧“的人。",
+      "init": {
+        "trust": 50,
+        "respect": 52,
+        "intimacy": 35,
+        "resentment": 12,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "cripps",
+      "name": "斯塔福德·克里普斯",
+      "short": "克里普斯",
+      "role": "掌玺大臣",
+      "route": false,
+      "portrait": "cripps",
+      "born": "1889-04-24",
+      "bio": "工党右翼。素食，滴酒不沾。1942 年带着使团去印度。",
+      "init": {
+        "trust": 40,
+        "respect": 48,
+        "intimacy": 15,
+        "resentment": 20,
+        "where": "no10",
+        "mood": "austere"
+      },
+      "traits": [
+        "stubborn",
+        "proud"
+      ]
+    },
+    {
+      "id": "duff_cooper",
+      "name": "达夫·库珀",
+      "short": "库珀",
+      "role": "新闻大臣",
+      "route": false,
+      "portrait": "duff_cooper",
+      "born": "1890-02-22",
+      "bio": "新闻大臣。丘吉尔的老友，1941 年被解职。",
+      "init": {
+        "trust": 64,
+        "respect": 58,
+        "intimacy": 48,
+        "resentment": 8,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "proud",
+        "restless"
+      ]
+    },
+    {
+      "id": "woolton",
+      "name": "伍尔顿勋爵",
+      "short": "伍尔顿",
+      "role": "粮食大臣",
+      "route": false,
+      "portrait": "woolton",
+      "born": "1883-08-23",
+      "bio": "粮食大臣。以他命名的战时菜派并不好吃。",
+      "init": {
+        "trust": 45,
+        "respect": 48,
+        "intimacy": 18,
+        "resentment": 8,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "lloyd_george",
+      "name": "戴维·劳合·乔治",
+      "short": "劳合·乔治",
+      "role": "前首相",
+      "route": false,
+      "portrait": "lloyd_george",
+      "born": "1863-01-17",
+      "bio": "自由党首相，丘吉尔早年的政治导师。挪威辩论上要求张伯伦下台。",
+      "init": {
+        "trust": 35,
+        "respect": 50,
+        "intimacy": 25,
+        "resentment": 28,
+        "where": "commons",
+        "mood": "sharp"
+      }
+    },
+    {
+      "id": "mosley",
+      "name": "奥斯瓦尔德·莫斯利",
+      "short": "莫斯利",
+      "role": "英国法西斯联盟领袖",
+      "route": false,
+      "portrait": "mosley",
+      "born": "1896-11-16",
+      "bio": "法西斯联盟领袖。1940 年 5 月依 18B 条例被拘留。",
+      "init": {
+        "trust": 5,
+        "respect": 10,
+        "intimacy": 0,
+        "resentment": 80,
+        "where": "london",
+        "mood": "defiant"
+      }
+    },
+    {
+      "id": "reith",
+      "name": "约翰·里斯",
+      "short": "里斯",
+      "role": "新闻大臣",
+      "route": false,
+      "portrait": "reith",
+      "born": "1889-07-20",
+      "bio": "BBC 的缔造者。1940 年 5 月被丘吉尔解职。",
+      "init": {
+        "trust": 30,
+        "respect": 45,
+        "intimacy": 12,
+        "resentment": 40,
+        "where": "london",
+        "mood": "bitter"
+      }
+    },
+    {
+      "id": "alan_brooke",
+      "name": "艾伦·布鲁克",
+      "short": "艾伦·布鲁克",
+      "role": "帝国总参谋长",
+      "route": true,
+      "portrait": "alan_brooke",
+      "born": "1883-07-01",
+      "bio": "职业军人。丘吉尔叫他“布鲁基“。他比任何人都清楚首相在军事上是个外行。",
+      "init": {
+        "trust": 52,
+        "respect": 66,
+        "intimacy": 22,
+        "resentment": 14,
+        "where": "storeys_gate",
+        "mood": "dry"
+      },
+      "traits": [
+        "stubborn",
+        "prickly"
+      ]
+    },
+    {
+      "id": "pound",
+      "name": "达德利·庞德",
+      "short": "庞德",
+      "role": "第一海务大臣",
+      "route": false,
+      "portrait": "pound",
+      "born": "1877-08-29",
+      "bio": "第一海务大臣。沉默，疲惫，承受着丘吉尔对海军的全部不耐烦。",
+      "init": {
+        "trust": 48,
+        "respect": 58,
+        "intimacy": 15,
+        "resentment": 16,
+        "where": "admiralty",
+        "mood": "tired"
+      },
+      "traits": [
+        "tired",
+        "loyal"
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "查尔斯·波特尔",
+      "short": "波特尔",
+      "role": "空军参谋长",
+      "route": false,
+      "portrait": "portal",
+      "born": "1893-05-21",
+      "bio": "空军参谋长。轰炸机最坚定的辩护者。",
+      "init": {
+        "trust": 55,
+        "respect": 62,
+        "intimacy": 20,
+        "resentment": 8,
+        "where": "storeys_gate",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "ismay",
+      "name": "黑斯廷斯·伊斯梅",
+      "short": "伊斯梅",
+      "role": "国防大臣办公厅主任",
+      "route": false,
+      "portrait": "ismay",
+      "born": "1887-06-21",
+      "bio": "丘吉尔与参谋长之间的过滤器。他的工作是把首相的冲动翻译成命令。",
+      "init": {
+        "trust": 70,
+        "respect": 68,
+        "intimacy": 42,
+        "resentment": 6,
+        "where": "storeys_gate",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "montgomery",
+      "name": "伯纳德·蒙哥马利",
+      "short": "蒙哥马利",
+      "role": "第八集团军司令",
+      "route": true,
+      "portrait": "montgomery",
+      "born": "1887-11-17",
+      "bio": "阿拉曼的胜利者。虚荣，谨慎，唯一敢当面顶撞丘吉尔的将军。",
+      "init": {
+        "trust": 45,
+        "respect": 60,
+        "intimacy": 15,
+        "resentment": 12,
+        "where": "cairo",
+        "mood": "confident"
+      },
+      "traits": [
+        "ambitious",
+        "proud"
+      ]
+    },
+    {
+      "id": "wavell",
+      "name": "阿奇博尔德·韦维尔",
+      "short": "韦维尔",
+      "role": "中东总司令",
+      "route": true,
+      "portrait": "wavell",
+      "born": "1883-05-05",
+      "bio": "中东总司令。诗人，学者，1941 年被解职。",
+      "init": {
+        "trust": 50,
+        "respect": 56,
+        "intimacy": 18,
+        "resentment": 10,
+        "where": "cairo",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "auchinleck",
+      "name": "克劳德·奥金莱克",
+      "short": "奥金莱克",
+      "role": "中东总司令",
+      "route": false,
+      "portrait": "auchinleck",
+      "born": "1884-06-21",
+      "bio": "“奥克“。1942 年被解职，丘吉尔因此得到”屠夫“的名声。",
+      "init": {
+        "trust": 46,
+        "respect": 54,
+        "intimacy": 12,
+        "resentment": 18,
+        "where": "cairo",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "dowding",
+      "name": "休·道丁",
+      "short": "道丁",
+      "role": "战斗机司令部司令",
+      "route": true,
+      "portrait": "dowding",
+      "born": "1882-04-24",
+      "bio": "不列颠空战的建筑师。素食者，唯灵论者。1940 年 11 月被解职。",
+      "init": {
+        "trust": 50,
+        "respect": 64,
+        "intimacy": 14,
+        "resentment": 10,
+        "where": "stanmore",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn",
+        "prickly"
+      ]
+    },
+    {
+      "id": "park",
+      "name": "基思·帕克",
+      "short": "帕克",
+      "role": "第 11 大队司令",
+      "route": false,
+      "portrait": "park",
+      "born": "1892-06-15",
+      "bio": "第 11 大队司令。喷火与飓风在他手里守住了伦敦。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 14,
+        "resentment": 8,
+        "where": "uxbridge",
+        "mood": "calm"
+      }
+    },
+    {
+      "id": "leigh_mallory",
+      "name": "特拉福德·利-马洛里",
+      "short": "利-马洛里",
+      "role": "第 12 大队司令",
+      "route": false,
+      "portrait": "leigh_mallory",
+      "born": "1892-07-11",
+      "bio": "“大翼“战术的倡导者。道丁的批评者。",
+      "init": {
+        "trust": 48,
+        "respect": 52,
+        "intimacy": 12,
+        "resentment": 12,
+        "where": "london",
+        "mood": "ambitious"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "harris",
+      "name": "亚瑟·哈里斯",
+      "short": "哈里斯",
+      "role": "轰炸机司令部司令",
+      "route": true,
+      "portrait": "harris",
+      "born": "1892-04-13",
+      "bio": "“轰炸机哈里斯“。他相信炸平德国城市能结束战争。",
+      "init": {
+        "trust": 44,
+        "respect": 50,
+        "intimacy": 10,
+        "resentment": 14,
+        "where": "london",
+        "mood": "blunt"
+      },
+      "traits": [
+        "stubborn",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "somerville",
+      "name": "詹姆斯·萨默维尔",
+      "short": "萨默维尔",
+      "role": "H 舰队司令",
+      "route": false,
+      "portrait": "somerville",
+      "born": "1882-07-17",
+      "bio": "H 舰队司令。凯比尔海战后，他在私人日记里写下了自己的厌恶。",
+      "init": {
+        "trust": 50,
+        "respect": 56,
+        "intimacy": 12,
+        "resentment": 14,
+        "where": "gibraltar",
+        "mood": "somber"
+      }
+    },
+    {
+      "id": "cunningham",
+      "name": "安德鲁·坎宁安",
+      "short": "坎宁安",
+      "role": "地中海舰队司令",
+      "route": false,
+      "portrait": "cunningham",
+      "born": "1883-01-07",
+      "bio": "地中海舰队司令。塔兰托的胜利者。",
+      "init": {
+        "trust": 58,
+        "respect": 66,
+        "intimacy": 18,
+        "resentment": 6,
+        "where": "alexandria",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal"
+      ]
+    },
+    {
+      "id": "mountbatten",
+      "name": "路易斯·蒙巴顿",
+      "short": "蒙巴顿",
+      "role": "联合行动部负责人",
+      "route": true,
+      "portrait": "mountbatten",
+      "born": "1900-06-25",
+      "bio": "丘吉尔最喜欢的年轻人。1947 年成为最后一任印度总督。",
+      "init": {
+        "trust": 66,
+        "respect": 56,
+        "intimacy": 40,
+        "resentment": 6,
+        "where": "london",
+        "mood": "bright"
+      },
+      "traits": [
+        "ambitious",
+        "proud"
+      ]
+    },
+    {
+      "id": "o_connor",
+      "name": "理查德·奥康纳",
+      "short": "奥康纳",
+      "role": "西部沙漠部队司令",
+      "route": false,
+      "portrait": "o_connor",
+      "born": "1889-08-21",
+      "bio": "指南针行动的指挥者。后在意大利被俘。",
+      "init": {
+        "trust": 52,
+        "respect": 58,
+        "intimacy": 12,
+        "resentment": 6,
+        "where": "cairo",
+        "mood": "calm"
+      }
+    },
+    {
+      "id": "roosevelt",
+      "name": "富兰克林·罗斯福",
+      "short": "罗斯福",
+      "role": "美国总统",
+      "route": true,
+      "portrait": "roosevelt",
+      "born": "1882-01-30",
+      "bio": "美国总统。丘吉尔叫他“富兰克林“。两人一生通信近两千封。",
+      "init": {
+        "trust": 26,
+        "respect": 52,
+        "intimacy": 6,
+        "resentment": 4,
+        "where": "washington",
+        "mood": "calm"
+      },
+      "traits": [
+        "warm",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "de_gaulle",
+      "name": "夏尔·戴高乐",
+      "short": "戴高乐",
+      "role": "自由法国领袖",
+      "route": true,
+      "portrait": "de_gaulle",
+      "born": "1890-11-22",
+      "bio": "六一八呼吁的人。丘吉尔说，他背过最重的十字架是洛林十字。",
+      "init": {
+        "trust": 30,
+        "respect": 48,
+        "intimacy": 10,
+        "resentment": 34,
+        "where": "london",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "george_vi",
+      "name": "乔治六世",
+      "short": "国王",
+      "role": "国王",
+      "route": true,
+      "portrait": "george_vi",
+      "born": "1895-12-14",
+      "bio": "乔治六世。口吃，腼腆，在战争中找到了自己的声音。",
+      "init": {
+        "trust": 62,
+        "respect": 66,
+        "intimacy": 30,
+        "resentment": 4,
+        "where": "buckingham",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "queen_elizabeth",
+      "name": "伊丽莎白王后",
+      "short": "王后",
+      "role": "王后",
+      "route": false,
+      "portrait": "queen_elizabeth",
+      "born": "1900-08-04",
+      "bio": "王后。1940 年 9 月在东区说：“我们受得住。“",
+      "init": {
+        "trust": 60,
+        "respect": 64,
+        "intimacy": 28,
+        "resentment": 2,
+        "where": "buckingham",
+        "mood": "warm"
+      },
+      "traits": [
+        "warm",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "hitler",
+      "name": "阿道夫·希特勒",
+      "short": "希特勒",
+      "role": "德国元首",
+      "route": false,
+      "portrait": "hitler",
+      "born": "1889-04-20",
+      "bio": "德国元首。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 100,
+        "where": "berlin",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn",
+        "cold"
+      ]
+    },
+    {
+      "id": "mussolini",
+      "name": "贝尼托·墨索里尼",
+      "short": "墨索里尼",
+      "role": "意大利首相",
+      "route": false,
+      "portrait": "mussolini",
+      "born": "1883-07-29",
+      "bio": "意大利首相。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 100,
+        "where": "rome",
+        "mood": "calm"
+      },
+      "traits": [
+        "ambitious",
+        "proud"
+      ]
+    },
+    {
+      "id": "goring",
+      "name": "赫尔曼·戈林",
+      "short": "戈林",
+      "role": "德国空军总司令",
+      "route": false,
+      "portrait": "goring",
+      "born": "1893-01-12",
+      "bio": "德国空军总司令。他保证过没有一架敌机能飞到柏林上空。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 100,
+        "where": "berlin",
+        "mood": "calm"
+      },
+      "traits": [
+        "proud"
+      ]
+    },
+    {
+      "id": "de_valera",
+      "name": "埃蒙·德·瓦莱拉",
+      "short": "德·瓦莱拉",
+      "role": "爱尔兰总理",
+      "route": false,
+      "portrait": "de_valera",
+      "born": "1882-10-14",
+      "bio": "爱尔兰总理。丘吉尔一生最不肯原谅的人之一。",
+      "init": {
+        "trust": 8,
+        "respect": 20,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "dublin",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "colville",
+      "name": "约翰·柯尔维尔",
+      "short": "柯尔维尔",
+      "role": "私人秘书",
+      "route": true,
+      "portrait": "colville",
+      "born": "1915-12-23",
+      "bio": "私人秘书，二十四岁。他的日记是这场战争最清醒的旁观者。",
+      "init": {
+        "trust": 74,
+        "respect": 70,
+        "intimacy": 55,
+        "resentment": 2,
+        "where": "storeys_gate",
+        "mood": "bright"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "martin",
+      "name": "约翰·马丁",
+      "short": "马丁",
+      "role": "首席私人秘书",
+      "route": false,
+      "portrait": "martin",
+      "born": "1904-09-15",
+      "bio": "首席私人秘书。守门人。",
+      "init": {
+        "trust": 66,
+        "respect": 64,
+        "intimacy": 38,
+        "resentment": 4,
+        "where": "storeys_gate",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "thompson",
+      "name": "沃尔特·汤普森",
+      "short": "汤普森",
+      "role": "贴身保镖",
+      "route": false,
+      "portrait": "thompson",
+      "born": "1890-03-06",
+      "bio": "贴身保镖。跟了丘吉尔二十年。1943 年在西西里救过他的命。",
+      "init": {
+        "trust": 78,
+        "respect": 66,
+        "intimacy": 50,
+        "resentment": 2,
+        "where": "admiralty",
+        "mood": "watchful"
+      },
+      "traits": [
+        "loyal"
+      ]
+    },
+    {
+      "id": "mcgowan",
+      "name": "诺曼·麦高恩",
+      "short": "麦高恩",
+      "role": "贴身男仆",
+      "route": false,
+      "portrait": "mcgowan",
+      "born": "1901-01-01",
+      "bio": "贴身男仆。他放洗澡水。",
+      "init": {
+        "trust": 70,
+        "respect": 60,
+        "intimacy": 45,
+        "resentment": 2,
+        "where": "admiralty",
+        "mood": "calm"
+      },
+      "traits": [
+        "loyal"
+      ]
+    },
+    {
+      "id": "landemare",
+      "name": "兰德梅尔夫人",
+      "short": "兰德梅尔夫人",
+      "role": "厨师",
+      "route": false,
+      "portrait": "landemare",
+      "born": "1882-01-01",
+      "bio": "厨师。约克郡布丁的守护者。",
+      "init": {
+        "trust": 68,
+        "respect": 58,
+        "intimacy": 40,
+        "resentment": 2,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "warm",
+        "loyal"
+      ]
+    },
+    {
+      "id": "pim",
+      "name": "理查德·皮姆",
+      "short": "皮姆",
+      "role": "地图室主管",
+      "route": false,
+      "portrait": "pim",
+      "born": "1900-01-01",
+      "bio": "地图室主管。地图室里的煎蛋和烟灰缸都由他负责。",
+      "init": {
+        "trust": 66,
+        "respect": 62,
+        "intimacy": 30,
+        "resentment": 2,
+        "where": "storeys_gate",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "moran",
+      "name": "莫兰勋爵",
+      "short": "莫兰医生",
+      "role": "医生",
+      "route": true,
+      "portrait": "moran",
+      "born": "1882-11-17",
+      "bio": "查尔斯·麦克莫兰·威尔逊。医生。他给了丘吉尔红丸，也给了他苯丙胺。",
+      "init": {
+        "trust": 58,
+        "respect": 52,
+        "intimacy": 35,
+        "resentment": 10,
+        "where": "no10",
+        "mood": "calm"
+      },
+      "traits": [
+        "cold"
+      ]
+    },
+    {
+      "id": "bracken",
+      "name": "布伦丹·布拉肯",
+      "short": "布拉肯",
+      "role": "议会私人秘书",
+      "route": true,
+      "portrait": "bracken",
+      "born": "1901-02-15",
+      "bio": "丘吉尔的打手与密友。1941 年起任新闻大臣。",
+      "init": {
+        "trust": 76,
+        "respect": 58,
+        "intimacy": 52,
+        "resentment": 4,
+        "where": "no10",
+        "mood": "sharp"
+      },
+      "traits": [
+        "loyal",
+        "restless"
+      ]
+    },
+    {
+      "id": "beaverbrook",
+      "name": "比弗布鲁克勋爵",
+      "short": "比弗布鲁克",
+      "role": "飞机生产大臣",
+      "route": true,
+      "portrait": "beaverbrook",
+      "born": "1879-05-25",
+      "bio": "报纸大亨。“黑狗“这个词是他先用在丘吉尔身上的。",
+      "init": {
+        "trust": 70,
+        "respect": 55,
+        "intimacy": 58,
+        "resentment": 6,
+        "where": "london",
+        "mood": "restless"
+      },
+      "traits": [
+        "ambitious",
+        "prickly"
+      ]
+    },
+    {
+      "id": "lindemann",
+      "name": "林德曼教授",
+      "short": "教授",
+      "role": "科学顾问",
+      "route": true,
+      "portrait": "lindemann",
+      "born": "1886-04-05",
+      "bio": "弗雷德里克·林德曼，后为切韦尔勋爵。丘吉尔的“教授“。",
+      "init": {
+        "trust": 72,
+        "respect": 50,
+        "intimacy": 48,
+        "resentment": 6,
+        "where": "chequers",
+        "mood": "aloof"
+      },
+      "traits": [
+        "prickly",
+        "cold"
+      ]
+    },
+    {
+      "id": "tizard",
+      "name": "亨利·蒂泽德",
+      "short": "蒂泽德",
+      "role": "航空研究委员会主席",
+      "route": false,
+      "portrait": "tizard",
+      "born": "1885-10-23",
+      "bio": "雷达与磁控管的推动者。与林德曼不和。",
+      "init": {
+        "trust": 50,
+        "respect": 60,
+        "intimacy": 18,
+        "resentment": 14,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "prickly"
+      ]
+    },
+    {
+      "id": "watson_watt",
+      "name": "罗伯特·沃森-瓦特",
+      "short": "沃森-瓦特",
+      "role": "雷达先驱",
+      "route": false,
+      "portrait": "watson_watt",
+      "born": "1892-04-13",
+      "bio": "本土链雷达的缔造者。",
+      "init": {
+        "trust": 52,
+        "respect": 60,
+        "intimacy": 14,
+        "resentment": 6,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "wallis",
+      "name": "巴恩斯·沃利斯",
+      "short": "沃利斯",
+      "role": "航空工程师",
+      "route": false,
+      "portrait": "wallis",
+      "born": "1887-09-26",
+      "bio": "弹跳炸弹与高脚柜炸弹的发明者。",
+      "init": {
+        "trust": 48,
+        "respect": 58,
+        "intimacy": 12,
+        "resentment": 8,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "whittle",
+      "name": "弗兰克·惠特尔",
+      "short": "惠特尔",
+      "role": "喷气发动机发明者",
+      "route": false,
+      "portrait": "whittle",
+      "born": "1907-06-01",
+      "bio": "喷气发动机的发明者。被空军部忽视了十年。",
+      "init": {
+        "trust": 44,
+        "respect": 54,
+        "intimacy": 10,
+        "resentment": 16,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "turing",
+      "name": "艾伦·图灵",
+      "short": "图灵",
+      "role": "布莱切利园密码学家",
+      "route": true,
+      "portrait": "turing",
+      "born": "1912-06-23",
+      "bio": "数学家。1941 年与同事越级上书首相。",
+      "init": {
+        "trust": 40,
+        "respect": 60,
+        "intimacy": 8,
+        "resentment": 4,
+        "where": "bletchley",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "prickly"
+      ]
+    },
+    {
+      "id": "dalton",
+      "name": "休·道尔顿",
+      "short": "道尔顿",
+      "role": "经济战大臣",
+      "route": false,
+      "portrait": "dalton",
+      "born": "1887-08-26",
+      "bio": "经济战大臣。“不绅士的战争部“的缔造者。",
+      "init": {
+        "trust": 46,
+        "respect": 50,
+        "intimacy": 18,
+        "resentment": 10,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "zec",
+      "name": "菲利普·泽克",
+      "short": "泽克",
+      "role": "《每日镜报》漫画家",
+      "route": false,
+      "portrait": "zec",
+      "born": "1909-12-25",
+      "bio": "《每日镜报》漫画家。1941 年 3 月的漫画几乎让他坐牢。",
+      "init": {
+        "trust": 30,
+        "respect": 40,
+        "intimacy": 5,
+        "resentment": 20,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "prickly"
+      ]
+    },
+    {
+      "id": "beveridge",
+      "name": "威廉·贝弗里奇",
+      "short": "贝弗里奇",
+      "role": "社会保险委员会主席",
+      "route": false,
+      "portrait": "beveridge",
+      "born": "1879-03-05",
+      "bio": "福利国家的设计师。",
+      "init": {
+        "trust": 40,
+        "respect": 52,
+        "intimacy": 10,
+        "resentment": 8,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "stalin",
+      "name": "约瑟夫·斯大林",
+      "short": "斯大林",
+      "role": "苏联人民委员会主席",
+      "route": false,
+      "portrait": "stalin",
+      "born": "1878-12-18",
+      "bio": "格鲁吉亚鞋匠的儿子。1941 年 6 月以后，他是你的盟友；在这之前，他是你的敌人。",
+      "init": {
+        "trust": 20,
+        "respect": 60,
+        "intimacy": 0,
+        "resentment": 20,
+        "where": "moscow",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "harriman",
+      "name": "埃夫里尔·哈里曼",
+      "short": "哈里曼",
+      "role": "罗斯福特使",
+      "route": false,
+      "portrait": "harriman",
+      "born": "1891-11-15",
+      "bio": "铁路大王的儿子。罗斯福派他到伦敦和莫斯科，手里握着美国工厂的钥匙。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 35,
+        "resentment": 5,
+        "where": "washington",
+        "mood": "warm"
+      },
+      "traits": [
+        "pro_american",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "rommel",
+      "name": "埃尔温·隆美尔",
+      "short": "隆美尔",
+      "role": "德国非洲军军长",
+      "route": false,
+      "portrait": "rommel",
+      "born": "1891-11-15",
+      "bio": "1941 年 2 月到北非。此后两年，沙漠里的每一次胜利和失败都写着他的名字。",
+      "init": {
+        "trust": 0,
+        "respect": 70,
+        "intimacy": 0,
+        "resentment": 60,
+        "where": "libya",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "hopkins",
+      "name": "哈里·霍普金斯",
+      "short": "霍普金斯",
+      "role": "罗斯福顾问",
+      "route": false,
+      "portrait": "hopkins",
+      "born": "1890-10-17",
+      "bio": "1941 年 1 月在契克斯和你长谈，回华盛顿以后替英国说话。",
+      "init": {
+        "trust": 60,
+        "respect": 60,
+        "intimacy": 40,
+        "resentment": 0,
+        "where": "washington",
+        "mood": "warm"
+      },
+      "traits": [
+        "warm",
+        "pro_american"
+      ]
+    },
+    {
+      "id": "vic_oliver",
+      "name": "维克·奥利弗",
+      "short": "奥利弗",
+      "role": "演员，萨拉之夫",
+      "route": false,
+      "portrait": "vic_oliver",
+      "born": "1898-07-08",
+      "bio": "喜剧演员，比萨拉大十六岁，离过婚。你不喜欢他。",
+      "init": {
+        "trust": 15,
+        "respect": 30,
+        "intimacy": 10,
+        "resentment": 40,
+        "where": "london",
+        "mood": "charming"
+      },
+      "traits": [
+        "restless",
+        "prickly"
+      ]
+    },
+    {
+      "id": "duncan_sandys",
+      "name": "邓肯·桑迪斯",
+      "short": "桑迪斯",
+      "role": "议员，黛安娜之夫",
+      "route": false,
+      "portrait": "duncan_sandys",
+      "born": "1908-01-24",
+      "bio": "你的女婿。1940 年在挪威伤了腿，此后一直在议会和部里之间来回。",
+      "init": {
+        "trust": 60,
+        "respect": 55,
+        "intimacy": 45,
+        "resentment": 10,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "ambitious",
+        "loyal"
+      ]
+    },
+    {
+      "id": "tom_phillips",
+      "name": "汤姆·菲利普斯",
+      "short": "菲利普斯",
+      "role": "海军中将，Z 舰队司令",
+      "route": false,
+      "portrait": "tom_phillips",
+      "born": "1888-05-08",
+      "bio": "皇家海军最好的炮术专家之一。1941 年 12 月 10 日随威尔士亲王号沉没。",
+      "init": {
+        "trust": 60,
+        "respect": 65,
+        "intimacy": 30,
+        "resentment": 5,
+        "where": "singapore",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "dill",
+      "name": "约翰·迪尔",
+      "short": "迪尔",
+      "role": "帝国总参谋长",
+      "route": false,
+      "portrait": "dill",
+      "born": "1881-12-25",
+      "bio": "艾伦·布鲁克的前任。1941 年底被派到华盛顿，替英国说话说到死。",
+      "init": {
+        "trust": 65,
+        "respect": 70,
+        "intimacy": 35,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "tired"
+      ]
+    },
+    {
+      "id": "peirse",
+      "name": "理查德·皮尔斯",
+      "short": "皮尔斯",
+      "role": "轰炸机司令部司令",
+      "route": false,
+      "portrait": "peirse",
+      "born": "1894-03-30",
+      "bio": "1941 年 8 月，巴特报告打在他脸上。",
+      "init": {
+        "trust": 50,
+        "respect": 55,
+        "intimacy": 25,
+        "resentment": 10,
+        "where": "london",
+        "mood": "defensive"
+      },
+      "traits": [
+        "prickly"
+      ]
+    },
+    {
+      "id": "anderson",
+      "name": "约翰·安德森",
+      "short": "安德森",
+      "role": "枢密院议长",
+      "route": false,
+      "portrait": "anderson",
+      "born": "1882-07-08",
+      "bio": "张伯伦的人，留在你的政府里。管配给、征召和那个叫贝弗里奇的委员会。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 25,
+        "resentment": 10,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "kingsley_wood",
+      "name": "金斯利·伍德",
+      "short": "伍德",
+      "role": "财政大臣",
+      "route": false,
+      "portrait": "kingsley_wood",
+      "born": "1881-08-19",
+      "bio": "律师出身的财政大臣。租借法案的对美谈判要过他的手。",
+      "init": {
+        "trust": 55,
+        "respect": 50,
+        "intimacy": 30,
+        "resentment": 10,
+        "where": "london",
+        "mood": "wary"
+      },
+      "traits": [
+        "ambitious",
+        "prickly"
+      ]
+    },
+    {
+      "id": "morrison",
+      "name": "赫伯特·莫里森",
+      "short": "莫里森",
+      "role": "内政大臣",
+      "route": false,
+      "portrait": "morrison",
+      "born": "1888-01-03",
+      "bio": "工党里最会算的人之一。想知道战后是谁的天下。",
+      "init": {
+        "trust": 45,
+        "respect": 55,
+        "intimacy": 25,
+        "resentment": 20,
+        "where": "london",
+        "mood": "ambitious"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "cadogan",
+      "name": "亚历山大·卡多根",
+      "short": "卡多根",
+      "role": "外交部常务次官",
+      "route": false,
+      "portrait": "cadogan",
+      "born": "1884-11-25",
+      "bio": "外交部的看门人。日记里记下了所有他不同意的事。",
+      "init": {
+        "trust": 60,
+        "respect": 60,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "london",
+        "mood": "dry"
+      },
+      "traits": [
+        "cold",
+        "modest"
+      ]
+    },
+    {
+      "id": "maisky",
+      "name": "伊万·迈斯基",
+      "short": "迈斯基",
+      "role": "苏联驻英大使",
+      "route": false,
+      "portrait": "maisky",
+      "born": "1884-01-19",
+      "bio": "1932 年起驻伦敦。巴巴罗萨前后，莫斯科和唐宁街之间的每一条线都经过他。",
+      "init": {
+        "trust": 35,
+        "respect": 50,
+        "intimacy": 20,
+        "resentment": 25,
+        "where": "london",
+        "mood": "watchful"
+      },
+      "traits": [
+        "cold"
+      ]
+    },
+    {
+      "id": "parkinson",
+      "name": "约翰·帕金森",
+      "short": "帕金森",
+      "role": "心脏病专家",
+      "route": false,
+      "portrait": "parkinson",
+      "born": "1885-02-10",
+      "bio": "1941 年 12 月在华盛顿给你看病。对外只说是感冒。",
+      "init": {
+        "trust": 60,
+        "respect": 65,
+        "intimacy": 30,
+        "resentment": 0,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "gwendoline",
+      "name": "格温多琳·丘吉尔",
+      "short": "格温多琳",
+      "role": "杰克之妻",
+      "route": false,
+      "portrait": "gwendoline",
+      "born": "1885-04-07",
+      "bio": "你的弟媳。1941 年去世。",
+      "init": {
+        "trust": 60,
+        "respect": 55,
+        "intimacy": 50,
+        "resentment": 10,
+        "where": "london",
+        "mood": "frail"
+      },
+      "traits": [
+        "warm"
+      ]
+    },
+    {
+      "id": "flowers",
+      "name": "托马斯·弗劳尔斯",
+      "short": "弗劳尔斯",
+      "role": "邮政工程师",
+      "route": false,
+      "portrait": "flowers",
+      "born": "1905-12-22",
+      "bio": "在多利斯山造出了巨人机。没人知道。",
+      "init": {
+        "trust": 55,
+        "respect": 65,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "london",
+        "mood": "quiet"
+      },
+      "traits": [
+        "modest",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "percival",
+      "name": "阿瑟·白思华",
+      "short": "白思华",
+      "role": "英国中将，新加坡守军司令",
+      "route": false,
+      "portrait": "percival",
+      "born": "1887-12-26",
+      "bio": "1942 年 2 月 15 日在新加坡投降。他后来说，这是他一生中最痛苦的一天。",
+      "init": {
+        "trust": 55,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 10,
+        "where": "singapore",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "yamashita",
+      "name": "山下奉文",
+      "short": "山下",
+      "role": "日本第 25 军司令",
+      "route": false,
+      "portrait": "yamashita",
+      "born": "1885-11-08",
+      "bio": "攻下新加坡的人。日本报纸叫他「马来亚之虎」。",
+      "init": {
+        "trust": 0,
+        "respect": 65,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "malaya",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "alexander",
+      "name": "哈罗德·亚历山大",
+      "short": "亚历山大",
+      "role": "上将，中东总司令",
+      "route": false,
+      "portrait": "alexander",
+      "born": "1891-12-10",
+      "bio": "1942 年 8 月接替奥金莱克。他不抢镜，也不犯错。",
+      "init": {
+        "trust": 60,
+        "respect": 65,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "cairo",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "loyal"
+      ]
+    },
+    {
+      "id": "ritchie",
+      "name": "尼尔·里奇",
+      "short": "里奇",
+      "role": "中将，第 8 集团军司令",
+      "route": false,
+      "portrait": "ritchie",
+      "born": "1897-07-25",
+      "bio": "加扎拉战役的指挥者。托卜鲁格丢在他手里。",
+      "init": {
+        "trust": 45,
+        "respect": 50,
+        "intimacy": 15,
+        "resentment": 15,
+        "where": "libya",
+        "mood": "tired"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "slim",
+      "name": "威廉·斯利姆",
+      "short": "斯利姆",
+      "role": "中将，缅甸英军司令",
+      "route": false,
+      "portrait": "slim",
+      "born": "1891-08-06",
+      "bio": "1942 年在缅甸打了败仗，然后用了三年打了回来。",
+      "init": {
+        "trust": 60,
+        "respect": 65,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "burma",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "tedder",
+      "name": "阿瑟·特德",
+      "short": "特德",
+      "role": "空军元帅，中东空军总司令",
+      "route": false,
+      "portrait": "tedder",
+      "born": "1890-07-11",
+      "bio": "阿拉曼的制空权是他拿下来的。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 20,
+        "resentment": 10,
+        "where": "cairo",
+        "mood": "sharp"
+      },
+      "traits": [
+        "prickly"
+      ]
+    },
+    {
+      "id": "casey",
+      "name": "理查德·凯西",
+      "short": "凯西",
+      "role": "开罗国务大臣",
+      "route": false,
+      "portrait": "casey",
+      "born": "1890-08-29",
+      "bio": "驻中东的英方政治代表。丘吉尔绕过内阁直接给他发电报。",
+      "init": {
+        "trust": 60,
+        "respect": 55,
+        "intimacy": 30,
+        "resentment": 5,
+        "where": "cairo",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal"
+      ]
+    },
+    {
+      "id": "lyttelton",
+      "name": "奥利弗·利特尔顿",
+      "short": "利特尔顿",
+      "role": "生产大臣",
+      "route": false,
+      "portrait": "lyttelton",
+      "born": "1893-03-21",
+      "bio": "1942 年 2 月接掌战时生产。",
+      "init": {
+        "trust": 55,
+        "respect": 55,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "keynes",
+      "name": "约翰·梅纳德·凯恩斯",
+      "short": "凯恩斯",
+      "role": "经济学家",
+      "route": false,
+      "portrait": "keynes",
+      "born": "1883-06-05",
+      "bio": "他算清楚了英国还能借多少钱。",
+      "init": {
+        "trust": 55,
+        "respect": 70,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "london",
+        "mood": "sharp"
+      },
+      "traits": [
+        "prickly",
+        "proud"
+      ]
+    },
+    {
+      "id": "molotov",
+      "name": "维亚切斯拉夫·莫洛托夫",
+      "short": "莫洛托夫",
+      "role": "苏联外交人民委员",
+      "route": false,
+      "portrait": "molotov",
+      "born": "1890-03-09",
+      "bio": "1942 年 5 月来伦敦要第二战场。你给他看了地图。",
+      "init": {
+        "trust": 25,
+        "respect": 55,
+        "intimacy": 10,
+        "resentment": 30,
+        "where": "moscow",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "zhukov",
+      "name": "格奥尔基·朱可夫",
+      "short": "朱可夫",
+      "role": "苏联元帅",
+      "route": false,
+      "portrait": "zhukov",
+      "born": "1896-12-01",
+      "bio": "斯大林格勒反攻的实际指挥者。",
+      "init": {
+        "trust": 30,
+        "respect": 75,
+        "intimacy": 5,
+        "resentment": 20,
+        "where": "stalingrad",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn",
+        "cold"
+      ]
+    },
+    {
+      "id": "vasilevsky",
+      "name": "亚历山大·华西列夫斯基",
+      "short": "华西列夫斯基",
+      "role": "苏联将军，总参谋部",
+      "route": false,
+      "portrait": "vasilevsky",
+      "born": "1895-09-30",
+      "bio": "「天王星」计划的制定者。",
+      "init": {
+        "trust": 30,
+        "respect": 65,
+        "intimacy": 5,
+        "resentment": 15,
+        "where": "moscow",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "chuikov",
+      "name": "瓦西里·崔可夫",
+      "short": "崔可夫",
+      "role": "苏联第 62 集团军司令",
+      "route": false,
+      "portrait": "chuikov",
+      "born": "1900-02-12",
+      "bio": "在斯大林格勒的废墟里守了半年。",
+      "init": {
+        "trust": 30,
+        "respect": 70,
+        "intimacy": 5,
+        "resentment": 15,
+        "where": "stalingrad",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "eisenhower",
+      "name": "德怀特·艾森豪威尔",
+      "short": "艾森豪威尔",
+      "role": "美军中将，\"火炬\"行动总司令",
+      "route": false,
+      "portrait": "eisenhower",
+      "born": "1890-10-14",
+      "bio": "1942 年 11 月带着美国军队登上北非。",
+      "init": {
+        "trust": 65,
+        "respect": 65,
+        "intimacy": 35,
+        "resentment": 0,
+        "where": "algiers",
+        "mood": "warm"
+      },
+      "traits": [
+        "warm",
+        "modest"
+      ]
+    },
+    {
+      "id": "marshall",
+      "name": "乔治·马歇尔",
+      "short": "马歇尔",
+      "role": "美国陆军参谋长",
+      "route": false,
+      "portrait": "marshall",
+      "born": "1880-12-31",
+      "bio": "想要 1942 年就在法国登陆的人。",
+      "init": {
+        "trust": 55,
+        "respect": 75,
+        "intimacy": 25,
+        "resentment": 10,
+        "where": "washington",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "king",
+      "name": "欧内斯特·金",
+      "short": "金",
+      "role": "美国海军作战部长",
+      "route": false,
+      "portrait": "king",
+      "born": "1878-11-23",
+      "bio": "太平洋优先派。他不信任英国人。",
+      "init": {
+        "trust": 35,
+        "respect": 70,
+        "intimacy": 10,
+        "resentment": 30,
+        "where": "washington",
+        "mood": "prickly"
+      },
+      "traits": [
+        "prickly",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "nimitz",
+      "name": "切斯特·尼米兹",
+      "short": "尼米兹",
+      "role": "美国太平洋舰队司令",
+      "route": false,
+      "portrait": "nimitz",
+      "born": "1885-02-24",
+      "bio": "中途岛与瓜达尔卡纳尔。",
+      "init": {
+        "trust": 55,
+        "respect": 70,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "pearl_harbor",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest",
+        "loyal"
+      ]
+    },
+    {
+      "id": "arnold",
+      "name": "亨利·阿诺德",
+      "short": "阿诺德",
+      "role": "美国陆军航空队司令",
+      "route": false,
+      "portrait": "arnold",
+      "born": "1886-06-25",
+      "bio": "相信轰炸机能打赢战争的人。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 25,
+        "resentment": 5,
+        "where": "washington",
+        "mood": "ambitious"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "stilwell",
+      "name": "约瑟夫·史迪威",
+      "short": "史迪威",
+      "role": "美军中将，中缅印战区",
+      "route": false,
+      "portrait": "stilwell",
+      "born": "1883-03-19",
+      "bio": "绰号「醋坛子乔」。他恨英国人，也恨蒋介石。",
+      "init": {
+        "trust": 30,
+        "respect": 60,
+        "intimacy": 10,
+        "resentment": 35,
+        "where": "burma",
+        "mood": "prickly"
+      },
+      "traits": [
+        "prickly",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "darlan",
+      "name": "弗朗索瓦·达尔朗",
+      "short": "达尔朗",
+      "role": "维希法国海军上将",
+      "route": false,
+      "portrait": "darlan",
+      "born": "1881-02-07",
+      "bio": "1942 年 11 月和艾森豪威尔做了交易。12 月 24 日遇刺。",
+      "init": {
+        "trust": 10,
+        "respect": 40,
+        "intimacy": 0,
+        "resentment": 40,
+        "where": "algiers",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "giraud",
+      "name": "亨利·吉罗",
+      "short": "吉罗",
+      "role": "法国将军",
+      "route": false,
+      "portrait": "giraud",
+      "born": "1879-01-18",
+      "bio": "从德国逃出来的法国将军。戴高乐的对手。",
+      "init": {
+        "trust": 30,
+        "respect": 55,
+        "intimacy": 10,
+        "resentment": 20,
+        "where": "algiers",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "donitz",
+      "name": "卡尔·邓尼茨",
+      "short": "邓尼茨",
+      "role": "德国海军元帅，潜艇部队司令",
+      "route": false,
+      "portrait": "donitz",
+      "born": "1891-09-16",
+      "bio": "狼群战术的发明者。1942 年是大西洋海战最凶的一年。",
+      "init": {
+        "trust": 0,
+        "respect": 70,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "berlin",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "raeder",
+      "name": "埃里希·雷德尔",
+      "short": "雷德尔",
+      "role": "德国海军总司令",
+      "route": false,
+      "portrait": "raeder",
+      "born": "1876-04-24",
+      "bio": "1942 年 2 月的「海峡突围」让他丢了位置。",
+      "init": {
+        "trust": 0,
+        "respect": 60,
+        "intimacy": 0,
+        "resentment": 60,
+        "where": "berlin",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud"
+      ]
+    },
+    {
+      "id": "yamamoto",
+      "name": "山本五十六",
+      "short": "山本",
+      "role": "日本联合舰队司令",
+      "route": false,
+      "portrait": "yamamoto",
+      "born": "1884-04-04",
+      "bio": "偷袭珍珠港的策划者。1943 年 4 月阵亡。",
+      "init": {
+        "trust": 0,
+        "respect": 75,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "pacific",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "tojo",
+      "name": "东条英机",
+      "short": "东条",
+      "role": "日本首相",
+      "route": false,
+      "portrait": "tojo",
+      "born": "1884-12-30",
+      "bio": "1942 年的日本首相。",
+      "init": {
+        "trust": 0,
+        "respect": 50,
+        "intimacy": 0,
+        "resentment": 75,
+        "where": "tokyo",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "gandhi",
+      "name": "莫罕达斯·甘地",
+      "short": "甘地",
+      "role": "印度国大党领袖",
+      "route": false,
+      "portrait": "gandhi",
+      "born": "1869-10-02",
+      "bio": "1942 年 8 月提出「退出印度」。",
+      "init": {
+        "trust": 15,
+        "respect": 70,
+        "intimacy": 5,
+        "resentment": 50,
+        "where": "india",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "nehru",
+      "name": "贾瓦哈拉尔·尼赫鲁",
+      "short": "尼赫鲁",
+      "role": "印度国大党领袖",
+      "route": false,
+      "portrait": "nehru",
+      "born": "1889-11-14",
+      "bio": "克里普斯使团谈崩以后，他不再相信伦敦。",
+      "init": {
+        "trust": 15,
+        "respect": 65,
+        "intimacy": 5,
+        "resentment": 45,
+        "where": "india",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "linlithgow",
+      "name": "林利思戈侯爵",
+      "short": "林利思戈",
+      "role": "印度总督",
+      "route": false,
+      "portrait": "linlithgow",
+      "born": "1887-09-24",
+      "bio": "在德里代表伦敦。他和甘地互相厌恶。",
+      "init": {
+        "trust": 55,
+        "respect": 50,
+        "intimacy": 20,
+        "resentment": 15,
+        "where": "india",
+        "mood": "stubborn"
+      },
+      "traits": [
+        "stubborn",
+        "prickly"
+      ]
+    },
+    {
+      "id": "akers",
+      "name": "华莱士·埃克斯",
+      "short": "埃克斯",
+      "role": "\"合金管\"计划负责人",
+      "route": false,
+      "portrait": "akers",
+      "born": "1888-08-09",
+      "bio": "帝国化学工业公司的化学家，管着英国的铀。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "frisch",
+      "name": "奥托·弗里施",
+      "short": "弗里施",
+      "role": "物理学家",
+      "route": false,
+      "portrait": "frisch",
+      "born": "1904-10-01",
+      "bio": "1939 年和派尔斯算出临界质量的人。",
+      "init": {
+        "trust": 50,
+        "respect": 70,
+        "intimacy": 15,
+        "resentment": 5,
+        "where": "london",
+        "mood": "restless"
+      },
+      "traits": [
+        "restless"
+      ]
+    },
+    {
+      "id": "peierls",
+      "name": "鲁道夫·派尔斯",
+      "short": "派尔斯",
+      "role": "物理学家",
+      "route": false,
+      "portrait": "peierls",
+      "born": "1907-06-05",
+      "bio": "弗里施的同事。",
+      "init": {
+        "trust": 50,
+        "respect": 70,
+        "intimacy": 15,
+        "resentment": 5,
+        "where": "london",
+        "mood": "calm"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "badoglio",
+      "name": "彼得罗·巴多里奥",
+      "short": "巴多里奥",
+      "role": "意大利首相",
+      "route": false,
+      "portrait": "badoglio",
+      "born": "1871-09-28",
+      "bio": "1943 年 7 月接替墨索里尼。9 月 3 日签了停战协定。",
+      "init": {
+        "trust": 20,
+        "respect": 40,
+        "intimacy": 5,
+        "resentment": 30,
+        "where": "rome",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "kesselring",
+      "name": "阿尔贝特·凯塞林",
+      "short": "凯塞林",
+      "role": "德军南线总司令",
+      "route": false,
+      "portrait": "kesselring",
+      "born": "1885-11-13",
+      "bio": "意大利战场的德军统帅。卡西诺的硬骨头。",
+      "init": {
+        "trust": 0,
+        "respect": 70,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "italy",
+        "mood": "steady"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "leese",
+      "name": "奥利弗·利斯",
+      "short": "利斯",
+      "role": "中将，第 8 集团军司令",
+      "route": false,
+      "portrait": "leese",
+      "born": "1894-10-27",
+      "bio": "1943 年 12 月接替蒙哥马利。",
+      "init": {
+        "trust": 50,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 10,
+        "where": "italy",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "curtin",
+      "name": "约翰·柯廷",
+      "short": "柯廷",
+      "role": "澳大利亚总理",
+      "route": false,
+      "portrait": "curtin",
+      "born": "1885-01-08",
+      "bio": "1941 年 12 月说过：澳大利亚转向美国。",
+      "init": {
+        "trust": 40,
+        "respect": 55,
+        "intimacy": 15,
+        "resentment": 25,
+        "where": "canberra",
+        "mood": "stubborn"
+      },
+      "traits": [
+        "stubborn"
+      ]
+    },
+    {
+      "id": "chiang",
+      "name": "蒋介石",
+      "short": "蒋介石",
+      "role": "中国国民政府主席",
+      "route": false,
+      "portrait": "chiang",
+      "born": "1887-10-31",
+      "bio": "1943 年 11 月在开罗与罗斯福、丘吉尔会面。",
+      "init": {
+        "trust": 30,
+        "respect": 50,
+        "intimacy": 10,
+        "resentment": 30,
+        "where": "chungking",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "maitland_wilson",
+      "name": "亨利·梅特兰·威尔逊",
+      "short": "威尔逊",
+      "role": "上将，地中海总司令",
+      "route": false,
+      "portrait": "maitland_wilson",
+      "born": "1881-05-05",
+      "bio": "1943 年 12 月接替亚历山大。",
+      "init": {
+        "trust": 55,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "cairo",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest"
+      ]
+    },
+    {
+      "id": "goebbels",
+      "name": "约瑟夫·戈培尔",
+      "short": "戈培尔",
+      "role": "德国宣传部长",
+      "route": false,
+      "portrait": "goebbels",
+      "born": "1897-10-29",
+      "bio": "德国广播里的那个声音。",
+      "init": {
+        "trust": 0,
+        "respect": 40,
+        "intimacy": 0,
+        "resentment": 80,
+        "where": "berlin",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "sikorski",
+      "name": "瓦迪斯瓦夫·西科尔斯基",
+      "short": "西科尔斯基",
+      "role": "波兰流亡政府总理",
+      "route": false,
+      "portrait": "sikorski",
+      "born": "1881-05-20",
+      "bio": "1943 年 7 月 4 日死于直布罗陀的空难。",
+      "init": {
+        "trust": 45,
+        "respect": 60,
+        "intimacy": 15,
+        "resentment": 20,
+        "where": "london",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "mikolajczyk",
+      "name": "斯坦尼斯瓦夫·米科拉伊奇克",
+      "short": "米科拉伊奇克",
+      "role": "波兰流亡政府总理",
+      "route": false,
+      "portrait": "mikolajczyk",
+      "born": "1901-07-18",
+      "bio": "西科尔斯基之后。他知道伦敦帮不了华沙。",
+      "init": {
+        "trust": 40,
+        "respect": 55,
+        "intimacy": 15,
+        "resentment": 25,
+        "where": "london",
+        "mood": "tired"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "benes",
+      "name": "爱德华·贝奈斯",
+      "short": "贝奈斯",
+      "role": "捷克斯洛伐克流亡总统",
+      "route": false,
+      "portrait": "benes",
+      "born": "1884-05-28",
+      "bio": "在伦敦流亡。他比谁都清楚慕尼黑是怎么回事。",
+      "init": {
+        "trust": 50,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 15,
+        "where": "london",
+        "mood": "watchful"
+      },
+      "traits": [
+        "modest",
+        "cold"
+      ]
+    },
+    {
+      "id": "wingate",
+      "name": "奥德·温盖特",
+      "short": "温盖特",
+      "role": "准将，钦迪特",
+      "route": false,
+      "portrait": "wingate",
+      "born": "1903-02-26",
+      "bio": "带着缅甸的英国兵钻进丛林打游击。",
+      "init": {
+        "trust": 45,
+        "respect": 60,
+        "intimacy": 15,
+        "resentment": 20,
+        "where": "burma",
+        "mood": "restless"
+      },
+      "traits": [
+        "restless",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "spaatz",
+      "name": "卡尔·斯帕茨",
+      "short": "斯帕茨",
+      "role": "美军驻英航空队司令",
+      "route": false,
+      "portrait": "spaatz",
+      "born": "1891-06-28",
+      "bio": "1943 年 12 月到英国。白天精确轰炸的推动者。",
+      "init": {
+        "trust": 55,
+        "respect": 60,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "ambitious"
+      ]
+    },
+    {
+      "id": "macarthur",
+      "name": "道格拉斯·麦克阿瑟",
+      "short": "麦克阿瑟",
+      "role": "美军西南太平洋司令",
+      "route": false,
+      "portrait": "macarthur",
+      "born": "1880-01-26",
+      "bio": "从巴丹逃到澳大利亚，然后要打回去。",
+      "init": {
+        "trust": 25,
+        "respect": 60,
+        "intimacy": 5,
+        "resentment": 40,
+        "where": "australia",
+        "mood": "proud"
+      },
+      "traits": [
+        "proud",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "truman",
+      "name": "哈里·S·杜鲁门",
+      "short": "杜鲁门",
+      "role": "美国总统（1945-04 起）",
+      "route": false,
+      "portrait": "truman",
+      "born": "1884-05-08",
+      "bio": "密苏里州的参议员，副总统，一九四五年四月十二日之后成了总统。他没有见过雅尔塔，只见过雅尔塔留下的东西。",
+      "init": {
+        "trust": 40,
+        "respect": 50,
+        "intimacy": 10,
+        "resentment": 10,
+        "where": "washington",
+        "mood": "blunt"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "byrnes",
+      "name": "詹姆斯·F·伯恩斯",
+      "short": "伯恩斯",
+      "role": "美国国务卿（1945-07 起）",
+      "route": false,
+      "portrait": "byrnes",
+      "born": "1879-05-02",
+      "bio": "南卡罗来纳的律师，罗斯福的密友，波茨坦之后替杜鲁门说话。",
+      "init": {
+        "trust": 35,
+        "respect": 45,
+        "intimacy": 8,
+        "resentment": 12,
+        "where": "washington",
+        "mood": "sharp"
+      },
+      "traits": [
+        "ambitious",
+        "cold"
+      ]
+    },
+    {
+      "id": "leahy",
+      "name": "威廉·D·莱希",
+      "short": "莱希",
+      "role": "美军参谋长联席会议主席",
+      "route": false,
+      "portrait": "leahy",
+      "born": "1875-05-06",
+      "bio": "两任总统的海军顾问。他在雅尔塔替罗斯福记笔记，也替杜鲁门管原子弹。",
+      "init": {
+        "trust": 45,
+        "respect": 55,
+        "intimacy": 12,
+        "resentment": 5,
+        "where": "washington",
+        "mood": "austere"
+      },
+      "traits": [
+        "cold",
+        "loyal"
+      ]
+    },
+    {
+      "id": "stimson",
+      "name": "亨利·L·史汀生",
+      "short": "史汀生",
+      "role": "美国陆军部长",
+      "route": false,
+      "portrait": "stimson",
+      "born": "1867-09-21",
+      "bio": "八十几岁还在管战争的人。他记得上一次大战，也记得这一次的炸弹。",
+      "init": {
+        "trust": 45,
+        "respect": 60,
+        "intimacy": 12,
+        "resentment": 5,
+        "where": "washington",
+        "mood": "austere"
+      },
+      "traits": [
+        "loyal",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "groves",
+      "name": "莱斯利·格罗夫斯",
+      "short": "格罗夫斯",
+      "role": "曼哈顿计划负责人",
+      "route": false,
+      "portrait": "groves",
+      "born": "1896-08-08",
+      "bio": "把两万人的工程塞进美国西南部的沙漠里。他不问为什么，只问什么时候。",
+      "init": {
+        "trust": 30,
+        "respect": 50,
+        "intimacy": 5,
+        "resentment": 10,
+        "where": "washington",
+        "mood": "blunt"
+      },
+      "traits": [
+        "workaholic",
+        "cold"
+      ]
+    },
+    {
+      "id": "oppenheimer",
+      "name": "罗伯特·奥本海默",
+      "short": "奥本海默",
+      "role": "洛斯阿拉莫斯实验室主任",
+      "route": false,
+      "portrait": "oppenheimer",
+      "born": "1904-04-22",
+      "bio": "物理学家。他造出了那件东西，然后用了几年时间学着和它一起活着。",
+      "init": {
+        "trust": 35,
+        "respect": 60,
+        "intimacy": 10,
+        "resentment": 10,
+        "where": "washington",
+        "mood": "somber"
+      },
+      "traits": [
+        "restless",
+        "proud"
+      ]
+    },
+    {
+      "id": "bohr",
+      "name": "尼尔斯·玻尔",
+      "short": "玻尔",
+      "role": "丹麦物理学家",
+      "route": false,
+      "portrait": "bohr",
+      "born": "1885-10-07",
+      "bio": "从哥本哈根逃出来的人。一九四四年在英国与美国之间来回跑，想让原子弹变成一个需要被管住的东西。",
+      "init": {
+        "trust": 50,
+        "respect": 65,
+        "intimacy": 15,
+        "resentment": 5,
+        "where": "london",
+        "mood": "watchful"
+      },
+      "traits": [
+        "warm",
+        "restless"
+      ]
+    },
+    {
+      "id": "clark",
+      "name": "马克·克拉克",
+      "short": "克拉克",
+      "role": "美军第 5 集团军司令",
+      "route": false,
+      "portrait": "clark",
+      "born": "1896-05-01",
+      "bio": "安齐奥与卡西诺的美国人。他要罗马，他拿到了罗马。",
+      "init": {
+        "trust": 45,
+        "respect": 50,
+        "intimacy": 15,
+        "resentment": 15,
+        "where": "italy",
+        "mood": "proud"
+      },
+      "traits": [
+        "ambitious",
+        "proud"
+      ]
+    },
+    {
+      "id": "patton",
+      "name": "乔治·巴顿",
+      "short": "巴顿",
+      "role": "美军第 3 集团军司令",
+      "route": false,
+      "portrait": "patton",
+      "born": "1885-11-11",
+      "bio": "一九四四年八月起横扫法国的人。圣诞节前把巴斯托涅解了围。",
+      "init": {
+        "trust": 40,
+        "respect": 55,
+        "intimacy": 10,
+        "resentment": 15,
+        "where": "london",
+        "mood": "defiant"
+      },
+      "traits": [
+        "proud",
+        "prickly"
+      ]
+    },
+    {
+      "id": "bradley",
+      "name": "奥马尔·布莱德利",
+      "short": "布莱德利",
+      "role": "美军第 12 集团军群司令",
+      "route": false,
+      "portrait": "bradley",
+      "born": "1893-02-12",
+      "bio": "西点军校的数学教官。诺曼底之后，美国人的地面战争归他。",
+      "init": {
+        "trust": 50,
+        "respect": 55,
+        "intimacy": 15,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest",
+        "loyal"
+      ]
+    },
+    {
+      "id": "hodges",
+      "name": "考特尼·霍奇斯",
+      "short": "霍奇斯",
+      "role": "美军第 1 集团军司令",
+      "route": false,
+      "portrait": "hodges",
+      "born": "1887-01-05",
+      "bio": "亚琛的占领者，十二月在阿登被打穿的人。",
+      "init": {
+        "trust": 40,
+        "respect": 45,
+        "intimacy": 8,
+        "resentment": 8,
+        "where": "london",
+        "mood": "quiet"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "patch",
+      "name": "亚历山大·帕奇",
+      "short": "帕奇",
+      "role": "美军第 7 集团军司令",
+      "route": false,
+      "portrait": "patch",
+      "born": "1889-11-21",
+      "bio": "“龙骑兵”行动的指挥者。丘吉尔反对了半年的那场登陆，是他打的。",
+      "init": {
+        "trust": 40,
+        "respect": 50,
+        "intimacy": 10,
+        "resentment": 10,
+        "where": "italy",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "devers",
+      "name": "雅各布·德弗斯",
+      "short": "德弗斯",
+      "role": "美军第 6 集团军群司令",
+      "route": false,
+      "portrait": "devers",
+      "born": "1887-09-08",
+      "bio": "南法与阿尔萨斯的美国人。",
+      "init": {
+        "trust": 38,
+        "respect": 45,
+        "intimacy": 8,
+        "resentment": 8,
+        "where": "italy",
+        "mood": "steady"
+      },
+      "traits": [
+        "modest",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "ramsey",
+      "name": "伯特伦·拉姆齐",
+      "short": "拉姆齐",
+      "role": "霸王行动海军总司令",
+      "route": false,
+      "portrait": "ramsey",
+      "born": "1883-01-20",
+      "bio": "敦刻尔克的人，六年后在诺曼底把七千艘船送过海峡。",
+      "init": {
+        "trust": 60,
+        "respect": 65,
+        "intimacy": 20,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "fraser",
+      "name": "布鲁斯·弗雷泽",
+      "short": "弗雷泽",
+      "role": "英国太平洋舰队司令",
+      "route": false,
+      "portrait": "fraser",
+      "born": "1888-02-05",
+      "bio": "一九四五年九月二日，在密苏里号上代表英国签字的海军上将。",
+      "init": {
+        "trust": 50,
+        "respect": 55,
+        "intimacy": 12,
+        "resentment": 5,
+        "where": "pacific",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "spruance",
+      "name": "雷蒙德·斯普鲁恩斯",
+      "short": "斯普鲁恩斯",
+      "role": "美军第 5 舰队司令",
+      "route": false,
+      "portrait": "spruance",
+      "born": "1886-07-03",
+      "bio": "中途岛与马里亚纳的人。沉默，精确，从不多说一个字。",
+      "init": {
+        "trust": 40,
+        "respect": 60,
+        "intimacy": 8,
+        "resentment": 5,
+        "where": "pacific",
+        "mood": "quiet"
+      },
+      "traits": [
+        "cold",
+        "modest"
+      ]
+    },
+    {
+      "id": "wedemeyer",
+      "name": "阿尔伯特·魏德迈",
+      "short": "魏德迈",
+      "role": "驻华美军司令（1944-10 起）",
+      "route": false,
+      "portrait": "wedemeyer",
+      "born": "1897-07-09",
+      "bio": "接替史迪威的人。他要同时向华盛顿和重庆解释中国。",
+      "init": {
+        "trust": 35,
+        "respect": 45,
+        "intimacy": 8,
+        "resentment": 10,
+        "where": "chungking",
+        "mood": "sharp"
+      },
+      "traits": [
+        "ambitious",
+        "prickly"
+      ]
+    },
+    {
+      "id": "stauffenberg",
+      "name": "克劳斯·冯·施陶芬贝格",
+      "short": "施陶芬贝格",
+      "role": "德国陆军上校",
+      "route": false,
+      "portrait": "stauffenberg",
+      "born": "1907-11-15",
+      "bio": "1944 年 7 月 20 日在狼穴把炸弹放在希特勒脚边。失败后被枪决。",
+      "init": {
+        "trust": 0,
+        "respect": 40,
+        "intimacy": 0,
+        "resentment": 60,
+        "where": "berlin",
+        "mood": "defiant"
+      },
+      "traits": [
+        "stubborn",
+        "proud"
+      ]
+    },
+    {
+      "id": "tresckow",
+      "name": "亨宁·冯·特雷斯科",
+      "short": "特雷斯科",
+      "role": "德国陆军少将",
+      "route": false,
+      "portrait": "tresckow",
+      "born": "1901-01-10",
+      "bio": "密谋者里最早动手的那个。他的炸弹在元首的专机上没有响。",
+      "init": {
+        "trust": 0,
+        "respect": 40,
+        "intimacy": 0,
+        "resentment": 55,
+        "where": "berlin",
+        "mood": "somber"
+      },
+      "traits": [
+        "stubborn",
+        "cold"
+      ]
+    },
+    {
+      "id": "goerdeler",
+      "name": "卡尔·格德勒",
+      "short": "格德勒",
+      "role": "莱比锡市长、密谋者",
+      "route": false,
+      "portrait": "goerdeler",
+      "born": "1884-07-31",
+      "bio": "他准备好了做德国的战后总理。他没有等到那一天。",
+      "init": {
+        "trust": 0,
+        "respect": 35,
+        "intimacy": 0,
+        "resentment": 50,
+        "where": "berlin",
+        "mood": "austere"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "himmler",
+      "name": "海因里希·希姆莱",
+      "short": "希姆莱",
+      "role": "党卫军全国领袖",
+      "route": false,
+      "portrait": "himmler",
+      "born": "1900-10-07",
+      "bio": "德国的内政部长，也是灭绝营的总管。一九四五年春天他试着和西方谈判。",
+      "init": {
+        "trust": 0,
+        "respect": 0,
+        "intimacy": 0,
+        "resentment": 100,
+        "where": "berlin",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "jodl",
+      "name": "阿尔弗雷德·约德尔",
+      "short": "约德尔",
+      "role": "德军最高统帅部作战局长",
+      "route": false,
+      "portrait": "jodl",
+      "born": "1890-05-10",
+      "bio": "一九四五年五月七日凌晨，在兰斯签下无条件投降书的人。",
+      "init": {
+        "trust": 0,
+        "respect": 20,
+        "intimacy": 0,
+        "resentment": 80,
+        "where": "berlin",
+        "mood": "austere"
+      },
+      "traits": [
+        "loyal",
+        "cold"
+      ]
+    },
+    {
+      "id": "keitel",
+      "name": "威廉·凯特尔",
+      "short": "凯特尔",
+      "role": "德军最高统帅部总长",
+      "route": false,
+      "portrait": "keitel",
+      "born": "1882-09-22",
+      "bio": "五月八日在柏林卡尔斯霍斯特签字的人。他签字的时候，手里的笔是别人递的。",
+      "init": {
+        "trust": 0,
+        "respect": 15,
+        "intimacy": 0,
+        "resentment": 85,
+        "where": "berlin",
+        "mood": "bitter"
+      },
+      "traits": [
+        "loyal",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "kluge",
+      "name": "京特·冯·克卢格",
+      "short": "克卢格",
+      "role": "德军西线总司令",
+      "route": false,
+      "portrait": "kluge",
+      "born": "1882-10-30",
+      "bio": "1944 年 7 月 20 日在狼穴把炸弹放在希特勒脚边。失败后被枪决。",
+      "init": {
+        "trust": 0,
+        "respect": 25,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "berlin",
+        "mood": "bitter"
+      },
+      "traits": [
+        "prickly",
+        "tired"
+      ]
+    },
+    {
+      "id": "model",
+      "name": "瓦尔特·莫德尔",
+      "short": "莫德尔",
+      "role": "德军 B 集团军群司令",
+      "route": false,
+      "portrait": "model",
+      "born": "1891-01-24",
+      "bio": "阿登战役的德国指挥官。撤退时炸掉一切能炸的东西。",
+      "init": {
+        "trust": 0,
+        "respect": 30,
+        "intimacy": 0,
+        "resentment": 80,
+        "where": "berlin",
+        "mood": "defiant"
+      },
+      "traits": [
+        "stubborn",
+        "workaholic"
+      ]
+    },
+    {
+      "id": "hirohito",
+      "name": "裕仁天皇",
+      "short": "裕仁",
+      "role": "日本天皇",
+      "route": false,
+      "portrait": "hirohito",
+      "born": "1901-04-29",
+      "bio": "一九四五年八月十五日正午，他的声音第一次通过收音机传到他的人民耳朵里。",
+      "init": {
+        "trust": 0,
+        "respect": 20,
+        "intimacy": 0,
+        "resentment": 80,
+        "where": "tokyo",
+        "mood": "aloof"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "suzuki",
+      "name": "铃木贯太郎",
+      "short": "铃木",
+      "role": "日本首相（1945-04 起）",
+      "route": false,
+      "portrait": "suzuki",
+      "born": "1868-01-18",
+      "bio": "七十七岁，被请出来主持投降的海军老人。",
+      "init": {
+        "trust": 0,
+        "respect": 30,
+        "intimacy": 0,
+        "resentment": 50,
+        "where": "tokyo",
+        "mood": "frail"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "shigemitsu",
+      "name": "重光葵",
+      "short": "重光葵",
+      "role": "日本外相",
+      "route": false,
+      "portrait": "shigemitsu",
+      "born": "1887-07-29",
+      "bio": "密苏里号上代表日本签字的人。他拄着拐杖。",
+      "init": {
+        "trust": 0,
+        "respect": 25,
+        "intimacy": 0,
+        "resentment": 60,
+        "where": "tokyo",
+        "mood": "somber"
+      },
+      "traits": [
+        "modest",
+        "cold"
+      ]
+    },
+    {
+      "id": "umezu",
+      "name": "梅津美治郎",
+      "short": "梅津",
+      "role": "日本陆军参谋总长",
+      "route": false,
+      "portrait": "umezu",
+      "born": "1882-01-04",
+      "bio": "在密苏里号上第二个签字的人。",
+      "init": {
+        "trust": 0,
+        "respect": 20,
+        "intimacy": 0,
+        "resentment": 70,
+        "where": "tokyo",
+        "mood": "austere"
+      },
+      "traits": [
+        "stubborn",
+        "cold"
+      ]
+    },
+    {
+      "id": "tito",
+      "name": "约瑟普·布罗兹·铁托",
+      "short": "铁托",
+      "role": "南斯拉夫人民解放军领袖",
+      "route": false,
+      "portrait": "tito",
+      "born": "1892-05-07",
+      "bio": "他同时从德国人和英国人手里拿东西，也同时向他们要东西。",
+      "init": {
+        "trust": 35,
+        "respect": 50,
+        "intimacy": 10,
+        "resentment": 20,
+        "where": "moscow",
+        "mood": "defiant"
+      },
+      "traits": [
+        "stubborn",
+        "ambitious"
+      ]
+    },
+    {
+      "id": "damaskinos",
+      "name": "康斯坦丁·达马斯基诺斯",
+      "short": "达马斯基诺斯",
+      "role": "雅典大主教、希腊摄政",
+      "route": false,
+      "portrait": "damaskinos",
+      "born": "1891-03-03",
+      "bio": "一九四四年十二月二十六日，在英国使馆里坐在丘吉尔对面的人。",
+      "init": {
+        "trust": 35,
+        "respect": 55,
+        "intimacy": 10,
+        "resentment": 20,
+        "where": "alexandria",
+        "mood": "austere"
+      },
+      "traits": [
+        "stubborn",
+        "modest"
+      ]
+    },
+    {
+      "id": "bonomi",
+      "name": "伊万诺·博诺米",
+      "short": "博诺米",
+      "role": "意大利首相（1944-06 起）",
+      "route": false,
+      "portrait": "bonomi",
+      "born": "1873-10-18",
+      "bio": "罗马解放之后意大利的首相。他要的是这个国家还能被当作盟国。",
+      "init": {
+        "trust": 35,
+        "respect": 40,
+        "intimacy": 10,
+        "resentment": 15,
+        "where": "rome",
+        "mood": "tired"
+      },
+      "traits": [
+        "modest",
+        "tired"
+      ]
+    },
+    {
+      "id": "berut",
+      "name": "博莱斯瓦夫·贝鲁特",
+      "short": "贝鲁特",
+      "role": "波兰民族解放委员会主席",
+      "route": false,
+      "portrait": "berut",
+      "born": "1892-04-18",
+      "bio": "卢布林的人。雅尔塔的波兰条款里，“自由选举”四个字是对着他说的。",
+      "init": {
+        "trust": 10,
+        "respect": 25,
+        "intimacy": 0,
+        "resentment": 45,
+        "where": "moscow",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "mannerheim",
+      "name": "卡尔·古斯塔夫·曼纳海姆",
+      "short": "曼纳海姆",
+      "role": "芬兰总统（1944-08 起）",
+      "route": false,
+      "portrait": "mannerheim",
+      "born": "1867-06-04",
+      "bio": "七十七岁，带着芬兰退出了战争。",
+      "init": {
+        "trust": 40,
+        "respect": 60,
+        "intimacy": 10,
+        "resentment": 10,
+        "where": "london",
+        "mood": "austere"
+      },
+      "traits": [
+        "proud",
+        "cold"
+      ]
+    },
+    {
+      "id": "mihai",
+      "name": "米哈伊一世",
+      "short": "米哈伊",
+      "role": "罗马尼亚国王",
+      "route": false,
+      "portrait": "mihai",
+      "born": "1921-10-25",
+      "bio": "一九四四年八月二十三日，他在布加勒斯特把安东内斯库叫来，然后逮捕了他。",
+      "init": {
+        "trust": 35,
+        "respect": 40,
+        "intimacy": 8,
+        "resentment": 10,
+        "where": "london",
+        "mood": "watchful"
+      },
+      "traits": [
+        "modest",
+        "restless"
+      ]
+    },
+    {
+      "id": "bidault",
+      "name": "乔治·比多",
+      "short": "比多",
+      "role": "法国临时政府外长",
+      "route": false,
+      "portrait": "bidault",
+      "born": "1899-10-05",
+      "bio": "戴高乐的外交部长。巴黎解放之后，他记得是谁给了武器。",
+      "init": {
+        "trust": 35,
+        "respect": 40,
+        "intimacy": 10,
+        "resentment": 20,
+        "where": "london",
+        "mood": "prickly"
+      },
+      "traits": [
+        "prickly",
+        "proud"
+      ]
+    },
+    {
+      "id": "smuts",
+      "name": "扬·克里斯蒂安·斯末资",
+      "short": "斯末资",
+      "role": "南非总理",
+      "route": false,
+      "portrait": "smuts",
+      "born": "1870-05-24",
+      "bio": "丘吉尔最老的朋友之一，也是唯一能在他面前说“不”的人。",
+      "init": {
+        "trust": 70,
+        "respect": 70,
+        "intimacy": 40,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "warm"
+      ]
+    },
+    {
+      "id": "mackenzie_king",
+      "name": "麦肯齐·金",
+      "short": "麦肯齐·金",
+      "role": "加拿大总理",
+      "route": false,
+      "portrait": "mackenzie_king",
+      "born": "1874-12-17",
+      "bio": "加拿大的总理。斯海尔德河口是他的军队打的。",
+      "init": {
+        "trust": 55,
+        "respect": 55,
+        "intimacy": 20,
+        "resentment": 8,
+        "where": "canberra",
+        "mood": "watchful"
+      },
+      "traits": [
+        "prickly",
+        "loyal"
+      ]
+    },
+    {
+      "id": "peter_fraser",
+      "name": "彼得·弗雷泽",
+      "short": "弗雷泽",
+      "role": "新西兰总理",
+      "route": false,
+      "portrait": "peter_fraser",
+      "born": "1884-08-28",
+      "bio": "惠灵顿的总理。他的士兵在卡西诺的山上。",
+      "init": {
+        "trust": 55,
+        "respect": 55,
+        "intimacy": 15,
+        "resentment": 5,
+        "where": "canberra",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "modest"
+      ]
+    },
+    {
+      "id": "konev",
+      "name": "伊万·科涅夫",
+      "short": "科涅夫",
+      "role": "苏军乌克兰第 1 方面军司令",
+      "route": false,
+      "portrait": "konev",
+      "born": "1897-12-28",
+      "bio": "一九四五年一月从维斯瓦河冲到奥得河的人。",
+      "init": {
+        "trust": 30,
+        "respect": 55,
+        "intimacy": 5,
+        "resentment": 15,
+        "where": "moscow",
+        "mood": "sharp"
+      },
+      "traits": [
+        "ambitious",
+        "stubborn"
+      ]
+    },
+    {
+      "id": "rokossovsky",
+      "name": "康斯坦丁·罗科索夫斯基",
+      "short": "罗科索夫斯基",
+      "role": "苏军白俄罗斯第 1 方面军司令",
+      "route": false,
+      "portrait": "rokossovsky",
+      "born": "1896-12-21",
+      "bio": "华沙的解放者。斯大林曾经把他关进监狱。",
+      "init": {
+        "trust": 30,
+        "respect": 60,
+        "intimacy": 5,
+        "resentment": 12,
+        "where": "moscow",
+        "mood": "steady"
+      },
+      "traits": [
+        "loyal",
+        "proud"
+      ]
+    },
+    {
+      "id": "reynaud",
+      "name": "保罗·雷诺",
+      "short": "雷诺",
+      "role": "法国总理",
+      "route": false,
+      "portrait": "reynaud",
+      "born": "1878-09-15",
+      "bio": "法国总理。1940 年 6 月他在波尔多问：我们往哪儿走？丘吉尔答：划你自己的船。十六天以后他辞职。",
+      "init": {
+        "trust": 30,
+        "respect": 40,
+        "intimacy": 0,
+        "resentment": 25,
+        "where": "paris",
+        "mood": "shaken"
+      },
+      "traits": [
+        "restless"
+      ]
+    },
+    {
+      "id": "petain",
+      "name": "亨利·贝当",
+      "short": "贝当",
+      "role": "维希法国元帅",
+      "route": false,
+      "portrait": "petain",
+      "born": "1856-04-24",
+      "bio": "凡尔登的胜利者。1940 年 6 月他接过了雷诺的位子，签了停战协定。丘吉尔在波尔多和他握过手。",
+      "init": {
+        "trust": 15,
+        "respect": 45,
+        "intimacy": 0,
+        "resentment": 30,
+        "where": "bordeaux",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold"
+      ]
+    },
+    {
+      "id": "weygand",
+      "name": "马克西姆·魏刚",
+      "short": "魏刚",
+      "role": "法国总司令",
+      "route": false,
+      "portrait": "weygand",
+      "born": "1867-01-21",
+      "bio": "福煦的参谋长，1940 年 5 月接替甘末林。他一门心思要停战，反攻的事提都不提。",
+      "init": {
+        "trust": 10,
+        "respect": 35,
+        "intimacy": 0,
+        "resentment": 35,
+        "where": "paris",
+        "mood": "cold"
+      },
+      "traits": [
+        "cold"
+      ]
+    },
+    {
+      "id": "winant",
+      "name": "约翰·怀南特",
+      "short": "怀南特",
+      "role": "美国驻英大使",
+      "route": false,
+      "portrait": "winant",
+      "born": "1889-02-23",
+      "bio": "美国驻英大使。他把租借法案的每一个字都读给伦敦听。",
+      "init": {
+        "trust": 45,
+        "respect": 45,
+        "intimacy": 10,
+        "resentment": 5,
+        "where": "london",
+        "mood": "steady"
+      },
+      "traits": [
+        "steady"
+      ]
+    }
+  ]
+}

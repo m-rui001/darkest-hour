@@ -1,0 +1,160 @@
+# 1940-11-25 上午 · 唐宁街十号书房
+# 休·道丁被解除战斗机司令部司令职务（11 月 30 日正式退役）；同日基思·帕克亦被调离第 11 大队。
+# 史料：丘吉尔《他们最光辉的时刻》第 6 册；Gilbert《丘吉尔传》第 6 卷；道丁《不列颠之战亲历记》；
+#       空军部档案（AIR 6/2 会议纪要）；辛克莱与波特尔相关文件；Park 回忆；Stephen B. McFarland《道丁传》。
+# TODO-VERIFY: 丘吉尔 11 月 25 日在唐宁街接见道丁并告知解职决定的细节，以及道丁 11 月 29 日致空军部的信
+#              （"我多年来一直是空军参谋部的工具"一段）的原文措辞。
+# TODO-VERIFY: 解职的正式生效日（11 月 30 日）与继任者（肖尔托·道格拉斯）；帕克同日被调任飞行训练司令部。
+# TODO-VERIFY: "大机群"之争（利-马洛里主张以第 12 大队集中兵力南下支援）与夜间防空不力（"兰伯恩"/夜战机困境）
+#              在解职决定中的实际权重，各方回忆录说法不一。
+# TODO-VERIFY: 道丁的绰号"Stuffy"、其宗教信仰（基督教科学派）与 1940 年再婚的细节，本场从略。
+
+@scene 1940-11-25-dowding
+@kind decision
+@level A
+@date 1940-11-25
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast dowding sinclair portal park leigh_mallory ismay
+@once
+@priority 100
+
+@text
+十一月二十五日，星期一，上午十点。
+
+唐宁街书桌正中摆着两份空军部密件。空军参谋部联署的《夜间防空检讨意见书》压在上面：入冬以来德国轰炸机改走黑夜空袭，伦敦夜夜落弹，能升空摸黑迎击的夜间战斗机却寥寥无几，命中战果几乎填不满表格半页。考文垂大火烧过之后，这纸“检讨”实质上已经成了催着换将的弹劾状。
+
+> 辛克莱：首相，空军参谋部上下口气完全一致——战斗机司令部必须易帅。
+> 波特尔：道丁将军把白天那场硬仗漂亮打赢了，可夜战这一关他拿不出主意，甚至压根不信装个小雷达就能在黑夜里摸着敌机。他亲口说过，漫无目标放夜战机升空是“白烧汽油”。
+> 辛克莱：他五十八岁了，打从一九三六年起就在本特利修道院指挥部熬着，脑筋和精力都快耗空了。
+
+你翻开底下第二份卷宗——那是第 12 大队司令利-马洛里递上来的《大机群集中截击说帖》。这人早在敦刻尔克和九月十五日就反复兜售那套三五个中队合兵出击的“大翼”战术，如今又借着换帅的风声催着把第 11 大队也并进他的章法里。
+
+> 伊斯梅：首相，帕克在底下火气大得很，死咬住不放——等剑桥郡那几个中队在半空兜圈集合好，伦敦的仓库早烧平了。
+> 丘吉尔：他们两家吵来吵去，究竟哪边有理？
+> 伊斯梅：大白天迎敌，帕克是对的；可太阳一落山，这两套章法谁也拦不住黑夜里的轰炸机。
+
+{mood:manic}
+你推开椅子站起。黑夜防空缺的绝不是口舌之争，缺的是机载雷达、高炮协同和双发夜战机——**你**六个月内非把这三样东西从工厂拧出来不可！道丁既然在夜战问题上油盐不进，那就痛快换个手腕活泛的人；可偏偏想到自个儿挨了三个月夜炸才下决心动手，心里还是窝火。
+{/mood}
+{mood:depressive}
+你翻过那两页干冷的公文。耳边陡然响起九月十五日在阿克斯布里奇地下室里帕克那句平静得吓人的“没有了”——那天靠着这老少爷俩硬扛过来的天灵盖，今天倒要你亲手签字把人家从宝座上请下去。
+{/mood}
+@page
+十一点整，敲门声轻响，道丁独自走进书房。
+
+他身材不算高大，肩膀瘦削，一头灰白短发一丝不苟向后梳平，手里没拎帽子也没带参谋，孤零零立在红木门边，真活像一位特地赶来领处分的老校董。
+
+> 道丁：首相。
+> 丘吉尔：坐下谈吧。
+> 道丁：不了，站着把几句交代讲完我就告辞。
+
+他果然半步没往沙发那头挪。
+
+> 道丁：辛克莱大臣已经当面通知我了。战斗机司令部司令一职交由肖尔托·道格拉斯接任，十一月三十日正式交印退役。
+> 丘吉尔：道丁将军，您自己心里怎么看这桩调动？
+> 道丁：首相，当着您的面我不打官腔。从一九三六年至今，雷达网怎么接线、地面观察员怎么报数、战情过滤室怎么发令、战斗机中队怎么接力升空——这整套架子是我一根一根焊起来的。九月十五日那天，这台机器扛住了考验。
+
+向来木讷严谨的老将军停了停，下颌线微微一紧。
+
+> 道丁：至于这几个礼拜夜间拦不住德国人，错全在我。地面雷达没错，那帮年轻飞行员更没错——这帮孩子白天一天飞四趟，夜里还肯摸黑起飞，他们半点都没辜负国家。
+
+千言万语堵在喉咙口——你想提今年夏天他在电话里沉稳地报“我们只剩最后几个中队”，想提在阿克斯布里奇看着他把最后一张牌推上台面，想说全大英帝国都欠他一句谢谢——可对着那双毫无怨怼的灰眼睛，客套话竟一句也吐不出口，只沉重地点了点头。
+
+> 道丁：临走之前，我替别人讨一个小情面。
+> 丘吉尔：您讲。
+> 道丁：请留住基思·帕克。第 11 大队迎着德国人主力拼了一整夏，是他拿命熬下来的。今天这件事，撤我道丁一个人足够平息参谋部的议论了。
+@page
+道丁合上门退出去之后，书房里只剩你与伊斯梅两人。
+
+窗外罩着十一月湿漉漉的伦敦大雾。桌面正中摆着空军部方才那两份文件，而在文件底下，压着第三份你打从进门起就没抽出来摆上台面的人事签呈——第 11 大队司令帕克调往飞行训练司令部，由利-马洛里接任。
+
+> 伊斯梅：首相，空军部刚才顺手把帕克将军的调令一并递上来了。他们打算今天一块儿批了，改派利-马洛里接管第 11 大队。
+> 丘吉尔：连帕克也要一并挪走？就在今天？
+> 伊斯梅：空军大臣签过字了。
+
+同一天换掉两个打赢了不列颠之战的主将。一个在夏秋死守天网保住了英伦，一个在阿克斯布里奇调度了整个南岸空中防线；如今风头刚稳下来，白厅参谋部便嫌他们性子太倔、不够“主动进攻”。
+
+门边还留着道丁临行前那道挺直的灰背影。照白厅惯例，主管部大臣与参谋长联名呈报的人事案，首相只须落笔圈阅便算体面收场；可你若执意驳回，非但要跟辛克莱和空军参谋部当面撕破脸，还得逼着老将军硬去啃夜间防空这块他自己都认了输的硬骨头；倘若取中折衷，硬把帕克拔上战斗机司令部总帅位置，既能安抚将心，偏又怕他与空军部积怨太深……
+
+左手边，红皮文件箱的铜扣亮着冷光，钢笔墨水早干在笔尖上。
+
+@end
+
+@option approve_dismissal
+@label 批准：两个人都换
+@hint 折中一下，疏散一部分人、工厂照开——救得了一个算一个，秘密只冒一半险。
+@effects
+  flag.dowding_dismissed = true
+  mind.stress += 11
+  mind.valence -= 0.04
+  mind.loss += 0.8
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.friendship -= 0.03
+  people.dowding.trust -= 12
+  people.dowding.resentment += 10
+  people.park.trust -= 8
+  people.park.resentment += 8
+  people.sinclair.trust += 4
+  people.portal.trust += 4
+  people.leigh_mallory.trust += 5
+  politics.generals += 2
+  politics.whitehall += 2
+  politics.cabinet_unity -= 2
+  headline.political_capital -= 2
+  diary.add "道丁今天来唐宁街。他站着说完就走。他请求不要动帕克。两个人都在同一天被换掉。"
+  toast "1940年11月25日：道丁被解除战斗机司令部司令职务"
+@end
+
+@option keep_him
+@label 不批准：把道丁留下来，让他接着做夜里的部分
+@hint 批准道丁退役、把帕克也调走——十一月三十日一过，空军部总算能消停几天。
+@effects
+  flag.dowding_kept = true
+  mind.stress += 13
+  mind.valence -= 0.02
+  mind.sleep_debt += 2.0
+  mind.meaning_sources.friendship += 0.04
+  mind.meaning_sources.duty -= 0.02
+  people.dowding.trust += 14
+  people.dowding.respect += 8
+  people.park.trust += 5
+  people.sinclair.trust -= 8
+  people.sinclair.resentment += 6
+  people.portal.trust -= 8
+  people.portal.resentment += 6
+  people.leigh_mallory.resentment += 8
+  politics.generals -= 3
+  politics.whitehall -= 4
+  politics.cabinet_unity -= 3
+  headline.political_capital -= 1
+  diary.add "我没有撤道丁。辛克莱和波特尔走出书房的时候都没有说话。夜里那一套，他得自己接上。"
+  toast "1940年11月25日：丘吉尔否决空军部人事调动——道丁留任"
+@end
+
+@option promote_park
+@label 只留一个：帕克接战斗机司令部，道丁去训练司令部
+@hint 硬保下道丁，我等于跟整个空军部翻脸，还得罪所有盯着他位子的人。
+@effects
+  flag.park_promoted = true
+  mind.stress += 10
+  mind.valence -= 0.01
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.duty += 0.02
+  people.park.trust += 10
+  people.park.respect += 5
+  people.dowding.trust -= 4
+  people.dowding.resentment += 4
+  people.sinclair.trust -= 3
+  people.portal.trust -= 3
+  people.leigh_mallory.resentment += 10
+  people.leigh_mallory.trust -= 8
+  politics.generals += 1
+  politics.cabinet_unity -= 1
+  headline.political_capital += 1
+  diary.add "我让帕克接战斗机司令部。道丁去训练司令部。他走出书房的时候说了声谢谢。我不知道他在谢什么。"
+  toast "1940年11月25日：帕克接任战斗机司令部司令"
+@end

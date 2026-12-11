@@ -1,0 +1,678 @@
+# 分支回响（八）：演说、法国舰队与张伯伦（1940-06 → 11）
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；不确定处标 TODO-VERIFY。
+# 史实边界：这一卷的回响一律落在 1940-07-03 凯比尔开火之前或 1940-11 之后，不改写战役脚本既定的战争进程。
+# TODO-VERIFY: 六月四日演说末段在 1940 年 6 月美国报刊上的转载情况与华盛顿方面的评论口径。
+# TODO-VERIFY: 1940 年 6 月下旬直布罗陀英军实际驻泊的巡洋舰数与 H 舰队编成日期（一般记为 6 月中旬至 7 月初）。
+# TODO-VERIFY: 自治领对 1940-06-16 英法合并方案的反应与具体措辞（未见原始电文，本卷按"质问为何未事先磋商"处理）。
+# TODO-VERIFY: 维希政府就英国支持戴高乐提出正式抗议的日期与经由马德里转递的细节。
+# TODO-VERIFY: 1940 年 6 月下旬英国港口内登记在册的法国军人与水兵人数（"几百人"为量级估计）。
+# TODO-VERIFY: 达尔朗把英国最后通牒通报各舰长的具体日期与措辞；戈德弗鲁瓦在亚历山大港与英方会谈的日期。
+# TODO-VERIFY: 张伯伦葬礼的礼宾细节（11 月 11 日高田庄园礼拜、11 月 12 日威斯敏斯特教堂葬礼、戈尔德斯格林火化）。
+
+# ---------------- 海滩演说：全文照读 ----------------
+# 玩家照讲稿把"我们将在海滩上战斗"那一段一字不删念完；这条回响演那句话落到华盛顿和英国军营里的后果。
+
+@scene echo_beaches_full
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast bracken colville martin
+@when flag.beaches_speech_full && flagdays.beaches_speech_full >= 12 && flagdays.beaches_speech_full <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "最后一段你一个字没删，如今美国报纸把那一段整段引了出来。"
+@brief "空军部想把这篇演说印成小册子发给新兵。"
+
+@text
+书房。布拉肯把一叠美国报纸摊在桌上，一份压着一份。
+
+> 布拉肯：纽约的报纸把最后一段整段引了。
+> 丘吉尔：哪一段？
+> 布拉肯：新世界带着全部力量跨海来救旧世界那一段。
+
+柯尔维尔站在门边。
+
+> 柯尔维尔：华盛顿的评论说，这句话是讲给美国人听的。
+> 丘吉尔：本来就是。
+> 柯尔维尔：他们说，讲得这么直的人，是要东西的。
+
+马丁递上一份待批的文稿。
+
+> 马丁：空军部问，要不要把这篇演说印成小册子，发给新兵。
+> 丘吉尔：印。
+> 马丁：外交部说，印了以后，巴黎会再抗议一次。
+> 丘吉尔：让他们抗议。
+
+布拉肯把报纸收拢。
+
+> 布拉肯：首相，这段话现在有主人了。
+> 丘吉尔：谁？
+> 布拉肯：每一个引用它的人。
+
+@end
+
+@option print_the_pamphlet
+@label 印成小册子：发给每一个新兵
+@hint 他们会带着这句话上船。巴黎会再抗议一次。
+@effects
+  stat.national_will += 2
+  stat.press += 1
+  people.bracken.trust += 2
+  people.martin.trust += 1
+  mind.meaning_sources.destiny += 0.03
+  diary.add "六月四日那篇演说，美国报纸整段引了最后一段。我让空军部印成小册子发给新兵。"
+@end
+
+@option keep_it_in_the_record
+@label 不印：让它留在议会记录里
+@hint 省一次抗议，也少一批读者。
+@effects
+  stat.national_will -= 0.5
+  people.martin.resentment += 1
+  mind.stress += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "那篇演说我没有再印。它留在议会记录里，美国人自己会去找。"
+@end
+
+# ---------------- 海滩演说：只念事实 ----------------
+# 玩家删掉最后一页，只念了事实和数字；这条回响演下院和报馆找不到那句话的后果。
+
+@scene echo_beaches_short
+@kind daily
+@level B
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast bracken greenwood martin
+@when flag.beaches_speech_short && flagdays.beaches_speech_short >= 12 && flagdays.beaches_speech_short <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "六月四日的记录里只有数字，法国投降那天报馆找不到一句能上头版的话。"
+@brief "被删掉的那一页还压在马丁的抽屉里。"
+
+@text
+下院前厅。布拉肯手里卷着一份报纸。
+
+> 布拉肯：法国投降那天，报馆把六月四日的记录翻了个遍。
+> 丘吉尔：他们要找什么？
+> 布拉肯：一句能放在头版的话。没找到。
+
+格林伍德从长椅那头过来。
+
+> 格林伍德：首相，后座有人问我，那天您是不是把话讲完了。
+> 丘吉尔：你怎么答的？
+> 格林伍德：我说我只听见数字。
+
+马丁跟在后面，手里拿着一个牛皮纸夹。
+
+> 马丁：首相，最后一页还在我这儿。
+> 丘吉尔：谁看过？
+> 马丁：没有人。今天有人问要不要发。
+
+布拉肯把报纸摊在长凳上。
+
+> 布拉肯：现在发，等于告诉他们当时删错了。
+> 丘吉尔：不发呢？
+> 布拉肯：不发，这个月英国人就没有一句话可以拿去传。
+
+@end
+
+@option issue_the_last_page
+@label 把那一页发出去：现在补上
+@hint 报馆会问为什么当时不讲。话总算到了该到的地方。
+@effects
+  stat.national_will += 2
+  stat.press += 1.5
+  people.bracken.resentment -= 2
+  people.bracken.trust += 2
+  mind.stress += 2
+  diary.add "六月四日我删掉的那一页，今天发出去了。布拉肯说，早该发。"
+@end
+
+@option leave_it_in_the_drawer
+@label 不发：那一页留在抽屉里
+@hint 数字已经够用。没有人会来向你要那句话。
+@effects
+  stat.national_will -= 1
+  people.greenwood.trust -= 1
+  people.bracken.resentment += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "那一页我留在马丁的抽屉里。英国人这个月没有一句话可以拿去传。"
+@end
+
+# ---------------- 舰队留在本土 ----------------
+# 意大利宣战那天玩家把舰队留在本土；这条回响演地中海变薄之后，奥兰那头又来要船的后果。
+
+@scene echo_fleet_held_home
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_war
+@cast pound ismay
+@when flag.fleet_held_home && flagdays.fleet_held_home >= 12 && flagdays.fleet_held_home <= 20
+@once
+@weight 400
+@cooldown 9999
+
+@brief "地中海少掉的巡洋舰没有补上，坎宁安从亚历山大要了三次。"
+@brief "法国舰队停在奥兰，直布罗陀眼下只有几艘巡洋舰。"
+
+@text
+海军部地图室。庞德把两张表并排摊开。
+
+> 庞德：首相，这是本土的。这是地中海的。
+> 丘吉尔：差多少？
+> 庞德：地中海少了两艘巡洋舰。坎宁安从亚历山大要了三次。
+
+伊斯梅把一封电报压在海图下面。
+
+> 伊斯梅：坎宁安将军说，这个月去马耳他的补给船要绕好望角。
+> 丘吉尔：绕多久？
+> 伊斯梅：单程六个星期。
+
+庞德用蓝铅笔点住直布罗陀。
+
+> 庞德：还有一件事。法国舰队停在奥兰，直布罗陀眼下只有几艘巡洋舰。
+> 庞德：要镇住那个港口，得从本土舰队抽战列舰过去。
+> 丘吉尔：抽哪几条？
+> 庞德：胡德号、勇敢号、决心号，航母也要一艘。
+> 丘吉尔：本土舰队少了它们会怎么样？
+> 庞德：德国人要是这期间动手，我们没有第二支舰队顶上去。
+
+@end
+
+@option strip_the_home_fleet
+@label 抽调：把战列舰派去直布罗陀
+@hint 本土会薄一阵。奥兰那边不能再空着。
+@effects
+  war.theater.atlantic.strength -= 0.1
+  people.pound.trust += 2
+  stat.generals += 1
+  mind.stress += 3
+  diary.add "地中海的船没有补上。现在要从本土舰队抽战列舰去直布罗陀，庞德说本土会薄一阵。"
+@end
+
+@option hold_the_home_fleet
+@label 不抽：本土舰队一艘不动
+@hint 直布罗陀继续空着。庞德会把这件事记在心里。
+@effects
+  war.theater.atlantic.strength += 0.1
+  people.pound.resentment += 3
+  stat.generals -= 1
+  mind.stress += 1
+  diary.add "本土舰队我没有动。直布罗陀还是那几艘巡洋舰。"
+@end
+
+# ---------------- 英法合并：提议本身 ----------------
+# 玩家把"不可解散的合并"摆上了台面；这条回响演那份文书在自治领和内阁里留下的麻烦。
+
+@scene echo_union_offer
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast eden halifax attlee
+@when flag.union_offer_made && flagdays.union_offer_made >= 18 && flagdays.union_offer_made <= 110
+@once
+@weight 400
+@cooldown 9999
+
+@brief "渥太华、堪培拉、开普敦三封电报同一天到，问的同一件事。"
+@brief "那份文书的第四条写的是统一国籍。"
+
+@text
+内阁会议室。艾登把三封电报排在桌面上。
+
+> 艾登：渥太华、堪培拉、开普敦。三封都是今天早上到的。
+> 丘吉尔：他们说什么？
+> 艾登：他们问，电报发出去之前，为什么没有人问他们。
+
+哈利法克斯摘下眼镜。
+
+> 哈利法克斯：首相，那份文书的第四条写的是统一国籍。
+> 丘吉尔：写的是两国公民从此同籍。
+> 哈利法克斯：那加拿大护照上的国王就得换一个。
+> 艾德礼：我们的议会也要和一个已经不存在的议会合并。
+
+艾登翻到第二封。
+
+> 艾登：堪培拉那封更直接。他们问，如果法国人当时答应了，澳大利亚算不算在里面。
+> 丘吉尔：法国人没有答应。
+> 艾登：他们知道。他们要一句准话。
+
+@end
+
+@option answer_the_dominions
+@label 回电：合并只涉及英法两国
+@hint 一句话能压住火气，也把这条路彻底关上。
+@effects
+  stat.dominions += 2
+  stat.imperial_integrity += 1
+  people.eden.trust += 2
+  people.halifax.trust += 1
+  mind.stress += 2
+  diary.add "三封自治领的电报我回了：合并只涉及英法两国。"
+@end
+
+@option publish_the_text
+@label 把合并方案全文公布
+@hint 让法国人看看英国开了什么价。自治领会再吵一次。
+@effects
+  stat.free_france += 2
+  stat.dominions -= 1.5
+  stat.press += 1.5
+  people.halifax.resentment += 2
+  mind.meaning_sources.civilization += 0.03
+  diary.add "合并方案我让人全文公布了。自治领会再吵一次，法国人会看见英国开过什么价。"
+@end
+
+# ---------------- 六一八：公开支持 ----------------
+# 玩家公开力挺戴高乐；这条回响演伦敦从此要替一个没有兵的人背书的后果。
+
+@scene echo_appeal_endorsed
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast de_gaulle colville halifax
+@when flag.appeal_endorsed && flagdays.appeal_endorsed >= 12 && flagdays.appeal_endorsed <= 75
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你公开提了他的名字，港口里的法国人开始问英国认不认他。"
+@brief "维希的抗议照会经马德里转到了你的桌上。"
+
+@text
+书房。戴高乐站在桌前，手里拿着一份名单。
+
+> 戴高乐：首相，这是在英国港口登记的法国人。
+> 丘吉尔：多少人？
+> 戴高乐：几百个。水兵居多，其余是伤员和从法国逃出来的士兵。
+> 丘吉尔：他们愿意跟你走？
+> 戴高乐：一半愿意。另一半在等伦敦改口。
+
+柯尔维尔把一份照会的抄件放在桌上。
+
+> 柯尔维尔：维希今天上午经马德里转来一份照会。
+> 丘吉尔：说什么？
+> 柯尔维尔：说英国政府支持一个叛国者，后果由英国负责。
+
+戴高乐没有去看那份照会。
+
+> 戴高乐：首相，您在公开场合提了我的名字。
+> 丘吉尔：提了。
+> 戴高乐：那么这些船靠岸的时候，你们的海军会问他们是不是自由法国的人。
+> 戴高乐：现在他们可以答是。
+
+@end
+
+@option give_him_an_office
+@label 拨一处房子：挂牌办公
+@hint 他会立刻挂牌。维希会再抗议一次。
+@effects
+  stat.free_france += 2
+  people.de_gaulle.trust += 4
+  people.halifax.resentment += 2
+  mind.stress += 2
+  diary.add "我公开提了戴高乐的名字，现在给他一处房子挂牌办公。维希又抗议了一次。"
+@end
+
+@option screen_the_ports
+@label 让海军在港口逐个问：愿不愿意留下
+@hint 愿意的留下，不愿意的送回去。会有人哭。
+@effects
+  stat.free_france += 1
+  people.de_gaulle.respect += 2
+  people.colville.trust += 1
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 2
+  diary.add "港口里的法国人，我让海军逐个问：愿不愿意留下。"
+@end
+
+# ---------------- 六一八：只给口头支持 ----------------
+# 玩家没有公开提戴高乐的名字；这条回响演法国志愿者在港口找不到英国背书的后果。
+
+@scene echo_appeal_cautious
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast de_gaulle duff_cooper
+@when flag.appeal_cautious && flagdays.appeal_cautious >= 12 && flagdays.appeal_cautious <= 75
+@once
+@weight 400
+@cooldown 9999
+
+@brief "六月十八日以后的英国报纸上找不到他的名字。"
+@brief "他今天在港口待了一上午，没有人知道伦敦认不认他。"
+
+@text
+书房。库珀把六月的报纸合订本放在桌上。
+
+> 库珀：六月十八日以后的英国报纸，找不到他的名字。
+> 丘吉尔：BBC 播了。
+> 库珀：播了六分钟。报纸只字未提。
+
+戴高乐站在窗前。
+
+> 戴高乐：首相，我今天在港口待了一上午。
+> 丘吉尔：你去见谁？
+> 戴高乐：见那些从敦刻尔克撤下来的法国伤员。他们问我，英国政府认不认我。
+> 丘吉尔：你怎么回答？
+> 戴高乐：我说 BBC 借了我一只话筒。
+
+他把名单翻过来。
+
+> 戴高乐：他们听完就走了。有几个当天就回了法国。
+> 戴高乐：首相，您的友谊我记着。我要一句能让法国人听见的话。
+> 丘吉尔：外交部说，贝当那里还有余地。
+> 戴高乐：贝当那里没有余地。那里只有名单。
+
+@end
+
+@option name_him_now
+@label 现在补上：让新闻部发一条消息
+@hint 等于承认这一个月不该沉默。维希会记着。
+@effects
+  stat.free_france += 2
+  people.de_gaulle.trust += 4
+  people.de_gaulle.resentment -= 3
+  people.duff_cooper.trust += 2
+  people.halifax.resentment += 2
+  mind.stress += 2
+  diary.add "我在新闻部发的消息里补上了戴高乐的名字。迟了一个月。"
+@end
+
+@option keep_the_silence
+@label 继续不提：把名单留给他
+@hint 他不会再问第二次。
+@effects
+  stat.free_france -= 1.5
+  people.de_gaulle.resentment += 4
+  people.halifax.trust += 1
+  mind.stress += 1
+  diary.add "戴高乐要一句能让人听见的话。我没有给。"
+@end
+
+# ---------------- 法国舰队：立刻下通牒 ----------------
+# 玩家在停战当天就提出最后通牒；这条回响演法国海军拿这份通牒把水兵拢回去的后果。
+
+@scene echo_fleet_ultimatum_now
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound ismay colville
+@when flag.fleet_ultimatum_now && flagdays.fleet_ultimatum_now >= 4 && flagdays.fleet_ultimatum_now <= 10
+@once
+@weight 400
+@cooldown 9999
+
+@brief "达尔朗把最后通牒抄给了每一个舰长。"
+@brief "亚历山大那边原定今天上午的会谈改期了。"
+
+@text
+地图室。庞德拿着一份从维希转来的法国海军通报。
+
+> 庞德：达尔朗把我们的最后通牒抄给了每一个舰长。
+> 丘吉尔：他怎么说的？
+> 庞德：他说英国人准备动手抢船，法国海军要自己守住自己的港口。
+
+伊斯梅把另一份电报推过来。
+
+> 伊斯梅：亚历山大那边，戈德弗鲁瓦中将原定今天上午来谈。
+> 丘吉尔：他没来？
+> 伊斯梅：改期了。他说要先弄清楚伦敦到底想干什么。
+
+柯尔维尔在门口。
+
+> 柯尔维尔：首相，《泰晤士报》问，要不要全文公布最后通牒。
+> 丘吉尔：不公布。
+> 柯尔维尔：那报上只能写英国对法国舰队提出了要求。
+> 丘吉尔：写吧。
+
+庞德把通报折起来。
+
+> 庞德：首相，我们把话说在了前头。
+> 庞德：法国人现在知道我们要什么，也知道我们不会等。
+
+@end
+
+@option hold_the_line
+@label 维持通牒：一个字不改
+@hint 庞德会照办。法国人那边不会再有第二次传话。
+@effects
+  stat.generals += 1
+  stat.free_france -= 1.5
+  people.pound.trust += 2
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.03
+  diary.add "最后通牒我没有改。庞德说，法国人现在知道我们不会等。"
+@end
+
+@option leave_a_door
+@label 补一句：只要解除武装，英国不动手
+@hint 给戈德弗鲁瓦一个回来的理由。达尔朗会当作软弱。
+@effects
+  stat.free_france += 1.5
+  people.pound.resentment += 2
+  people.ismay.trust += 1
+  mind.stress += 1
+  diary.add "通牒之后我补了一句：只要解除武装，英国不动手。庞德没有说话。"
+@end
+
+# ---------------- 法国舰队：等一等 ----------------
+# 玩家选择静观停战条款落地；这条回响演这几天什么也没等来、舰队还得临时拼凑的后果。
+
+@scene echo_fleet_wait_and_see
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound ismay
+@when flag.fleet_wait_and_see && flagdays.fleet_wait_and_see >= 6 && flagdays.fleet_wait_and_see <= 10
+@once
+@weight 400
+@cooldown 9999
+
+@brief "达尔朗的保证又来了三封，每一封都是同一句话。"
+@brief "奥兰港里还是那两艘战列巡洋舰，直布罗陀还是那几艘巡洋舰。"
+
+@text
+地图室。庞德把两张表并排放在海图上。
+
+> 庞德：首相，这是停战那天的法国舰艇位置。这是今天的。
+> 丘吉尔：有变化吗？
+> 庞德：没有。这些天没有一条船开动。
+
+伊斯梅翻着一叠电报。
+
+> 伊斯梅：达尔朗的保证又来了三封，每一封都是同一句话。
+> 丘吉尔：舰队不会落入德国人之手。
+> 伊斯梅：最后一句是：必要时自沉。
+
+庞德摘下眼镜。
+
+> 庞德：首相，我们等了这些天。法国人没有动，德国人也没有动。
+> 庞德：奥兰港里还是那两艘战列巡洋舰，土伦的船一条没少。
+> 丘吉尔：直布罗陀呢？
+> 庞德：还是那几艘巡洋舰。要围住那个港口，得从本土调战列舰。
+
+伊斯梅把最底下那份电报抽出来。
+
+> 伊斯梅：萨默维尔中将问，他到直布罗陀以后归谁指挥。
+
+@end
+
+@option assemble_h_force
+@label 下令：从本土抽调舰只，H 舰队即刻编成
+@hint 本土会薄。萨默维尔要赶路。
+@effects
+  war.theater.atlantic.strength -= 0.1
+  stat.generals += 1
+  people.pound.trust += 3
+  people.pound.resentment -= 2
+  mind.stress += 3
+  diary.add "等了这些天什么也没等到。我下令从本土抽调舰只去直布罗陀，编成 H 舰队。"
+@end
+
+@option wait_another_week
+@label 再等一周：看德国人先做什么
+@hint 庞德会把眼镜擦一遍。
+@effects
+  stat.generals -= 1.5
+  people.pound.resentment += 3
+  mind.stress += 2
+  diary.add "法国舰队的事我又等了一周。庞德把眼镜摘下来擦了一遍。"
+@end
+
+# ---------------- 张伯伦：国葬之后 ----------------
+# 玩家给张伯伦办了威斯敏斯特的葬礼；这条回响演下院和报馆在那之后怎么对待"慕尼黑"这个词。
+
+@scene echo_chamberlain_state_funeral
+@kind daily
+@level B
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast attlee greenwood bracken colville
+@when flag.chamberlain_state_funeral && flagdays.chamberlain_state_funeral >= 5 && flagdays.chamberlain_state_funeral <= 50
+@once
+@weight 400
+@cooldown 9999
+
+@brief "葬礼办完以后，下院里再没有人提慕尼黑。"
+@brief "那天在教堂外头排队的，有几个是从东区来的。"
+
+@text
+下院前厅。葬礼办完了。
+
+> 格林伍德：首相，那天我站在教堂后排。
+> 丘吉尔：你去了？
+> 格林伍德：工党去了六个。我原想只去一个。
+
+艾德礼把手里的文件换到另一只手上。
+
+> 艾德礼：今天下院里没有一个人提慕尼黑。
+> 丘吉尔：一个也没有？
+> 艾德礼：一个也没有。规格办到这个份上，谁再提就是跟死人过不去。
+
+布拉肯靠在石柱上。
+
+> 布拉肯：报纸也是这么写的。保守党那帮人这几天见了您都客气。
+> 丘吉尔：客气到什么时候？
+> 布拉肯：到他们下一次开党团会议。
+
+柯尔维尔递来一份剪报。
+
+> 柯尔维尔：首相，还有这个。那天在教堂外头排队的，有几个是从东区来的。
+> 丘吉尔：他们说了什么？
+> 柯尔维尔：他们说，他到底还是个伯明翰人。
+
+@end
+
+@option speak_in_commons
+@label 在下院补一段悼词
+@hint 把话说到明处。保守党会记得，工党会听着。
+@effects
+  politics.commons += 2
+  stat.political_capital += 1.5
+  people.attlee.trust += 2
+  people.greenwood.trust += 1
+  mind.stress += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "张伯伦的葬礼之后，我在下院补了一段悼词。没有人再提慕尼黑。"
+@end
+
+@option let_the_ceremony_stand
+@label 不再说什么：葬礼已经办完
+@hint 省一场讲话，也省一次被人引用。
+@effects
+  stat.press += 0.5
+  people.bracken.trust += 1
+  mind.stress -= 1
+  diary.add "葬礼办完，我没有再提张伯伦。保守党这几天很客气。"
+@end
+
+# ---------------- 张伯伦：私人礼拜之后 ----------------
+# 玩家只让高田庄园办了一场私人礼拜；这条回响演报纸和保守党后座把这份冷清记在丘吉尔头上的后果。
+
+@scene echo_chamberlain_private_memorial
+@kind daily
+@level B
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast bracken attlee halifax colville
+@when flag.chamberlain_private_memorial && flagdays.chamberlain_private_memorial >= 5 && flagdays.chamberlain_private_memorial <= 50
+@once
+@weight 400
+@cooldown 9999
+
+@brief "一家报纸说您记仇，另一家说您心软。"
+@brief "高田庄园那天，教堂里您的位置空着。"
+
+@text
+下院前厅。布拉肯把两份报纸按在长凳上。
+
+> 布拉肯：一家说您记仇。另一家说您心软。
+> 丘吉尔：哪一家说得多一点？
+> 布拉肯：记仇那家。
+
+艾德礼站在几步外。
+
+> 艾德礼：首相，昨天有人问，为什么灵柩没有进威斯敏斯特厅。
+> 丘吉尔：有人回答吗？
+> 艾德礼：没有人回答。问的人也没有再问。
+
+哈利法克斯从走廊那头过来，脚步没有停。
+
+> 哈利法克斯：首相，高田庄园那天我去了。
+> 丘吉尔：我知道。
+> 哈利法克斯：教堂里您的位置空着。报纸会写谁没有来。
+
+柯尔维尔把一份名单放在你手边。
+
+> 柯尔维尔：这是保守党后座议员里那天到场的。圈出来的是十七个。
+> 丘吉尔：他们现在要什么？
+> 柯尔维尔：他们不要什么。他们只是在看。
+
+@end
+
+@option go_to_highfield
+@label 去一趟高田庄园：在墓前站一站
+@hint 报纸会拍到你。也有人会说你现在才来。
+@effects
+  politics.commons += 1.5
+  stat.public += 1
+  people.halifax.resentment -= 2
+  people.attlee.trust += 1
+  mind.stress += 3
+  mind.loss += 0.5
+  diary.add "张伯伦的葬礼我只让人办了一场私人礼拜。今天我去了高田庄园。"
+@end
+
+@option let_them_write
+@label 不去：让报纸说去
+@hint 你会背一个记仇的名声。保守党后座会记着。
+@effects
+  stat.press -= 1.5
+  people.halifax.resentment += 2
+  mind.stress += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "高田庄园我没有去。报纸说我记仇。"
+@end

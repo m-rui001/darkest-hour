@@ -1,0 +1,131 @@
+# 1943-06-24 日 · 下院
+# 史料：Hansard 1943 年 4 月与 6 月的人力辩论；丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Bevin 战时文件；Manning《British Economic and Social Policy》；
+#       Calder《The People's War》。
+# 本场为基于史料的文学再现：下院的座位、发言次序与对话措辞均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明：《1943 年国民服务（第二号）法》一般记 1943 年 6 月获王室批准（06-22 前后），把妇女征召年龄扩大，
+#       并把男性服役年龄上限提高（至 51 岁以下）。背景是 4 月的人力危机与下院辩论。
+#       docs/12 §0.9 已把这条标为待查，本场按"6 月下半月"处理。
+# 伦理标记：强制劳动与征召的代价落在具体的人身上——被抽走的女工、被送去挖煤的工人、被调离农场的农业工人。
+#       本场不把"人力见底"写成一道算术题，也不把任何选项写成免费。
+# TODO-VERIFY: 《1943 年国民服务（第二号）法》获王室批准的确切日期（一般记 06-22）与具体条款（妇女年龄上限、男性年龄上限）。
+# TODO-VERIFY: 4 月人力白皮书与下院辩论的日期（一般记 04-06 前后）。
+# TODO-VERIFY: 贝文在 6 月下院辩论中的具体表态与工党后座议员的立场。
+# TODO-VERIFY: 丘吉尔本人在这场辩论中的发言（若有）。
+
+@scene 1943-06-24-national-service
+@kind decision
+@level B
+@date 1943-06-24
+@phase day
+@place commons_chamber
+@cg commons_chamber
+@music theme_darkest_hour
+@cast bevin anderson morrison woolton
+@once
+@priority 80
+
+@text
+六月二十四日，下院。人力法案已经过了王室批准。今天质询的是执行。
+
+> 贝文：首相，法案给了我们权限，权限不等于人。军火工厂要人，煤矿要人，农场要人，运输要人。缺口是四十万。
+> 安德森：财政部的看法是，缺口的一半能从现有行业里挤出来。剩下的一半，要么放宽征召，要么把工厂迁到人多的地方。
+> 莫里森：首相，后座议员今天要问的是煤矿。上个月配给煤的队伍排到了街角。矿工被抽去当兵，煤就出不来。
+> 伍尔顿：还有农业。战俘在农场干活，妇女在农场干活，可我们今年春天的播种面积还是少了。
+
+（你看着手里的清单。每一行后面都是人数。）
+
+> 贝文：所以我提三件事。第一，扩大征召。第二，强制调配：规定哪些行业不许离职，哪些人必须去煤矿。第三，妇女。
+> 莫里森：强制调配最招骂。被指定去挖煤的工人，会觉得这是判刑。
+> 安德森：强制调配要一套行政机器。人力委员会现在的人手，办不到这么细。
+> 贝文：那就给我人手。
+> 伍尔顿：首相，妇女这一条最要紧。单身妇女已经征到四十五岁。再往上，是有孩子的母亲和上了年纪的女人。
+> 莫里森：把她们送进工厂，孩子的学校谁管？托儿所不够。
+> 贝文：托儿所可以赶建。工厂等不了。
+
+（一九四〇年夏天，那句"海滩上"的话。那时人手是够的，只是没人愿意来。）
+
+> 伍尔顿：农业生产不能抽。抽一个农业工人，秋天就少几吨粮食。
+> 安德森：那就得从别的行业抽。
+> 莫里森：首相，下院今天要一个答复：谁付这笔代价。
+> 贝文：谁都在付。工人付的是自由，工厂付的是产量，财政部付的是钱。
+
+> 贝文：首相，数字我报一遍。军火工业缺十八万，煤矿缺五万，运输缺四万，农场缺六万。
+> 安德森：这些数字里有一半是重叠的。运输的人从煤矿抽，煤矿的人从农场抽。
+> 莫里森：抽到最后，是把一个人从田里拉出来，送进他没见过的矿。
+> 贝文：矿工的工资比农工高。
+> 莫里森：工资高不等于愿意去。
+> 伍尔顿：首相，还有战俘。意大利战俘在农场干活，现在有五万人。
+> 贝文：战俘不能进兵工厂。
+> 安德森：那就只能让战俘种地，让更多的英国人进工厂。
+
+> 伍尔顿：首相，还有孩子。工厂开了夜班，托儿所夜里不开。妇女上了夜班，孩子就在街上。
+> 莫里森：教育部说，学校可以延长到晚上八点。
+> 贝文：老师从哪儿来？
+
+{mood:manic}
+你站起来。扩大征召、强制调配、托儿所赶建，三件事一起推。人不够就多征，机器不够就多造。工厂在等。
+{/mood}
+{mood:depressive}
+你坐着没动。清单上的数字一行一行往下排，每一个数字后面都是一个要走的人。
+{/mood}
+
+@end
+
+@option extend
+@label 扩大征召
+@hint 按法案执行，把年龄上限推到边界。工党后座会点头，妇女组织会抗议。
+@effects
+  stat.national_service += 10
+  stat.manpower += 0.2
+  headline.commons += 2
+  headline.public -= 2
+  mind.stress += 5
+  mind.meaning_sources.duty += 0.02
+  diary.add "国民服务法按上限执行。人力委员会说，缺口能补上一半。"
+  toast "1943年6月24日：征召年龄按上限执行"
+@end
+
+@option direction_of_labour
+@label 强制调配
+@hint 规定哪些人不许离职、哪些人必须去煤矿。最有效，最招骂。
+@effects
+  stat.national_service += 15
+  stat.manpower += 0.25
+  stat.ic += 2
+  headline.public -= 4
+  people.morrison.resentment += 3
+  mind.stress += 7
+  mind.meaning_sources.civilization -= 0.02
+  diary.add "我同意贝文的强制调配。被指定去挖煤的工人会恨我们，煤出不来更糟。"
+  toast "强制劳动调配方案启动"
+@end
+
+@option voluntary
+@label 维持自愿
+@hint 不强制，靠宣传和配给把人劝进工厂。慢，但没人被指定。
+@effects
+  stat.national_service -= 3
+  stat.manpower -= 0.1
+  headline.public += 3
+  mind.stress += 4
+  people.bevin.resentment += 4
+  mind.meaning_sources.civilization += 0.02
+  diary.add "我主张维持自愿。贝文说，工厂等不了。"
+  toast "人力政策维持自愿原则"
+@end
+
+@option women_up_to_51
+@label 把妇女征召扩到 51 岁
+@hint 超出法案的范围。托儿所、学校和农场都会跟着抽空。
+@effects
+  stat.national_service += 12
+  stat.manpower += 0.3
+  headline.public -= 5
+  headline.commons -= 3
+  people.woolton.resentment += 3
+  mind.stress += 8
+  mind.meaning_sources.civilization -= 0.03
+  diary.add "我提出把妇女征召扩到五十一岁。伍尔顿提醒我，托儿所和学校会先垮。"
+  toast "妇女征召年龄上限提高"
+@end

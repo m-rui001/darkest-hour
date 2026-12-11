@@ -1,0 +1,22 @@
+# 默认按文本处理：仓库里存 LF，检出时按各平台习惯转换
+* text=auto
+
+# 明确的二进制：不做任何行尾转换
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.mp3   binary
+*.ogg   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.exe   binary
+*.dll   binary
+*.a     binary
+*.o     binary
+*.obj   binary
+*.zip   binary

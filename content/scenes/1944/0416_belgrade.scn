@@ -1,0 +1,121 @@
+# 1944-04-16 夜 · 轰炸机司令部
+# 史料：丘吉尔《第二次世界大战回忆录》第六卷《胜利与悲剧》；Webster & Frankland《The Strategic Air Offensive against Germany》第 3 卷；
+#       Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；Gilbert《Winston S. Churchill》第 7 卷下册；
+#       贝尔格莱德空袭的塞尔维亚与德国档案（见 docs/13 §一 4 月）。
+# 本场为基于史料的文学再现：作战室的陈设、对话措辞与时间切分为虚构；目标性质与取舍结构取自史料。
+# 史实说明：04-16/17 夜盟军轰炸贝尔格莱德，英国轰炸机司令部与美国第 15 航空队参加；德军驻贝尔格莱德司令部被炸毁，平民伤亡严重。
+# 史实说明：1944 年东正教复活节为 04-16，本场所说的"复活节前夜"指东正教复活节。
+# 伦理标记：不写"为了缩短战争所以必要"；不把平民死亡数字写死；四个选项都有代价。
+# TODO-VERIFY: 贝尔格莱德空袭的死亡人数（docs/13 记 1,000–2,000）；本场不写具体数字。
+# TODO-VERIFY: 丘吉尔是否亲自批准这次行动（有争议）；本场按"命令下到司令部、他当夜被请示"处理。
+# TODO-VERIFY: 出动架次、炸弹吨位与投弹高度；德军司令部被毁的具体建筑。
+# TODO-VERIFY: 辛克莱（空军大臣）1944 年 4 月是否在任并参与此类决策。
+
+@scene 1944-04-16-belgrade
+@kind decision
+@level B
+@date 1944-04-16
+@phase night
+@place bomber_command
+@music theme_black_dog
+@cast harris portal sinclair
+@once
+@priority 80
+
+@text
+四月十六日，轰炸机司令部作战室。墙上的大图换成了巴尔干，贝尔格莱德被一枚红圈钉住。
+
+> 哈里斯：首相，目标是德国驻贝尔格莱德的司令部与周边铁路编组站。明天是他们的复活节，街上的人会比平常多。
+> 波特尔：英国出兰开斯特，美国第 15 航空队出 B-17。两边在同一个夜里动手。
+> 辛克莱：空军部收到的报告说，德国人在城里的机关占了一整片街区，挨着居民区。
+> 哈里斯：所以要炸得准。轰炸机司令部这次用低空标记，误差按一英里算。
+> 波特尔：一英里在伦敦是半个区。
+
+（你看着那枚红圈。城的北面是多瑙河，南面是山，铁路从城里穿过去。）
+
+> 辛克莱：首相，还有一层。这个城市的居民在德国人的统治下已经三年，塞尔维亚人不是我们的敌人。
+> 哈里斯：正因为如此，德国人才把司令部放在城里。他们算过我们不会炸。
+> 波特尔：如果我们不炸，德国人在巴尔干的铁路就一直是通的。铁托的游击队每个月要靠这条铁路损失几千人。
+> 辛克莱：德国人昨天还在城里发传单，说盟军不会来。现在改还来得及。
+> 哈里斯：改也来得及。推后一夜，德国人就把司令部搬进防空工事，下一次要多飞两百架次。
+> 波特尔：美国人的飞机今晚已经起飞前调。推迟要通知三个机场。
+
+{mood:manic}
+炸。德国人把机关搬进城里，就是赌我们不敢动。让他们输掉这一次。
+{/mood}
+{mood:depressive}
+红圈里住着几十万人。他们这三年里没有见过一支自己的军队。
+{/mood}
+
+（墙上的钟指向十一点。第一批飞机的发动机声已经在跑道上滚起来。）
+
+> 辛克莱：首相，空军部今早接到一封电报，是贝尔格莱德的英国公使馆转来的。
+> 哈里斯：公使馆的人早就撤了。
+> 辛克莱：留守的塞尔维亚雇员写的。他们说德国人的司令部上个月搬进了国民议会大楼，旁边就是医院。
+> 波特尔：那份名单我们核对过。德国人在城里的机关、党卫军驻地、铁路编组站，一共七个目标。
+> 哈里斯：七个目标，一个晚上。
+> 波特尔：美国人的 B-17 是白天精确轰炸，命中率比我们的高。夜里由我们的兰开斯特做标记。
+
+（你把雪茄放下。桌上有三种烟灰缸的痕迹。）
+
+> 辛克莱：有件事您得知道。南斯拉夫的游击队上个月在贝尔格莱德搞过一次爆炸，德国人绞了六十个人。
+> 哈里斯：所以城里现在天天有巡逻队，也天天有人质。
+> 波特尔：炸完之后，德国人会拿这件事做宣传。骂名会落在塞尔维亚人头上。
+> 辛克莱：首相，无论今晚怎么定，明天早上都有代价。
+> 哈里斯：飞行员已经吃过晚饭了。命令下去，他们一个钟头之内登机。
+
+@end
+
+@option authorize
+@label 照计划执行
+@hint 按原定时间、出动架次与高度执行。德国人的铁路和司令部今晚一起消失。
+@effects
+  stat.bombing_area_level += 4
+  war.theater.balkans.strength += 0.05
+  stat.bomber_crew_loss_1944 += 0.01
+  mind.meaning_sources.civilization -= 0.02
+  mind.stress += 6
+  diary.add "我批准了贝尔格莱德的空袭。德国人把司令部放在城里，赌我们不敢动。"
+  toast "1944年4月16日：贝尔格莱德空袭执行"
+@end
+
+@option delay
+@label 推迟一夜
+@hint 等街上的人少一点。德国人会利用这一夜把机关搬进工事。
+@effects
+  stat.bombing_area_level -= 1
+  war.theater.balkans.strength -= 0.03
+  stat.usa -= 2
+  mind.meaning_sources.civilization += 0.02
+  mind.stress += 3
+  people.harris.resentment += 3
+  diary.add "我把贝尔格莱德的空袭推迟一夜。哈里斯说，德国人今夜就会把司令部搬走。"
+  toast "贝尔格莱德空袭推迟"
+@end
+
+@option precision_only
+@label 只炸军事目标
+@hint 缩小瞄准点，只打司令部与编组站。命中率下降，架次要加。
+@effects
+  stat.bombing_area_level += 1
+  stat.ic -= 2
+  stat.bomber_crew_loss_1944 += 0.02
+  mind.meaning_sources.civilization += 0.01
+  mind.stress += 4
+  people.portal.respect += 2
+  diary.add "我要求贝尔格莱德只打司令部与编组站。波特尔提醒我，缩小瞄准点意味着更多架次。"
+  toast "空袭改为只炸军事目标"
+@end
+
+@option warn_the_city
+@label 警告居民
+@hint 提前撒传单，让城里的人离开。传单也会落到德国人的办公桌上。
+@effects
+  stat.bombing_area_level += 2
+  stat.bomber_crew_loss_1944 += 0.02
+  war.theater.balkans.strength += 0.02
+  mind.meaning_sources.civilization += 0.02
+  mind.stress += 5
+  diary.add "我要求在轰炸前向贝尔格莱德撒传单。传单也会提醒德国人把机关搬走。"
+  toast "空袭前向居民发出警告"
+@end

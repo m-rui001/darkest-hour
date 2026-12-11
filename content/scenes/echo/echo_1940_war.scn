@@ -1,0 +1,422 @@
+# 分支回响（五）：1940 年西线
+# 规则同 echo_people.scn：玩家做了决定（flag），若干天到若干周之后演它的后果。
+# 说明：对话为基于史料的文学再现。
+
+# ---------------- 加来死守 ----------------
+
+@scene echo_calais_held
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.calais_hold_to_last && flagdays.calais_hold_to_last >= 10 && flagdays.calais_hold_to_last <= 120
+@once
+@weight 440
+@cooldown 9999
+
+@brief "加来守军投降了。布鲁克把伤亡表放在你面前，没有说话。"
+@brief "他说加来多守了两天，敦刻尔克多撤了一万四千人。"
+
+@text
+地图室。加来守军投降了。
+
+布鲁克把伤亡表放在你面前，没有说话。
+
+> 艾伦·布鲁克：加来守军三千人，被俘两千八百。
+> 丘吉尔：敦刻尔克呢？
+> 艾伦·布鲁克：多守这两天，撤出来的人数多了一万四千。
+
+他把伤亡表翻过去。
+
+> 艾伦·布鲁克：首相，加来现在是我们唯一能对外说的胜利。
+> 丘吉尔：这不是胜利。
+> 艾伦·布鲁克：我知道。但伦敦需要听见一点好消息。
+
+@end
+
+@option say_it_publicly
+@label 对外宣布：加来拖住了德军
+@hint 舆论会好转。布鲁克会觉得你在用死人做文章。
+@effects
+  stat.press += 1.5
+  stat.public += 1
+  people.alan_brooke.respect -= 2
+  mind.stress += 2
+  diary.add "加来守军投降。我对外说，加来拖住了德军。"
+@end
+
+@option keep_silence
+@label 不宣布：把伤亡表收起来
+@hint 没有好消息，也没有坏消息。
+@effects
+  people.alan_brooke.trust += 3
+  mind.stress += 3
+  diary.add "加来守军投降。我把伤亡表收了起来。"
+@end
+
+# ---------------- 阿拉斯反击 ----------------
+
+@scene echo_arras
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.arras_counterattack && flagdays.arras_counterattack >= 7 && flagdays.arras_counterattack <= 90
+@once
+@weight 420
+@cooldown 9999
+
+@brief "阿拉斯反击的战报到了。布鲁克念了两遍数字。"
+@brief "他说德军停了一天。他说这一天值多少，没法算。"
+
+@text
+地图室。阿拉斯反击的战报到了。
+
+> 艾伦·布鲁克：我军损失四十二辆坦克。
+> 丘吉尔：德军呢？
+> 艾伦·布鲁克：德军停了大约一天。
+
+他把战报念了两遍，第二遍只念了数字。
+
+> 艾伦·布鲁克：首相，隆美尔在这一天里做了一件事——他把补给线往前挪了。
+> 丘吉尔：那是什么意思？
+> 艾伦·布鲁克：意思是他们没有被我们打乱，只是被我们拖慢了一天。
+
+@end
+
+@option press_the_attack
+@label 继续压：把反击变成反攻
+@hint 兵力不够。布鲁克会说得很直接。
+@effects
+  people.alan_brooke.trust -= 3
+  mind.stress += 3
+  war.theater.france.strength -= 0.3
+  diary.add "阿拉斯反击之后，我要求继续压。布鲁克说兵力不够。"
+@end
+
+@option consolidate
+@label 就此收兵：保住远征军
+@hint 布鲁克会同意。敦刻尔克的时间会更紧。
+@effects
+  people.alan_brooke.trust += 4
+  people.alan_brooke.respect += 2
+  diary.add "阿拉斯反击之后，我下令收兵。"
+@end
+
+# ---------------- 比利时突围 ----------------
+
+@scene echo_belgian_breakout
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke
+@when flag.belgian_breakout_urged && flagdays.belgian_breakout_urged >= 5 && flagdays.belgian_breakout_urged <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "利奥波德没有突围。布鲁克把比利时军的消息放在你面前。"
+@brief "他说国王已经决定了。"
+
+@text
+内阁会议室。
+
+> 艾伦·布鲁克：首相，利奥波德没有突围。
+> 丘吉尔：他怎么说的？
+> 艾伦·布鲁克：他说他的军队已经被打散，再打下去只是屠杀。
+
+他把一份电报放在桌上。
+
+> 艾伦·布鲁克：这是他今天早上发给我们的最后一份电报。
+> 丘吉尔：上面写什么？
+> 艾伦·布鲁克：上面写，他将在下午四点停火。
+
+@end
+
+@option denounce_leopold
+@label 公开谴责：比利时背弃了盟国
+@hint 法国人会同意。比利时人会记住。
+@effects
+  flag.leopold_denounced = true
+  stat.press += 1
+  stat.free_france += 1
+  mind.stress += 3
+  diary.add "利奥波德决定停火。我公开谴责了他。"
+@end
+
+@option stay_silent
+@label 不谴责：把电报存档
+@hint 布鲁克会照办。历史会照它自己的样子写。
+@effects
+  people.alan_brooke.trust += 2
+  mind.stress += 2
+  diary.add "利奥波德决定停火。我没有谴责他。"
+@end
+
+# ---------------- 布列塔尼计划 ----------------
+
+@scene echo_brittany_plan
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.brittany_plan_proposed && flagdays.brittany_plan_proposed >= 7 && flagdays.brittany_plan_proposed <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "艾登从图尔回来。雷诺的布列塔尼计划没有实现。"
+@brief "他说雷诺现在只剩一个念头：停战。"
+
+@text
+书房。艾登从图尔回来。
+
+> 艾登：布列塔尼计划没有实现。
+> 丘吉尔：雷诺怎么说？
+> 艾登：他没有再说布列塔尼。他现在只剩一个念头。
+
+他把帽子放下。
+
+> 艾登：首相，巴黎陷落以后，法国人算过一次。他们觉得再打下去，输掉的不只是战役。
+> 丘吉尔：他们要停战。
+> 艾登：他们要停战。而且他们希望我们不要拦着。
+
+@end
+
+@option urge_reynaud
+@label 再劝雷诺一次：把法国政府迁到北非
+@hint 这是最后一次机会。他不会听。
+@effects
+  flag.reynaud_urged_to_hold = true
+  people.eden.trust += 3
+  mind.stress += 3
+  stat.free_france += 1
+  diary.add "艾登说雷诺要停战。我让他再劝一次：把政府迁到北非。"
+@end
+
+@option accept_reality
+@label 接受：准备与维希打交道
+@hint 艾登会难过。戴高乐会高兴。
+@effects
+  people.eden.respect -= 2
+  stat.free_france += 2
+  diary.add "艾登说雷诺要停战。我决定接受。"
+@end
+
+# ---------------- 波尔多 ----------------
+
+@scene echo_bordeaux
+@kind daily
+@level C
+@place bordeaux
+@cg bordeaux
+@music theme_politics
+@cast de_gaulle
+@when flag.bordeaux_visit && flagdays.bordeaux_visit >= 5 && flagdays.bordeaux_visit <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在波尔多待了两天。戴高乐在走廊里等你。"
+@brief "他说他明天早上坐飞机去伦敦。"
+
+@text
+波尔多。你在这里待了两天。
+
+戴高乐在走廊里等你。他站得笔直。
+
+> 戴高乐：首相，我明天早上坐飞机去伦敦。
+> 丘吉尔：谁批准的？
+> 戴高乐：没有人批准。
+
+他停了一下。
+
+> 戴高乐：这里明天就要签字了。我不在这里签字。
+> 丘吉尔：你在伦敦会很难。
+> 戴高乐：我知道。但总得有人不签字。
+
+@end
+
+@option support_him
+@label 支持他：告诉他 BBC 会播他的讲话
+@hint 一句话。戴高乐会记一辈子。
+@effects
+  flag.de_gaulle_invited = true
+  stat.free_france += 3
+  people.de_gaulle.trust += 8
+  people.de_gaulle.respect += 5
+  diary.add "在波尔多，戴高乐说他要去伦敦。我告诉他 BBC 会播他的讲话。"
+@end
+
+@option keep_distance
+@label 不表态：让他自己决定
+@hint 他还是会去。但他会记得你没有说话。
+@effects
+  people.de_gaulle.trust -= 3
+  stat.free_france += 1
+  diary.add "在波尔多，戴高乐说他要去伦敦。我没有表态。"
+@end
+
+# ---------------- 法国停战 ----------------
+
+@scene echo_armistice
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast clementine
+@when flag.armistice_signed && flagdays.armistice_signed >= 3 && flagdays.armistice_signed <= 60
+@once
+@weight 440
+@cooldown 9999
+
+@brief "停战协定签了。你在书房里坐了很久。"
+@brief "克莱门汀进来，把一杯白兰地放在你手边。"
+
+@text
+停战协定签了。你在书房里坐了很久。
+
+克莱门汀进来，把一杯白兰地放在你手边。她没有问。
+
+> 克莱门汀：舰队呢？
+> 丘吉尔：达尔朗把舰队交给了法国人。
+> 克莱门汀：那就是说，德国人随时可以拿到它。
+
+你没有回答。
+
+> 克莱门汀：温斯顿，你已经尽力了。
+> 丘吉尔：尽力不够。
+
+她在你旁边坐下。窗外有人在拉警报。
+
+@end
+
+@option plan_oran
+@label 开始筹划：如果舰队落进德国人手里
+@hint 这是米尔斯克比尔的种子。
+@effects
+  flag.oran_planned = true
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.03
+  diary.add "法国停战。我开始想：如果舰队落进德国人手里。"
+@end
+
+@option sit_with_her
+@label 什么也不做：和她坐一会儿
+@hint 十分钟。十分钟以后你还是会去地图室。
+@effects
+  mind.stress -= 3
+  people.clementine.intimacy += 4
+  diary.add "法国停战。我和克莱门汀坐了一会儿。"
+@end
+
+# ---------------- 驱逐舰换基地 ----------------
+
+@scene echo_destroyers_bases
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_politics
+@cast pound
+@when flag.destroyers_bases_accepted && flagdays.destroyers_bases_accepted >= 14 && flagdays.destroyers_bases_accepted <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "五十艘驱逐舰到了。庞德把交接清单放在你面前。"
+@brief "他说美国人要的是时间。"
+
+@text
+地图室。五十艘驱逐舰到了。
+
+> 庞德：首相，交接清单在这里。五十艘，其中八艘需要大修。
+> 丘吉尔：基地呢？
+> 庞德：纽芬兰、牙买加、巴哈马、圣卢西亚、特立尼达。租期九十九年。
+
+他翻到第二页。
+
+> 庞德：美国人要的不是基地。
+> 丘吉尔：那他们要什么？
+> 庞德：他们要我们别在半年内输掉。
+
+@end
+
+@option thank_roosevelt
+@label 给罗斯福发一封电报
+@hint 他会回信。这段关系比五十艘船更值钱。
+@effects
+  stat.usa += 3
+  people.pound.trust += 2
+  diary.add "五十艘驱逐舰到了。我给罗斯福发了电报。"
+@end
+
+@option push_for_more
+@label 再要一批：护航舰还不够
+@hint 罗斯福会犹豫。庞德会觉得你得寸进尺。
+@effects
+  flag.destroyers_demanded_more = true
+  people.pound.respect -= 2
+  stat.usa -= 1
+  diary.add "五十艘驱逐舰到了。我又向罗斯福要了一批。"
+@end
+
+# ---------------- 罗盘行动 ----------------
+
+@scene echo_compass
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast wavell
+@when flag.compass_authorized && flagdays.compass_authorized >= 21 && flagdays.compass_authorized <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "韦维尔发来电报：罗盘行动打赢了第一阶段。"
+@brief "他说意大利人跑了。他没有说追。"
+
+@text
+地图室。韦维尔发来电报。
+
+> 韦维尔：罗盘行动第一阶段结束。我军推进一百五十英里。
+> 丘吉尔：俘获呢？
+> 韦维尔：意军被俘三万八千人，火炮一百多门。
+
+伊斯梅把地图上的箭头往前挪了一格。
+
+> 伊斯梅：首相，韦维尔没有说追。
+> 丘吉尔：他会追的。
+> 伊斯梅：他要求补汽油。
+
+@end
+
+@option send_fuel
+@label 优先给他汽油
+@hint 沙漠里的推进靠油。大西洋的船会少一点。
+@effects
+  war.theater.middle_east.strength += 0.3
+  war.naval.tonnage -= 0.2
+  people.wavell.trust += 4
+  diary.add "罗盘行动赢了第一阶段。韦维尔要汽油，我优先给了他。"
+@end
+
+@option hold_the_line
+@label 让他就地固守
+@hint 他会抱怨。战果会停在半路。
+@effects
+  people.wavell.resentment += 4
+  people.wavell.trust -= 2
+  diary.add "罗盘行动赢了第一阶段。我让韦维尔就地固守。"
+@end

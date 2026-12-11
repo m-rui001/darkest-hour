@@ -1,0 +1,850 @@
+# 1940 日常片段（C 级）—— 生活、习惯、家人、同事
+# 规则：@weight 决定被抽中的概率，@cooldown 为不重复天数；无选项的片段读完即关闭。
+
+# ---------------- 晨 ----------------
+
+@scene daily_bath
+@kind daily
+@level C
+@phase morning
+@place no10_bathroom
+@cg no10_bathroom
+@weight 10
+@cooldown 6
+
+@brief "麦高恩把浴缸的水放好了。你躺进去，蒸汽把镜子糊住。昨晚的会议记录还摊在凳子上。"
+@brief "热水。你闭着眼把今天的议程想了一遍。水凉得比你想的快。"
+@brief "浴缸的水温刚好。你泡在里面，不太想动。"
+@text
+麦高恩已经替你放好了洗澡水。他贴身伺候了这么多年，手指一试便准知道你惯用的水温。
+
+你滑进暖烘烘的瓷浴缸，白腾腾的热气迅速把梳妆镜糊成一片毛玻璃。昨晚的内阁速记底稿还摊在橡木凳面上——你昨晚泡在澡盆里口授，马丁隔着门板记，柯尔维尔在外头敲打字机。大夫历来叮嘱睡前热水澡助眠，只是你没老实告诉他，你每天早晚得泡上两回。
+
+你在热气里把今早的议程顺手捋过一遍，跨出浴缸擦身时，水已经凉透了。
+@end
+
+@option linger
+@label 再泡五分钟
+@hint 趁水还没凉透，再泡五分钟——脑子里还有一件事没想明白。
+@effects
+  body.energy += 0.04
+  mind.stress -= 2
+  mind.sleep_debt -= 0.5
+  diary.pick "在浴缸里多泡了五分钟。水凉了才起来。|今天的澡洗得久了一点。蒸汽里什么都想不清楚。|泡在水里不想动。麦高恩在外面咳了一声，我才起来。|在浴缸里把今天的事想了一遍。出来的时候水已经凉了。|多泡了一会儿。医生说热水有助入睡，我看他是对的。|浴缸里的水凉了我才起身。镜子上的雾还没散。"
+@end
+
+@option cold_shower
+@label 换冷水
+@hint 冲个冷水澡！我现在就得把瞌睡虫全赶跑，今天容不得半点迷糊。
+@effects
+  body.energy += 0.06
+  mind.sleep_debt -= 0.5
+  mind.stress += 1
+  diary.pick "换了一盆冷水。清醒了。|冲了个冷水澡。|今天洗的是冷水。"
+@end
+
+@scene daily_box
+@kind daily
+@level C
+@phase morning
+@place no10_study
+@cg no10_study
+@weight 10
+@cooldown 5
+
+@brief "红盒子在桌上。三个铜扣，边角磨白。最上面一份的页边，有人用铅笔画了一个问号。"
+@brief "红盒子又满了。陆军部的报告，柯廷的电报，《每日镜报》的头版。你拿起笔。"
+@brief "红盒子。你打开铜扣，里面是昨天没看完的三份。"
+@text
+红皮文件箱端端正正摆在案头，三个黄铜搭扣亮得照人，红色摩洛哥羊皮边角早磨得泛了白。白厅传了上百年的大红皮箱，总比你这把年纪的记性可靠得多。
+
+陆军部的兵员补给呈文压在最顶头，页边有人用蓝铅笔打了个刺眼的问号；下面压着澳大利亚总理柯廷发来的急电，字里行间追问新加坡究竟守不守得住；再往下才是今早送进来的《每日镜报》清样。
+
+你在第一份边角批下“今日即办”，第二份末尾写上“已阅”，第三份看也没看便翻了过去。
+
+> 柯尔维尔：首相，堪培拉那头今天还回电吗？
+> 丘吉尔：回。告诉柯廷，新加坡是帝国远东的门闩。
+@end
+
+@option sign_all
+@label 全部签字
+@hint 全签了，痛快！今天最缺的就是效率，别在签字上磨蹭。
+@effects
+  headline.political_capital += 0.5
+  mind.stress += 2
+  people.colville.trust += 1
+  diary.pick "红盒子全部签完。柯尔维尔把文件抱走的时候，铜扣响了一下。|红盒子里的东西今天都签了。没有一份是我想签的。|签了一上午的字。手指上全是墨。|红盒子清空了。明天它还会满。|全部签字。柯尔维尔说，他从没见我签得这么快。|红盒子：签字，签字，签字。"
+@end
+
+@option dictate
+@label 口授回复
+@hint 叫柯尔维尔进来记吧，我这张嘴可比钢笔快多了。
+@effects
+  headline.political_capital += 0.8
+  mind.stress += 3
+  people.colville.trust += 2
+  people.colville.resentment += 1
+  diary.pick "口授了一上午的回复。柯尔维尔记了满满三页。|今天没有签字，全是口授。|口授。柯尔维尔的手指在打字机上跟得很快。"
+@end
+
+@scene daily_newspapers
+@kind daily
+@level C
+@phase morning
+@place no10_study
+@cg no10_study
+@weight 9
+@cooldown 6
+
+@brief "报纸摊在桌上。《泰晤士报》要调查，《每日镜报》在骂人，《每日快报》说政府没有方向。"
+@brief "今天的报纸没有一条好消息。你还是读完了。"
+@brief "《每日镜报》今天又画了一幅漫画。布拉肯问要不要管。"
+@text
+报纸比电报诚实，也比电报刻薄。
+
+《泰晤士报》今早又在社论里喊着“彻查挪威败局”；《每日镜报》干脆登了幅讽刺漫画：一名步兵苦着脸蹲在敦刻尔克沙堆上，底下配着一行粗黑大字“我们究竟还在等什么”；连比弗布鲁克自家的《每日快报》也阴阳怪气指责政府“迟迟不见通盘章法”。
+
+{mood:depressive}
+你把报纸翻回第二版。坏消息全压在头版见报，这原是你亲口定的规矩；只不过今天光头版就足足挤了四条。
+{/mood}
+{mood:manic}
+你把三份早报在桌面铺开，抓起粗红铅笔把社论里每一个“必须”和“绝不”都重重圈了出来；圈到第七个词时，笔尖戳破了薄薄的新闻纸。
+{/mood}
+
+> 布拉肯：首相，新闻处打来内线问，要不要找《每日镜报》主笔谈谈？
+> 丘吉尔：不必。让他们画，画累了自然歇手。
+@end
+
+@option let_them
+@label 让报纸说去
+@hint 随他们骂去，民主国家里报纸要是不骂政府，那才叫出了鬼。
+@effects
+  headline.press += 1
+  headline.political_capital -= 0.5
+  people.bracken.trust += 1
+  diary.pick "《每日镜报》又在骂政府。随它。|报纸骂了一早上。布拉肯问要不要打招呼，我说不用。|《每日镜报》的漫画今天画的是我。我看了两遍。|今天的报纸比昨天的更难读。我还是读完了。|让他们骂。骂完了明天还得印。|《泰晤士报》要调查挪威。《每日镜报》要我下台。都是老话。"
+@end
+
+@option pressure
+@label 让新闻处去打招呼
+@hint 打仗的时候容不得拆台，得去敲打敲打那帮主编，声音得一致。
+@effects
+  headline.press -= 2
+  headline.public -= 1
+  people.bracken.trust -= 2
+  mind.stress += 2
+  diary.pick "让新闻处去打了招呼。布拉肯不太高兴。|新闻处去打了招呼。报纸明天大概会客气一点。"
+@end
+
+@scene daily_moran_visit
+@kind daily
+@level C
+@phase morning
+@place no10_bedroom
+@cg no10_bedroom
+@weight 8
+@cooldown 9
+
+@brief "九点半。莫兰医生出现在卧室门口。他先问了你昨晚睡了几个小时。"
+@brief "莫兰来了。他量了脉搏，从口袋里拿出那个小药盒。"
+@brief "莫兰医生照例问睡眠。你照例说够了。"
+@text
+九点半。莫兰医生准时出现在卧室门口。他个子不高，动作很轻，像一个不想吵醒谁的人。
+
+> 莫兰：首相，昨晚睡了几个小时？
+> 丘吉尔：够了。
+> 莫兰：脉搏八十六。首相，您在服用什么吗？
+> 丘吉尔：医生，您在问什么？
+> 莫兰：我在问您睡得怎么样。
+
+他从西装内袋掏出一只扁平小药盒，揭开盒盖：一边码着私下常叫作“红丸”的巴比妥胶囊，另一边是一小瓶提神的白色苯丙胺片剂。
+
+> 莫兰：夜里再睁眼熬着，就吞一粒红的。千万别自个儿加量。
+@end
+
+@option take_red
+@label 收下红丸
+@hint 今晚真想睡个整觉……来两粒红药片吧，管它明天早上头沉不沉。
+@effects
+  mind.meds.barbiturate += 0.35
+  mind.sleep_debt -= 1.0
+  body.energy -= 0.03
+  people.moran.trust += 2
+  diary.pick "莫兰医生开了红丸。他没有多说什么。|莫兰来了。脉搏八十六。他给了我红丸。|收下了莫兰的红丸。今晚想睡着。|莫兰把药盒放在床头。我数了数，比上次少两粒。|又开了红丸。莫兰说，别多吃。"
+@end
+
+@option take_stimulant
+@label 要苯丙胺
+@hint 睡什么睡！德国人还在海峡对面盯着呢，打仗哪有按时睡觉的。
+@tone manic
+@effects
+  mind.meds.amphetamine += 0.30
+  body.energy += 0.08
+  mind.sleep_debt += 1.5
+  people.moran.trust -= 1
+  mind.stress += 2
+  diary.pick "向莫兰要了苯丙胺。他没有多说什么。|莫兰给了白色药片。他看上去不太赞成。"
+@end
+
+@option refuse
+@label 摆手
+@hint 我不需要什么鬼药片，我需要的只是时间——一天哪怕多出两小时也好。
+@effects
+  people.moran.trust -= 1
+  mind.stress += 1
+  diary.pick "莫兰递过来药盒，我摆了摆手。|没有要莫兰的药。我不需要。|莫兰把药盒收回去的时候，叹了一口气。|今天没有吃药。睡不着就醒着。"
+@end
+
+@scene daily_black_dog_morning
+@kind daily
+@level C
+@phase morning
+@place no10_bedroom
+@cg no10_bedroom
+@weight 30
+@cooldown 4
+@when episode == "depression" || episode == "mixed" || episode == "prodrome_depression"
+
+@brief "你醒了。窗帘缝里有一道光，很刺眼。床单很重，毯子很重。"
+@brief "又是这样。躺着不想动。楼下有人在走动。"
+@brief "你睁开眼睛，知道今天不会好过。马丁在门外站了一会儿。"
+@text
+你醒了。窗帘缝里有一道光，很刺眼。
+
+你躺着没动。床单很重，毯子很重，连吸一口气都要费点力气。
+
+它又爬回肩膀上头了。早在儿时寄宿学校湿冷的冬夜里你便尝过这团沉闷的黑影，后来还是克莱门汀和比弗布鲁克一道管它叫“黑狗”。
+
+楼下过道传来轻微脚步声，马丁走到房门外，终究没敢抬手敲门。
+
+十点整还有参谋长联席会议，法国那份催命急电还压在枕边，连答应给家里回的便笺也没动笔。你把眼皮重新闭上。
+
+> 马丁：首相，十点了。
+> 丘吉尔：……知道了。
+@end
+
+@option get_up
+@label 起床
+@hint 起来！哪怕只是坐起来把腿放下去，也不能让黑狗把我按在床上。
+@effects
+  mind.stress += 3
+  mind.willpower -= 0.03
+  mind.meaning_sources.duty += 0.02
+  diary.pick "黑狗又来了。我还是起来了。|早上醒得很早，躺着不想动。后来还是起来了。|它又来了。窗帘缝里的光很刺眼。我起来了。|今天起床花了一个小时。|起来的时候头很重。没有人看得出来。"
+@end
+
+@option stay
+@label 再躺一小时
+@hint 再躺一会儿吧，就算天塌下来，也没人会怪一个六十五岁的老头子。
+@tone depressive
+@effects
+  mind.stress -= 2
+  body.energy += 0.05
+  headline.political_capital -= 1
+  people.martin.resentment += 1
+  diary.pick "躺了一上午。马丁在门外站了一会儿。|没有起床。十点的会迟到了。|在床上躺到中午。毯子很重。|今天没有起来。没有人怪我，这更糟。"
+@end
+
+@scene daily_dream_father
+@kind daily
+@level C
+@phase morning
+@place no10_bedroom
+@cg no10_bedroom
+@weight 6
+@cooldown 30
+
+@brief "你又梦见父亲。他站在门口，穿着那件旧礼服大衣，问你在等什么。"
+@brief "梦里父亲很年轻，比你现在小二十一岁。你想回答他，他已经走了。"
+@text
+你梦见父亲。
+
+他站在你卧室的门口，穿着那件旧礼服大衣，手里拿着帽子。他死的时候四十五岁，比你现在小二十一岁。
+
+在梦里他一直很年轻。
+
+> 伦道夫勋爵：温斯顿。
+> 丘吉尔：父亲。
+> 伦道夫勋爵：你在等什么？
+
+你想开口回一句，他却早转过背去，只留下一条昏暗走廊和尽头那盏孤独的壁灯。
+
+惊醒过来时，天还没透亮，亚麻枕套湿凉一片——连自己夜里什么时候掉的眼泪都不记得。
+@end
+
+@option write_it_down
+@label 把梦记下来
+@hint 记下来，说不定哪天打赢了，我还能把这段写进回忆录里。
+@effects
+  mind.meaning_sources.art += 0.03
+  mind.meaning_sources.destiny += 0.02
+  mind.stress += 2
+  diary.pick "梦见父亲。他问我：你在等什么。|又梦见父亲。他还是那么年轻。我把梦记了下来。|梦里父亲站在门口。我把梦写了下来，也许有一天会写进书里。|梦见父亲。醒来的时候枕头是湿的。"
+@end
+
+@option forget
+@label 算了
+@hint 梦终究只是梦，醒了就别往心里去，红盒子还在外头等着呢。
+@effects
+  mind.stress += 1
+  diary.pick "梦醒了就忘了。|梦见父亲。没有记下来。"
+@end
+
+# ---------------- 昼 ----------------
+
+@scene daily_champagne_lunch
+@kind daily
+@level C
+@phase day
+@place no10_dining
+@cg no10_dining
+@weight 9
+@cooldown 7
+
+@brief "午餐。香槟冰到刚好。你吃了两口，才发现自己不饿。"
+@brief "午饭。波洛·罗杰。林德曼坐在对面，把面包切成精确的小块。"
+@brief "午餐时你只要了香槟。兰德梅尔夫人看了你一眼。"
+@text
+午餐。波洛·罗杰香槟，冰到刚好。
+
+> 兰德梅尔夫人：首相，约克郡布丁要趁热。
+> 丘吉尔：好。
+
+你只叉了两口牛肉就发觉胃口堵得慌，干脆端起水晶杯把香槟喝掉大半瓶——你向来对客人们打趣说自己“午餐一品脱香槟、晚饭两杯香槟再添一口威士忌”，唯有林德曼端坐对面，不慌不忙把面包片切成一个个齐整的小方块。
+
+> 林德曼：首相，您昨天说的那件事，我算过了。
+> 丘吉尔：哪一件？
+> 林德曼：您昨天说了七件事。我每一件都算了。
+@end
+
+@option second_bottle
+@label 再开一瓶
+@hint 再来一瓶香槟！下午的仗还长着呢，没点酒劲儿怎么提神。
+@effects
+  body.alcohol += 0.15
+  mind.stress -= 3
+  body.energy -= 0.04
+  mind.sleep_debt += 0.5
+  diary.pick "午餐喝了两瓶香槟。|午饭时又开了一瓶。波洛·罗杰，冰得刚好。|午餐的第二瓶喝完了。林德曼在对面算他的数字。|两瓶香槟。下午还长。|午饭喝了香槟。兰德梅尔夫人说我没吃东西。"
+@end
+
+@option one_glass
+@label 只喝一杯
+@hint 喝一杯就够了，下午还得见那帮挑剔的将军和议员，不能满嘴酒气。
+@effects
+  mind.stress -= 1
+  body.energy += 0.02
+  people.lindemann.trust += 1
+  diary.pick "午餐只喝了一杯。下午要见人。|午饭只喝了一杯香槟。林德曼点点头，总算放了心。"
+@end
+
+@scene daily_nap
+@kind daily
+@level C
+@phase day
+@place no10_bedroom
+@cg no10_bedroom
+@weight 9
+@cooldown 6
+
+@brief "午饭后，你让人把窗帘拉上。闹钟定了四十分钟。"
+@brief "你躺下，毯子拉到下巴。黑暗里，履带声和打字机的声音混在一起。"
+@brief "下午的觉。你闭上眼睛。四十分钟后闹钟响了，你已经醒了。"
+@text
+午饭后，你让人把窗帘拉上。
+
+这是你从古巴打仗那年养下的老章程：不管下午堆着多少公文，总要踏踏实实合眼睡一觉。医生总念叨二十分钟正好提神、九十分钟方能养足精气，你偏偏折中掐准四十分钟——而且唐宁街上下铁规矩摆在门上：首相午睡未醒，天塌下来也得先轻声叩门。
+
+你躺下。毯子拉到下巴。
+
+> 马丁：首相，四十分钟。
+> 丘吉尔：嗯。
+
+你闭上眼睛。黑暗里，坦克的履带声和打字机的声音混在一起。
+
+四十分钟后，闹钟响了。你已经醒了。
+@end
+
+@option deep
+@label 睡足一个半小时
+@hint 彻底睡一个整觉，把欠下的睡眠债好好还上一笔。
+@effects
+  body.energy += 0.08
+  mind.sleep_debt -= 1.5
+  mind.stress -= 3
+  headline.political_capital -= 0.5
+  diary.pick "睡了一个半小时。醒来的时候天已经暗了。|午觉睡过了头。没有人叫我。"
+@end
+
+@option short
+@label 二十分钟就起
+@hint 下午的会可不等人，打个盹儿就得爬起来继续干。
+@effects
+  body.energy += 0.04
+  mind.sleep_debt -= 0.5
+  mind.stress -= 1
+  diary.pick "二十分钟就起来了。下午的会不等人。|午觉只睡了二十分钟。"
+@end
+
+@scene daily_painting
+@kind daily
+@level C
+@phase day
+@place chartwell_studio
+@cg chartwell_studio
+@weight 8
+@cooldown 14
+
+@brief "你支起画架。画的是查特韦尔的湖。颜料调得很省。"
+@brief "画布立在窗前。你调好颜色，才发现自己又画成了海峡的形状。"
+@brief "你画画。克莱门汀从门口经过，看了一眼。"
+@text
+你支起画架。
+
+这是你在一九一五年学会的本事——那年你被赶出海军部，闲得发慌，有人递给你一支画笔。"绘画在最艰难的时刻拯救了我，"你后来这样写。
+
+你画的是查特韦尔山下那片池塘。优质油画颜料金贵，挤上调色板时分外吝啬，可蘸着群青与灰绿涂到一半才忽然惊觉，画布中央蜿蜒开的水面竟被自己拉成了英吉利海峡的模样。
+
+> 克莱门汀：这水塘怎生又画歪了？
+> 丘吉尔：外行话，这叫印象派。
+> 克莱门汀：得了吧，你分明在画海峡。
+@end
+
+@option keep_painting
+@label 继续画
+@hint 什么破事都先别想了，眼里只管盯着调色盘上的颜色。
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.stress -= 5
+  body.energy += 0.03
+  diary.pick "画了一下午的湖。|画了一下午。画到一半才发觉，我把湖画成了海峡的形状。|在画室待了一下午。克莱门汀说我又画歪了。|画湖。颜料调得很省。|一下午都在画布前面。什么都没想。"
+@end
+
+@option show_clemmie
+@label 把画拿给她看
+@hint 拿去给克莱米瞧瞧，这屋里只有她是最挑剔、也最懂我的评论家。
+@effects
+  mind.meaning_sources.family += 0.04
+  mind.meaning_sources.art += 0.02
+  people.clementine.intimacy += 3
+  mind.stress -= 3
+  diary.pick "把画拿给克莱门汀看。她说我把池塘画成了英吉利海峡。|克莱门汀看了我的画。她说画歪了。"
+@end
+
+@scene daily_bricklaying
+@kind daily
+@level C
+@phase day
+@place chartwell_garden
+@cg chartwell_garden
+@weight 6
+@cooldown 21
+
+@brief "你穿上工装裤，卷起袖子。花园里那堵墙还差半人高。"
+@brief "砌砖。杰克·丘吉尔在旁边看着，偶尔说一句「首相，这块歪了」。"
+@brief "砂浆、水平、垂直。今天你只想这三样。"
+@text
+你穿上工装裤，卷起袖子。
+
+查特韦尔菜园外那道红砖墙是你一砖一瓦砌出来的。园丁杰克·丘吉尔——跟你半点宗亲也搭不上，偏偏同姓——双手背在身后立在旁边督工，时不时冷不防冒出一句“首相，这块压歪了半寸”。你从一九二八年正式领过英国砌砖工会会员证起，手里这门活计倒从没荒废过。
+
+红砖一块压一块往上升，半点用不着操心法国防线、大西洋货轮吨位或是政敌在俱乐部的风凉话，眼前只需盯着石灰砂浆、水平尺和铅垂线。
+
+> 杰克·丘吉尔：首相，您今天砌得比上次快。
+> 丘吉尔：因为我今天想的事情少。
+@end
+
+@option keep_going
+@label 砌到天黑
+@hint 继续干！出一身透汗，比吃莫兰那老头子的什么药都管用。
+@effects
+  body.energy -= 0.05
+  mind.stress -= 6
+  mind.meaning_sources.art += 0.03
+  body.health += 0.01
+  diary.pick "在查特韦尔砌了一下午的墙。|砌墙。杰克·丘吉尔说我今天砌得比上次快。|砌到天黑。出了一身汗，脑子里什么都没有。|在花园里砌了一下午的砖。不用想法国，不用想吨位。"
+@end
+
+@option stop
+@label 洗洗手，回屋
+@hint 行了，今天就到这儿吧，一把老骨头也得悠着点用。
+@effects
+  mind.stress -= 3
+  diary.pick "砌了半个钟头就洗手回屋了。|今天只砌了几块砖。杰克·丘吉尔没有说什么。"
+@end
+
+# ---------------- 暮 ----------------
+
+@scene daily_goldfish
+@kind daily
+@level C
+@phase evening
+@place chartwell_pond
+@cg chartwell_pond
+@weight 8
+@cooldown 12
+
+@brief "金鱼池。克莱门汀在秋千上，膝盖上摊着一封信，没有在看。"
+@brief "你撒了一把鱼食。金鱼不感激你。克莱门汀在笑。"
+@brief "池边。邓肯·桑迪斯又来了信，说的是黛安娜的事。"
+@text
+金鱼池。克莱门汀在秋千上，膝盖上摊着一封信，没有在看。
+
+你撒了一把鱼食。池子里的金鱼没有因此更感激你。
+
+> 克莱门汀：邓肯·桑迪斯又来信了。黛安娜的事。
+> 丘吉尔：嗯。
+> 克莱门汀：你就打算"嗯"一声？
+> 丘吉尔：我今晚给她写信。
+> 克莱门汀：你今晚要给罗斯福写信。
+> 丘吉尔：那就先给罗斯福写。
+
+她笑了，眉眼一下子舒展开来——这是这礼拜你头一回见她笑出声。恍惚间又回到刚买下查特韦尔搬进新居那年，她牵着孩子的手站在池边说过：“咱们往后在这片山坡上会过得很舒心。”回头算来，她那句话还真说对了大半辈子。
+@end
+
+@option sit_with_her
+@label 在秋千上坐一会儿
+@hint 就这么陪她坐着，哪怕一句话也不说，心里也踏实。
+@effects
+  mind.meaning_sources.family += 0.06
+  people.clementine.intimacy += 4
+  people.clementine.trust += 2
+  mind.stress -= 5
+  diary.pick "和克莱门汀在金鱼池边坐了一会儿。|在秋千上坐了一会儿。她没有说话，我也没有。|金鱼池边。她在笑，这周第一次。|陪克莱门汀坐了一会儿。罗斯福的信晚了一晚。|池子里的金鱼不感激我。克莱门汀在笑。"
+@end
+
+@option go_write
+@label 回屋写信
+@hint 罗斯福还在大西洋那边等着我的信呢，得赶紧回书房写去。
+@effects
+  mind.meaning_sources.duty += 0.02
+  stat.usa += 0.5
+  people.clementine.resentment += 2
+  mind.stress += 1
+  diary.pick "回屋给罗斯福写信。池边只坐了五分钟。|金鱼池边坐不住。罗斯福的信还在等。"
+@end
+
+@scene daily_pets
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@weight 7
+@cooldown 18
+
+@brief "鲁弗斯趴在你的脚边，鼻子抵着你的鞋。纳尔逊占了扶手椅。"
+@brief "纳尔逊又把文件叼走了。鲁弗斯看着它，没有意见。"
+@brief "一只棕色贵宾犬，外加一只大黑猫，蹲在文件堆旁等开饭。"
+@text
+棕卷毛贵宾犬鲁弗斯舒舒服服趴在你脚边，湿凉的鼻尖顶着你的皮鞋帮子；而黑猫纳尔逊——原本在海军部挂着“首席捕鼠官”头衔、一路跟着你搬进唐宁街的傲气家伙——正稳稳霸占了书房里最软和的那张皮扶手椅，谁也不肯让。
+
+> 柯尔维尔：首相，纳尔逊刚才又把您的备忘录叼进桌肚里了。
+> 丘吉尔：随它玩去。这只黑猫抓耗子的本事比外交部靠谱得多。
+
+你俯下身挠了挠鲁弗斯耳朵底下的卷毛，它的短尾巴立刻在地板上啪啪拍了两下；等你一坐进桌前木椅，这家伙便立刻把热乎乎的下巴舒舒服服搁上你的鞋背。
+@end
+
+@option stay
+@label 陪它们待一会儿
+@hint 再多待一会儿吧，我比谁都清楚，眼下我最需要这个。
+@effects
+  mind.stress -= 4
+  body.energy += 0.03
+  diary.pick "和鲁弗斯、纳尔逊待了一会儿。|鲁弗斯把鼻子抵在我鞋上。纳尔逊占了扶手椅。|陪两条狗一只猫坐了半小时。它们不关心法国。|纳尔逊又把文件叼走了。随它。|摸了摸鲁弗斯的头。它的尾巴在地上拍了两下。"
+@end
+
+@option back_to_work
+@label 继续工作
+@hint 文件不会自己长腿跑掉，再不回去批，今晚又得熬到凌晨两点。
+@effects
+  headline.political_capital += 0.5
+  mind.stress += 2
+  diary.pick "鲁弗斯看着我回去工作。纳尔逊没有意见。|陪了它们五分钟，就回去批文件了。"
+@end
+
+@scene daily_dinner_guests
+@kind daily
+@level C
+@phase evening
+@place chequers_dining
+@cg chequers_dining
+@weight 8
+@cooldown 14
+
+@brief "契克斯的晚餐。长桌，烛台，银器擦得很亮。比弗布鲁克在讲他今天砍掉的一个委员会。"
+@brief "晚饭桌上，比弗布鲁克在骂贝文。布拉肯在笑。"
+@brief "晚餐。林德曼在讲他今天算错的一个数字。"
+@text
+契克斯的晚餐。长桌，烛台，银器擦得很亮——这些银器上一次被擦亮是在一九三八年。
+
+比弗布鲁克在讲他今天在飞机生产部砍掉的一个委员会。布拉肯在讲他今天在新闻处得罪的一个人。林德曼在讲他今天算错的一个数字。
+
+> 比弗布鲁克：温斯顿，你那个"锅炉工"——他今天又给财政部写了三封信。
+> 丘吉尔：谁？
+> 比弗布鲁克：贝文。
+> 布拉肯：他在替工人说话。
+> 丘吉尔：他在替英国说话。只是他以为英国是工人。
+
+大伙儿哄堂大笑，你也跟着摇着头乐了——不过话音落下去，心里倒猛然泛起一九二六年大罢工时的旧事，那回你在唐宁街另一张椅子上同工会拼得你死我活，眨眼竟已过去了十四年。
+@end
+
+@option talk_bevin
+@label 替贝文说句话
+@hint 找贝文聊聊去——他是内阁里最不像我的人，可偏偏也是最像我的人。
+@effects
+  people.bevin.trust += 3
+  people.bevin.resentment -= 3
+  people.beaverbrook.resentment += 1
+  mind.meaning_sources.duty += 0.02
+  diary.pick "在契克斯的晚餐上替贝文说了句话。|晚餐时比弗布鲁克在骂贝文。我替贝文说了话。|契克斯的晚餐。我为贝文辩护了一句，比弗布鲁克不太高兴。|晚饭桌上谈起贝文。我说他是在替英国说话。"
+@end
+
+@option change_subject
+@label 换个话题
+@hint 换个话题吧，今晚只想喝杯酒喘口气，不谈内阁那些破事。
+@effects
+  mind.stress -= 3
+  people.beaverbrook.trust += 1
+  people.bracken.trust += 1
+  diary.pick "晚饭桌上换了话题。今晚不谈内阁。|契克斯的晚餐。我把话题岔开了。"
+@end
+
+@scene daily_mary_visit
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@weight 7
+@cooldown 16
+
+@brief "玛丽来了。她说你又没吃晚饭，然后在你对面坐下，替你整理文件。"
+@brief "玛丽不敲门就进来了。她整理红盒子，整理得比柯尔维尔好。"
+@brief "玛丽坐在你对面。台灯照着她的侧脸。"
+@text
+玛丽来了。她今年十八岁，是家里最小的孩子，也是唯一一个会不敲门就进来的。
+
+> 玛丽：爸爸，你又没吃晚饭。
+> 丘吉尔：吃过了。
+> 玛丽：兰德梅尔夫人说你只喝了香槟。
+> 丘吉尔：香槟也是饭。
+
+她在你对面坐下，开始替你整理红盒子里的文件。她整理得比柯尔维尔好——她不像柯尔维尔那样害怕你。
+
+> 玛丽：爸爸，你昨天在广播里说的那句话，"我们将在海滩上战斗"——我们班上的同学都在背。
+> 丘吉尔：哪一句？
+> 玛丽：全部。
+
+听见这话，你心里一动，竟险些冲口而出问她一句：倘若往后哪一天，爸爸把一场仗打输了、或者做出了遗臭万年的错事，你还肯不肯背这句话？话到舌尖，你到底咽了回去。
+@end
+
+@option ask_her
+@label 问她怕不怕
+@hint 我得问问她，心里到底是怎么想的——憋着不说只会更难受。
+@effects
+  mind.meaning_sources.family += 0.05
+  people.mary.intimacy += 4
+  mind.stress -= 3
+  diary.pick "玛丽来陪我整理文件。|玛丽来了。她说我又没吃晚饭。|玛丽替我整理红盒子。她整理得比柯尔维尔好。|玛丽坐在我对面。我们没有说什么。|玛丽来问我怕不怕。我没有回答。"
+@end
+
+@option keep_working
+@label 让她先回去
+@hint 手头上还有三份急件没批呢，哪有闲工夫在这儿多问。
+@effects
+  people.mary.resentment += 2
+  headline.political_capital += 0.5
+  mind.stress += 2
+  diary.pick "玛丽坐了一会儿就回去了。我还有三份文件。|玛丽来了。我让她先回去。"
+@end
+
+# ---------------- 夜 ----------------
+
+@scene daily_action_this_day
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@weight 10
+@cooldown 5
+
+@brief "凌晨两点。红盒子又满了。你在每一份上贴「ACTION THIS DAY」。"
+@brief "两点。柯尔维尔说，这是今天的第二十三份。"
+@brief "夜深了，你还在写。窗外有很远的高射炮声。"
+@text
+凌晨两点。
+
+红皮箱又塞得满满当当。你从抽屉抓起一大叠印着“今日即办（ACTION THIS DAY）”的长条鲜红标签，啪啪啪逐一摁在急件封面上——打从五月入主唐宁街起，只要贴上这张红纸条，白厅上下就绝不敢拖过今晚。
+
+> 柯尔维尔：首相……加上刚批的那张，这已经是今儿个第二十三份急签了。
+> 丘吉尔：第二十三份碍着谁了？
+> 柯尔维尔：没碍着谁，我就是顺手数了个总数。
+
+窗外有高射炮的声音，很远。
+@end
+
+@option write_more
+@label 再写三份
+@hint 趁脑子还热乎，想到什么就写什么，管它明天删不删。
+@tone manic
+@effects
+  mind.sleep_debt += 1.5
+  body.energy -= 0.05
+  headline.political_capital += 1
+  mind.stress += 3
+  people.colville.resentment += 2
+  diary.pick "凌晨两点，又写了三份备忘录。|两点。写了三份。柯尔维尔在数。|夜里又写了三份。标签贴到第二十三份的时候，手有点酸。|凌晨两点，红盒子又满了。我又写了三份。|又是一个两点。今晚的备忘录比昨晚多。"
+@end
+
+@option sleep
+@label 去睡觉
+@hint 明天一早六点还要见人，再不睡，明早眼皮子都要打架了。
+@effects
+  mind.sleep_debt -= 1.5
+  body.energy += 0.05
+  people.colville.trust += 2
+  mind.stress -= 2
+  diary.pick "两点之前上了床。明天六点还要见人。|今晚没有再写。去睡了。"
+@end
+
+@scene daily_wireless
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@weight 8
+@cooldown 8
+
+@brief "九点。BBC。「这里是伦敦。」新闻里说，德国空军今天出动了六百架次。"
+@brief "收音机里的声音很平稳。然后是国王的讲话录音。"
+@brief "你打开收音机。新闻在念数字。"
+@text
+九点整，BBC 报时声准时从木壳收音机里传出来：“这里是伦敦。”
+
+播音员的嗓音一贯沉稳平板。简报里念着德国空军今日出动六百架次，紧接着是皇家空军击落二十七架的战果；随后切进了国王早前的讲话录音。乔治六世字句间仍带着那熟悉的微颤与停顿，却咬得既慢又实。
+
+> 国王：……我们正在经历一场我们从未经历过的考验。但我要对你们说……我们受得住。
+
+你端起凉茶杯听完这一句，倒不由得想起几年以前在电台里头一回听他宣读即位誓词时，那把在话筒前直打磕绊的青年嗓音。
+@end
+
+@option listen_on
+@label 继续听
+@hint 把整段播音听完吧，总得知道德国佬和咱们自家广播里都在扯些什么。
+@effects
+  mind.meaning_sources.civilization += 0.03
+  mind.stress -= 2
+  stat.national_will += 0.3
+  diary.pick "听完了国王的讲话。他的声音有一点结巴，可是很稳。|BBC。国王讲话的录音我听完了。"
+@end
+
+@option turn_off
+@label 关掉
+@hint 行了，关掉吧！这些废话我听得耳朵都起茧了。
+@tone depressive
+@effects
+  mind.stress += 2
+  mind.meaning_sources.civilization -= 0.01
+  diary.pick "听了一半就把收音机关了。|收音机开了一会儿，我把它关了。"
+@end
+
+@scene daily_air_raid
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg london_rooftops
+@weight 14
+@cooldown 3
+@when flag.blitz
+
+@brief "警报。探照灯的光柱在云层上交叉，引擎声低而密。"
+@brief "又来了。东区在燃烧。汤普森站在门边。"
+@brief "警报响的时候你正在书房。窗户在抖。"
+@text
+警报。
+
+先是一声划破夜空的尖厉警报，紧接着几十道雪亮探照灯柱交叉刺破云底；随后便是那阵低沉沉、密匝匝压过来的轰炸机引擎嗡鸣，像是贴着房檐挪步的铁皮群兽。
+
+克莱门汀刚才走前特意拦过你一嘴，说这帮疯子炸不烂铁柱子，倒真有可能炸出一个没了首相的英国；可你到底没乖乖钻下掩体，仍背着手立在二楼书房厚窗帘缝边。远方东区码头正腾起大片橘红火光。
+
+> 汤普森：首相，地下掩体的床位早铺好了。
+> 丘吉尔：不急，再站两分钟。
+
+轰隆、轰隆、轰隆——一连三声闷爆贴近白厅炸响，整扇木框玻璃跟着剧烈颤了三抖。
+@end
+
+@option go_down
+@label 去地下掩体
+@hint 不能再站在窗前当活靶子了，首相要是死在窗户底下，那可太丢人了。
+@effects
+  mind.stress -= 2
+  people.thompson.trust += 2
+  people.clementine.trust += 1
+  diary.pick "空袭。去了地下掩体。|警报响的时候我在书房。下楼的时候听见东区在炸。|又去了地下掩体。汤普森把毯子递给我。|警报。地下掩体里有人在打牌。|空袭。我下去了。窗户抖了三下。"
+@end
+
+@option stay_window
+@label 站在窗前
+@hint 我偏要看着！炸弹落下来的时候，我得亲眼看看伦敦是怎么扛住的。
+@tone manic
+@effects
+  mind.stress += 4
+  mind.meaning_sources.destiny += 0.03
+  people.thompson.resentment += 2
+  people.clementine.resentment += 2
+  diary.pick "空袭。我站在窗前看着东区燃烧。|警报响了，我没有下去。东区在烧。|站在窗前。探照灯在云上交叉。|我没有下掩体。汤普森站在我身后。"
+@end
+
+@scene daily_manic_ideas
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@weight 30
+@cooldown 3
+@when episode == "mania" || episode == "hypomania" || episode == "prodrome_mania"
+
+@brief "凌晨三点，你一点也不困。念头一个接着一个，你全都写了下来。"
+@brief "你的脑子像一台过热的发动机。写到第十一条的时候，手跟不上脑子了。"
+@brief "三点。柯尔维尔站在门口，手里拿着一叠备忘录。"
+@text
+凌晨三点整，你毫无睡意，脑子像一台烧红了轴心的老式引擎，滚烫的念头一个撞着一个往外蹦：派一支突击队潜入罗马、命令地中海舰队直接撞进黑海、给斯大林去一封亲笔长信、干脆把整营坦克塞进伪装商船强登挪威海岸——
+
+你抓起红蓝铅笔埋头在白便笺上龙飞凤舞地狂写；写到第十一条时，手指酸得几乎跟不上脑海里翻腾的词句。
+
+> 柯尔维尔：首相……这一大摞纸条，真要全赶在今晚拍发给三军参谋部吗？
+> 丘吉尔：那是自然！
+> 柯尔维尔：整整十九份，一份不压？
+> 丘吉尔：一份也不压！照原样分送各部！
+
+小秘书抱起那叠墨迹淋漓的草稿退到门边时，眼里熬得全是红血丝——天知道明早天亮醒来，你自己还记不记得昨晚半夜拟过多少份天马行空的作战令。
+@end
+
+@option send_all
+@label 全部发出去
+@hint 每一条都是好主意，全发出去！让各部连夜动起来。
+@tone manic
+@effects
+  mind.stress += 4
+  mind.sleep_debt += 2
+  headline.political_capital -= 2
+  politics.generals -= 2
+  people.colville.resentment += 3
+  diary.pick "凌晨三点，我写了十九份备忘录。全部发了出去。|十九份。全发出去了。柯尔维尔的脸很白。|三点。脑子停不下来。十九份备忘录，一夜之间。|写了十九份，没有一份我记得。"
+@end
+
+@option hold_until_morning
+@label 让柯尔维尔压到明早
+@hint 先压到明早再发吧——说不定睡一觉起来，我自己都会改主意。
+@effects
+  mind.stress += 1
+  mind.sleep_debt += 1
+  people.colville.trust += 2
+  mind.willpower -= 0.02
+  diary.pick "写了十九份备忘录。让柯尔维尔压到明早。|十九份备忘录。柯尔维尔把它们锁进了抽屉。|写到第十一条的时候手跟不上脑子。我让柯尔维尔压到明早。|今晚写了十九份。早上我大概会后悔。"
+@end

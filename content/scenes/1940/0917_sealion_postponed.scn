@@ -1,0 +1,112 @@
+# 1940-09-17 下午 · 唐宁街十号地图室
+# 希特勒无限期推迟"海狮"；9 月 12 日"海狮"取消至次年春天。同周意大利入侵埃及。
+# 史料：丘吉尔《他们最光辉的时刻》第 4 册；CAB 65/8（1940-09-17 战时内阁纪要）；伊斯梅《回忆录》；
+#       Hinsley《第二次世界大战中的英国情报》第 1 卷（"Bonito"破译）；德国海军参谋部作战日志。
+# TODO-VERIFY: 9 月 17 日希特勒指令的措辞（"无限期推迟"），以及 9 月 12 日已下达的"至明年春季取消"之说，
+#              两个日期在德国档案中的先后与确切含义，学界有不同表述。
+# TODO-VERIFY: 英国方面经"Bonito"（海军恩尼格玛破译）得知德军推迟登陆的具体日期与内容。
+# TODO-VERIFY: 9 月 13 日意大利第 10 集团军自利比亚进攻埃及、9 月 16 日进抵西迪拜拉尼的细节。
+
+@scene 1940-09-17-sealion-postponed
+@kind decision
+@level B
+@date 1940-09-17
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay pound portal alan_brooke
+@once
+@priority 100
+
+@text
+九月十七日，星期二。地下地图室。
+
+皮姆走近台灯下，将一张刚从机要信使手里接过来的绝密短笺用图钉牢牢按在地图台边角。纸上只有布莱切利园破译出来的一句话：*“海狮”行动，无限期推迟。*
+
+> 伊斯梅：首相，密令是希特勒昨天亲笔签署的。据截获的德国海军参谋部日志记载，海峡各港口的登陆驳船今晨起分散疏散，装载停止，先头步兵师退回驻地。
+> 庞德：柏林自己摆出来的理由倒也实在：挪威战役损毁的舰艇尚未修好，驳船运力捉襟见肘，戈林又始终没能夺下英吉利海峡的制空权——外加秋天多风浪的海况。
+> 波特尔：其实还差一条他们羞于写进日志里的原因：九月十五日，不列颠空军把他们打痛了。
+
+屋里没人再接话，九月十五日那天下午的惨烈厮杀还留在每个人的眼底。
+
+> 艾伦·布鲁克：首相，自九月七日拉响一级警戒起，二十六万大军顶在东南沿海滩头熬了整整十天，连地方防卫志愿军也天天抱着猎枪守在灌木丛里吹夜风。
+> 伊斯梅：“克伦威尔”入侵警报响过两回，都是虚惊；好几个郡连教堂警钟都敲响了。
+
+你低头看面前的大海图。海峡水面那几条标示德军可能渡海路线的粗蓝铅笔印，如今终于可以拿橡皮抹掉了。
+
+然而顺着地图桌往右一移，局势立刻又紧绷起来——四天前的九月十三日，意大利第十集团军越过利比亚边境扑进埃及，昨天先头部队已经踩到了西迪拜拉尼。东面是开罗，北面便是皇家海军在地中海的命脉亚历山大港。
+
+> 庞德：首相，千万别只顾着欢呼松气。德国人按住了“海狮”登陆，绝不意味着那些潜艇、鱼雷艇和飞行员会乖乖回营休假。挪威峡湾里还停着两艘德军战列巡洋舰。
+> 波特尔：不出几周，塞满法兰西机场的德国轰炸机群也会调头南下，扑进地中海和北非沙漠。
+
+你默不作声，伸手抓起桌沿那支削尖的红铅笔。
+
+@end
+
+@option keep_alert
+@label 沿海保持戒备，滩头一个兵也不撤
+@hint 让记者们进来拍吧，全国都会看见这间屋子……当然，德国人也会。
+@effects
+  flag.sealion_postponed = true
+  flag.sealion_keep_alert = true
+  mind.stress -= 3
+  mind.valence += 0.05
+  mind.sleep_debt += 0.5
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.destiny += 0.02
+  people.pound.trust += 2
+  people.alan_brooke.trust += 3
+  people.ismay.trust += 2
+  people.portal.trust += 2
+  politics.generals += 2
+  headline.national_will += 4
+  headline.political_capital += 2
+  diary.add "海狮推迟了。无限期。滩头的人一个也没有撤。推迟不是取消。"
+  toast "1940年9月17日：德国无限期推迟"海狮"行动"
+@end
+
+@option strike_berlin
+@label 趁德国人收兵，再炸一次柏林
+@hint “海狮”只是推迟了，等冬天过去，德国佬说不定还会卷土重来，半点松懈不得。
+@effects
+  flag.sealion_postponed = true
+  flag.berlin_strike_again = true
+  stat.intelligence -= 2
+  mind.stress += 4
+  mind.valence += 0.03
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.destiny += 0.03
+  people.portal.trust += 3
+  people.pound.trust -= 2
+  people.alan_brooke.trust -= 1
+  politics.generals += 1
+  politics.cabinet_unity -= 1
+  headline.national_will += 2
+  headline.press += 2
+  diary.add "海狮推迟了。我下令再炸一次柏林。戈林说过，柏林不会挨炸。我喜欢让他再说一遍。"
+  toast "1940年9月17日：德国无限期推迟"海狮"行动"
+@end
+
+@option reinforce_middle_east
+@label 趁本土松一口气，把兵和船调往中东
+@hint 九月四日才刚炸过一次，戈林不是吹牛说柏林绝不会挨炸吗？那就再送他一轮。
+@effects
+  flag.sealion_postponed = true
+  flag.middle_east_reinforced = true
+  stat.imperial_integrity += 2
+  mind.stress += 5
+  mind.valence += 0.02
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty += 0.04
+  people.alan_brooke.trust += 3
+  people.pound.trust += 2
+  people.portal.trust -= 2
+  people.ismay.trust += 1
+  politics.generals += 1
+  politics.cabinet_unity -= 1
+  headline.national_will += 1
+  headline.political_capital += 2
+  diary.add "海狮推迟了。我转向南边。意大利人在埃及，韦维尔手里的东西不够。"
+  toast "1940年9月17日：德国无限期推迟"海狮"行动——英军增援中东"
+@end

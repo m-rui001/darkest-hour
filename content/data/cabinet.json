@@ -1,0 +1,52 @@
+{
+  "_doc": "内阁与派系（借鉴 Vic3 的合法性 / 利益集团好感记录）。合法性 = 60 + 40×席位覆盖 − 5×军人入阁 − 6×最大路线分歧 + 0.2×(平均好感−50)。",
+  "factions": [
+    { "id": "tory", "name": "保守党", "weight": 55, "drift_stat": "commons", "desc": "下院第一大党。张伯伦与哈利法克斯都在这里。" },
+    { "id": "labour", "name": "工党", "weight": 25, "drift_stat": "public", "desc": "艾德礼、贝文与格林伍德。工党入阁是团结的关键。" },
+    { "id": "liberal", "name": "自由党", "weight": 8, "drift_stat": "press", "desc": "辛克莱领导的少数党。" },
+    { "id": "crossbench", "name": "无党派", "weight": 12, "drift_stat": "generals", "desc": "技术官僚与无党派人士。" }
+  ],
+  "axes": [
+    { "id": "germany", "name": "对德态度", "lo": "抵抗到底", "hi": "谈判求和" },
+    { "id": "fiscal", "name": "财政", "lo": "扩张与福利", "hi": "紧缩" },
+    { "id": "empire", "name": "帝国", "lo": "自治与让渡", "hi": "帝国优先" }
+  ],
+  "posts": [
+    { "id": "pm", "title": "首相", "holder": "churchill", "faction": "tory", "stance": { "germany": -2, "fiscal": 0, "empire": 1 } },
+    { "id": "lord_president", "title": "枢密院议长", "holder": "chamberlain", "faction": "tory", "stance": { "germany": 2, "fiscal": 1, "empire": 1 } },
+    { "id": "foreign", "title": "外交大臣", "holder": "halifax", "faction": "tory", "stance": { "germany": 2, "fiscal": 0, "empire": 1 } },
+    { "id": "home", "title": "内政大臣", "holder": "anderson", "faction": "crossbench", "stance": { "germany": -1, "fiscal": 1, "empire": 0 } },
+    { "id": "labour", "title": "劳工大臣", "holder": "attlee", "faction": "labour", "stance": { "germany": -2, "fiscal": -1, "empire": -2 } },
+    { "id": "labour_service", "title": "劳工与兵役大臣", "holder": "bevin", "faction": "labour", "stance": { "germany": -2, "fiscal": -1, "empire": -1 } },
+    { "id": "air", "title": "空军大臣", "holder": "sinclair", "faction": "liberal", "stance": { "germany": -1, "fiscal": -1, "empire": -1 } },
+    { "id": "war", "title": "陆军大臣", "holder": "eden", "faction": "tory", "stance": { "germany": -1, "fiscal": 0, "empire": 0 } },
+    { "id": "india", "title": "印度事务大臣", "holder": "amery", "faction": "tory", "stance": { "germany": -1, "fiscal": 0, "empire": 2 } },
+    { "id": "trade", "title": "贸易大臣", "holder": "cripps", "faction": "labour", "stance": { "germany": -2, "fiscal": -2, "empire": -2 } },
+    { "id": "information", "title": "新闻大臣", "holder": "duff_cooper", "faction": "tory", "stance": { "germany": -2, "fiscal": 0, "empire": 1 } },
+    { "id": "food", "title": "粮食大臣", "holder": "woolton", "faction": "tory", "stance": { "germany": 0, "fiscal": 1, "empire": 0 } },
+    { "id": "works", "title": "工程大臣", "holder": "reith", "faction": "tory", "stance": { "germany": -1, "fiscal": 1, "empire": 1 } },
+    { "id": "cgs", "title": "帝国总参谋长", "holder": "alan_brooke", "faction": "crossbench", "military": true, "stance": { "germany": -2, "fiscal": 0, "empire": 1 } },
+    { "id": "first_lord", "title": "第一海务大臣", "holder": "pound", "faction": "crossbench", "military": true, "stance": { "germany": -1, "fiscal": 0, "empire": 1 } },
+    { "id": "cas", "title": "空军参谋长", "holder": "portal", "faction": "crossbench", "military": true, "stance": { "germany": -1, "fiscal": 0, "empire": 0 } },
+    { "id": "pps", "title": "首相私人军事秘书", "holder": "ismay", "faction": "crossbench", "military": true, "stance": { "germany": -2, "fiscal": 0, "empire": 0 } }
+  ],
+  "ledger_labels": {
+    "labour_in": "工党入阁",
+    "coalition": "联合政府",
+    "dunkirk": "敦刻尔克",
+    "blitz": "闪电战",
+    "air_raid": "空袭",
+    "casualties": "伤亡",
+    "rationing": "配给",
+    "wages": "工资与工时",
+    "press_censor": "新闻检查",
+    "conscription": "征兵",
+    "imperial": "帝国政策",
+    "halifax_peace": " Halifax 的和平试探",
+    "churchill_speech": "丘吉尔的演说",
+    "red_box": "红盒子里的决定",
+    "dismissal": "阁员被撤换",
+    "honour": "授勋与封赏",
+    "resignation": "阁员辞职"
+  }
+}

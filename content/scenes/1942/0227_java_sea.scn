@@ -1,0 +1,101 @@
+# 1942-02-27 夜 · 唐宁街十号地图室
+# 爪哇海海战：ABDA 联合舰队在没有制空权的条件下迎战日本海军，损失惨重；
+# 随后数日"休斯敦"号、"珀斯"号等被击沉，爪哇荷印军于 3 月 9 日投降。
+# 史料：Roskill《The War at Sea》第 2 卷；Wavell《Wavell Papers》与回忆录；
+#       Morison《The Rising Sun in the Pacific》；丘吉尔《命运的关键》第 2 章。
+# 本场为基于史料的文学再现：地图室里的推演与对话为虚构，事件轮廓与取舍结构取自史料。
+# 伦理说明：ABDA 是多头指挥（美英荷澳四方），指挥链本身就是失败的一部分。
+#       本场不把责任推给某一个盟国，也不把舰队覆灭写成"英勇的牺牲"。
+# TODO-VERIFY: 2 月 27 日当日战况（多尔曼指挥的分舰队）与随后数日各舰沉没的确切日期。
+# TODO-VERIFY: 2 月 25 日 ABDA 联合司令部解散的日期与韦维尔卸任的安排。
+# TODO-VERIFY: 荷印军的投降日期（03-09）与爪哇岛上的英美荷部队人数。
+
+@scene 1942-02-27-java-sea
+@kind decision
+@level B
+@date 1942-02-27
+@phase night
+@place map_room
+@cg map_room
+@music theme_black_dog
+@cast wavell cunningham somerville ismay
+@once
+@priority 80
+
+@text
+二月二十七日深夜，地图室。爪哇岛在墙上只有拇指大小，岛北的海面上压着三枚红钉。
+
+（多尔曼的分舰队今晚出港迎敌：两艘轻巡洋舰、两艘重巡洋舰、几艘驱逐舰。敌人的运输船队在北面。）
+
+> 韦维尔：首相，爪哇的联合舰队由荷兰人指挥，多尔曼是荷兰海军的人。四国的船，四国的电报，四国的命令。
+> 坎宁安：制空权在日本人手里。飞机从岸上起飞，我们的船在海面上无处可躲。
+> 萨默维尔：首相，我这边能抽出来的只有巡洋舰。战列舰在印度洋，北面是锡兰。
+
+（伊斯梅把一份电报放在桌上。电报说：爪哇的机场已被反复轰炸，剩余的战斗机不足一个中队。）
+
+> 伊斯梅：还有一个星期前的事实。ABDA 联合司令部二十五日已经解散，韦维尔将军的权限只到印度。
+> 韦维尔：所以爪哇现在是各自为战。澳大利亚人在东面，荷兰人在岛里，我们的海军在海上。
+
+（你算了一下：从锡兰到爪哇要五天，从新加坡到爪哇要两天。新加坡已经投降了。）
+
+> 韦维尔：首相，澳大利亚政府今天又来了一封电报。他们问的是：爪哇之后，下一个是不是达尔文。
+> 坎宁安：达尔文二月已经被炸过一次。澳大利亚人自己的舰队只有几艘驱逐舰。
+> 伊斯梅：从印度洋到爪哇，我们没有一艘能载飞机的船。制空权拿不回来。
+（你想的是十二月的"威尔士亲王"号。Z 舰队沉在关丹外海，原因是同一个：天上没有掩护。）
+
+> 坎宁安：首相，这支舰队最好的结果是换掉对方几艘运输船。最坏的结果是全部沉在爪哇海里，然后整个东印度群岛门户大开。
+> 萨默维尔：撤到印度洋，我们还有一支完整的舰队。留在爪哇，我们什么都没有。
+> 伊斯梅：撤的话，爪哇岛上还有两万多人的地面部队，船只不够同时运走。
+
+（墙上的红钉在灯下很稳。三枚钉子压在一片蓝色上。）
+
+{mood:manic}
+你在图前走了两步。舰队留下打一仗，撤走保一条命，岛上的人再想别的办法。三个方向，同时推。
+{/mood}
+{mood:depressive}
+你看着那三枚红钉。这支舰队从组成那天起就没有指挥权，现在连指挥官都已经没有了。留下是死，撤走是把两万人丢在岛上。
+{/mood}
+
+@end
+
+@option keep_the_fleet
+@label 舰队留在爪哇：照原计划迎战
+@hint 史实。多尔曼的分舰队几乎没有换到任何东西。
+@effects
+  flag.java_fleet_stayed = true
+  war.theater.far_east.strength -= 0.4
+  mind.loss += 1.0
+  mind.stress += 12
+  headline.public -= 3
+  people.cunningham.resentment += 2
+  diary.add "我让舰队留在爪哇。二十七日夜里，它们几乎全部沉在海里。"
+  toast "1942年2月27日：爪哇海海战"
+@end
+
+@option withdraw_to_india
+@label 撤往印度洋：保住舰队
+@hint 澳大利亚人会说：你们保住了船，丢下了我们。
+@effects
+  flag.java_fleet_withdrawn = true
+  war.theater.far_east.strength -= 0.1
+  mind.loss += 0.8
+  mind.stress += 14
+  stat.dominions -= 4
+  people.somerville.trust += 2
+  diary.add "我下令舰队撤往印度洋。爪哇岛上的部队，只能自己找船。"
+  toast "ABDA 舰队撤向印度洋"
+@end
+
+@option evacuate_java
+@label 优先撤出地面部队：船只全部用于运输
+@hint 海军停止作战，岛上的守军多走一些，爪哇海就空了。
+@effects
+  mind.loss += 1.2
+  mind.stress += 12
+  stat.imperial_integrity -= 3
+  mind.meaning_sources.duty += 0.02
+  war.theater.far_east.strength -= 0.25
+  people.wavell.respect += 2
+  diary.add "我把爪哇的船全部用于撤运地面部队。海军没有出击，岛上的两万人走了一半。"
+  toast "爪哇：优先撤运地面部队"
+@end

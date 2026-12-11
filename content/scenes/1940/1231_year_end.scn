@@ -1,0 +1,122 @@
+# 1940-12-31 晚 · 契克斯官邸客厅
+# 1940 年结束。年度回顾与致罗斯福的长信。
+# 史料：Kimball 编《丘吉尔—罗斯福通信集》1940-12-31 函；丘吉尔《伟大的同盟》第 1 章；
+#       柯尔维尔《权力边缘》1940-12-31 条；Gilbert《丘吉尔传》第 6 卷；《泰晤士报》1941-01-01。
+# 丘吉尔 1940-11-05 广播中"我们仍然是自己命运的主人"一句作短句引用，其余为基于史料的文学再现。
+# TODO-VERIFY: 1940-12-31 致罗斯福长信的内容与篇幅（一般认为是对战局的全面回顾与援助请求）。
+# TODO-VERIFY: 柯尔维尔日记所记除夕夜丘吉尔在契克斯的情形与在场人员。
+# TODO-VERIFY: 1940 年全年英国平民空袭伤亡累计数（约 2.3 万至 3 万之间，各统计口径不同），本场不给具体数字。
+
+@scene 1940-12-31-year-end
+@kind decision
+@level B
+@date 1940-12-31
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine colville martin
+@once
+@priority 100
+
+@text
+十二月三十一日，星期二。契克斯官邸，夜里十一点。
+
+宽阔的客厅里只亮着一盏铜罩落地灯，壁炉橡木柴烧得通红。屋里只有三个人陪你守岁：克莱门汀坐在软垫上垂着眼帘织毛线，柯尔维尔在角落小桌前埋头归拢今年最后一批文件，马丁披着外衣立在门口等着封发急信。
+
+手边小几上放着一张你自己拿粗铅笔划出来的年终小结：
+
+国家意志：{var:headline.national_will}。内阁团结：{var:politics.cabinet_unity}。商船吨位：{var:stat.tonnage} 百万吨。超级机密：{var:stat.ultra}。
+
+短短七个多月：五月十日刚过完六十五岁生日半年多便接过唐宁街印信；敦刻尔克海滩生生捞回三十三万八千条命；六月法兰西一垮到底；九月东区起火、西郊高空苦战；十一月考文垂大火；好容易熬到十二月，韦维尔总算在北非撕开了第一道胜仗的口子。
+
+{flag:coventry_warned}
+考文垂那一夜你咬牙提前拉响了警报。德国人究竟有没有起疑，天晓得；只记得第二天早上站在圣迈克尔教堂断墙下，教长说那口古钟还在钟楼上悬着。
+{/flag}
+{flag:coventry_silence}
+考文垂那一夜你硬着心肠一字未泄。五百六十八条性命，连同那张铅笔写着“月光奏鸣曲”的译电纸，至今死死锁在卧室抽屉两道铜锁底下。
+{/flag}
+{flag:coventry_partial_evacuation}
+考文垂那一夜你折中疏散了妇孺。夜班机床一直转到炸弹落地，至今你也算不清那究竟算救急还是逃避。
+{/flag}
+{flag:dowding_dismissed}
+十一月最后一天，道丁交出战斗机司令部解甲回乡了。替这个岛守住夏天的老将军没得到该有的礼遇，而签发命令的钢笔就握在你手里。
+{/flag}
+
+> 克莱门汀：温斯顿，前年还是去年起，你不总说过了六十六岁往后便不再算年岁了吗？
+> 丘吉尔：我当初明明说的是六十五岁。
+> 克莱门汀：上个月底你已经满六十六了。
+> 丘吉尔：那就定下规矩，从明天元旦起再也不算了。
+
+克莱门汀嘴角弯了一下，眼皮却始终没从毛线针上抬起来。
+
+今年十一月五日对着全英伦广播时，你曾对着麦架沉沉念过一句：“只要我们尚且立足于自己的岛屿之上，我们便依然是自己命运的主人。”其实念出这句话时，你根本没敢看摄影师，只死死盯着前方那幅海峡海图。
+
+> 马丁：首相，呈给罗斯福总统的那封年终长信，今晚还要不要拍发出去？
+
+整整厚厚十来页信稿就搁在小几正中——从敦刻尔克扯到地中海与北非，你整整耗了三个深夜才改定。黑漆漆的窗外听不见半点新年钟声；战争没打完之前，全英格兰教堂的铜钟都锁着绳索，只在德国伞兵落地那一天才会响。
+
+@end
+
+@option write_to_roosevelt
+@label 把这封长信发给罗斯福，然后去睡觉
+@hint 守着契克斯的壁炉、红盒子和一条电话线——今晚就在这儿凑合吧。
+@effects
+  flag.year_end_roosevelt_letter = true
+  stat.usa += 5
+  mind.stress += 5
+  mind.valence += 0.03
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.destiny += 0.05
+  mind.meaning_sources.duty += 0.03
+  people.martin.trust += 3
+  people.colville.trust += 2
+  people.clementine.intimacy -= 1
+  politics.whitehall += 2
+  headline.political_capital += 3
+  headline.national_will += 2
+  diary.add "一九四〇年最后一天。给罗斯福的长信发出去了。克莱门汀说，我六十六了。那就从明年开始算。"
+  toast "1940年12月31日：丘吉尔致信罗斯福，回顾1940年战局"
+@end
+
+@option family_evening
+@label 把信留到明天：陪克莱门汀坐到十二点
+@hint 给罗斯福写信把家底摊开！但愿明年三月，国会能把租借法案给批了。
+@effects
+  flag.year_end_family = true
+  mind.stress -= 5
+  mind.valence += 0.06
+  mind.sleep_debt -= 1.0
+  mind.meaning_sources.family += 0.06
+  mind.meaning_sources.art += 0.02
+  people.clementine.intimacy += 6
+  people.clementine.trust += 3
+  people.colville.trust += 2
+  people.martin.trust += 1
+  politics.cabinet_unity += 1
+  headline.public += 1
+  diary.add "一九四〇年最后一天。信没有发。我陪克莱门汀坐到十二点。壁炉里的火是她添的。"
+  toast "1940年12月31日：1940年结束"
+@end
+
+@option plan_1941
+@label 不睡了：把一九四一年的计划写出来
+@hint 这封信早一天寄、晚一天寄，罗斯福又不知道——今晚先陪家里人。
+@effects
+  flag.year_end_plan_1941 = true
+  mind.stress += 9
+  mind.valence += 0.04
+  mind.sleep_debt += 3.0
+  mind.meaning_sources.destiny += 0.06
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.family -= 0.03
+  people.martin.trust += 2
+  people.colville.trust -= 2
+  people.clementine.intimacy -= 3
+  people.clementine.resentment += 2
+  politics.whitehall += 3
+  headline.political_capital += 2
+  headline.national_will += 1
+  diary.add "一九四〇年最后一天。我写了一夜的一九四一年。克莱门汀两点钟下来过一次，把灯罩往下拉了拉。"
+  toast "1940年12月31日：1940年结束"
+@end

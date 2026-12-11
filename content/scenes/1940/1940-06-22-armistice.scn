@@ -1,0 +1,152 @@
+# 1940-06-22 下午 · 地下地图室
+# 贡比涅停战：当日 18 时 50 分在贡比涅森林的铁路车厢内签署（与 1918 年同一节车厢）。
+# 主要条款：法国北部与西部由德军占领；法军解除武装；约 150 万法军战俘留在德国；
+# 停战条款第八条规定法国舰队在德国与意大利监督下于指定港口解除武装并停泊——这是凯比尔问题的直接来源。
+# 达尔朗此前多次保证法国舰队不会落入德国人之手，必要时将自沉。
+# 史料：CAB 65/7（1940-06-22）；丘吉尔《他们最光辉的时刻》第 9 章；庞德文件；
+#       达尔朗 1940 年 6 月 18–22 日的声明；柯尔维尔《权力边缘》1940 年 6 月 22 日；《泰晤士报》1940-06-23。
+# 对话为基于史料的文学再现。达尔朗未登记于 people.json，以转述出现。
+# TODO-VERIFY: 停战条款全文在伦敦公开的确切时间与内阁首次讨论"弹弓行动"（Operation Catapult）的日期
+#              （一般记为 6 月下旬至 7 月 1 日），本场只作"要求法国舰队驶往英国港口，否则以武力夺取"的铺陈。
+# TODO-VERIFY: 达尔朗"舰队不会落入德国人之手，否则自沉"之语的原始出处与日期（多见于 6 月 18–20 日的声明与谈话）。
+
+@scene 1940-06-22-armistice
+@kind decision
+@level B
+@date 1940-06-22
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast pound ismay colville pim
+@when !flag.halifax_peace
+@once
+@priority 100
+
+@text
+贡比涅森林距巴黎东北六十公里，一九一八年德军签降书的那节老铁路车厢今天原封不动推回了林间空地。傍晚六点五十分，法国代表低下了头。
+
+密电送进伦敦地下地图室时，挂钟刚过七点一刻。皮姆今天不用爬梯子去拔什么图钉——该涂掉的城市早几周前就涂完了。
+
+> 伊斯梅：首相，电文摘要一共二十三条。法国北部与大西洋全线港口归德军占领，法国陆军解除武装，约一百五十万名法军战俘暂押德国不得遣返。
+> 丘吉尔：念第八条。
+> 伊斯梅：第八条规定：法国舰队全部集中于指定军港，在德、意两国人员监督之下解除武装并停泊。
+
+“解除武装并停泊。”
+
+你把这七个字低声重复了两遍，话音未落，庞德已经戴好眼镜站到了巨幅北大西洋海图前。
+
+> 庞德：首相，字面上看，德国人并没有白纸黑字要求移交军舰。
+> 丘吉尔：字面上也没有写明德国人明天绝不会上船接管，庞德。
+> 庞德：是，首相。
+
+海图上那道漫长的海岸线如同一条张开的臂弯，瑟堡、布列塔尼、洛里昂、圣纳泽尔、波尔多一路往下，再拐进达喀尔与地中海的土伦、凯比尔。那两艘最新锐、航速跑得比巡洋舰还快的战列舰“敦刻尔克”号与“斯特拉斯堡”号，眼下正稳稳停在北非奥兰旁的凯比尔港——离直布罗陀只有二百五十海里。
+
+{flag:fleet_question_opened}
+六月十四日你嘱咐庞德拟就的那份法国舰艇清单，此刻重新摊在了桌面中央，纸角早已翻出了毛边。
+{/flag}
+{flag:fleet_demanded_june16}
+六月十六日你在内阁里明确要法国舰队开往英国港口躲避；波尔多那头一直装聋作哑，今天干脆拿协定第八条顶了回来。
+{/flag}
+
+> 伊斯梅：首相，波尔多传回来一条安慰话——海军上将达尔朗私下拍胸脯发誓，绝不让哪怕一条法国军舰落进德国人手里；真到绝境，他会下令就地凿沉。
+> 丘吉尔：伊斯梅，在海军战史上，一句口头誓言顶得上几吨装甲？
+> 伊斯梅：顶得上一整支舰队，首相——前提是发誓的人明天还坐得稳那把交椅。
+> 丘吉尔：那更得看他明天听谁的军令！
+
+八十四岁的贝当，电话里那个声音枯槁的雷诺——从今夜起，雷诺成了布满尘埃的旧政客，元帅一笔签下了停战书，只剩这位向来游走于共和国政客与保守将官之间的达尔朗，揣着全法国舰队的命运。
+
+{mood:manic}
+你的拇指已经重重压在“凯比尔”那个黑点上！两艘新锐战列舰、一艘航母、二十多艘巡洋舰——这支庞大舰队若真挂上铁十字旗，大西洋就会变成绞肉机；若能连哄带逼开进英国或北美港口，皇家海军立刻能再添一双臂膀！
+{/mood}
+{mood:depressive}
+你盯着海图没有做声。此刻泊在奥兰港内的法国水兵们，船舷上至今还刷着“自由、平等、博爱”；早晨他们还以为自己是英国的战友，今晚一觉醒来，整艘军舰却成了敌友未明的铁牢笼。
+{/mood}
+@page
+柯尔维尔轻手轻脚送来两杯浓茶放在文件堆边，你连看也没看一眼。
+
+> 庞德：首相，海军部参谋处今晚已经拟出了一份应对草稿——实在别无他法时，出动舰队包围各港，迫使法舰解除武备、沉船，或者干脆开炮摧毁。
+> 丘吉尔：动手的代价多大？
+> 庞德：这要看泊位在哪儿。已经靠泊在朴茨茅斯和亚历山大港的法舰倒好办；唯独凯比尔港外围……
+
+庞德忽然住了嘴，摘下架在鼻梁上的黑框眼镜，拿手帕角用力擦拭镜片。
+
+> 庞德：在凯比尔港，非得动用战列舰十五英寸主炮近距离轰击不可。首相，咱们的炮弹，可是要实打实往昨天的盟友水兵头顶上砸。
+
+地图室里静得只剩头顶换气扇的嗡嗡声。
+
+> 丘吉尔：安排专机，明天一早我自己飞一趟波尔多。
+> 伊斯梅：首相，停战协定墨迹都要干了，贝当已经交卷了！
+> 丘吉尔：签字的是那几位部长，我想当面看看法国海军和人民还剩多少血性。
+
+你把二十三条停战协定翻回到第八条，抓过桌面那支削得极尖的新铅笔，在空白页边重重勾出两个大字：**舰队**，然后把铅笔掷回玻璃笔架。
+
+@end
+
+@option ultimatum_now
+@label 现在就提最后通牒：舰队开往英国港口，否则以武力夺取
+@hint 给戴高乐安排个落脚处、一个电台，再配个不会被外交部抄走的档案柜。
+@effects
+  flag.armistice_signed = true
+  flag.fleet_ultimatum_now = true
+  mind.stress += 11
+  mind.valence -= 0.04
+  mind.meaning_sources.duty += 0.06
+  mind.sleep_debt += 2.0
+  mind.willpower -= 0.03
+  people.pound.trust += 5
+  people.pound.resentment += 5
+  people.ismay.trust += 2
+  people.attlee.trust += 2
+  politics.cabinet_unity += 3
+  headline.generals += 3
+  headline.political_capital += 2
+  headline.national_will += 2
+  diary.add "贡比涅停战。第八条：法国舰队解除武装并停泊。我对庞德说：舰队必须开过来，否则我们自己去拿。庞德说，炮口对着的会是法国人。"
+  toast "1940年6月22日：贡比涅停战协定签署"
+@end
+
+@option negotiate_darlan
+@label 先和达尔朗谈：让他自己把舰队带出来
+@hint 下最后通牒！内阁早晚得走这一步，总不能眼睁睁看着法国舰队落进德国手里。
+@effects
+  flag.armistice_signed = true
+  flag.darlan_negotiated = true
+  mind.stress += 8
+  mind.valence += 0.01
+  mind.meaning_sources.friendship += 0.04
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.5
+  people.pound.trust += 3
+  people.ismay.trust += 3
+  people.halifax.trust += 3
+  people.de_gaulle.resentment += 5
+  politics.cabinet_unity += 2
+  politics.whitehall += 3
+  headline.political_capital += 2
+  headline.national_will += 1
+  diary.add "贡比涅停战。我决定先和达尔朗谈。他保证过舰队不会落入德国人之手。我要看看这句保证能撑多久。"
+  toast "英国与法国海军当局就舰队问题展开秘密接触"
+@end
+
+@option wait_and_see
+@label 保留法军体面：静观停战条款落地后再动
+@hint 坎宁安和外交部分析，现在开火会把维希彻底推向柏林。先让海军部盯着土伦和奥兰的动向，可万一德国人抢先登舰，我们就全盘被动。
+@effects
+  flag.armistice_signed = true
+  flag.fleet_wait_and_see = true
+  mind.stress += 7
+  mind.valence -= 0.02
+  mind.meaning_sources.duty -= 0.02
+  mind.sleep_debt += 1.0
+  mind.willpower -= 0.02
+  people.pound.resentment += 8
+  people.pound.trust -= 4
+  people.ismay.resentment += 3
+  people.halifax.trust += 2
+  politics.cabinet_unity -= 2
+  headline.generals -= 3
+  headline.political_capital -= 2
+  diary.add "贡比涅停战。第八条。我决定等一等，看德国人先做什么。庞德看着海图，一句话没说。"
+  toast "英国内阁对法国舰队问题暂不表态"
+@end

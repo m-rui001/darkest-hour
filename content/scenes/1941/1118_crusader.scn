@@ -1,0 +1,111 @@
+# 1941-11-18 白天 · 地图室
+# 十字军行动：英军第八集团军进攻昔兰尼加，解图卜鲁格之围。
+# 史料：丘吉尔《第二次世界大战回忆录》第三卷《伟大的同盟》第 12 章；Niall Barr《Pendulum of War: The Three
+#       Battles of El Alamein》；Michael Carver《Dilemmas of the Desert War》；Alan Brooke《War Diaries》1941 年 11 月；
+#       Martin Gilbert《Winston S. Churchill》第 6 卷。
+# 本场为基于史料的文学再现：地图室里的对话措辞与座次均为虚构。
+#       奥金莱克当日在开罗，本场按 docs/08 条目保留其 cast 位置，他只出现在电报纸上。
+# TODO-VERIFY: 行动开始日（一般记 1941-11-18 拂晓）与图卜鲁格解围日（一般记 12-10）；
+#              奥金莱克给丘吉尔的行动前电报措辞；第八集团军当面的德意兵力数字。
+
+@scene 1941-11-18-crusader
+@kind decision
+@level B
+@date 1941-11-18
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast auchinleck alan_brooke ismay
+@once
+@priority 80
+
+@text
+地图室的窗帘没有拉开。十一月，伦敦下午四点天就黑了，屋里开着灯。
+
+（图卜鲁格已经守了八个月。澳大利亚第九师和波兰旅，加上后来从海上进去的英国步兵，守着那个港口。隆美尔的补给线从的黎波里塔尼亚拖过来，一千二百英里。）
+
+> 伊斯梅：首相，奥金莱克将军的请求在您手上。他要批准"十字军行动"。
+> 艾伦·布鲁克：计划本身没有问题。第八集团军现在有三百多个装甲单位，隆美尔在昔兰尼加只有一百五十个左右。兵力对比接近二比一。
+> 丘吉尔：图卜鲁格呢？
+> 艾伦·布鲁克：城里有一个装甲旅和一部分守军可以突围出击。南北对进，把隆美尔夹在中间。
+> 伊斯梅：可是首相，将军要的是一次决战。他要把整个第八集团军压上去。
+
+（奥金莱克的电报就在桌上。）
+
+> 奥金莱克：首相。进攻将于十一月十八日拂晓开始。我请求明确一点：此次行动的目标是摧毁隆美尔的装甲部队，夺回昔兰尼加。若仅以解图卜鲁格之围为目标，则不必动用全部兵力。
+
+（你把电报读了两遍。"若仅以解图卜鲁格之围为目标"。他在给你两个选项。）
+
+（奥金莱克在开罗已经等了三周。计划他改了四次，一次比一次谨慎。这一次他不再改了。）
+
+{mood:manic}
+二比一。隆美尔的补给线一千二百英里，意大利人的船在地中海上一艘一艘沉。进攻。现在就进攻。你已经在算下一步了：拿下班加西，拿下的黎波里，把整个北非海岸变成大英帝国的补给站。
+{/mood}
+{mood:depressive}
+你也记得另一个数字：德国人的坦克比我们的好。十字军行动会打成什么样，取决于最初的四十八小时。而最初的四十八小时，从来没有人算准过。
+{/mood}
+
+@page
+
+> 艾伦·布鲁克：首相，风险在补给。隆美尔如果绕过我们的侧翼直接往东冲，第八集团军的补给站会暴露。
+> 伊斯梅：还有一层。图卜鲁格如果失守，我们在北非就没有任何一个港口了。
+> 丘吉尔：所以他才要一次决战。
+
+（你走到地图前。昔兰尼加那个突出部，像一只伸进地中海的手。）
+
+> 艾伦·布鲁克：首相，我个人的意见是：批准计划，但是把目标限定在解围和重创敌军，不要在初期就许诺收复的黎波里。
+> 伊斯梅：将军，首相上个月在下院说的是"我们将在非洲看到转机"。
+> 丘吉尔：我在下院说的话，我自己负责。
+
+（你拿起铅笔，在地图上圈了一个地方：西迪雷泽格。奥金莱克计划里的关键机场。）
+
+> 丘吉尔：批准。告诉奥金莱克将军，我要每天一份战报，直接发到唐宁街。还有一句话——
+> 伊斯梅：首相？
+> 丘吉尔：图卜鲁格的人已经守了八个月。不要让他们再等一个冬天。
+
+@end
+
+@option full_offensive
+@label 全力进攻：批准决战，收复昔兰尼加
+@hint 全线发动“十字军行动”！头几天战报准难看，但只要顶过去，隆美尔就得撤。
+@effects
+  flag.crusader = true
+  war.theater.middle_east.strength -= 0.3
+  war.theater.middle_east.morale += 0.06
+  war.theater.middle_east.control += 0.05
+  mind.stress += 10
+  mind.activation += 0.05
+  people.auchinleck.trust += 3
+  mind.positive += 4
+  diary.add "批准十字军行动。奥金莱克要的是决战，我给他。"
+  toast "1941年11月18日：十字军行动开始"
+@end
+
+@option limited
+@label 有限进攻：只解图卜鲁格之围
+@hint 打个有限进攻稳妥点，隆美尔退一步，过阵子还会扑回来。
+@effects
+  flag.crusader_limited = true
+  war.theater.middle_east.morale += 0.05
+  war.theater.middle_east.strength -= 0.1
+  mind.stress += 6
+  people.auchinleck.resentment += 3
+  people.alan_brooke.trust += 2
+  diary.add "批准有限进攻，目标只限于解围。奥金莱克回电只有一个字：「是」。"
+  toast "英军发动有限进攻，解图卜鲁格之围"
+@end
+
+@option wait_for_1942
+@label 等到春天：先补坦克和汽油
+@hint 推迟到 1942 年再打？图卜鲁格的守军还得再熬一个冬天……但愿他们撑得住。
+@effects
+  mind.loss += 0.8
+  mind.stress += 8
+  headline.press -= 3
+  war.theater.middle_east.strength += 0.1
+  people.auchinleck.resentment += 4
+  headline.commons -= 2
+  diary.add "把北非的进攻推迟到春天。布鲁克说这是对的。布鲁克很少说错。"
+  toast "北非攻势推迟至1942年"
+@end

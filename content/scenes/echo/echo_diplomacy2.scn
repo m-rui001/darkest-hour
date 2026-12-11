@@ -1,0 +1,1261 @@
+# 分支回响（十四）：外交——荷兰、比利时、法国、爱尔兰、罗斯福、北非、意大利、莫斯科
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；丘吉尔演说只取短句；不确定处标 TODO-VERIFY。
+
+# ---------------- 荷兰：鹿特丹之后 ----------------
+
+@scene echo_dutch_queen
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden cadogan
+@when flag.dutch_surrendered && flagdays.dutch_surrendered >= 10 && flagdays.dutch_surrendered <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "女王到了伦敦。荷兰的政府跟着她来了。"
+@brief "艾登带来一份清单：跟着来的还有三样东西。"
+
+@text
+书房。艾登把一份清单搁在桌上。
+
+> 艾登：荷兰政府一共来了四十三个人。带了三样东西。
+> 丘吉尔：哪三样？
+> 艾登：东印度的地图。商船队的名册。还有一套密码机。
+
+卡多根在窗边翻着另一份文件。
+
+> 卡多根：还有第四样，首相。他们带来的还有国王的私产清单，一箱黄金。
+> 丘吉尔：黄金是他们的。
+> 卡多根：我知道。我只是把它记下来。记下来，以后就不会有人说是我们拿的。
+
+艾登把清单推到你面前。
+
+> 艾登：他们要一个办公的地方，一间能发报的屋子，和一条能直接通到您的电话线。
+> 艾登：外交部可以给前两样。第三样我没有答应。
+
+@end
+
+@option give_the_phone_line
+@label 给那条电话线：他们可以直接找你
+@hint 女王会领情。外交部会记得你越过他们。
+@effects
+  stat.free_france += 1
+  people.eden.resentment += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "荷兰政府到了伦敦。我给了他们一条直接通到我的电话线。艾登没有说话。"
+@end
+
+@option leave_it_to_the_foreign_office
+@label 让外交部按惯例办
+@hint 事情会办得很慢。也很稳妥。
+@effects
+  people.eden.trust += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "荷兰政府的事交给外交部按惯例办。"
+@end
+
+@scene echo_dutch_resistance
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay colville
+@when flag.dutch_resistance_urged && flagdays.dutch_resistance_urged >= 6 && flagdays.dutch_resistance_urged <= 60
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你劝荷兰人再守几天。他们多守了三天。"
+@brief "伊斯梅把战报放在你桌上：三天换来了什么。"
+
+@text
+地图室。伊斯梅把战报摊在桌上，另一份还夹在文件夹里。
+
+> 伊斯梅：这是我们劝他们多守的那三天。左边是英法联军在比利时的调动，右边是荷兰的损失。
+> 丘吉尔：念数字。
+> 伊斯梅：荷兰多守了三天，德军有两个师没能按期北上。
+> 伊斯梅：这三天里，鹿特丹又炸了一次。
+
+柯尔维尔站在门边。他没有看那两份战报。
+
+> 柯尔维尔：首相，荷兰的广播今天早上还在播。播的是女王的声音。
+> 丘吉尔：她说什么？
+> 柯尔维尔：她说她不承认投降。
+
+伊斯梅把战报收起来。
+
+> 伊斯梅：首相，那三天我们算过。这笔买卖划算。
+> 伊斯梅：只是这笔不是我们付的。
+
+@end
+
+@option acknowledge_it
+@label 让 BBC 播一句：英国记得
+@hint 一句话。荷兰人听得见，德国人也听得见。
+@effects
+  stat.free_france += 2
+  headline.press += 1
+  mind.meaning_sources.civilization += 0.03
+  mind.stress += 2
+  diary.add "荷兰多守了三天。我让 BBC 播了一句：英国记得。"
+@end
+
+@option keep_the_ledger
+@label 把两份战报都留着
+@hint 这笔只能你自己记着。
+@effects
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "那三天的两份战报我都留着。伊斯梅说，这笔买卖划算。"
+@end
+
+# ---------------- 比利时：利奥波德 ----------------
+
+@scene echo_leopold_denounced
+@kind daily
+@level B
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee halifax
+@when flag.leopold_denounced && flagdays.leopold_denounced >= 8 && flagdays.leopold_denounced <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在下院公开谴责了利奥波德。"
+@brief "比利时人没有反驳你。他们只是把一份名单寄来了。"
+
+@text
+下院。休会的时候，艾德礼把一个信封放在长凳上。
+
+> 艾德礼：比利时流亡政府托人转来的。
+> 丘吉尔：他们说什么？
+> 艾德礼：他们没有说您错。
+
+他把信封里的东西抽出来。是一张纸，上面是名字。
+
+> 艾德礼：这是那十八天里阵亡的比利时军人的名单。他们抄了一份给我们。
+> 哈利法克斯：首相，我那天也听了您的发言。您说"背弃"。
+> 丘吉尔：我说了。
+> 哈利法克斯：我只想提醒一句：他的父亲在位的时候，我们叫他是盟友。
+
+艾德礼把名单放回信封。
+
+> 艾德礼：他们要的不是道歉。他们要的是这份名单有人念一遍。
+
+@end
+
+@option read_the_names
+@label 在下院念那份名单
+@hint 一百多个名字。会占掉二十分钟。
+@effects
+  mind.meaning_sources.civilization += 0.04
+  headline.commons += 2
+  people.attlee.trust += 3
+  mind.stress += 3
+  diary.add "比利时寄来十八天里阵亡者的名单。我在下院念了一遍。"
+@end
+
+@option file_it
+@label 收下，不念
+@hint 名单会进档案室。比利时人会知道它在那里。
+@effects
+  people.attlee.resentment += 1
+  mind.stress += 2
+  diary.add "比利时的名单收进了档案室。"
+@end
+
+@scene echo_leopold_spared
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.leopold_spared && flagdays.leopold_spared >= 12 && flagdays.leopold_spared <= 90
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你没有谴责利奥波德。你把力气留给了敦刻尔克。"
+@brief "艾登带来法国人的一句话。"
+
+@text
+书房。艾登把一份电报放在你手边。
+
+> 艾登：这是法国人今天早上在广播里说的。
+> 丘吉尔：他们说什么？
+> 艾登：他们说，英国人没有资格谴责比利时人。
+
+你把电报拿起来，又放下。
+
+> 艾登：首相，他们不是在替利奥波德说话。他们是在替自己说话。
+> 丘吉尔：我知道。
+> 艾登：比利时流亡政府问，那十八天的阵亡名单，我们能不能公开。
+> 丘吉尔：为什么问我？
+> 艾登：因为您没有谴责他们的国王。他们觉得您会答应。
+
+@end
+
+@option publish_the_names
+@label 公开那份名单
+@hint 法国人会更不高兴。比利时人会记下这份人情。
+@effects
+  stat.free_france += 1
+  headline.public += 2
+  people.eden.trust += 2
+  mind.meaning_sources.civilization += 0.03
+  diary.add "我没有谴责利奥波德。比利时流亡政府要公开那十八天的名单，我答应了。"
+@end
+
+@option decline
+@label 不公开：现在不是时候
+@hint 法国人会满意。比利时人会记得你今天没开口。
+@effects
+  people.eden.resentment += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "比利时的名单我没有公开。"
+@end
+
+# ---------------- 法国：雷诺、戴高乐、波尔多 ----------------
+
+@scene echo_reynaud_hold
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast de_gaulle eden
+@when flag.reynaud_urged_to_hold && flagdays.reynaud_urged_to_hold >= 12 && flagdays.reynaud_urged_to_hold <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你劝了雷诺三天。六月十六日他辞职了。"
+@brief "戴高乐带来一句话：是雷诺让他来的。"
+
+@text
+书房。戴高乐站在桌前，没有坐。
+
+> 戴高乐：首相，是雷诺先生让我来的。
+> 丘吉尔：他说什么？
+> 戴高乐：他说他已经没有办法了。
+
+艾登在门边，没有进来。
+
+> 戴高乐：他还说了一件事。他说他最后悔的，是没有早一点听您的。
+> 丘吉尔：他听了一半。
+> 戴高乐：是的。他听了一半。
+# TODO-VERIFY: 雷诺辞职前与丘吉尔的最后几次通话
+
+他停了一下。
+
+> 戴高乐：首相，我眼下是个光杆司令：政府不在我手里，军队不听我调遣，电台也还没着落。
+> 戴高乐：我只有一句话要说：法国没有输。
+
+@end
+
+@option give_him_the_microphone
+@label 给他 BBC 的话筒
+@hint 外交部会反对。法国人会听见。
+@effects
+  stat.free_france += 4
+  people.de_gaulle.trust += 5
+  people.eden.resentment += 2
+  headline.press += 1
+  mind.meaning_sources.destiny += 0.03
+  diary.add "戴高乐说法国没有输。我把 BBC 的话筒给了他。"
+@end
+
+@option offer_him_a_desk
+@label 先给他一张桌子和一个档案柜
+@hint 慢一点。稳一点。
+@effects
+  people.de_gaulle.trust += 2
+  people.eden.trust += 2
+  stat.free_france += 1
+  diary.add "戴高乐来了。我先给了他一张桌子。"
+@end
+
+@scene echo_french_defection
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound ismay
+@when flag.french_defection_prepared && flagdays.french_defection_prepared >= 8 && flagdays.french_defection_prepared <= 70
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你不再劝了。你开始为法国退出战争作准备。"
+@brief "第一个问题是舰队的归属。"
+
+@text
+地图室。庞德把一张地中海海图摊开。
+
+> 庞德：法国舰队现在在四个地方：奥兰、亚历山大、土伦、达喀尔。
+# TODO-VERIFY: 1940 年 6 月法国舰队的主要停泊地
+> 丘吉尔：他们会怎么处置？
+> 庞德：不知道。贝当已经派人去和德国人谈了。
+
+伊斯梅站在海图另一侧。
+
+> 伊斯梅：首相，我们在亚历山大有法国军舰四艘。坎宁安将军问，要不要先接管。
+> 丘吉尔：接管是怎么接管？
+> 伊斯梅：登船，控制炮位。
+> 庞德：那要死人的。
+
+他没有把海图收起来。
+
+> 庞德：我不是反对接管。我是要您知道，一旦登船，就回不去了。
+> 丘吉尔：我知道。
+
+@end
+
+@option prepare_the_orders
+@label 让坎宁安准备接管方案，但先不动
+@hint 准备本身会被法国人看出来。
+@effects
+  stat.naval += 0.05
+  people.pound.trust += 2
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.03
+  diary.add "法国舰队在四个港口。我让坎宁安准备接管方案，先不动。"
+@end
+
+@option negotiate_first
+@label 先谈：让法国人自己解除武装
+@hint 需要时间。德国人也在抢时间。
+@effects
+  people.pound.resentment += 2
+  stat.free_france += 1
+  mind.stress += 3
+  diary.add "法国舰队的事，我让外交部先去谈。"
+@end
+
+@scene echo_de_gaulle_invited
+@kind daily
+@level B
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast de_gaulle colville
+@when flag.de_gaulle_invited && flagdays.de_gaulle_invited >= 4 && flagdays.de_gaulle_invited <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你当晚就把他接到了契克斯。"
+@brief "他在那里住了三夜。柯尔维尔记下了他每天早上做的事。"
+
+@text
+契克斯。早上七点。戴高乐已经在花园里走了一个钟头。
+
+> 柯尔维尔：首相，他每天早上都走一圈，然后站在同一个地方看树。
+> 丘吉尔：他说什么？
+> 柯尔维尔：什么都不说。
+
+你走到花园里。他没有回头。
+
+> 戴高乐：首相，您给了我一张床。
+> 丘吉尔：还有一支话筒。
+> 戴高乐：话筒我用过了。床我睡得不好。
+
+他转过来。
+
+> 戴高乐：我要的不是契克斯。我要的是一份文件，证明法国还在打仗。
+> 丘吉尔：什么文件？
+> 戴高乐：一份由英国政府签署的、承认自由法国的文件。
+
+@end
+
+@option sign_a_statement
+@label 让艾登起草一份承认声明
+@hint 外交部会把它写得很软。戴高乐会看出来。
+@effects
+  stat.free_france += 3
+  people.de_gaulle.trust += 4
+  people.eden.resentment += 2
+  mind.meaning_sources.destiny += 0.03
+  diary.add "戴高乐要一份承认自由法国的文件。我让艾登起草。"
+@end
+
+@option promise_later
+@label 告诉他：等法国人自己来
+@hint 他会等。他也听得出你今天说的是"等"。
+@effects
+  people.de_gaulle.resentment += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "戴高乐要一份文件。我说等法国人自己来。"
+@end
+
+@scene echo_bordeaux_plea
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast eden cadogan
+@when flag.pleaded_bordeaux && flagdays.pleaded_bordeaux >= 5 && flagdays.pleaded_bordeaux <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在波尔多把能说的都说了。贝当没有改变主意。"
+@brief "回电是三天后到的。签名的不是贝当。"
+
+@text
+书房。艾登把一份电报摆在你面前。
+
+> 艾登：波尔多回电。
+> 丘吉尔：谁签的？
+> 艾登：达尔朗。
+
+卡多根在窗边。
+
+> 卡多根：首相，达尔朗海军上将是舰队的主人。他回这封电报，意思是舰队归他管。
+> 丘吉尔：他说什么？
+> 艾登：他说法国海军不会让德国人碰。
+
+你把电报读了两遍。
+
+> 艾登：首相，您在波尔多说的那些话，贝当没有听进去。
+> 艾登：可是这封电报是达尔朗签的。这说明他们内部不是一个人。
+
+@end
+
+@option open_a_channel
+@label 让艾登私下接触达尔朗
+@hint 一条暗线。它会在七月派上用场。
+@effects
+  people.eden.trust += 3
+  stat.free_france -= 1
+  mind.meaning_sources.destiny += 0.02
+  mind.stress += 2
+  diary.add "波尔多的回电是达尔朗签的。我让艾登私下接触他。"
+@end
+
+@option no_channel
+@label 不接触：他们已经签了字
+@hint 你会等到七月。到时候只能用另一种办法。
+@effects
+  people.eden.resentment += 1
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "波尔多的回电我读了。达尔朗签的字。我没有让人接触他。"
+@end
+
+@scene echo_bordeaux_threat
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound ismay
+@when flag.threatened_bordeaux && flagdays.threatened_bordeaux >= 5 && flagdays.threatened_bordeaux <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在波尔多把最难听的话说了：英国将单独处置法国舰队。"
+@brief "那句话没有伤到贝当。伤到的是达尔朗。"
+
+@text
+地图室。庞德把一份情报推到桌子中间。
+
+> 庞德：首相，达尔朗把您那句话传遍了海军。
+> 丘吉尔：他们怎么说？
+> 庞德：他们说，英国人已经决定了。
+
+伊斯梅站在旁边。
+
+> 伊斯梅：奥兰的法国舰队今天早上换了锚地。
+> 丘吉尔：往哪儿？
+> 伊斯梅：往里。离外海更远。
+
+庞德用铅笔在海图上点了点。
+
+> 庞德：往里，说明他们不打算出海。也不打算让我们靠近。
+> 庞德：首相，您那句话有一个好处：他们现在开始认真想这件事了。
+> 庞德：坏处是，他们想的是怎么防我们。
+
+@end
+
+@option hold_the_threat
+@label 不收回那句话
+@hint 七月你会需要它。
+@effects
+  people.pound.trust += 3
+  stat.naval += 0.03
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.03
+  diary.add "奥兰的舰队换了锚地，往里。庞德说，他们开始认真想这件事了。"
+@end
+
+@option soften_it
+@label 让外交部放风：英国不打算动武
+@hint 法国人会松一口气。庞德会把这笔记在护航表上。
+@effects
+  people.pound.resentment += 3
+  stat.free_france += 1
+  mind.meaning_sources.civilization += 0.02
+  diary.add "我让外交部放风：英国不打算对法国舰队动武。"
+@end
+
+# ---------------- 奥兰 ----------------
+
+@scene echo_mers_negotiate
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound somerville ismay
+@when flag.mers_negotiate && flagdays.mers_negotiate >= 8 && flagdays.mers_negotiate <= 70
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你选了谈判：只要解除武装。"
+@brief "萨默维尔发来三封电报。第三封只有一行。"
+
+@text
+地图室。萨默维尔的电报摊在桌上。
+
+> 庞德：第一封是抵达。第二封是谈判开始。第三封是今天早上。
+> 丘吉尔：念第三封。
+
+伊斯梅念了。
+
+> 伊斯梅：「法国方面要求延长二十四小时。」
+
+庞德没有说话。
+
+> 丘吉尔：他们要二十四小时做什么？
+> 庞德：等土伦的命令。
+> 丘吉尔：土伦离奥兰多远？
+> 庞德：很远。
+
+你看着海图。
+
+> 庞德：首相，德国人在抢时间。我们每多等一天，达尔朗就多一天做决定。
+> 庞德：我不反对谈。我反对谈第三次。
+
+@end
+
+@option set_a_deadline
+@label 回电：最后一次，不超过六小时
+@hint 萨默维尔会照办。法国人那边就再没有余地。
+@effects
+  stat.free_france -= 2
+  people.somerville.respect += 2
+  mind.stress += 5
+  mind.meaning_sources.duty += 0.03
+  diary.add "奥兰的谈判我给了最后期限：六小时。庞德说，德国人在抢时间。"
+@end
+
+@option allow_more_time
+@label 再给二十四小时
+@hint 法国人会感激。德国人不会等。
+@effects
+  stat.free_france += 2
+  people.pound.resentment += 3
+  mind.stress += 3
+  diary.add "奥兰那边我又给了二十四小时。"
+@end
+
+# ---------------- 爱尔兰 ----------------
+
+@scene echo_eire_respect
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast attlee halifax
+@when flag.eire_respect && flagdays.eire_respect >= 15 && flagdays.eire_respect <= 120
+@once
+@weight 360
+@cooldown 9999
+
+@brief "战时内阁决定不进军爱尔兰。W 计划留着不动。"
+@brief "德·瓦莱拉给伦敦回了一句话。"
+
+@text
+内阁会议室。艾德礼把一份电报搁在桌上。
+
+> 艾德礼：德·瓦莱拉先生的回电。
+> 丘吉尔：他说什么？
+> 艾德礼：他说爱尔兰是中立国，中立国不会替任何一方打仗。
+
+哈利法克斯在另一头。
+
+> 哈利法克斯：首相，还有一句没有写进电报的。
+> 丘吉尔：说。
+> 哈利法克斯：爱尔兰的港口现在还在给我们用。昆士敦、斯威利湾。
+# TODO-VERIFY: 二战期间英国使用爱尔兰港口的实际情况
+> 哈利法克斯：如果我们进军，这些港口当天就会关闭。
+
+艾德礼把电报收起来。
+
+> 艾德礼：首相，我们不进军是对的。
+> 艾德礼：可是这件事没有人会写进历史。因为它没有发生。
+
+@end
+
+@option keep_the_ports
+@label 让海军部确认港口的使用情况
+@hint 一份清单。庞德会给你。
+@effects
+  stat.naval += 0.03
+  people.halifax.trust += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "爱尔兰的港口还在给我们用。我让海军部列一份清单。"
+@end
+
+@option nothing
+@label 不再提这件事
+@hint 它会继续这样下去。没有人会写进历史。
+@effects
+  mind.stress -= 2
+  people.attlee.trust += 1
+  diary.add "爱尔兰的事不再提了。艾德礼说，没有发生的事不会写进历史。"
+@end
+
+@scene echo_eire_plan_w
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay alan_brooke
+@when flag.eire_plan_w && flagdays.eire_plan_w >= 10 && flagdays.eire_plan_w <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你批准了 W 计划：准备进军爱尔兰。"
+@brief "计划在抽屉里。布鲁克问它什么时候执行。"
+
+@text
+地图室。布鲁克把 W 计划的地图摊在桌上。
+
+> 艾伦·布鲁克：首相，计划已经批了。三个港口，四个机场。
+> 丘吉尔：需要多少兵？
+> 艾伦·布鲁克：四个师。还要海军封住海峡。
+
+伊斯梅站在旁边。
+
+> 伊斯梅：首相，计划在抽屉里已经放了十天。
+> 伊斯梅：爱尔兰人知道我们有这份计划。他们怎么知道的，我不知道。
+> 艾伦·布鲁克：计划要不要执行？
+
+你看着地图。
+
+> 艾伦·布鲁克：首相，如果德国人在爱尔兰登陆，我们当天就要执行。
+> 艾伦·布鲁克：如果他们不登陆，这份计划就一直放着。
+
+@end
+
+@option keep_it_ready
+@label 保持待命：不登陆就不执行
+@hint 计划留在抽屉里。布鲁克会每星期问一次。
+@effects
+  people.alan_brooke.trust += 2
+  stat.naval += 0.02
+  mind.stress += 3
+  diary.add "W 计划保持待命。布鲁克说，德国人不登陆，它就一直放着。"
+@end
+
+@option update_it
+@label 让参谋部每季度更新一次
+@hint 计划会一直新鲜。也会一直被人翻出来。
+@effects
+  people.alan_brooke.respect += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "W 计划交给参谋部每季度更新。"
+@end
+
+# ---------------- 罗斯福 ----------------
+
+@scene echo_roosevelt_may26
+@kind daily
+@level B
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast chamberlain halifax
+@when flag.roosevelt_appealed_may26 && flagdays.roosevelt_appealed_may26 >= 10 && flagdays.roosevelt_appealed_may26 <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在五月二十六日给罗斯福发了电报。回答推迟了二十四小时。"
+@brief "回电到了。它比你想的短。"
+
+@text
+战时内阁会议室。哈利法克斯把回电放在桌子中间。
+
+> 哈利法克斯：罗斯福先生的回电。
+> 丘吉尔：念。
+> 哈利法克斯：「已收到。正在考虑。」
+
+张伯伦在另一头。他没有看那份电报。
+
+> 张伯伦：首相，我在一九三九年也发过这样的电报。
+> 丘吉尔：结果呢？
+> 张伯伦：结果和这封一样短。
+
+哈利法克斯把电报翻过来。
+
+> 哈利法克斯：总统在电报末尾加了一句："请勿公开发表。"
+> 丘吉尔：他怕谁看见？
+> 哈利法克斯：怕国会。
+
+@end
+
+@option keep_asking
+@label 继续发：每星期一封
+@hint 罗斯福会习惯你的电报。也会习惯你的要求。
+@effects
+  stat.usa += 2
+  people.halifax.resentment += 1
+  mind.meaning_sources.friendship += 0.03
+  mind.stress += 2
+  diary.add "罗斯福的回电只有六个字。我让外交部每星期发一封。"
+@end
+
+@option wait_for_him
+@label 等他来找我们
+@hint 省下电报。也省下尊严。
+@effects
+  stat.usa -= 1
+  mind.stress += 3
+  mind.meaning_sources.destiny -= 0.02
+  diary.add "罗斯福的回电很短。我决定等他来找我们。"
+@end
+
+@scene echo_roosevelt_letter
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast colville martin
+@when flag.year_end_roosevelt_letter && flagdays.year_end_roosevelt_letter >= 30 && flagdays.year_end_roosevelt_letter <= 150
+@once
+@weight 360
+@cooldown 9999
+
+@brief "一九四〇年最后一夜，你把那封长信发给了罗斯福。"
+@brief "三个月后，马丁把一份国会记录放在你桌上。"
+
+@text
+书房。马丁把一份文件摊在桌上，纸很厚。
+
+> 马丁：首相，美国国会昨天通过了。
+> 丘吉尔：租借法案。
+> 马丁：租借法案。总统签了字。
+
+柯尔维尔在旁边。
+
+> 柯尔维尔：首相，您那封信里有一句话，被人引用了。
+> 丘吉尔：哪一句？
+> 柯尔维尔：您写的是"给我们工具，我们就能把活干完"。
+# TODO-VERIFY: 丘吉尔 1940-12-31 致罗斯福信中的原句
+> 马丁：他们把这句话印在了海报上。
+
+马丁把文件翻到最后一页。
+
+> 马丁：国会辩论里有人问，这算不算参战。
+> 马丁：总统的回答是：不算。
+
+@end
+
+@option thank_him_warmly
+@label 给罗斯福发一封热情的电报
+@hint 他会高兴。也会觉得英国人欠了人情。
+@effects
+  stat.usa += 3
+  people.roosevelt.trust += 3
+  mind.meaning_sources.friendship += 0.04
+  diary.add "租借法案通过了。我给罗斯福发了一封电报。"
+@end
+
+@option ask_for_more
+@label 趁热打铁：再要一批驱逐舰
+@hint 船要得越早越好。也越像在讨债。
+@effects
+  stat.usa += 2
+  stat.naval += 0.05
+  people.roosevelt.resentment += 2
+  mind.stress += 2
+  diary.add "租借法案通过。我立刻又开了一份清单。"
+@end
+
+@scene echo_pearl_call
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast colville eden
+@when flag.pearl_call_roosevelt && flagdays.pearl_call_roosevelt >= 3 && flagdays.pearl_call_roosevelt <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "珍珠港的消息到了。你立刻给罗斯福打了电话。"
+@brief "柯尔维尔记下了那通电话的时间：凌晨两点。"
+
+@text
+书房。柯尔维尔把笔记本摊在桌上。
+
+> 柯尔维尔：首相，电话是两点零四分通的。通了十一分钟。
+> 丘吉尔：他说的是什么？
+> 柯尔维尔：他说，他很抱歉。
+
+艾登在门边。
+
+> 艾登：首相，我们现在有四十一艘军舰在大西洋上，日本人在太平洋动手了。
+> 丘吉尔：我知道。
+> 艾登：斯大林先生今天早上发来电报。他问，太平洋那边是谁在打。
+
+柯尔维尔合上笔记本。
+
+> 柯尔维尔：首相，您在电话里说了一句话。我记下来了。
+> 柯尔维尔：您说，我们都在同一条船上了。
+
+@end
+
+@option say_it_in_commons
+@label 明天在下院重复这句话
+@hint 全英国都会听见。也包括德国人。
+@effects
+  headline.national_will += 3
+  headline.commons += 2
+  stat.usa += 2
+  mind.meaning_sources.destiny += 0.03
+  diary.add "珍珠港。我在下院说：我们都在同一条船上了。"
+@end
+
+@option keep_it_private
+@label 不重复：那句话留给他
+@hint 柯尔维尔的笔记本会记着它。
+@effects
+  people.roosevelt.trust += 2
+  people.colville.trust += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "那通电话里的话我没有公开。柯尔维尔记在了本子上。"
+@end
+
+# ---------------- 北非：达尔朗与吉罗 ----------------
+
+@scene echo_darlan_defended
+@kind daily
+@level B
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee bevin
+@when flag.darlan_defended && flagdays.darlan_defended >= 10 && flagdays.darlan_defended <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你公开为和达尔朗的交易辩护。四个字：权宜之计。"
+@brief "下院后排有人递了一张条子。"
+
+@text
+下院。休会的时候，一个后座议员把一张条子传到前排。艾德礼接过来，看了一眼，递给你。
+
+> 艾德礼：后排递上来的。
+> 丘吉尔：念。
+> 艾德礼：「首相，他是不是维希的人？」
+
+贝文在旁边。他没有看那张条子。
+
+> 贝文：首相，我替您回答。
+> 丘吉尔：不用。
+> 贝文：他是维希的人。他一直是。
+
+他把条子折起来。
+
+> 贝文：我不是在跟您吵。我是在说，十二天以后，这件事会变得更难解释。
+> 丘吉尔：十二天以后？
+> 贝文：十二天以后，如果他还活着。
+
+@end
+
+@option answer_plainly
+@label 在下院照实说：他是维希的人，我们知道
+@hint 一句实话。也会被记很多年。
+@effects
+  headline.commons += 2
+  people.bevin.trust += 3
+  people.attlee.trust += 2
+  mind.meaning_sources.civilization += 0.03
+  mind.stress += 3
+  diary.add "后排问达尔朗是不是维希的人。我在下院照实说了。"
+@end
+
+@option no_answer
+@label 不回答：让记录留着
+@hint 贝文会替你挡。记录会替你记。
+@effects
+  people.bevin.resentment += 2
+  mind.stress += 2
+  diary.add "那张条子我没有回答。"
+@end
+
+@scene echo_darlan_transitional
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden de_gaulle
+@when flag.darlan_transitional && flagdays.darlan_transitional >= 10 && flagdays.darlan_transitional <= 90
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你接受了交易，但公开声明达尔朗只是过渡。"
+@brief "戴高乐在唐宁街听说了这句话。他要的不是过渡。"
+
+@text
+书房。戴高乐站在窗前。艾登在他身后。
+
+> 戴高乐：首相，"过渡"这个词是您说的。
+> 丘吉尔：是我说的。
+> 戴高乐：过渡到谁？
+
+艾登没有说话。
+
+> 戴高乐：北非现在有四个法国将军，两个互相不说话，一个在阿尔及尔等您的电话。
+> 戴高乐：过渡期越长，乱得越久。
+> 丘吉尔：那你想要什么？
+> 戴高乐：我要您现在就承认：法国只有一个政府。
+
+他转过来。
+
+> 戴高乐：首相，我不是在争位置。我是在争一件事：等仗打完，法国人问起来，我们算不算数。
+
+@end
+
+@option back_de_gaulle
+@label 明确告诉他：英国承认自由法国
+@hint 艾登会反对。戴高乐会把这份承认当成既成事实。
+@effects
+  stat.free_france += 4
+  people.de_gaulle.trust += 5
+  people.eden.resentment += 3
+  mind.meaning_sources.civilization += 0.03
+  diary.add "我告诉戴高乐：英国承认自由法国。艾登没有说话。"
+@end
+
+@option keep_the_transition
+@label 维持现状：等北非稳定下来
+@hint 他会走。他会把这句话带去阿尔及尔。
+@effects
+  people.de_gaulle.resentment += 3
+  stat.free_france -= 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "戴高乐要我承认自由法国。我说等北非稳定下来。"
+@end
+
+@scene echo_gaulle_giraud
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast de_gaulle giraud
+@when flag.gaulle_giraud_pushed && flagdays.gaulle_giraud_pushed >= 6 && flagdays.gaulle_giraud_pushed <= 80
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你逼戴高乐和吉罗握了手。照片登在了报纸上。"
+@brief "两个人都来了。他们站得离对方很远。"
+
+@text
+书房。戴高乐和吉罗站在房间的两头，中间隔着一张桌子。
+
+> 吉罗：首相，照片是昨天拍的。
+> 丘吉尔：照片很好。
+> 吉罗：照片里我们握了手。
+
+戴高乐没有看吉罗。
+
+> 戴高乐：将军，我们握了手。
+> 吉罗：是的。
+> 戴高乐：现在我要问一句：阿尔及尔的法军，听谁的？
+
+吉罗没有回答。
+
+> 戴高乐：首相，您要的是照片。我给您照片了。
+> 戴高乐：我要的是命令。命令还没有人下。
+> 丘吉尔：会有的。
+> 戴高乐：什么时候？
+
+@end
+
+@option press_for_a_merger
+@label 继续施压：要求两边成立联合委员会
+@hint 两个人都会同意。也会继续互相盯着。
+@effects
+  stat.free_france += 3
+  people.de_gaulle.trust += 2
+  people.giraud.trust += 2
+  mind.stress += 4
+  mind.meaning_sources.destiny += 0.02
+  diary.add "我要求戴高乐和吉罗成立联合委员会。两人都答应了。"
+@end
+
+@option leave_it_to_them
+@label 不再管：让他们自己谈
+@hint 照片已经登了。剩下的是他们的事。
+@effects
+  people.de_gaulle.resentment += 2
+  people.giraud.resentment += 2
+  mind.stress -= 2
+  diary.add "戴高乐和吉罗的事我不再管了。"
+@end
+
+# ---------------- 意大利 ----------------
+
+@scene echo_badoglio_stall
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast eden ismay
+@when flag.badoglio_stall && flagdays.badoglio_stall >= 5 && flagdays.badoglio_stall <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你让巴多里奥拖着不签字，先让第 8 集团军在靴尖站稳。"
+@brief "德国人没有等。"
+
+@text
+地图室。伊斯梅把电报一张张压在海图上。
+
+> 伊斯梅：这是三天里德国人在意大利的调动。
+> 丘吉尔：念数字。
+> 伊斯梅：八个师。正在过阿尔卑斯。
+
+艾登站在另一侧。
+
+> 艾登：巴多里奥那边还在等。他每拖一天，我们多一个师上靴尖。
+> 伊斯梅：德国人每拖一天，多一个师进北意大利。
+
+你看着那三份电报。
+
+> 艾登：首相，现在签字，意大利人还有时间把部队调过来。
+> 艾登：再拖三天，他们就没有部队可调了。
+
+@end
+
+@option sign_now
+@label 不等了：让巴多里奥立刻签字
+@hint 靴尖少一个师。意大利人多一支军队。
+@effects
+  stat.husky_progress += 0.05
+  war.theater.mediterranean.strength += 0.2
+  people.eden.trust += 3
+  mind.stress += 3
+  diary.add "巴多里奥拖了三天。德国人过了阿尔卑斯。我让艾登立刻签字。"
+@end
+
+@option hold_two_more_days
+@label 再拖两天：第 8 集团军需要这个时间
+@hint 蒙哥马利会领情。意大利人不会。
+@effects
+  stat.husky_progress += 0.08
+  war.theater.mediterranean.strength -= 0.1
+  people.eden.resentment += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "我又让巴多里奥拖了两天。"
+@end
+
+@scene echo_italy_cobelligerent
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden molotov
+@when flag.italy_co_belligerent && flagdays.italy_co_belligerent >= 10 && flagdays.italy_co_belligerent <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你给了意大利"共同交战方"的地位，没有给盟约。"
+@brief "莫洛托夫在伦敦问了一个问题。"
+
+@text
+书房。艾登把一份会谈记录放在你手边。
+
+> 艾登：莫洛托夫先生今天问了我一句话。
+> 丘吉尔：他问什么？
+> 艾登：他问，意大利现在算不算盟国。
+
+你把记录翻了一遍。
+
+> 艾登：我按您的口径回答了：共同交战方。
+> 艾登：他没有再问。他只是记下来了。
+
+艾登停了一下。
+
+> 艾登：首相。莫斯科的报纸今天登了一篇文章，说意大利人在一九四〇年打过英国人。
+> 丘吉尔：他们说的是事实。
+> 艾登：他们说的事实，和我们说的是同一件事。
+
+@end
+
+@option explain_it_to_moscow
+@label 给莫斯科发一份说明
+@hint 一份文件。斯大林会读，也会拿去核对。
+@effects
+  stat.ussr += 2
+  people.molotov.trust += 1
+  mind.stress += 2
+  mind.meaning_sources.friendship += 0.02
+  diary.add "莫洛托夫问意大利算不算盟国。我让艾登给莫斯科发了一份说明。"
+@end
+
+@option let_it_stand
+@label 不解释：我们的口径就是我们的口径
+@hint 斯大林会把"共同交战方"这四个字记下。
+@effects
+  people.molotov.resentment += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "意大利的地位我没有向莫斯科解释。"
+@end
+
+# ---------------- 莫斯科 ----------------
+
+@scene echo_moscow_promise_1943
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_politics
+@cast eden ismay
+@when flag.moscow_promise_1943 && flagdays.moscow_promise_1943 >= 20 && flagdays.moscow_promise_1943 <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在莫斯科说了一句"到 1943 年再看"。"
+@brief "半年过去了。斯大林没有忘。"
+
+@text
+地图室。伊斯梅把一份电报摆在你面前。
+
+> 伊斯梅：斯大林先生的电报。问的是第二战场。
+> 丘吉尔：他还问什么？
+> 伊斯梅：没有别的。
+
+艾登在旁边。
+
+> 艾登：首相，您在莫斯科说的是"到一九四三年再看"。
+> 艾登：现在是一九四三年一月。他不接受"再"。他要现在。
+> 丘吉尔：我知道。
+
+伊斯梅把另一份文件推到桌子中间。
+
+> 伊斯梅：这是我们自己的计划表。按现在的船位，最早是五月。
+> 丘吉尔：五月。
+> 伊斯梅：五月。斯大林先生要的是三月。
+
+@end
+
+@option tell_him_may
+@label 如实告诉他：最早五月
+@hint 他会失望。也会知道我们没有骗他。
+@effects
+  stat.ussr += 2
+  people.stalin.trust += 2
+  mind.stress += 4
+  mind.meaning_sources.friendship += 0.03
+  diary.add "斯大林问第二战场。我让艾登如实告诉他：最早五月。"
+@end
+
+@option keep_it_vague
+@label 继续含糊：说"正在准备"
+@hint 他会听懂。他也听得懂我们在拖。
+@effects
+  stat.ussr -= 1
+  people.stalin.resentment += 2
+  mind.meaning_sources.civilization -= 0.02
+  diary.add "第二战场的事，我让艾登继续含糊。"
+@end
+
+@scene echo_moscow_trade
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden mikolajczyk
+@when flag.moscow_trade && flagdays.moscow_trade >= 8 && flagdays.moscow_trade <= 80
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在莫斯科拿意大利换波兰：承认巴多里奥，换苏方在波兰问题上让步。"
+@brief "米科拉伊奇克在伦敦听说了。"
+
+@text
+书房。米科拉伊奇克站在桌前。他没有坐。
+
+> 米科拉伊奇克：首相，我听说您在莫斯科谈波兰。
+> 丘吉尔：谈了。
+> 米科拉伊奇克：用我们的国家换意大利的元帅。
+
+艾登在门边。
+
+> 艾登：米科拉伊奇克先生，首相谈的是边界，政府的事今天不谈。
+> 米科拉伊奇克：边界就是政府。
+
+他把一份文件搁在桌上。
+
+> 米科拉伊奇克：这是我们在伦敦的声明。波兰的边界，只有波兰人自己能谈。
+> 丘吉尔：俄国人不会等你们。
+> 米科拉伊奇克：我知道他们不会等。我只是要知道，您替我们谈的时候，有没有告诉我们。
+
+@end
+
+@option promise_to_consult
+@label 答应他：以后涉及波兰，先通知波兰人
+@hint 一句承诺。他会拿它去要求更多。
+@effects
+  people.mikolajczyk.trust += 4
+  stat.poland += 2
+  people.eden.resentment += 1
+  mind.meaning_sources.civilization += 0.03
+  mind.stress += 3
+  diary.add "我答应米科拉伊奇克：以后涉及波兰，先通知波兰人。"
+@end
+
+@option no_promise
+@label 不答应：战场上的事不能等
+@hint 他会把声明发出去。你会少一个朋友。
+@effects
+  people.mikolajczyk.resentment += 5
+  stat.poland -= 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "米科拉伊奇克要我承诺先通知波兰人。我没有答应。"
+@end

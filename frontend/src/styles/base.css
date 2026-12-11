@@ -1,0 +1,256 @@
+/* ============================================================================
+ * 基础层：重置、排版、材质（纸 / 台呢 / 黄铜）、通用控件。
+ * 质感全部由 CSS 渐变 + 内联 SVG 噪声合成，不依赖外部图片。
+ * ========================================================================== */
+
+/* ---- 随游戏发行的字体（assets/fonts/，由 tools/build_fonts.py 子集化到 7321 字） ----
+ * 全部是 OFL / Apache 授权：思源宋体、思源黑体（可变字重）、霞鹜文楷、Playfair Display、Special Elite。
+ * font-display 用 block：游戏是本地文件，宁可晚几十毫秒出字，也不要闪一下系统宋体。 */
+@font-face { font-family: "Source Han Serif SC"; font-weight: 400; font-style: normal; font-display: block;
+  src: url("/assets/fonts/SourceHanSerifSC-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Source Han Serif SC"; font-weight: 700; font-style: normal; font-display: block;
+  src: url("/assets/fonts/SourceHanSerifSC-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Source Han Sans SC"; font-weight: 100 900; font-style: normal; font-display: block;
+  src: url("/assets/fonts/SourceHanSansSC-VF.woff2") format("woff2"); }
+@font-face { font-family: "LXGW WenKai"; font-weight: 400; font-style: normal; font-display: block;
+  src: url("/assets/fonts/LXGWWenKai-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-style: normal; font-display: block;
+  src: url("/assets/fonts/PlayfairDisplay-VF.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-weight: 400; font-style: normal; font-display: block;
+  src: url("/assets/fonts/SpecialElite-Regular.woff2") format("woff2"); }
+
+/* ---- 重置 ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+/* 游戏界面不允许拖选文字：拖过地图或标题会拉出一片选区，像坏掉了一样。
+   只在真正想让人摘抄的地方放开（场景正文、对话回顾、日记）。 */
+html, body { -webkit-user-select: none; user-select: none; }
+.tbox__body, .backlog, .diaryv, .credits { -webkit-user-select: text; user-select: text; }
+html {
+  /* 以 1920 宽为设计基准（1rem ≈ 18px），随视口等比缩放；下限 14.5px：再小就看不清了 */
+  font-size: clamp(14.5px, 0.94vw, 22px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overflow: hidden;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-ui);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#app { position: fixed; inset: 0; isolation: isolate; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 2px; }
+::selection { background: rgb(var(--brass-rgb) / 0.45); color: var(--cream); }
+
+/* ---- 中文排版 ---- */
+:where(body) {
+  line-break: strict;            /* 行首行尾禁则 */
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-spacing-trim: space-first; /* 标点挤压：行首全角标点收半 */
+  text-autospace: normal;         /* 中西文之间自动留白 */
+}
+.t-title, .t-display, .t-serif, .t-kai {
+  font-feature-settings: "palt" 1; /* 标题：标点比例化，视觉收紧 */
+}
+.t-serif { font-family: var(--serif); }
+.t-kai { font-family: var(--sans); }
+/* 文学长文保留楷体：场景正文、日记、人物小传 */
+.scene .t-kai, .tbox__body, .diarylist__text, .psheet__bio, .ending .t-kai { font-family: var(--kai); }
+.t-display { font-family: var(--display); }
+.t-type { font-family: var(--type); letter-spacing: 0.04em; }
+.t-sans { font-family: var(--sans); }
+.t-num { font-family: var(--display); font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-label {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: color-mix(in srgb, currentColor 86%, transparent);
+}
+.t-dim { color: rgb(var(--paper-rgb) / 0.8); }
+.t-ink-dim { color: rgb(var(--ink-rgb) / 0.82); }
+.t-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.t-clamp-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- 材质：纸 ---- */
+.paper {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    var(--noise),
+    var(--fiber),
+    radial-gradient(130% 90% at 18% 0%, rgb(var(--cream-rgb) / 0.7) 0%, rgb(var(--cream-rgb) / 0) 58%),
+    radial-gradient(90% 80% at 100% 100%, rgb(var(--ink-rgb) / 0.16) 0%, rgb(var(--ink-rgb) / 0) 60%),
+    linear-gradient(176deg, var(--cream) 0%, var(--paper) 42%, var(--paper-2) 100%);
+  background-blend-mode: multiply, multiply, normal, normal, normal;
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(var(--ink-rgb) / 0.1), inset 0 0 2.5rem rgb(var(--ink-rgb) / 0.1);
+}
+/* 暗纸（深色卡纸，用于深底上的便签） */
+.paper--dark {
+  color: var(--cream);
+  background-color: var(--ink);
+  background-image:
+    var(--noise-fine),
+    radial-gradient(120% 100% at 0% 0%, rgb(var(--navy-rgb) / 0.9) 0%, rgb(var(--navy-rgb) / 0) 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 82%, var(--navy)) 0%, var(--ink) 100%);
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(var(--brass-rgb) / 0.28);
+}
+
+/* ---- 材质：台呢 ---- */
+.baize {
+  background-color: var(--baize);
+  background-image:
+    var(--noise-fine),
+    var(--noise),
+    radial-gradient(120% 95% at 50% 0%, var(--baize-2) 0%, var(--baize) 52%, color-mix(in srgb, var(--baize) 68%, var(--ink)) 100%);
+  background-blend-mode: soft-light, overlay, normal;
+}
+
+/* ---- 材质：黄铜 ---- */
+.brass {
+  color: var(--ink);
+  background-image: var(--brass-face);
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.45), inset 0 -1px 0 rgb(var(--ink-rgb) / 0.4), 0 1px 2px rgb(var(--ink-rgb) / 0.5);
+}
+.brass-rule { height: 2px; border: 0; background: linear-gradient(90deg, rgb(var(--brass-rgb) / 0), var(--brass-2) 12%, var(--brass) 50%, var(--brass-2) 88%, rgb(var(--brass-rgb) / 0)); }
+.brass-plate {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: 0.2rem 0.7rem;
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.24em;
+  color: var(--ink);
+  background-image: var(--brass-face);
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.5), inset 0 -1px 0 rgb(var(--ink-rgb) / 0.45), 0 1px 3px rgb(var(--ink-rgb) / 0.86);
+}
+
+/* ---- 控件：按钮 ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  padding: 0.45em 0.95em;
+  font-family: var(--sans); font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.1em;
+  border-radius: var(--r-sm);
+  border: 1px solid rgb(var(--brass-rgb) / 0.55);
+  color: var(--paper);
+  background: linear-gradient(180deg, rgb(var(--cream-rgb) / 0.08), rgb(var(--ink-rgb) / 0.32));
+  box-shadow: var(--shadow-inset);
+  transition: color var(--dur-1), border-color var(--dur-1), background-color var(--dur-1), transform var(--dur-1);
+  white-space: nowrap;
+}
+.btn:hover { color: var(--cream); border-color: var(--brass-2); background: linear-gradient(180deg, rgb(var(--brass-2-rgb) / 0.24), rgb(var(--ink-rgb) / 0.3)); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.58; cursor: not-allowed; }
+.btn--brass { color: var(--ink); border-color: color-mix(in srgb, var(--brass) 60%, var(--ink)); background-image: var(--brass-face);
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.5), inset 0 -1px 0 rgb(var(--ink-rgb) / 0.4), 0 1px 3px rgb(var(--ink-rgb) / 0.5); }
+.btn--brass:hover { color: var(--ink); filter: brightness(1.08); background-image: var(--brass-face); }
+.btn--red { color: var(--cream); border-color: color-mix(in srgb, var(--war-red-2) 60%, var(--brass));
+  background: linear-gradient(180deg, var(--war-red-2) 0%, var(--war-red) 60%, color-mix(in srgb, var(--war-red) 70%, var(--ink)) 100%);
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.22), inset 0 -1px 0 rgb(var(--ink-rgb) / 0.5), 0 2px 6px rgb(var(--ink-rgb) / 0.5); }
+.btn--red:hover { color: var(--cream); filter: brightness(1.12); background: linear-gradient(180deg, var(--war-red-2) 0%, var(--war-red) 60%, color-mix(in srgb, var(--war-red) 70%, var(--ink)) 100%); }
+.btn--paper { color: var(--ink); border-color: rgb(var(--ink-rgb) / 0.35);
+  background: linear-gradient(180deg, var(--cream), var(--paper) 70%, var(--paper-2));
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.8), 0 1px 2px rgb(var(--ink-rgb) / 0.35); }
+.btn--paper:hover { color: var(--ink); border-color: var(--brass); filter: brightness(1.04); background: linear-gradient(180deg, var(--cream), var(--paper) 70%, var(--paper-2)); }
+.btn--sm { padding: 0.28em 0.7em; font-size: var(--fs-xs); }
+.btn__icon { width: 1.15em; height: 1.15em; flex: none; }
+.btn__icon svg { width: 100%; height: 100%; display: block; }
+
+/* ---- 控件：印记 / 徽标 ---- */
+.stamp {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  font-family: var(--sans); font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.2em;
+  color: var(--war-red-2);
+  border: 2px solid currentColor;
+  border-radius: var(--r-sm);
+  transform: rotate(-4deg);
+  opacity: 0.9;
+  /* 不用 mix-blend-mode: multiply —— 每一个印记都会把所在的卡片拉成一个独立的混合组，
+     红盒子列表里几十个印记一起滚就是几十次离屏合成。0.9 的不透明度叠在纸上观感几乎一样。 */
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  padding: 0.1em 0.55em;
+  font-size: var(--fs-2xs); font-weight: 700; letter-spacing: 0.12em;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+/* ---- 控件：量条 ---- */
+.meter { position: relative; height: 4px; background: rgb(var(--ink-rgb) / 0.28); border-radius: 999px; overflow: hidden; }
+.meter__fill { position: absolute; inset: 0 auto 0 0; background: var(--brass); border-radius: inherit; transition: width var(--dur-2) var(--ease-out); }
+.meter--ok .meter__fill { background: var(--ok-deep); }
+.meter--warn .meter__fill { background: var(--warn); }
+.meter--bad .meter__fill { background: var(--bad-deep); }
+
+/* ---- 语义色 ---- */
+.v-ok { color: var(--ok); }
+.v-warn { color: var(--warn); }
+.v-bad { color: var(--bad); }
+.v-mute { color: var(--mute); }
+
+/* ---- 滚动条 ---- */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--brass-rgb) / 0.6) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--brass-rgb) / 0.55); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: rgb(var(--ink-rgb) / 0.18); }
+
+/* ---- 通用动画 ---- */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ---- 加载 / 错误幕（设计过的空状态，不是灰块） ---- */
+.boot {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgb(var(--baize-2-rgb) / 0.55), rgb(var(--baize-rgb) / 0) 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 80%, var(--navy)), var(--ink));
+}
+.boot__card { text-align: center; animation: rise-in var(--dur-3) var(--ease-out) both; }
+.boot__title { font-family: var(--display); font-size: var(--fs-4xl); font-weight: 700; letter-spacing: 0.18em; color: var(--cream); }
+.boot__sub { margin-top: var(--sp-3); font-family: var(--kai); font-size: var(--fs-lg); color: rgb(var(--paper-rgb) / 0.75); }
+.boot__rule { width: 14rem; margin: var(--sp-5) auto; }
+.boot__note { font-family: var(--type); font-size: var(--fs-xs); letter-spacing: 0.18em; color: rgb(var(--brass-2-rgb) / 0.85); animation: pulse-soft 1.6s ease-in-out infinite; }
+.boot__err { margin-top: var(--sp-4); font-family: var(--kai); color: var(--bad); max-width: 40rem; }
+
+/* ---- 可读性（2025-12 主人反馈后追加）：纸面调亮、次要文字加深、最小字号提高 ---- */
+:root {
+  --mute: color-mix(in srgb, var(--ink) 64%, var(--paper));
+}
+.paper, .room, .modal__panel.paper {
+  background-color: color-mix(in srgb, var(--cream) 72%, var(--paper));
+}
+.room__blurb, .room__foot { color: rgb(var(--ink-rgb) / 0.82); }
+/* .t-kai 是"次要文字"：以前写死墨色，结果在深底房间（内阁 / 书房 / 场景 / 待办条）上就是黑底黑字。
+   改成继承父色再压到 86% 不透明度：纸面上还是次要墨色，深底上自动变浅。 */
+.t-kai { color: rgb(var(--ink-rgb) / 0.86); }
+.t-kai { color: color-mix(in srgb, currentColor 86%, transparent); }
+
+/* ---- 小字可读性（2025-12 主人反馈）：小字号用黑体、颜色加深、不用细体 ---- */
+.t-label, .t-type, .t-kai { font-weight: 400; }
+.t-label { font-weight: 700; }
+.mpanel__note, .cpanel__note, .pillar__foot, .mrow__k, .rel__k, .stat__label, .stat__sub, .stat__unit,
+.room-tab__zh, .maplegend__item, .chip, .diary__date {
+  font-family: var(--sans);
+}
+
+/* ---- 系统"减少动效"兜底：JS 还没读到偏好之前也别让界面乱动 ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

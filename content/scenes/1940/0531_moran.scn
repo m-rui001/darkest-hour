@@ -1,0 +1,106 @@
+# 1940-05-31 上午 09:30 · 唐宁街十号卧室
+# 莫兰医生例行巡诊。第一次谈"黑狗"与药。
+# 史料：莫兰《生存之战》（可靠性有争议）；丘吉尔 1911 年致克莱门汀信中已用"黑狗"一词；柯尔维尔日记。
+# TODO-VERIFY: 莫兰每日巡诊制度自 5 月 15 日起，本场作为"制度化后的第一次正式谈话"处理。
+# TODO-VERIFY: 莫兰当时具体处方（巴比妥类"红丸"与苯丙胺/苯齐巨林）起始日期，回忆录与处方记录不一致。
+
+@scene 1940-05-31-moran
+@kind daily
+@level C
+@date 1940-05-31
+@phase morning
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_darkest_hour
+@cast moran
+@when !flag.halifax_peace
+@once
+@weight 10
+@cooldown 60
+@priority 100
+
+@text
+上午九点半，卧室厚重的橡木门合拢。莫兰医生拎着黑色牛皮药箱站在床脚，并没有拖椅子坐下。
+
+他照老规矩先扳过你的脸瞅了瞅眼白与眼睑，又拿两根手指搭住脉搏数了十五秒，照例连问三句：昨晚几点搁笔，一共睡了几个钟头，半夜醒没醒过。你含糊报了三个干巴巴的数字打发他。
+
+> 莫兰医生：首相，从五月十五日起内阁议定我每天清晨九点半来请脉。这是诊规，省不得。
+> 丘吉尔：全欧洲都要塌下来了，我没闲工夫伺候什么诊规。
+> 莫兰医生：正因欧洲塌得厉害，您才更得守着这条规矩。您已经整整三个礼拜没在夜里一口气睡满过五个钟头。
+
+他“咔哒”一声扣开药箱铜锁，从绒布隔层里托出一只扁平小铁盒。掀开盒盖，里头整整齐齐码着两排彩色糖衣药片：左边一排发白，右边一排鲜红。
+
+> 莫兰医生：红的那排临睡前吞一颗，能保您安稳睡到天亮；白的那排晨起后喝水送服，管您精神抖擞应付白天。
+> 丘吉尔：白的这玩意儿里头掺了什么？
+> 莫兰医生：药理配方您不必背，只记住每天莫超一片就行。
+
+{mood:depressive}
+你盯着铁盒里那两排干干净净的圆药片，心里明镜似的，吞下去既挡不住德军坦克，也救不回法国；可伸手摸进盒里的指尖，还是忍不住停在红药片上头。
+{/mood}
+{mood:manic}
+你一把夺过小铁盒，当场倒出两粒白药片攥在手里：“吃一颗哪够劲？今天上午光是急电和会议就排了四十多桩！”
+{/mood}
+
+> 莫兰医生：还有一句话，首相。您近来这三周精力起伏得太悬殊，时而彻夜狂书千言，时而连雪茄都懒得抬手去点。我不打算搬出一堆拉丁医学名词来吓唬您。
+> 丘吉尔：那就说几句人话。
+> 莫兰医生：令夫人私下跟我交代过您的老毛病——她管那股黑压压的劲头叫“黑狗”。
+
+“黑狗。”那是克莱门汀和你在枕边偷偷叫过十来年的私房词，如今居然白纸黑字登进了御医的病历簿里。
+
+> 莫兰医生：养过烈狗的人都晓得，首相——狗是必须牵出门去遛一遛的。老把它关在黑屋子里饿着，早晚得反咬主人一口。
+
+@end
+
+@option take_pills
+@label 收下红色的药片：先睡几个整夜
+@hint 缺觉是眼下最贵的一笔代价，先吞两粒安眠药吧——哪怕明早醒来脑子发木。
+@effects
+  flag.moran_first_black_dog = true
+  flag.barbiturate_accepted = true
+  mind.meds.barbiturate += 0.2
+  mind.stress -= 4
+  mind.valence -= 0.02
+  mind.sleep_debt -= 1.5
+  mind.cognition -= 0.02
+  people.moran.trust += 6
+  people.moran.respect += 3
+  people.clementine.trust += 3
+  diary.add "莫兰医生九点半来。他说了「黑狗」。我收下了红色的药片。"
+  toast "开始服用巴比妥类助眠药"
+@end
+
+@option refuse_pills
+@label 拒绝："我不需要任何药"
+@hint 莫兰那老家伙肯定会记在小本子上，过三个星期再来唠叨，可今晚我偏不吃药。
+@effects
+  flag.moran_first_black_dog = true
+  flag.barbiturate_refused = true
+  mind.stress += 4
+  mind.valence += 0.02
+  mind.sleep_debt += 1.0
+  mind.insight -= 0.04
+  people.moran.trust -= 4
+  people.moran.resentment += 4
+  people.clementine.resentment += 3
+  diary.add "莫兰医生九点半来。我拒绝了药片。他说「黑狗」这个词。"
+  toast "丘吉尔拒绝服药"
+@end
+
+@option ask_for_stimulant
+@label 要白色的那一种："今天有一百件事"
+@hint 来点提神药吧，我能写得更快、撑得更久——至于代价，那是明天的事。
+@effects
+  flag.moran_first_black_dog = true
+  flag.amphetamine_requested = true
+  mind.meds.amphetamine += 0.2
+  mind.valence += 0.06
+  mind.activation += 0.10
+  mind.sleep_debt += 2.0
+  mind.insight -= 0.05
+  mind.impulsivity += 0.04
+  people.moran.trust -= 6
+  people.moran.resentment += 6
+  people.clementine.resentment += 5
+  diary.add "莫兰医生九点半来。我向他要了白色的药片。他没有拒绝。"
+  toast "开始服用苯丙胺"
+@end

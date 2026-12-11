@@ -1,0 +1,111 @@
+# 1940-12-09 下午 · 唐宁街十号地图室
+# 指南针行动：西部沙漠部队在奥康纳指挥下于 12 月 9 日晨对意大利第 10 集团军发起进攻。
+# 史料：CAB 65/10（1940-12 战时内阁纪要）；丘吉尔《伟大的同盟》第 3 章；
+#       Wavell 战时日记（WO 106）；O'Connor 战后报告；John Strawson《丘吉尔与沙漠之战》；
+#       《泰晤士报》1940-12-10。
+# TODO-VERIFY: 进攻发起时刻（一般记为 12 月 9 日晨 5 时至 6 时之间）与首战目标（尼贝瓦营地）。
+# TODO-VERIFY: 双方兵力对比：英军约 3.6 万人、坦克约 120 辆；意军第 10 集团军约 15 万人、坦克约 400 辆、
+#              火炮约 1,600 门。各家数字出入较大。
+# TODO-VERIFY: 行动最初是作为"五日袭击"提出、后由韦维尔扩大为全面进攻；韦维尔 12 月 2 日前后接到
+#              "尽可能夺取图卜鲁格"的指示。
+# TODO-VERIFY: 至 1941 年 2 月 9 日的战果（俘虏约 13 万人、坦克约 400 辆、火炮约 1,290 门）与英军伤亡。
+
+@scene 1940-12-09-compass
+@kind decision
+@level B
+@date 1940-12-09
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast wavell o_connor ismay alan_brooke
+@once
+@priority 100
+
+@text
+十二月九日，星期一，下午。
+
+开罗时间清晨五点，西部沙漠还黑漆漆的，英军的炮声已经炸响了头一轮。
+
+地图室长台上铺开整幅北非海岸长卷。尼贝瓦、西迪拜拉尼、巴尔迪亚、图卜鲁格、班加西——一长串烫嘴的阿拉伯和意大利地名沿地中海沙岸一路往西排开。意军第十集团军筑起的十来座沙袋碉堡群正扎在埃及与利比亚边境，帆布帐篷、军火堆垛、铁皮水塔与细长天线，密密匝匝挤成一团。
+
+> 韦维尔：首相，大军天亮前已经越过起跳线。奥康纳中将指挥第 4 印度师主攻尼贝瓦营地，第 7 装甲师正从沙漠侧翼往沿海公路迂回包抄。纸面上咱们总计投入约三万六千名官兵、一百二十辆战车。
+> 奥康纳：对面摆着十五万意大利兵和四百来辆坦克。好在意大利那些小坦克十有八九只装了机枪，薄皮得跟铁皮罐头似的——咱们的“玛蒂尔达”正面厚足有一英寸半，他们的反坦克炮打上去只听见一阵响，壳子纹丝不动！
+> 伊斯梅：首相，韦维尔上将最初呈报参谋部的计划，只打算搞一次五天撤回的突袭——砸烂几个军火库、抓几千俘虏便鸣金收兵。
+> 韦维尔：原案确实是写着五天；签字批准以后我暗自改了主意——既然撕开了口子往里砸，哪有光挑两脚就退回来的道理？
+
+艾伦·布鲁克手里那支削尖的红铅笔凌空落下来，在“图卜鲁格”那个港口圆圈外重重画了个粗圈。
+
+> 艾伦·布鲁克：首相，参谋部对沙漠反攻这步棋半点异议也没有。争执卡在收梢处——是打下巴尔迪亚、抢到图卜鲁格深水港就地构筑防线，还是趁胜一路往西追杀一千里直抵班加西？
+> 奥康纳：首相，我不得不报个实底：后勤兵站、卡车油料与饮水全按五天往返备的货。倘若一鼓作气追去班加西，补给线拉出一千公里沙漠戈壁，每一桶汽油都得靠汽车轮胎从开罗一寸寸滚过去。
+
+你俯身盯住图卜鲁格那个被红笔圈起来的海湾。今年六月意大利刚刚宣战那会儿，你就催着韦维尔往沙漠深处狠狠反击；七月他回电说“兵马未齐”，八月又回电说“缺少水车与备胎”，直到这寒冷的十二月，炮火才终于在北非沙地上响成了正经的反攻。
+
+@end
+
+@option authorize
+@label 批准：按韦维尔的方案打，目标图卜鲁格
+@hint 把帕克提拔上来是个折中办法，程序上说得通，战术上却是一场豪赌。
+@effects
+  flag.compass_authorized = true
+  mind.stress += 6
+  mind.valence += 0.06
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.destiny += 0.04
+  mind.meaning_sources.duty += 0.03
+  people.wavell.trust += 6
+  people.o_connor.trust += 5
+  people.alan_brooke.trust += 3
+  people.ismay.trust += 2
+  politics.generals += 4
+  politics.cabinet_unity += 2
+  headline.national_will += 5
+  headline.political_capital += 3
+  diary.add "指南针行动。今天早上五点开始。韦维尔说，方案是五天的，他把它改了。我没有问他改成几天。"
+  toast "1940年12月9日：指南针行动开始——英军在北非转入进攻"
+@end
+
+@option hold_troops
+@label 叫停：只许打五天，打完就回来
+@hint 批准“罗盘行动”！这是英国在这场仗里头一回转守为攻，憋了太久了。
+@effects
+  flag.compass_held = true
+  mind.stress += 7
+  mind.valence -= 0.02
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty += 0.02
+  mind.meaning_sources.destiny -= 0.02
+  people.wavell.trust -= 6
+  people.wavell.resentment += 5
+  people.o_connor.trust -= 5
+  people.alan_brooke.trust -= 2
+  people.ismay.trust += 1
+  politics.generals -= 3
+  politics.cabinet_unity -= 1
+  headline.national_will -= 1
+  headline.political_capital -= 2
+  diary.add "我给韦维尔去了电报：五天。打完回来。他回电只有一个词：遵命。"
+  toast "1940年12月9日：指南针行动——限定为五日袭击"
+@end
+
+@option expand_objectives
+@label 扩大目标：一直打到班加西，把意大利人赶出昔兰尼加
+@hint 兵站只准备了五天的量，按住部队不打，韦维尔第一个跟我急。
+@effects
+  flag.compass_expanded = true
+  mind.stress += 9
+  mind.valence += 0.04
+  mind.sleep_debt += 2.0
+  mind.meaning_sources.destiny += 0.05
+  mind.meaning_sources.duty -= 0.02
+  people.wavell.trust -= 2
+  people.o_connor.trust += 2
+  people.alan_brooke.trust -= 3
+  people.ismay.trust -= 1
+  politics.generals -= 1
+  politics.cabinet_unity -= 2
+  headline.national_will += 3
+  headline.political_capital += 2
+  diary.add "我要他们打到班加西。奥康纳说他的卡车里只有五天的油。我说：那就让意大利人的油变成你的。"
+  toast "1940年12月9日：指南针行动——目标扩大至班加西"
+@end

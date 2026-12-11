@@ -1,0 +1,6 @@
+{
+  "items": {
+    "storeys_gate": { "search": "Westminster Abbey 1930s view", "must": ["Westminster"] },
+    "tehran": { "search": "Tehran Conference 1943 room", "must": ["Tehran"] }
+  }
+}

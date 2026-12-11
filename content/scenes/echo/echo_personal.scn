@@ -1,0 +1,1189 @@
+# 分支回响（十二）：个人与家庭——序章的选择、药片、节日、废墟
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；丘吉尔演说只取短句；不确定处标 TODO-VERIFY。
+
+# ---------------- 序章：一九二一年的三个选择 ----------------
+
+@scene echo_prologue_rested
+@kind daily
+@level B
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_family
+@cast clementine
+@when flag.prologue_rested && day >= 140 && day <= 330
+@once
+@weight 360
+@cooldown 9999
+
+@brief "克莱门汀在收拾你的抽屉，翻出一件洗得发白的法兰绒睡衣。"
+@brief "一九二一年你躺了两周。那件睡衣还在。"
+
+@text
+卧室。她在收拾抽屉，翻出一件洗得发白的法兰绒睡衣，抖开看了看。
+
+> 克莱门汀：这件还在。
+> 丘吉尔：那是一九二一年的。
+> 克莱门汀：我知道是哪一年的。
+
+她把它叠好，放在最上面一层。
+
+> 克莱门汀：那两个星期，你每天早上醒得很慢。我端茶进来，你把杯子握在手里，不喝。
+> 丘吉尔：医生说那是衰竭。
+> 克莱门汀：医生说，你得让它难过完。
+
+窗外是唐宁街的雨。她没有看你。
+
+> 克莱门汀：现在没有人能让你躺下两个星期了，温斯顿。我只是想说——它还在。
+
+@end
+
+@option keep_the_nightshirt
+@label 把它留在最上面：以后总要用
+@hint 你不会用。但她想看见它在那里。
+@effects
+  people.clementine.intimacy += 3
+  people.clementine.trust += 1
+  mind.meaning_sources.family += 0.03
+  diary.add "克莱门汀翻出一九二一年那件睡衣。我让她留在最上面一层。"
+@end
+
+@option put_it_away
+@label 让她收进箱子
+@hint 箱子在阁楼。那是两个星期的事，已经过去十九年了。
+@effects
+  people.clementine.resentment += 2
+  mind.stress += 2
+  mind.meaning_sources.duty += 0.02
+  diary.add "那件睡衣收进了箱子。克莱门汀没有说话。"
+@end
+
+# ---------------- 序章：去乡下 ----------------
+
+@scene echo_prologue_country
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_family
+@cast colville
+@when flag.prologue_country && day >= 150 && day <= 360
+@once
+@weight 340
+@cooldown 9999
+
+@brief "柯尔维尔从查特韦尔带来一只画箱，上面还挂着旧画布的线头。"
+@brief "一九二一年你带它去过乡下。"
+
+@text
+书房。柯尔维尔把一只画箱放在地毯上，箱角磨得发亮。
+
+> 柯尔维尔：查特韦尔那边收拾屋子，从储物间抬出来的。上面还有半截画布。
+> 丘吉尔：那是一九二一年的。
+> 柯尔维尔：我知道。管事的说，颜料早干了。
+
+你用脚尖碰了碰箱扣。扣子弹开，里面是松节油的味道。
+
+> 柯尔维尔：首相，您有多久没画画了？
+> 丘吉尔：这不是你现在该问的问题。
+> 柯尔维尔：是。
+
+他把箱子往墙边推了推，没有走。
+
+> 柯尔维尔：我把它留在这儿。您要是哪天想不起来自己是谁，它在墙边。
+
+@end
+
+@option paint_an_hour
+@label 今晚画一个钟头：查特韦尔的池塘
+@hint 你会想起你为什么活着。红盒子会少批一叠。
+@effects
+  mind.stress -= 6
+  mind.meaning_sources.art += 0.05
+  mind.valence += 0.04
+  body.energy -= 2
+  people.colville.trust += 2
+  diary.add "从墙边拖出画箱。画了查特韦尔的池塘，一个钟头。松节油的味道二十年没变。"
+@end
+
+@option send_it_back
+@label 让他送回查特韦尔
+@hint 你的位置不在画架前面。
+@effects
+  mind.meaning_sources.art -= 0.03
+  mind.meaning_sources.duty += 0.02
+  people.colville.resentment += 1
+  diary.add "画箱让人送回查特韦尔了。"
+@end
+
+# ---------------- 序章：继续工作 ----------------
+
+@scene echo_prologue_worked
+@kind daily
+@level B
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_black_dog
+@cast clementine
+@when flag.prologue_worked && day >= 145 && day <= 340
+@once
+@weight 360
+@cooldown 9999
+
+@brief "契克斯的壁炉前。她忽然说起一九二一年那位医生。"
+@brief "她说：你当时选了第三个。"
+
+@text
+契克斯。壁炉里的火是她添的。你在看一份关于挪威的备忘录。
+
+> 克莱门汀：你记得那位医生吗？一九二一年。
+> 丘吉尔：哪一个？
+> 克莱门汀：给你三个建议的那一个。卧床，去乡下，或者工作到倒下来。
+
+她把火钳放下。
+
+> 克莱门汀：你选了第三个。你还跟他说，你没有时间。
+> 丘吉尔：我确实没有时间。
+> 克莱门汀：温斯顿，你现在也没有时间。
+
+她坐到你旁边，没有再说话。
+
+> 克莱门汀：我不是要你认错。我是要你知道，我一直在数。
+
+@end
+
+@option admit_it
+@label 承认：这些年你一直在工作
+@hint 一句实话。它不会让壁炉更暖。
+@effects
+  mind.insight += 0.04
+  people.clementine.trust += 2
+  people.clementine.resentment -= 3
+  mind.stress += 2
+  diary.add "克莱门汀说，她一直在数。我说，我确实没有时间。"
+@end
+
+@option turn_it
+@label 把话题岔开：挪威
+@hint 你会保住一个晚上。你会失去一点别的。
+@effects
+  people.clementine.resentment += 3
+  mind.insight -= 0.02
+  mind.meaning_sources.duty += 0.02
+  diary.add "她说起一九二一年。我把话岔到挪威去了。"
+@end
+
+# ---------------- 序章：提一个条件 ----------------
+
+@scene echo_prologue_condition
+@kind daily
+@level B
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast halifax
+@when flag.prologue_condition && day >= 132 && day <= 230
+@once
+@weight 380
+@cooldown 9999
+
+@brief "哈利法克斯又提了一次试探：让墨索里尼出面调停。"
+@brief "你想起一九三九年九月你对张伯伦说的那句话。"
+
+@text
+战时内阁会议室。哈利法克斯把一份电报推到桌子中间。
+
+> 哈利法克斯：墨索里尼愿意出面。只要我们先表示不拒绝。
+> 丘吉尔：表示什么？
+> 哈利法克斯：不拒绝。
+
+你想起了张伯伦。那是一九三九年九月三日的下午，海军部大楼，你站在他办公桌前面。
+
+> 丘吉尔：我去年九月跟张伯伦说过一句话。我要他保证，不许再谈和平。
+> 哈利法克斯：我记得。首相当时说，那不是条件，那是立场。
+> 丘吉尔：现在它还是。
+
+你把电报推回去。
+
+> 丘吉尔：告诉罗马，我们不拒绝"不拒绝"以外的东西。
+> 哈利法克斯：首相，这句话我没法译成外交辞令。
+> 丘吉尔：那就照原话发。
+
+@end
+
+@option hold_the_line
+@label 照原话发：这句话你说过一次
+@hint 内阁会记得你今天的固执。后果也一样。
+@effects
+  headline.political_capital -= 2
+  stat.national_will += 2
+  people.halifax.resentment += 4
+  mind.meaning_sources.destiny += 0.03
+  diary.add "哈利法克斯重提调停。我把一九三九年那句话又说了一遍。"
+@end
+
+@option soften_the_reply
+@label 改一改：留个活口
+@hint 外交辞令能让内阁安静三天。
+@effects
+  people.halifax.trust += 2
+  stat.national_will -= 1
+  mind.stress += 3
+  mind.meaning_sources.duty -= 0.02
+  diary.add "调停的事，我让外交部拟一个不拒绝也不答应的答复。"
+@end
+
+# ---------------- 药片 ----------------
+
+@scene echo_barbiturate_accepted
+@kind daily
+@level B
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_black_dog
+@cast moran
+@when flag.barbiturate_accepted && flagdays.barbiturate_accepted >= 14 && flagdays.barbiturate_accepted <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "三个星期后，莫兰数了数药瓶里的药片。"
+@brief "你早晨的迟钝，他记在了本子上。"
+
+@text
+卧室。上午九点。莫兰把药瓶倒在手心里数。
+
+> 莫兰医生：少了十九片。处方是每晚一片。
+> 丘吉尔：有时候一片不够。
+> 莫兰医生：我知道。所以我要问您第二个问题：早上几点醒？
+> 丘吉尔：七点。
+> 莫兰医生：醒的时候像不像醒？
+
+你想了想。你不想回答这个问题。
+
+> 莫兰医生：首相，这不是意志力的问题。药在替您睡觉，睡眠不是同一种东西。
+> 丘吉尔：那你打算怎么办？
+> 莫兰医生：我打算减半。让您自己睡一半。
+> 丘吉尔：减半了我会醒。
+> 莫兰医生：会。那正是我要的。
+
+@end
+
+@option halve_it
+@label 减半：让他把瓶子收走
+@hint 你会醒得早。你会做梦。
+@effects
+  mind.meds.barbiturate -= 0.15
+  mind.sleep_debt += 1.0
+  mind.insight += 0.05
+  mind.cognition += 0.03
+  people.moran.trust += 4
+  diary.add "莫兰把药片减半。瓶子他收走了。"
+@end
+
+@option keep_the_dose
+@label 不减：你需要整夜的睡眠
+@hint 明天会清楚一点。后天不会。
+@effects
+  mind.meds.barbiturate += 0.1
+  mind.sleep_debt -= 1.0
+  mind.cognition -= 0.04
+  mind.insight -= 0.03
+  people.moran.resentment += 3
+  diary.add "药片没有减。莫兰在本子上写了什么，没有给我看。"
+@end
+
+@scene echo_barbiturate_refused
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast moran
+@when flag.barbiturate_refused && flagdays.barbiturate_refused >= 12 && flagdays.barbiturate_refused <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "三个星期后他又来了。他没有带药箱。"
+@brief "他说：我不是来开药的，我是来听您说一夜的。"
+
+@text
+书房。他把药箱放在门外，只拿了笔记本。
+
+> 莫兰医生：三个星期了。我不打算再劝您吃药。
+> 丘吉尔：那你来做什么？
+> 莫兰医生：听您说说，夜里是怎么过的。
+
+你说了一些。你没有全说。
+
+> 莫兰医生：三点醒。醒的时候脑子里在排练一段话。
+> 丘吉尔：我在准备讲话。
+> 莫兰医生：首相，三点钟没有人听您讲话。
+
+他合上本子。
+
+> 莫兰医生：我不给您开药。我只提醒您一件事：您太太问过我三次，您夜里起来在屋里走。她没有一次叫您。
+> 莫兰医生：她不敢。
+
+@end
+
+@option let_him_note_it
+@label 让他记下来：承认夜里在屋里走
+@hint 承认不会让你好睡。但这是第一次有人听见了。
+@effects
+  mind.insight += 0.06
+  mind.stress -= 2
+  people.moran.trust += 4
+  people.clementine.intimacy += 2
+  diary.add "莫兰来听我说了一夜的经过。我说了三点醒的事。"
+@end
+
+@option dismiss_him
+@label 送客：你没有时间讨论睡觉
+@hint 他会走。他会记下今天。
+@effects
+  people.moran.resentment += 4
+  mind.insight -= 0.03
+  mind.sleep_debt += 0.5
+  diary.add "莫兰又来了。我没有让他说完。"
+@end
+
+@scene echo_amphetamine_requested
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_mania
+@cast moran colville
+@when flag.amphetamine_requested && flagdays.amphetamine_requested >= 18 && flagdays.amphetamine_requested <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "药片消耗得比处方快。莫兰把两只空瓶摆在桌上。"
+@brief "柯尔维尔在门外站着，笔记本没有翻开。"
+
+@text
+书房。莫兰把两只空瓶排在桌沿上，一只一只摆正。
+
+> 莫兰医生：这一瓶是十天的量。用了六天。
+> 丘吉尔：我把两份差事压成了一份。
+> 莫兰医生：我知道。字迹也变小了。您今天写的备忘，有四行我认不出来。
+
+柯尔维尔在门口。他没有进来。
+
+> 丘吉尔：柯尔维尔，你今天写的会议记录呢？
+> 柯尔维尔：……首相，今天是星期四。
+> 丘吉尔：我问的是记录。
+> 柯尔维尔：今天没有会议，首相。
+
+你想起来了。今天没有会议。你把星期三的记录当成今天的。
+
+> 莫兰医生：这就是我要说的。药让您做得更多，也让您更容易记错。
+
+@end
+
+@option stop_the_stimulant
+@label 停掉：把剩下的药交给他
+@hint 你会慢下来。慢下来的时候你会想，这是不是一件坏事。
+@effects
+  mind.meds.amphetamine -= 0.2
+  mind.activation -= 0.06
+  mind.sleep_debt -= 1.0
+  mind.insight += 0.05
+  people.moran.trust += 5
+  people.colville.trust += 2
+  diary.add "莫兰把空瓶摆出来。我把剩下的药交了。柯尔维尔在门口，没有说话。"
+@end
+
+@option keep_going
+@label 继续：速度是你现在唯一的优势
+@hint 你会写更多的东西。也会写错更多。
+@effects
+  mind.meds.amphetamine += 0.1
+  mind.activation += 0.04
+  mind.sleep_debt += 1.0
+  mind.insight -= 0.04
+  mind.cognition -= 0.03
+  people.moran.resentment += 4
+  diary.add "药没有停。莫兰把空瓶收进了药箱。"
+@end
+
+# ---------------- 歇四天之后 ----------------
+
+@scene echo_rest_ordered
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay alan_brooke
+@when flag.rest_ordered && flagdays.rest_ordered >= 5 && flagdays.rest_ordered <= 40
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你歇了四天。回到地图室的时候，红盒子堆到了桌沿。"
+@brief "没有人抱怨。没有人敢。"
+
+@text
+地图室。四天没有进来。桌上是三只红盒子，叠得比台灯还高。
+
+> 伊斯梅：四天的都在这儿。我按紧急程度排过。
+> 丘吉尔：有什么我必须知道的？
+> 伊斯梅：没有。
+> 丘吉尔：没有？
+> 伊斯梅：首相，如果四天里有一件必须您亲自批的事，我会去敲您的门。
+
+艾伦·布鲁克从海图那边走过来。
+
+> 艾伦·布鲁克：地中海没有变化。法国也没有。我要说的是另一件事。
+> 丘吉尔：说。
+> 艾伦·布鲁克：您歇了四天，我们照常运转。这句话我憋了四天，不知道该不该说。
+> 丘吉尔：说出来。
+> 艾伦·布鲁克：这不是坏消息，首相。这是我们一直在等的消息。
+
+@end
+
+@option take_the_boxes
+@label 坐下来批完：四天的都在这儿
+@hint 一个下午。你会找回手感。
+@effects
+  mind.stress += 5
+  headline.political_capital += 1
+  people.ismay.trust += 2
+  mind.meaning_sources.duty += 0.03
+  diary.add "回到地图室。四天的红盒子，一个下午批完。布鲁克说，他们照常运转。"
+@end
+
+@option delegate_more
+@label 把一半分给伊斯梅和布鲁克
+@hint 你已经证明了可以放手。现在要真的放手。
+@effects
+  mind.stress -= 3
+  mind.insight += 0.04
+  people.ismay.trust += 4
+  people.alan_brooke.trust += 3
+  headline.political_capital -= 1
+  diary.add "红盒子分了一半出去。他们照常运转——我以为这四个字很难听，其实不是。"
+@end
+
+# ---------------- 答应过克莱门汀 ----------------
+
+@scene echo_promise_to_moran
+@kind daily
+@level A
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast clementine colville
+@when flag.promise_to_moran && (attack == "mania" || attack == "hypomania" || attack == "depression") && mind.episode_days >= 2 && mind.episode_days <= 12
+@once
+@weight 500
+@cooldown 9999
+
+@brief "你答应过她：下次不对劲的时候，自己去见莫兰。"
+@brief "现在就是那次。"
+
+@text
+书房。你在门口站了一会儿，才想起来自己为什么站着。
+
+{mood:depressive}
+你知道不对劲。屋子里的东西都在原来的位置上，只有你不在。你把这句话在心里说了一遍，发现它没有声音。
+{/mood}
+{mood:manic}
+你知道不对劲。桌上的文件你已经看过三遍，每一遍都以为没看过。字在纸上走，不肯停下。
+{/mood}
+
+她的话你记得清清楚楚：不要等我开口。
+
+> 丘吉尔：柯尔维尔。
+> 柯尔维尔：首相。
+> 丘吉尔：给莫兰医生打电话。请他今天来一趟。
+> 柯尔维尔：……是。
+
+柯尔维尔没有问为什么。他走出去的时候把门带上了一半。
+@page
+你想起那天早上她在窗边梳头，没有回头。
+
+> 克莱门汀：答应我一件事。
+> 丘吉尔：我答应过了。
+> 克莱门汀：我知道。我只是在听你兑现。
+
+她把梳子放下，转过来。这一次她看着你。
+
+> 克莱门汀：你今天自己打了电话。
+> 丘吉尔：我打了。
+> 克莱门汀：温斯顿，这比任何一次讲话都难，是不是。
+
+@end
+
+@option keep_the_promise
+@label 等他：把今天的红盒子放一放
+@hint 莫兰会来。你会说实话。这一次没有人逼你。
+@effects
+  mind.insight += 0.08
+  mind.stress -= 4
+  people.moran.trust += 6
+  people.clementine.trust += 5
+  people.clementine.intimacy += 4
+  mind.meaning_sources.family += 0.04
+  diary.add "我给莫兰打了电话。克莱门汀在门外，她没有进来。"
+@end
+
+@option cancel_the_call
+@label 算了：把电话撤回来
+@hint 你会保住一个下午。承诺会在下一次被提起。
+@effects
+  people.clementine.resentment += 6
+  people.clementine.trust -= 4
+  mind.insight -= 0.05
+  mind.stress += 3
+  diary.add "我让柯尔维尔把电话撤了。"
+@end
+
+# ---------------- 多佛的防波堤 ----------------
+
+@scene echo_coast_visit
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound thompson
+@when flag.churchill_coast_visit && flagdays.churchill_coast_visit >= 3 && flagdays.churchill_coast_visit <= 40
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你在多佛的防波堤上站了三个小时。庞德没有说什么。"
+@brief "照片第二天见了报。"
+
+@text
+地图室。庞德把一份海军部文件搁在桌上，没有翻开。
+
+> 庞德：首相，敦刻尔克的船队昨天夜里又沉了三条。
+> 丘吉尔：我知道。我在防波堤上看着它们出去的。
+> 庞德：是的。您在风里站了三个钟头。
+
+汤普森在门边。他没有说话。
+
+> 庞德：我不是要说这个。我要说另一件事：您在那里的时候，德国人的炮击把防波堤打掉了一截。如果您晚走二十分钟——
+> 丘吉尔：那我就少站在这里二十分钟。
+> 庞德：首相，海军大臣不能站在炮弹底下。责任在我，与您的胆量无关。
+
+他停了一下。
+
+> 庞德：报纸上登了照片。海军部的人看了，士气很好。我看了，一夜没睡。
+
+@end
+
+@option promise_no_more
+@label 答应他：以后不去了
+@hint 一句承诺。庞德会拿去挡别人的嘴。
+@effects
+  people.pound.trust += 4
+  people.pound.resentment -= 2
+  people.thompson.trust += 2
+  mind.meaning_sources.destiny -= 0.02
+  diary.add "庞德为多佛的事找我。我答应以后不去。"
+@end
+
+@option no_promise
+@label 不答应：你需要亲眼看见
+@hint 你会再去。庞德会再来说。
+@effects
+  people.pound.resentment += 3
+  mind.meaning_sources.destiny += 0.03
+  mind.impulsivity += 0.02
+  diary.add "庞德要我答应不再去海岸。我没有答应。"
+@end
+
+# ---------------- 闪电战：留在东区之后 ----------------
+
+@scene echo_blitz_spirit
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay colville
+@when flag.blitz_spirit && flagdays.blitz_spirit >= 5 && flagdays.blitz_spirit <= 60
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在东区答应过：地铁站要开门。"
+@brief "伊斯梅把内政部的回文放在你桌上。"
+
+@text
+地图室。伊斯梅把一份回文放在你面前，纸角还带着内政部的戳。
+
+> 伊斯梅：内政部说，地铁站对公众开放需要三个星期。
+> 丘吉尔：三个星期以后，东区还有多少房子？
+> 伊斯梅：他们没有算这个。他们算的是站台能站多少人。
+
+柯尔维尔在旁边翻着一份名单。
+
+> 柯尔维尔：首相，那天在地铁站口，警察把门锁着。里面是空的。
+> 丘吉尔：我记得。
+> 柯尔维尔：您当时跟那个警察说了一句话。您说，明天你就得改。
+> 丘吉尔：我说了。
+
+你拿起笔。
+
+> 丘吉尔：伊斯梅，回文我来批。别等三个星期，明天就要。出了事我担。
+
+@end
+
+@option force_it_through
+@label 批"明天"：出了事你担
+@hint 内政部会记恨。地铁站里会有人。
+@effects
+  headline.public += 4
+  stat.national_will += 3
+  headline.political_capital -= 1
+  people.ismay.trust += 2
+  mind.meaning_sources.civilization += 0.04
+  mind.stress += 3
+  diary.add "地铁站开放，我批了明天。内政部的回文我亲自驳了。"
+@end
+
+@option accept_three_weeks
+@label 让内政部按自己的节奏办
+@hint 三个星期。你说过"明天"的。
+@effects
+  headline.public -= 2
+  mind.meaning_sources.civilization -= 0.03
+  mind.stress += 4
+  people.colville.resentment += 2
+  diary.add "地铁站开放的事，我让内政部按三个星期去办。"
+@end
+
+# ---------------- 闪电战：当晚广播之后 ----------------
+
+@scene echo_blitz_broadcast
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast attlee
+@when flag.blitz_broadcast && flagdays.blitz_broadcast >= 4 && flagdays.blitz_broadcast <= 50
+@once
+@weight 340
+@cooldown 9999
+
+@brief "艾德礼带来一袋听众来信。他自己先看过了。"
+@brief "他说：有三封是骂您的。"
+
+@text
+书房。艾德礼把一袋信摊在桌上，袋口用麻绳扎着。
+
+> 艾德礼：我让秘书处先拆了一遍。大部分是谢谢您的。
+> 丘吉尔：其余的呢？
+> 艾德礼：有三封是骂您的。骂的是您没有去东区。
+
+他把那三封抽出来，摆在最上面。
+
+> 艾德礼：还有一封，是一个在防空洞里听广播的女人写的。她说，您的声音从墙上的喇叭里出来，她的孩子就不哭了。
+> 丘吉尔：她要什么？
+> 艾德礼：她不要什么。她只是想让您知道。
+
+他停了一下。
+
+> 艾德礼：首相，我不是在替谁说话。我只是觉得，这两样东西该放在一起给您看。
+
+@end
+
+@option read_all_of_them
+@label 两样都读：骂的和谢的
+@hint 会花掉半个钟头。那些名字会跟着你。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.civilization += 0.03
+  mind.meaning_sources.duty += 0.02
+  people.attlee.trust += 3
+  diary.add "艾德礼送来听众来信。有三封骂我，有一封说孩子听了就不哭了。我都读了。"
+@end
+
+@option only_the_thanks
+@label 只看感谢的部分
+@hint 秘书处会替你处理另外三封。
+@effects
+  mind.stress -= 2
+  mind.insight -= 0.02
+  people.attlee.resentment += 1
+  diary.add "听众来信，我只看了感谢的那部分。"
+@end
+
+# ---------------- 圣诞夜批电报 ----------------
+
+@scene echo_christmas_work
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_family
+@cast martin
+@when flag.christmas_work && flagdays.christmas_work >= 3 && flagdays.christmas_work <= 40
+@once
+@weight 340
+@cooldown 9999
+
+@brief "韦维尔的回电到了。就一句话。"
+@brief "你想起圣诞夜楼上很安静，楼下也很安静。"
+
+@text
+书房。马丁把韦维尔的回电放在你手边，就一页。
+
+> 马丁：韦维尔回了。就一句。
+> 丘吉尔：念。
+> 马丁：「遵命。已向希腊方向增派。」
+
+你把那张纸翻过来。背面是空的。
+
+> 马丁：首相，那份电报您圣诞夜就批了。批的时候是十一点四十。
+> 丘吉尔：我记得。
+> 马丁：克莱门汀夫人让我问您，圣诞节的火鸡要不要热一热。
+
+你想了想。你不知道该怎么回答这个问题。
+
+> 马丁：我跟她说不用了。
+
+@end
+
+@option go_down_now
+@label 下楼去：火鸡还热着
+@hint 现在是下午两点。还不算太晚。
+@effects
+  people.clementine.intimacy += 4
+  people.mary.intimacy += 2
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 3
+  diary.add "韦维尔的回电到了。我下楼去吃冷火鸡。克莱门汀什么也没说。"
+@end
+
+@option stay_upstairs
+@label 不下去：还有六份没批
+@hint 你会批完。你会一个人吃。
+@effects
+  mind.stress += 3
+  mind.meaning_sources.family -= 0.02
+  mind.meaning_sources.duty += 0.02
+  people.clementine.resentment += 2
+  diary.add "韦维尔的回电到了。我没有下楼。"
+@end
+
+# ---------------- 圣诞夜去医院 ----------------
+
+@scene echo_christmas_hospital
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast randolph
+@when flag.christmas_hospital && flagdays.christmas_hospital >= 3 && flagdays.christmas_hospital <= 45
+@once
+@weight 340
+@cooldown 9999
+
+@brief "伦道夫把你送到医院门口，自己没有进去。"
+@brief "他在车里等了你两个小时。"
+
+@text
+书房。伦道夫坐在扶手椅上，帽子还在手里。
+
+> 伦道夫：您在里面待了两个钟头。
+> 丘吉尔：你在车里待了两个钟头。
+> 伦道夫：我不知道该不该进去。
+
+他把帽子转了半圈。
+
+> 伦道夫：那个断了腿的中士，您跟他说了什么？
+> 丘吉尔：我问他疼不疼。
+> 伦道夫：就这个？
+> 丘吉尔：就这个。他笑了。我不知道为什么。
+
+伦道夫站起来。
+
+> 伦道夫：我在车里的两个钟头一直在想，我要是断了腿，您会不会来看我。
+> 丘吉尔：会。
+> 伦道夫：您答得太快了。
+
+@end
+
+@option sit_with_him
+@label 留他坐一会儿：不谈战事
+@hint 一个钟头。你今天没有这一个钟头。
+@effects
+  people.randolph.intimacy += 5
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 2
+  diary.add "伦道夫在车里等了我两个钟头。我留他坐了一会儿，没有谈战事。"
+@end
+
+@option send_him_off
+@label 让他回去：你还有六份没批
+@hint 他会走。他会记得那个"会"字答得太快。
+@effects
+  people.randolph.intimacy -= 2
+  mind.meaning_sources.duty += 0.02
+  mind.stress += 2
+  diary.add "伦道夫走了。临走他说，我答得太快。"
+@end
+
+# ---------------- 圣保罗的穹顶 ----------------
+
+@scene echo_st_pauls_roof
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast colville bracken
+@when flag.st_pauls_roof && flagdays.st_pauls_roof >= 1 && flagdays.st_pauls_roof <= 25
+@once
+@weight 400
+@cooldown 9999
+
+@brief "第二天的报纸上有一张照片：穹顶在烟里。"
+@brief "布拉肯把它钉在了你的墙上。"
+
+@text
+书房。布拉肯把一张报纸拍在桌上，用红铅笔圈了头版。
+
+> 布拉肯：您看。穹顶还在。
+# TODO-VERIFY: 圣保罗幸存照片的见报日期与摄影者
+> 丘吉尔：谁拍的？
+> 布拉肯：不知道。消防队的人说，昨晚那儿站着一个穿大衣的，递了一整夜的水桶。
+
+柯尔维尔站在窗边。
+
+> 柯尔维尔：首相，那个人——
+> 丘吉尔：那是我。
+> 柯尔维尔：我知道。我只是想说，递水桶的人里有一个是女的。她一直在您左边。
+
+布拉肯把报纸翻过来，指着角落。
+
+> 布拉肯：还有这个。舰队街有人写，说首相该在唐宁街，不该在火场。
+> 丘吉尔：让他写。
+> 布拉肯：您不打算回一句？
+> 丘吉尔：我在那儿站了四个钟头，回一句要多久？
+
+@end
+
+@option put_it_on_the_wall
+@label 让人钉在墙上
+@hint 你会每天看见它。它会提醒你，你为什么在这儿。
+@effects
+  mind.meaning_sources.civilization += 0.04
+  mind.stress -= 2
+  people.bracken.trust += 3
+  people.colville.trust += 2
+  diary.add "圣保罗的照片钉在了书房墙上。柯尔维尔说，递水桶的人里有一个是女的。"
+@end
+
+@option leave_it_in_the_box
+@label 收进抽屉
+@hint 你不需要一张照片来提醒自己。
+@effects
+  mind.meaning_sources.destiny += 0.02
+  people.bracken.resentment += 1
+  diary.add "照片收进了抽屉。"
+@end
+
+# ---------------- 留在契克斯 ----------------
+
+@scene echo_st_pauls_chequers
+@kind daily
+@level B
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_black_dog
+@cast colville thompson
+@when flag.st_pauls_chequers && flagdays.st_pauls_chequers >= 1 && flagdays.st_pauls_chequers <= 25
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在契克斯守了一夜电话，每二十分钟问一次。"
+@brief "电话线那头的人后来不接了。"
+
+@text
+契克斯。早上八点。壁炉早就灭了。
+
+> 柯尔维尔：首相，伦敦那边来过三次电话。
+> 丘吉尔：谁打的？
+> 柯尔维尔：第一次是伊斯梅。第二次是布拉肯。第三次是消防队的一个中尉。
+
+汤普森把一杯茶放在你手边。茶已经不烫了。
+
+> 柯尔维尔：那个中尉说，穹顶还在。
+> 丘吉尔：他为什么不早说？
+> 柯尔维尔：他说，他前两次打过来，都是您先问的。
+
+你把茶杯端起来，又放下。
+
+> 汤普森：首相，您要不要吃点东西？
+> 丘吉尔：几点了？
+> 汤普森：八点。您一夜没睡。
+
+@end
+
+@option admit_it
+@label 承认：你该去的
+@hint 一句实话。汤普森会记住它。
+@effects
+  mind.insight += 0.05
+  mind.stress += 3
+  people.thompson.respect += 2
+  people.colville.trust += 2
+  diary.add "圣保罗那一夜我在契克斯。汤普森问我要不要吃点东西，我说八点了。"
+@end
+
+@option make_the_call
+@label 现在就打给消防队：问清楚了
+@hint 你会知道谁在火场。你会知道你在哪里。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.03
+  people.colville.trust += 1
+  diary.add "早上我打给了消防队。穹顶还在。我问的是谁在火场。"
+@end
+
+# ---------------- 一九四一年的计划 ----------------
+
+@scene echo_year_end_plan_1941
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast martin colville
+@when flag.year_end_plan_1941 && flagdays.year_end_plan_1941 >= 2 && flagdays.year_end_plan_1941 <= 45
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你把一九四一年的计划写出来了。马丁把它誊了一遍。"
+@brief "誊的时候他删掉了三行。"
+
+@text
+书房。马丁把誊清的计划放在你面前，纸边还湿着墨。
+
+> 马丁：我誊了一遍。有三行没抄。
+> 丘吉尔：哪三行？
+> 马丁：第二页那三行。写的是如果美国不参战、如果苏联不参战、如果两者都不。
+
+柯尔维尔在门口站着。
+
+> 马丁：首相，那三行是您半夜写的。写的时候您喝了酒。
+> 丘吉尔：字是我写的。
+> 马丁：字是您写的。意思不是。
+
+你把誊清的那份翻到第二页。那里是空的。
+
+> 丘吉尔：留着。空着就空着。
+> 马丁：留着？
+> 丘吉尔：等到有一天我敢把这三行补上，你再誊一遍。
+
+@end
+
+@option keep_the_gap
+@label 留着那三行空白
+@hint 你会记住你删掉了什么。
+@effects
+  mind.insight += 0.05
+  mind.meaning_sources.destiny += 0.02
+  people.martin.trust += 3
+  diary.add "马丁删掉了计划里的三行。我让他留着那三行空白。"
+@end
+
+@option rewrite_them
+@label 现在就补上：用清醒的字
+@hint 你会写下最坏的打算。你会把它锁进抽屉。
+@effects
+  mind.stress += 5
+  mind.insight += 0.03
+  mind.meaning_sources.duty += 0.03
+  people.martin.resentment += 2
+  diary.add "我把那三行补上了。写完锁进了抽屉。"
+@end
+
+# ---------------- 东区：即兴讲话之后 ----------------
+
+@scene echo_east_end_speech
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast bracken thompson
+@when flag.east_end_speech && flagdays.east_end_speech >= 2 && flagdays.east_end_speech <= 35
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在锡尔弗敦的街口说了话，没有讲稿。"
+@brief "报纸第二天登了。登的和说的不完全一样。"
+
+@text
+书房。布拉肯把三份报纸摊在桌上，每一份都圈了同一段。
+
+> 布拉肯：三家都写了您在街口讲话。没有一家写的是同一句。
+# TODO-VERIFY: 丘吉尔 1940-06-28 在东区的即兴讲话，报纸记载不一
+> 丘吉尔：我说的是什么？
+> 汤普森：首相，您说的时候我在您后面。您说了三句，第三句没说完，因为有人在哭。
+> 丘吉尔：哪一句没说完？
+> 汤普森：我不记得了。我只记得您停下来等。
+
+布拉肯用铅笔敲了敲报纸。
+
+> 布拉肯：这一家写的是"他们不会白受苦"。这一家写的是"我们会重建"。还有一家什么也没写，只写了那个男孩。
+> 丘吉尔：那个男孩叫阿尔伯特。
+> 布拉肯：您看，您记得的是名字。
+
+@end
+
+@option keep_the_name
+@label 让秘书处把阿尔伯特的名字记下来
+@hint 一个名字。一年以后你会想起它。
+@effects
+  mind.meaning_sources.civilization += 0.03
+  people.bracken.trust += 1
+  people.thompson.trust += 2
+  diary.add "报纸登了我在东区说的话，三家都不一样。我记得的是那个男孩，他叫阿尔伯特。"
+@end
+
+@option correct_the_press
+@label 让新闻局发一份订正
+@hint 你会拿到正确的版本。也会失去那个没说完的句子。
+@effects
+  headline.press += 1
+  headline.public -= 1
+  mind.meaning_sources.destiny += 0.02
+  diary.add "我让新闻局发了一份订正。汤普森说，第三句我没说完。"
+@end
+
+# ---------------- 东区：回了唐宁街之后 ----------------
+
+@scene echo_east_end_returned
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast colville
+@when flag.east_end_returned && flagdays.east_end_returned >= 2 && flagdays.east_end_returned <= 35
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你从东区回了唐宁街。红盒子还摆在桌上。"
+@brief "柯尔维尔什么也没说。他只是把窗帘拉开了一半。"
+
+@text
+书房。你从东区回来的时候，红盒子还摆在桌上，一动没动。
+
+> 柯尔维尔：首相，您走的时候我把窗帘拉上了。
+> 丘吉尔：为什么？
+> 柯尔维尔：东边有烟。这边看得见。
+
+他走到窗边，把窗帘拉开一半。
+
+> 柯尔维尔：国王和王后后来在那条街上待了很久。有人说，比您待得久。
+> 丘吉尔：我知道。
+> 柯尔维尔：我不是要说这个。我是说，他们走的时候，街上的人一直站着。
+
+他停了一下。
+
+> 柯尔维尔：首相，那条街上有一面墙，烧剩了半截。上面有人用粉笔写了三个字：「你们会来」。
+> 柯尔维尔：他们写的是您。
+
+@end
+
+@option go_back_tomorrow
+@label 明天再去一趟东区
+@hint 你会带上汤普森。你会带上相机。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.civilization += 0.05
+  headline.public += 3
+  people.colville.trust += 3
+  diary.add "柯尔维尔说，那面墙上写着「你们会来」。我明天再去一趟。"
+@end
+
+@option close_the_curtain
+@label 让他把窗帘拉上
+@hint 你已经回来了。回来就要做事。
+@effects
+  mind.stress += 3
+  mind.meaning_sources.civilization -= 0.03
+  people.colville.resentment += 2
+  diary.add "我让柯尔维尔把窗帘拉上了。"
+@end
+
+# ---------------- 雅典 ----------------
+
+@scene echo_athens_visit
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast eden ismay
+@when flag.athens_visit && flagdays.athens_visit >= 2 && flagdays.athens_visit <= 40
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在雅典下了飞机。十二月的风从卫城那边过来。"
+@brief "艾登把会议纪要放在你面前：昨天你们还隔着桌子对峙。"
+
+@text
+地图室。艾登把一份纪要摆在你面前，纸上有两处涂改。
+
+> 艾登：会议纪要。对方签了。
+> 丘吉尔：他们签的时候说什么？
+> 艾登：什么都没说。
+
+伊斯梅站在海图旁边。
+
+> 伊斯梅：首相，雅典那边来电：停火从中午开始生效。
+> 丘吉尔：上个月我们在那里向希腊人开枪。
+> 伊斯梅：是的。
+> 丘吉尔：停火以后街上有人出来吗？
+> 伊斯梅：还没有。
+
+你想起那天晚上你把窗关上，风从卫城那边过来。
+
+> 艾登：首相，您在雅典的时候，英国兵上个月开枪的那条街，您去了吗？
+> 丘吉尔：没有。
+> 艾登：为什么不去？
+> 丘吉尔：因为我不知道该说什么。
+
+@end
+
+@option say_it_plainly
+@label 让艾登照实记录：包括你不知道该说什么
+@hint 纪要会留下一句不该留下的话。
+@effects
+  mind.meaning_sources.civilization += 0.04
+  mind.insight += 0.04
+  people.eden.trust += 4
+  mind.stress += 3
+  diary.add "雅典会议纪要。我让艾登照实记：我没有去那条街，因为不知道该说什么。"
+@end
+
+@option leave_it_out
+@label 纪要只写结论
+@hint 停火生效。别的以后再说。
+@effects
+  mind.stress += 2
+  people.eden.trust += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "雅典的纪要只留了结论。"
+@end

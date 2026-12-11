@@ -1,0 +1,209 @@
+# 分支回响：1941 年 12 月的三项决定
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天到若干周之后演它的后果。
+# 说明：对话为基于史料的文学再现；每场只演玩家那一个选项的后果，不重述选择本身。
+# 史实边界：战役进程由战役脚本固定，本卷不改写胜负；关丹外海两舰的损失、香港的陷落、阿卡迪亚的次序都照史实。
+# 窗口：珍珠港两项决定落在 12-22 丘吉尔赴华盛顿之前；先欧后亚一项落在 12-27 柯廷声明见报之后。
+
+# ---------------- 讲稿先行：下院那篇演说 ----------------
+# 玩家在珍珠港当夜先写讲稿、第二天在下院说话；这条回响演那篇演说落到华盛顿和报馆里的后果。
+
+@scene echo_v8b_pearl_commons_speech
+@kind daily
+@level B
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast bracken colville martin
+@when flag.pearl_commons_speech && flagdays.pearl_commons_speech >= 5 && flagdays.pearl_commons_speech <= 12
+@once
+@weight 400
+@cooldown 9999
+
+@brief "八号那篇演说，美国的报纸登在头版，和罗斯福在国会的讲话并排。"
+@brief "马丁把宣战书的副本放在你手边。国王的签字和演说登在同一天的报纸上。"
+
+@text
+下院前厅。休会。布拉肯把一叠剪报摊在长凳上。
+
+> 布拉肯：八号那篇演说，美国的报纸全登了。
+> 丘吉尔：他们怎么写的？
+> 布拉肯：头版。和罗斯福在国会的讲话登在一起。
+
+柯尔维尔递上一份电报。
+
+> 柯尔维尔：华盛顿的回电。白宫要这篇稿子的全文。
+> 丘吉尔：谁在问？
+> 柯尔维尔：先是记者。罗斯福总统那边也问了。
+
+马丁手里是另一份文件。
+
+> 马丁：首相，宣战书的副本。国王签的字。
+> 丘吉尔：登在哪一天？
+> 马丁：八号。跟演说同一天。
+> 布拉肯：美国的报纸把这两件事并成了一条。
+
+布拉肯把剪报收拢。
+
+> 布拉肯：首相，稿子现在是公开的。华盛顿要引，美国的报馆也要引。
+> 丘吉尔：让他们引。
+> 布拉肯：引出去以后，那一段就不归我们管了。
+
+@end
+
+@option lend_the_text
+@label 把讲稿全文送华盛顿，随他们用
+@hint 美国的报馆会跟着引。那一段会变成两国的。
+@effects
+  stat.usa += 2
+  stat.press += 1
+  people.bracken.trust += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "八号那篇演说，美国的报纸整段引了。我把讲稿全文送去了华盛顿。"
+@end
+
+@option keep_the_text_here
+@label 不外发：讲稿留在议会记录里
+@hint 记录是英国自己的。美国的报馆会去找别的句子。
+@effects
+  stat.commons += 1
+  stat.press -= 1
+  people.bracken.respect -= 1.5
+  mind.stress += 1
+  diary.add "八号那篇演说，我没有外发。它留在议会记录里。"
+@end
+
+# ---------------- 先看新加坡：那一夜的清单 ----------------
+# 玩家在珍珠港当夜先查远东的船；这条回响演那份清单几天之后的样子，和它已经抄送出去的后果。
+
+@scene echo_v8b_far_east_check
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_darkest_hour
+@cast pound ismay
+@when flag.pearl_far_east_check && flagdays.pearl_far_east_check >= 5 && flagdays.pearl_far_east_check <= 12
+@once
+@weight 400
+@cooldown 9999
+
+@brief "庞德把你七号夜里要的那份清单送了回来。主力舰那一栏现在是空的。"
+@brief "这一页八号抄送过参谋长委员会，也发给了堪培拉和惠灵顿。"
+
+@text
+海军部地图室。庞德把一页纸放在海图上，纸边有几处铅笔改过的痕迹。
+
+> 庞德：首相，七号夜里您要的东西。远东的船和飞机，全在这一页上。
+> 丘吉尔：主力舰那一栏呢？
+> 庞德：空着。
+
+他用铅笔圈住那一行。
+
+> 庞德：八号海军部把这一页抄送了参谋长委员会，也发给了堪培拉和惠灵顿。那时候这一栏写着两艘。
+> 伊斯梅：今天早上堪培拉来了回电。他们问的正是这一栏。
+> 丘吉尔：他们怎么问的？
+> 伊斯梅：他们问，现在那里有什么。
+
+庞德把清单翻过来，背面是空的。
+
+> 庞德：首相，这一栏我填不上。能填进去的只有巡洋舰和驱逐舰，抽出来要从大西洋和地中海抽。
+> 伊斯梅：还有一层。七号夜里您要的是这一页。海军部从那天起把远东的缺口当作头等事项往上报。
+> 丘吉尔：报上去以后呢？
+> 伊斯梅：以后每一份报表都要多写一行：新加坡没有主力舰。
+> 庞德：抄送出去的那一份现在对不上了。要不要再发一份照实的，您定。
+
+@end
+
+@option send_the_true_list
+@label 把改过的清单再发一遍：照实写
+@hint 堪培拉会看见这一栏是空的。自治领会记住你让他们看了真数字。
+@effects
+  stat.dominions += 1.5
+  people.pound.respect += 1.5
+  stat.whitehall += 1
+  mind.stress += 1
+  diary.add "七号夜里我要的那份远东清单，今天照实发给了自治领。主力舰那一栏是空的。"
+@end
+
+@option hold_the_list
+@label 先压下：等海军部能填上这一栏
+@hint 自治领会继续按旧数字提问。海军部也只能照旧报。
+@effects
+  stat.dominions -= 1.5
+  people.ismay.trust += 1
+  people.pound.resentment -= 1
+  mind.stress += 1
+  diary.add "远东清单我先压下了。堪培拉还在按旧数字提问。"
+@end
+
+# ---------------- 先欧后亚：堪培拉的那句话 ----------------
+# 玩家在阿卡迪亚坚持"先欧后亚"；这条回响演这个次序落到澳大利亚和华盛顿的后果。
+# 同一面 flag 也由"给太平洋一个最低保障"那一项设置，正文按有没有那条底线分两段。
+
+@scene echo_v8b_germany_first
+@kind daily
+@level B
+@place white_house
+@cg white_house
+@music theme_politics
+@cast roosevelt harriman ismay
+@when flag.germany_first && flagdays.germany_first >= 5 && flagdays.germany_first <= 14
+@once
+@weight 400
+@cooldown 9999
+
+@brief "澳大利亚总理公开说，澳大利亚指望美国。这句话登在墨尔本的报纸上，转天到了华盛顿。"
+@brief "哈里曼把电报放在你面前。罗斯福问的是，澳大利亚人听见以后会怎么样。"
+
+@text
+白宫。哈里曼把一份电报放在桌上，纸很薄。
+
+> 哈里曼：首相，堪培拉的。墨尔本的报纸登了澳大利亚总理的一句话。
+> 丘吉尔：哪一句？
+> 哈里曼：澳大利亚指望美国。
+
+伊斯梅在门边，手里是另一封。
+
+> 伊斯梅：伦敦转来的。澳大利亚人问第六师和第七师什么时候动。
+> 丘吉尔：他们知道那两个师在哪里。
+> 伊斯梅：他们知道。他们还是问。
+
+{if flag.pacific_floor}
+> 伊斯梅：首相，还有一行。他们问，您给太平洋留的那条底线，包不包括澳大利亚的航线。
+{else}
+> 伊斯梅：首相，还有一行。他们问，华盛顿给太平洋留了什么。
+{/if}
+
+罗斯福的轮椅停在窗边。
+
+> 罗斯福：温斯顿，次序我认了。太平洋那边，你们打算怎么办？
+> 丘吉尔：欧洲先打完。
+> 罗斯福：这句话你说过。我问的是，澳大利亚人听见以后会怎么样。
+
+哈里曼把电报往你这边推了半寸。
+
+> 哈里曼：首相，堪培拉在等一句回话。华盛顿的报纸也在等。
+
+@end
+
+@option reply_with_the_order
+@label 回电只写次序：欧洲第一，部队不动
+@hint 话说得硬。澳大利亚人会把这句话记很久。
+@effects
+  stat.usa += 1
+  stat.dominions -= 2
+  people.roosevelt.trust += 1
+  mind.stress += 2
+  diary.add "澳大利亚人公开说他们指望美国。我回电只写了一句：欧洲第一，部队不动。"
+@end
+
+@option reply_with_the_numbers
+@label 把远东的清单和次序一起发给堪培拉
+@hint 他们会看见全部家底。也会看见这个次序是怎么定的。
+@effects
+  stat.dominions += 1.5
+  stat.political_capital -= 1
+  people.ismay.trust += 1
+  mind.stress += 1
+  diary.add "澳大利亚人公开说他们指望美国。我把远东的清单和次序一起发给了堪培拉。"
+@end

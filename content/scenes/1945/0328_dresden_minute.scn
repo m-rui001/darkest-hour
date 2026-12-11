@@ -1,0 +1,127 @@
+# 1945-03-28 夜 · 唐宁街十号书房
+# 史料：丘吉尔《第二次世界大战回忆录》第六卷《胜利与悲剧》；Webster & Frankland《The Strategic Air Offensive against Germany》
+#       第 4 卷；Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；Frederick Taylor《Dresden》；
+#       Gilbert《Winston S. Churchill》第 8 卷。
+# 本场为基于史料的文学再现：书房里的对话与三位空军将领的措辞为虚构；事件轮廓（03-28 丘吉尔关于"摧毁城市"的备忘录，
+#       致伊斯梅并转空军部与轰炸机司令部）取自史料与 docs/13 §一（续）3 月条目。
+# 史实说明：这份备忘录是已确认存在的文件。丘吉尔在其中表示不希望干涉空军的行动，同时请他们重新考虑
+#       "是否仅仅为了增加恐怖而轰炸德国城市"的问题。本场只短句引用，不整段转述。
+# 伦理标记（与 A9 德累斯顿同一立场）：不写"缩短战争所以必要"；不把死亡数字写死；四个选项都要有代价。
+#       备忘录是三月二十八日写的，德累斯顿是二月十三至十五日的事——它来得晚，这一点也要写出来。
+# TODO-VERIFY: 备忘录的收信人（伊斯梅）与确切措辞、发出日期（03-28）；空军部与轰炸机司令部此后的实际调整。
+# TODO-VERIFY: 丘吉尔 02-15 前后得知德累斯顿规模的日期与反应；docs/13 标为待查。
+# TODO-VERIFY: 德累斯顿死亡人数（2.5 万—3.5 万）；本场正文不出现具体数字。
+# TODO-VERIFY: 1945 年 3 月英国轰炸机司令部对城市轰炸的实际比重与"雷暴"行动之后的转向。
+
+@scene 1945-03-28-dresden-minute
+@kind decision
+@level B
+@date 1945-03-28
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast harris portal sinclair lindemann
+@once
+@priority 80
+
+@text
+三月二十八日，夜里。书桌上摊着一份你自己起草的东西，两页纸。
+
+> 柯尔维尔：首相，伊斯梅把稿子转给空军部之前，您要不要再看一遍？
+> 丘吉尔：看过了。
+> 辛克莱：首相，我得先说一句。这份东西到了轰炸机司令部，哈里斯会当成对他的不信任。
+> 波特尔：也会被美国人拿去用。他们现在比我们更想炸。
+> 教授：技术上没有问题。德国的城市已经被炸掉大半，剩下的目标价值在下降，损失在上升。
+> 丘吉尔：我要问的不是这个。
+
+（你把稿子拉过来。第一段写的是你不希望干涉空军的行动。第二段写的是请他们重新考虑，是否仅仅为了增加恐怖而轰炸德国城市。）
+
+> 哈里斯：首相，城市轰炸是这四年里唯一持续有效的手段。工厂会搬走，铁路会修好，一座城的中心炸掉，工厂就开不了工。
+> 丘吉尔：这一条我认。
+> 哈里斯：那您要改的是什么？
+> 丘吉尔：最后那一句。"为了增加恐怖"。
+> 波特尔：首相，二月的数字……
+> 丘吉尔：我不想听数字。
+
+（屋里安静了一会儿。壁炉里的火响了一声。）
+
+> 辛克莱：首相，这份稿子现在发出去，空军部很难做。哈里斯上个月还在说，他的机组是这场战争里最勇敢的人。
+> 哈里斯：我的机组是的。他们二十岁出头，每一趟出去，一半的人回不来。
+> 丘吉尔：我知道。
+> 哈里斯：您要发，我照办。我只请您在稿子里不要写"恐怖"这个词。他们在机舱里听不见这个词，可是他们的家属听得见。
+> 教授：首相。这份东西发出去的时间是三月二十八日。离德累斯顿已经六个星期了。
+> 丘吉尔：我知道。
+
+> 波特尔：首相，我们现在炸的目标里，有一半是铁路和油厂。城市排在后面。
+> 辛克莱：可是报纸上登的是城市。读者看到的是城市。
+> 哈里斯：首相，我的机组里有四分之一的人，死在去城市的路上。您要改目标清单，我改。您要在稿子里写"恐怖"，我也照收。
+> 丘吉尔：我要改的是清单。
+> 教授：清单改起来很快。伦敦那边要三周才能把新目标分下去。
+> 丘吉尔：三周就三周。
+
+> 柯尔维尔：首相，九点以前要交给伊斯梅。伊斯梅今晚在海军部，他会把副本分送空军部和轰炸机司令部。
+> 丘吉尔：来得及。
+
+{mood:depressive}
+你把两页纸对齐。六个星期。二月十三日夜里你批的是"照计划执行"，今天你写的是"重新考虑"。两份东西出自同一只手，中间隔着报纸上那些照片。
+{/mood}
+{mood:manic}
+你在稿子边上又加了一行：把目标清单重新排一遍，铁路、桥梁、煤油厂排在前面。打完这一仗，德国人要吃饭，要煤，要铁路。这些比城里的房子更管用。
+{/mood}
+
+@end
+
+@option send_the_minute
+@label 照原稿发出
+@hint 史实。六个星期之后，这份备忘录进了空军部与轰炸机司令部。
+@effects
+  stat.dresden_level -= 0.1
+  war.air.raids_week -= 5
+  people.harris.resentment += 5
+  mind.meaning_sources.civilization += 0.05
+  mind.stress += 9
+  diary.add "我把那份备忘录发了出去。措辞没有改。哈里斯会不高兴。"
+  toast "1945年3月28日：发出关于轰炸德国城市的备忘录"
+@end
+
+@option water_it_down
+@label 改缓和
+@hint 把"恐怖"换成"士气"。意思还在，刺没有了。
+@effects
+  stat.dresden_level -= 0.05
+  people.harris.resentment += 2
+  people.sinclair.respect += 2
+  mind.meaning_sources.civilization += 0.02
+  mind.stress += 7
+  diary.add "我把备忘录里的字眼改得缓和了一些。辛克莱认为这样空军部好办。"
+  toast "备忘录措辞放缓"
+@end
+
+@option do_not_send
+@label 不发
+@hint 空军在打仗。你签过字的东西已经在执行了。
+@effects
+  stat.dresden_level += 0.05
+  people.harris.respect += 3
+  mind.meaning_sources.civilization -= 0.05
+  mind.stress += 10
+  mind.valence -= 0.02
+  diary.add "我把那份稿子压在了抽屉里。打仗的时候改命令，比不改更糟。"
+  toast "备忘录未发出"
+@end
+
+@option add_a_clause
+@label 加上"除军事必要外"
+@hint 把城市轰炸限定在军事目标上。哈里斯会问：那还剩什么。
+@effects
+  stat.dresden_level -= 0.15
+  war.air.raids_week -= 10
+  war.theater.russia.strength -= 0.05
+  people.harris.resentment += 7
+  people.portal.respect += 3
+  mind.meaning_sources.civilization += 0.06
+  mind.stress += 11
+  diary.add "我在备忘录里加了一条：城市轰炸以军事必要为限。哈里斯会有话说。"
+  toast "备忘录加入"军事必要"限定"
+@end

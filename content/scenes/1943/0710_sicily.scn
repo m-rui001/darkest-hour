@@ -1,0 +1,129 @@
+# 1943-07-10 白天 · 唐宁街十号地图室
+# 史料：丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》第 12–13 章；Alexander 回忆录；
+#       Montgomery《El Alamein to the River Sangro》；Cunningham《A Sailor's Odyssey》；Tedder 回忆录；
+#       Atkinson《The Day of Battle》；Gilbert《Winston S. Churchill》第 7 卷下册。
+# 本场为基于史料的文学再现：地图室内的对话措辞、人物站位与先后次序均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明："哈士奇"行动 07-10 凌晨开始，登陆船队在夜间被风暴吹散，空降兵（英第 1 空降师、美第 82 空降师）
+#           因导航与友军防空火力误击而损失惨重。07-10 晚丘吉尔在唐宁街得知首日登陆成功的消息。
+# 史实说明：登陆后蒙哥马利主张沿东海岸北上（卡塔尼亚平原），亚历山大与美方主张在岛的西部也施压，
+#           7 月中旬亚历山大调整部署，令美军第 7 集团军（巴顿）向西西里西部迂回。08-17 墨西拿被占。
+# 丘吉尔演说只作短句引用。
+# TODO-VERIFY: 登陆当夜风暴与空降兵损失的具体数字（英第 1 空降师与美第 82 空降师的伤亡）。
+# TODO-VERIFY: 蒙哥马利与亚历山大在 7 月中旬调整部署的确切日期与往来电报。
+# TODO-VERIFY: 07-10 丘吉尔得知登陆消息的时间与场合。
+
+@scene 1943-07-10-sicily
+@kind decision
+@level B
+@date 1943-07-10
+@phase day
+@place map_room
+@cg map_room
+@music theme_black_dog
+@cast alexander montgomery cunningham tedder ismay
+@once
+@priority 80
+
+@text
+七月十日，地图室。桌上摊着西西里的图，海图压在图上，上面钉着昨夜船队的航迹。
+
+（昨夜的天气很坏。登陆船队在风里散开，有些驳船漂到了离预定海滩十几公里的地方。空降兵的滑翔机有一半落在海里。）
+
+> 坎宁安：首相，首批登陆船已经在滩头。天亮以后，德国人的飞机从意大利本土和撒丁起飞，第一批轰炸机已经到了。
+> 特德：我们的战斗机在掩护海滩，德国的战斗机也在。制空权今天是五五开。
+> 亚历山大：岸上的抵抗比预想的弱。意大利守军有两个德国师，其余是意大利人。
+> 蒙哥马利：我的两个军都上了岸。卡塔尼亚平原在前面，德国人一定会守那里。
+
+（你在图上找卡塔尼亚。它在岛的东岸，埃特纳火山的南面。）
+
+> 伊斯梅：首相，损失报告到了。空降兵这一夜损失惨重，滑翔机掉进海里，运输机被自己的高射炮打下来一批。
+> 丘吉尔：他们本来是要去守住桥的。
+> 伊斯梅：桥现在在德国人手里。
+
+（地图上的西西里像一块三角形的石头。岛的西端是巴勒莫，东端是墨西拿，墨西拿对面就是意大利本土的靴尖。）
+
+（这一仗的目的写在计划里：把德国人从地中海挤出去，让船队能走这条近路。）
+
+（从直布罗陀到亚历山大的船队，绕过西西里南端就能省下绕道好望角的几千公里。马耳他就在岛的南边，岛上的人已经守了两年。）
+
+（六月里潘泰莱里亚不战而降，那座小岛是被炸服的，德国人一兵没上。今天西西里有德国人的两个师，意大利人的十几个师散布在全岛。意大利人会不会像潘泰莱里亚那样放下武器，要看第一天的仗打成什么样。）
+
+> 蒙哥马利：首相，我要在东岸一直打下去。德国人越往北退，补给线越短，我们的越长。
+> 亚历山大：东岸的山道只有一条，德国人一个师就能堵住。岛的西部还有一半没动，那里有巴勒莫，有德国人的机场。
+> 特德：从西部的机场起飞，我们的船队整条航线都在德国人的眼皮底下。
+
+（两个方案指向同一个问题：时间。墨索里尼前天倒台，罗马在乱，德国人正在往意大利本土调兵。）
+
+> 坎宁安：首相，港口不够用。岛上的港口只有几个，登陆船队卸载要靠它们，护航船队也要靠它们。
+> 丘吉尔：船队不能断。
+> 坎宁安：船队不断，滩头就慢。
+
+（你记得一九四〇年的纳尔维克和一九四一年的希腊。登陆作战最险的时刻在最初的四十八小时，那四十八小时里什么都缺。）
+
+{mood:manic}
+你把图上的箭头一直画到墨西拿。德国人要守卡塔尼亚，那就让他们守，我们从西边绕过去，把巴勒莫拿下来，把机场拿下来。墨索里尼已经倒了，意大利人在等着看谁赢。
+{/mood}
+{mood:depressive}
+你看着那些掉进海里的滑翔机。计划书上写着空降兵去守桥，纸上没有写着他们会在夜里被风吹散。岛上现在有几千个英国兵在沙滩上，德国人的轰炸机在头顶上。
+{/mood}
+
+@end
+
+@option montgomery_plan
+@label 用蒙哥马利的计划：东岸直取
+@hint 一条路，兵力集中。德国人堵住山道就得硬啃。
+@effects
+  flag.husky_montgomery = true
+  stat.husky_progress += 0.15
+  war.theater.mediterranean.strength -= 0.1
+  people.montgomery.respect += 2
+  people.alexander.respect -= 1
+  mind.stress += 6
+  diary.add "西西里。我让蒙哥马利按他的办法打东岸。德国人在卡塔尼亚堵着他，那条山道不好走。"
+  toast "1943年7月10日：盟军登陆西西里"
+@end
+
+@option alexander_plan
+@label 用亚历山大的计划：东西并进
+@hint 兵力分散，两处都要补给。岛的西部拿下，航线才安全。
+@effects
+  flag.husky_alexander = true
+  stat.husky_progress += 0.1
+  war.air.air_superiority += 0.05
+  war.theater.mediterranean.strength -= 0.2
+  stat.ic -= 2
+  people.alexander.trust += 2
+  people.montgomery.resentment += 2
+  mind.stress += 7
+  diary.add "西西里。我让亚历山大东西并进。蒙哥马利不高兴，机场不拿下来，船队整条航线都在德国人眼皮底下。"
+  toast "1943年7月10日：盟军登陆西西里"
+@end
+
+@option airborne_first
+@label 再投入空降兵，把失去的桥夺回来
+@hint 夜里跳伞的代价昨夜已经付过了。夺回桥，卡塔尼亚平原就打开。
+@effects
+  flag.husky_airborne = true
+  stat.husky_progress += 0.12
+  war.air.losses_week += 6
+  stat.bomber_crew_loss += 0.01
+  mind.stress += 9
+  mind.meaning_sources.destiny += 0.02
+  diary.add "西西里。昨夜空降兵掉进海里，桥在德国人手里。我要再跳一次。"
+  toast "1943年7月10日：盟军登陆西西里"
+@end
+
+@option cautious
+@label 稳妥为上：先巩固滩头，港口优先
+@hint 慢。德国人在往意大利本土调兵，墨索里尼的倒台不会等人。
+@effects
+  flag.husky_cautious = true
+  stat.husky_progress += 0.03
+  war.theater.mediterranean.morale += 0.05
+  war.naval.tonnage += 0.1
+  stat.italy_surrender_pressure -= 5
+  mind.stress += 5
+  mind.sleep_debt += 1
+  diary.add "西西里。我要他们先站稳，把港口修好再往里推。慢是慢一点，船队等不起第二次失败。"
+  toast "1943年7月10日：盟军登陆西西里"
+@end

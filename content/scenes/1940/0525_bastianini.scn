@@ -1,0 +1,133 @@
+# 1940-05-25 晚 · 唐宁街十号书房
+# 哈利法克斯会见意大利大使巴斯蒂亚尼尼。
+# 史料：CAB 65/5（1940-05-25）；丘吉尔《风云紧急》第 8 章；哈利法克斯日记；
+#       丘吉尔致罗斯福电（1940-05-26 回电"我们将在海滩上战斗"之背景）。
+# 对话为基于史料的文学再现。巴斯蒂亚尼尼未登记于 people.json，以转述出现。
+# TODO-VERIFY: 会见日期（5 月 25 日）与地点（外交部而非唐宁街十号）——本场按哈利法克斯当晚向首相回报处理。
+
+@scene 1940-05-25-bastianini
+@kind decision
+@level B
+@date 1940-05-25
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast halifax colville
+@once
+@priority 100
+
+@text
+唐宁街十号二楼书房只亮着一盏铜座台灯，厚重窗帘拉得滴水不漏——窗下人行道上，穿钢盔的哨兵靴子叩着青石板来回。
+
+哈利法克斯推门进来时带着夜里的湿寒，手里捏着一份白纸黑字的备忘录，往你案头一放，连椅子也没拉。
+
+> 哈利法克斯：首相，我今天下午同意大利大使巴斯蒂亚尼尼密谈了一个钟头。
+
+那位老练的罗马外交官，历来话讲三分、留七分在嘴皮底下嚼。
+
+> 哈利法克斯：他开口便试探，倘若法军全线停火，大英帝国作何打算。照他的说法，墨索里尼并不情愿同英国拼一场你死我活的大战，罗马真正惦记的只是地中海的航道与体面。
+> 丘吉尔：他还透出什么口风？
+> 哈利法克斯：他说，只要伦敦肯递个话，罗马愿意出面替双方牵线。
+
+你掀开那页工整的备忘录。外相的字迹清瘦挺拔，页边空处还用铅笔细细标了几道记号。
+
+{mood:depressive}
+屋里暖气早停了，纸面凉得沁骨。有人自告奋勇替你把这场没底的仗收尾，换了别人怕早松了口气，你却只觉背脊生寒。
+{/mood}
+{mood:manic}
+“牵线！”你嗤笑一声，把备忘录重重拍在紫檀桌面上，“他墨索里尼也配来给大英帝国牵线？叫巴斯蒂亚尼尼滚回罗马听着——英国的仗怎么收场，轮不到罗马的歌剧院老板操心！”
+{/mood}
+
+> 丘吉尔：勋爵，他有没有交代清楚，到底什么叫“坐下来谈”？
+> 哈利法克斯：没有实话。每逢问到边界与条件，他便绕去谈欧洲文明的未来。这种含糊其辞，本来就是外交试探的套数。
+> 丘吉尔：含糊的词句最要命。今天咱们对含糊点一次头，过三个月德国人就会拎着那张纸上门讨说法，说是英国首相亲口应允的。
+
+哈利法克斯没立刻接口，修长的身躯踱到壁炉上方的欧洲地图前，仰起下巴打量那片正迅速变色的海峡。
+
+> 哈利法克斯：首相，请别把我当作举白旗的人。我替国家留一条退路。一个大国彻底没了转圜余地，往往会做出比割让港口更愚蠢的举动。
+
+张伯伦那把折得整整齐齐的雨伞又冒了出来，还有一九三八年秋天赫斯顿机场雨幕里那张挥舞的纸片。
+
+> 丘吉尔：罗斯福今天早晨也拍来了电报。
+> 哈利法克斯：华盛顿怎么讲？
+> 丘吉尔：他在电报里把美利坚的中立法案搬出来挡驾，末了倒客气，祝咱们交好运。
+
+“好运。”你把这两个字在齿间嚼了一下，苦得跟冷掉的茶渣一样。
+
+> 哈利法克斯：首相，从华盛顿那边盘算，我反倒更占理。只要伦敦肯亮出谈判的诚意，罗斯福在国会山反而好替英国说话；一个通情达理的盟友，比一个死硬到底的孤注一掷者容易叫美国人掏腰包。
+> 丘吉尔：勋爵，您把洋基佬的心思全看颠倒了！美国商人绝不肯把真金白银借给一个已经准备收摊的铺子。他们只会押注给还在流血拼命、死都不肯关门的硬汉。
+
+哈利法克斯唇角紧抿，没再争辩，只用那只健全的右手把备忘录往前一推，推到台灯光圈正中，逼着你非看不可。
+
+> 丘吉尔：巴斯蒂亚尼尼的原话里，到底还有什么？一字不漏报给我听。
+> 哈利法克斯：他担保，意大利绝不觊觎大不列颠本土的寸土。
+> 丘吉尔：他口口声声说的是“大不列颠”，可半个字没敢提“英帝国”。
+
+门缝无声滑开，柯尔维尔夹着硬皮记事本站在门框阴影里，神色拘谨得像个误闯禁区的学徒。
+
+> 柯尔维尔：首相，发往华盛顿的回电底稿已经拟好了……
+
+真希望这二十四岁的年轻人方才在走廊外头，什么也没听真切。
+
+@end
+
+@option forbid_mediation
+@label 禁止：任何形式的接触都必须停止
+@hint 把那条门缝死死堵上！要是让哈利法克斯嗅到一点松动，五月二十六日他能翻了天。
+@effects
+  flag.bastianini_meeting = true
+  flag.mediation_forbidden = true
+  mind.stress += 8
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.06
+  mind.sleep_debt += 1.5
+  people.halifax.resentment += 10
+  people.halifax.trust -= 6
+  people.colville.trust += 3
+  politics.cabinet_unity -= 2
+  headline.national_will += 3
+  diary.add "哈利法克斯见了巴斯蒂亚尼尼。我禁止任何形式的接触。罗斯福来电说美国不会参战。"
+  toast "1940年5月25日：英意接触被叫停"
+@end
+
+@option permit_mediation
+@label 允许：让哈利法克斯继续谈，但不作承诺
+@hint 只开一条缝看看风向，不碍事……可门缝这东西，一旦开了就会自己变宽。
+@effects
+  flag.bastianini_meeting = true
+  flag.mediation_authorized = true
+  mind.stress += 10
+  mind.valence -= 0.06
+  mind.meaning_sources.duty -= 0.06
+  mind.meaning_sources.destiny -= 0.04
+  mind.sleep_debt += 1.5
+  people.halifax.trust += 10
+  people.halifax.resentment -= 5
+  people.colville.trust -= 4
+  people.attlee.trust -= 5
+  politics.cabinet_unity -= 3
+  headline.national_will -= 4
+  diary.add "我允许哈利法克斯继续和意大利人谈，但不作承诺。柯尔维尔在门口站着。"
+  toast "外交部获准继续与意大利接触"
+@end
+
+@option keep_silent
+@label 不作答复：让罗斯福的电报替你回答
+@hint 今晚我什么都不回答——让他们自己去猜。
+@effects
+  flag.bastianini_meeting = true
+  flag.mediation_silence = true
+  mind.stress += 6
+  mind.valence -= 0.02
+  mind.meaning_sources.friendship += 0.03
+  mind.sleep_debt += 1.0
+  mind.willpower -= 0.02
+  people.halifax.resentment += 5
+  people.roosevelt.trust += 2
+  people.colville.trust += 1
+  politics.cabinet_unity -= 1
+  headline.political_capital -= 1
+  diary.add "哈利法克斯来报告意大利人的口信。我没有答复他。我先给罗斯福回电。"
+  toast "丘吉尔连夜回电罗斯福"
+@end

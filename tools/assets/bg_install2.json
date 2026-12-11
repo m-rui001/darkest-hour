@@ -1,0 +1,13 @@
+{
+  "_doc": "第二批：剩下的 8 张。",
+  "items": {
+    "moscow_kremlin": { "titles": ["File:7352.1. Moscow. Grand Kremlin Garden.jpg", "File:7334.1. Flower beds of the Moscow Kremlin.jpg"] },
+    "whitehall": { "search": "Whitehall London", "must": ["Whitehall"] },
+    "washington": { "titles": ["File:White House Exterior, North Portico-03-28-1948.jpg"] },
+    "berlin": { "search": "Berlin Alexanderplatz 1930s", "must": ["Berlin"] },
+    "dublin": { "search": "Grafton Street Dublin 1930", "must": ["Dublin"] },
+    "marrakech_villa": { "titles": ["File:Maroc Marrakech Souk Luc Viatour 2.jpg"] },
+    "no10_bathroom": { "search": "bathroom interior casement window", "must": ["BATHROOM"] },
+    "countryside": { "search": "Kent countryside", "must": [] }
+  }
+}

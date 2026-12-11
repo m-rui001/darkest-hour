@@ -1,0 +1,86 @@
+# 1940-09-13 下午 · 白金汉宫
+# 白金汉宫被炸；国王与王后视察东区；王后："我们受得住。"
+# 史料：丘吉尔《他们最光辉的时刻》；George VI 战时日记；The Times 1940-09-14；帝国战争博物馆图片档案。
+# 丘吉尔原文只作短句引用，其余为基于史料的文学再现。
+# TODO-VERIFY: 王后"我们受得住"（We can take it）一语的原始出处多系于当日对东区民众的即兴回答，
+#              措辞有"We can take it"与"We can take anything"两说；本场用前者。
+
+@scene 1940-09-13-palace
+@kind decision
+@level B
+@date 1940-09-13
+@phase day
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_darkest_hour
+@cast george_vi queen_elizabeth colville
+@once
+@priority 90
+
+@text
+白金汉宫中弹了。
+
+德军投下五颗重磅炸弹时，国王与王后正待在王宫地下掩体里——夫妻俩三天前才刚刚从苏格兰乡下赶回伦敦。戈林的飞行员这一回把准星从东区码头直接挪到了帝国王冠头顶。
+
+> 柯尔维尔：首相，白金汉宫内线刚报过来——陛下与王后皆无大碍，可正宫庭院与北翼共中了五颗炸弹。
+> 丘吉尔：五颗？
+> 柯尔维尔：是，王室私人礼拜堂炸塌了半边。
+
+你放下听筒。百叶窗缝隙外头，伦敦西南角的浓烟还在往半空翻滚。才不过六个夜晚前，你还同国王立在唐宁街门廊里，隔着泰晤士河望见东区火光冲天；谁料这回炸弹直接砸进了王宫大门。
+@page
+下午两点半，国王和王后坐进一辆卸下皇室徽章的普通深蓝轿车，径直去了东区废墟。随行没带一个报社摄影师。
+
+汽车停在满目瓦砾的狭窄街口。穿着素净淡紫大衣的伊丽莎白王后踏着碎玻璃走下石阶，四周捧着热水壶、扛着铁锹的街坊渐渐认出她来，嘈杂的巷子霎时安静下去。王后站在断墙前望了一眼这群灰色脸庞，嗓音不大，却字字清楚。
+
+> 伊丽莎白王后：……如今我们终于也能正眼看东区的街坊了——我们受得住。
+
+人群里没人喊万岁，倒是有个头发花白的妇人忽然掩住脸哭出声来。
+
+这句家常得近乎顽固的话半小时内便顺着电话线传回唐宁街十号书房。柯尔维尔拿着记录纸站在你桌边，笔尖还停在半空。
+
+> 柯尔维尔：首相，宫廷总管打来电话请示，白金汉宫遇袭一事，是否要请您今晚替王室发布一份安民声明？
+> 丘吉尔：不必。
+> 柯尔维尔：半句声明也不发？
+> 丘吉尔：王后替整个伦敦把要紧的话全说完了。我再多嘴反倒添蛇足。
+
+@end
+
+@option send_message
+@label 给国王发一封电报
+@hint 红盒子不会等人，今晚先把公文批完，防空洞的会明天再开。
+@effects
+  people.george_vi.trust += 5
+  people.george_vi.intimacy += 3
+  people.queen_elizabeth.trust += 4
+  mind.meaning_sources.civilization += 0.03
+  mind.stress -= 2
+  headline.crown += 2
+  diary.add "白金汉宫被炸。国王与王后去了东区。王后说：我们受得住。"
+  toast "1940年9月13日：白金汉宫被炸"
+@end
+
+@option visit_palace
+@label 亲自去王宫
+@hint 不必写太长，就几句话——让白金汉宫知道，我还站在他们这边。
+@effects
+  people.george_vi.trust += 7
+  people.george_vi.intimacy += 4
+  people.queen_elizabeth.trust += 5
+  people.colville.resentment += 2
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.03
+  headline.crown += 3
+  diary.add "去了白金汉宫。国王站在被炸毁的礼拜堂前面，没有说话。"
+  toast "你去了白金汉宫"
+@end
+
+@option stay_working
+@label 留在办公室
+@hint 国王和王后刚回宫里，炸弹就落下来了，我得亲自过去看看他们。
+@tone depressive
+@effects
+  people.george_vi.trust -= 2
+  mind.stress += 2
+  headline.political_capital += 1
+  diary.add "白金汉宫被炸。我留在了办公室。"
+@end

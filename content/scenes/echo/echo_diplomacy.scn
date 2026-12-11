@@ -1,0 +1,420 @@
+# 分支回响（三）：外交
+# 规则同 echo_people.scn。
+
+# ---------------- 超级机密与美国 ----------------
+
+@scene echo_ultra_shared
+@kind daily
+@level C
+@place bletchley_hut
+@cg bletchley_hut
+@music theme_politics
+@cast ismay
+@when flag.ultra_shared_us && flagdays.ultra_shared_us >= 14 && flagdays.ultra_shared_us <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "布莱切利送来一份备忘录：美国人开始自己破译日本人的密码了。"
+@brief "伊斯梅问，要不要把德国海军的部分也给他们。"
+
+@text
+布莱切利。伊斯梅把一份备忘录放在你面前。
+
+> 伊斯梅：美国人现在自己破译日本人的密码了。
+> 丘吉尔：那德国海军的部分呢？
+> 伊斯梅：还没有给他们。
+
+他翻到第二页。
+
+> 伊斯梅：首相，我们给出去的每一份，都会在六个月后出现在别人的桌子上。
+> 丘吉尔：包括德国人的？
+> 伊斯梅：包括德国人的。
+
+@end
+
+@option share_naval_too
+@label 连德国海军的部分一起给
+@hint 大西洋会好过一点。秘密会薄一点。
+@effects
+  flag.ultra_uboat_shared = true
+  stat.usa += 2
+  stat.ultra -= 1
+  people.ismay.trust += 3
+  diary.add "我把德国海军密码的部分也给了美国人。"
+@end
+
+@option hold_it_back
+@label 留着：只给已经给过的
+@hint 伊斯梅会照办。布莱切利会松一口气。
+@effects
+  people.ismay.trust += 4
+  stat.ultra += 1
+  diary.add "我决定不再扩大超级机密的共享范围。"
+@end
+
+# ---------------- 莫斯科 ----------------
+
+@scene echo_moscow_promise
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.moscow_promise && flagdays.moscow_promise >= 21 && flagdays.moscow_promise <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "斯大林发来一封电报，问的是承诺的日期。"
+@brief "伊斯梅把电报放在桌上，没有说话。"
+
+@text
+书房。斯大林发来一封电报。
+
+伊斯梅把电报放在桌上，没有说话。电报只有两行：第二战场什么时候开。
+
+> 伊斯梅：首相，我们回什么？
+> 丘吉尔：照实说。
+> 伊斯梅：照实说是哪一句？
+> 丘吉尔：照实说是——我们在准备。
+
+伊斯梅把笔递给你。
+
+> 伊斯梅：那这句话写进去，斯大林会再问一次。下个月。
+
+@end
+
+@option answer_honestly
+@label 写"我们在准备"
+@hint 他会再问。每问一次，信任少一点。
+@effects
+  stat.ussr -= 1
+  people.ismay.trust += 3
+  mind.stress += 2
+  diary.add "斯大林问第二战场。我回了一句：我们在准备。"
+@end
+
+@option promise_date
+@label 给一个明确的日期
+@hint 承诺会变成债务。日期到了要还。
+@effects
+  flag.second_front_promised_1943 = true
+  stat.ussr += 2
+  mind.stress += 4
+  diary.add "斯大林问第二战场。我给了一个明确的日期。"
+@end
+
+# ---------------- 米尔斯克比尔 ----------------
+
+@scene echo_mers_after
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.mers_ultimatum && flagdays.mers_ultimatum >= 10 && flagdays.mers_ultimatum <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "米尔斯克比尔的炮声停了。庞德把战报放在你面前。"
+@brief "他说法国人现在知道英国人说到做到。这句话他说得很慢。"
+
+@text
+地图室。米尔斯克比尔的炮声停了。庞德把战报放在你面前。
+
+> 庞德：一千二百九十七名法国水兵死亡。
+> 丘吉尔：我们的损失？
+> 庞德：两架飞机。
+
+他把战报翻过去。
+
+> 庞德：首相。法国人现在知道英国人说到做到。
+> 丘吉尔：这是好事。
+> 庞德：这是危险的事。他们会记住这一天，在战后清算。
+
+@end
+
+@option own_it
+@label 公开承担：这是我的命令
+@hint 法国人会恨你。也会记住你没有推给别人。
+@effects
+  stat.press += 0.5
+  stat.free_france += 1
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.04
+  diary.add "米尔斯克比尔之后，我公开承担了责任。"
+@end
+
+@option let_admiralty_answer
+@label 让海军部出面解释
+@hint 责任会分散。你会轻松一点。
+@effects
+  people.pound.trust -= 3
+  mind.stress -= 1
+  stat.free_france -= 1
+  diary.add "米尔斯克比尔之后，我让海军部出面解释。"
+@end
+
+# ---------------- 戴高乐 ----------------
+
+@scene echo_de_gaulle
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast de_gaulle
+@when flag.de_gaulle_recognized_early && flagdays.de_gaulle_recognized_early >= 14 && flagdays.de_gaulle_recognized_early <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "戴高乐来见你。他站着说话，不肯坐。"
+@brief "他说自由法国现在有三千人。他说这句话的时候下巴抬得很高。"
+
+@text
+书房。戴高乐来见你。他站着说话，不肯坐。
+
+> 戴高乐：首相，自由法国现在有三千人。
+> 丘吉尔：三千人。
+> 戴高乐：三千人里有一千人是从米尔斯克比尔逃出来的。
+
+他站在窗前，没有看你。
+
+> 戴高乐：您承认了我们。这件事我记着。
+> 丘吉尔：我承认的是法国。
+> 戴高乐：法国就是我，首相。现在是。
+
+@end
+
+@option back_him
+@label 支持他：承认他是自由法国的领袖
+@hint 他会记住。英法关系会绑在他身上。
+@effects
+  stat.free_france += 2
+  people.de_gaulle.trust += 5
+  people.de_gaulle.respect += 3
+  diary.add "戴高乐来见我。我承认他是自由法国的领袖。"
+@end
+
+@option keep_distance
+@label 保持距离：承认法国，不承认他
+@hint 他会记仇。他会记很久。
+@effects
+  people.de_gaulle.trust -= 4
+  people.de_gaulle.resentment += 6
+  stat.free_france -= 1
+  diary.add "戴高乐来见我。我只承认法国，不承认他。"
+@end
+
+# ---------------- 爱尔兰 ----------------
+
+@scene echo_eire
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast halifax
+@when flag.eire_pressure_ports && flagdays.eire_pressure_ports >= 14 && flagdays.eire_pressure_ports <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "都柏林发来一份照会：爱尔兰不会交出港口，但也不会让德国人用。"
+@brief "哈利法克斯说，这已经是爱尔兰人能给的全部。"
+
+@text
+书房。哈利法克斯把都柏林的照会放在桌上。
+
+> 哈利法克斯：爱尔兰不会交出港口。
+> 丘吉尔：他们知道德国人随时可以登陆吗？
+> 哈利法克斯：他们知道。
+
+他翻到第二页。
+
+> 哈利法克斯：但他们也不会让德国人用。这是他们能给的全部，首相。
+> 丘吉尔：这不够。
+> 哈利法克斯：这已经比三个月前多了一句。
+
+@end
+
+@option accept_standstill
+@label 接受：不再施压
+@hint 都柏林会松一口气。港口仍然是空的。
+@effects
+  flag.eire_respect = true
+  stat.eire += 3
+  people.halifax.trust += 3
+  diary.add "爱尔兰不肯交出港口。我决定不再施压。"
+@end
+
+@option keep_pressure
+@label 继续施压：要他们明确表态
+@hint 他们会躲得更远。
+@effects
+  stat.eire -= 3
+  people.halifax.respect -= 2
+  diary.add "爱尔兰不肯交出港口。我继续施压。"
+@end
+
+# ---------------- 印度 ----------------
+
+@scene echo_quit_india
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast amery
+@when flag.quit_india_negotiated && flagdays.quit_india_negotiated >= 21 && flagdays.quit_india_negotiated <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "阿默里带回一句话：甘地愿意见你，但只在一个条件下。"
+@brief "条件是战后印度必须独立。"
+
+@text
+书房。阿默里刚从印度回来。
+
+> 艾默里：甘地愿意见您。
+> 丘吉尔：条件呢？
+> 艾默里：战后印度必须独立。
+
+他把帽子握在手里。
+
+> 艾默里：首相，我必须说清楚——这不是谈判的开场白。这是他的底线。
+> 丘吉尔：我知道。
+> 艾默里：那您要见他吗？
+
+@end
+
+@option meet_gandhi
+@label 见他：听他把话说完
+@hint 会谈不会有结果。但帝国会开始松动。
+@effects
+  stat.india += 4
+  stat.imperial_integrity -= 2
+  people.amery.trust += 3
+  mind.meaning_sources.civilization += 0.03
+  diary.add "甘地愿意见我，条件是战后印度独立。我决定去见他。"
+@end
+
+@option refuse_meeting
+@label 不见：印度现在不能谈
+@hint 阿默里会照办。印度人会记住。
+@effects
+  stat.india -= 4
+  stat.imperial_integrity += 1
+  people.amery.respect -= 2
+  diary.add "甘地要战后独立作为见面条件。我没有见他。"
+@end
+
+# ---------------- 大西洋宪章 ----------------
+
+@scene echo_atlantic_charter
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.atlantic_charter_signed && flagdays.atlantic_charter_signed >= 14 && flagdays.atlantic_charter_signed <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "艾登把宪章的八条抄了一份给你。第三条是自决权。"
+@brief "他说美国人起草的时候没有问过我们。"
+
+@text
+书房。艾登把大西洋宪章的八条抄了一份给你。
+
+> 艾登：第三条，自决权。
+> 丘吉尔：这一条是谁写的？
+> 艾登：美国人起草的时候没有问过我们。
+
+他用铅笔在第三条下面画了一道。
+
+> 艾登：首相，这一条对印度、对埃及、对我们所有的自治领都适用。
+> 丘吉尔：我知道它适用。
+> 艾登：那我们签不签？
+
+@end
+
+@option sign_with_reservation
+@label 签：加一句"适用于欧洲"
+@hint 罗斯福会接受这个措辞。印度人会记住。
+@effects
+  stat.usa += 2
+  stat.india -= 2
+  people.eden.trust += 3
+  diary.add "大西洋宪章第三条是自决权。我加了一句：适用于欧洲。"
+@end
+
+@option sign_as_is
+@label 照签不误
+@hint 美国的信任会上升。帝国的裂痕会加深。
+@effects
+  stat.usa += 3
+  stat.imperial_integrity -= 3
+  stat.india += 2
+  diary.add "大西洋宪章我照签了。第三条是自决权。"
+@end
+
+# ---------------- 巴多里奥 ----------------
+
+@scene echo_badoglio
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_politics
+@cast eden
+@when flag.badoglio_terms_accepted && flagdays.badoglio_terms_accepted >= 14 && flagdays.badoglio_terms_accepted <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "巴多里奥的停战条款传回来了。艾登说意大利人签得很快。"
+@brief "他说签得快是因为他们怕德国人，怕我们还排在后头。"
+
+@text
+地图室。巴多里奥的停战条款传回来了。
+
+> 艾登：意大利人签得很快。
+> 丘吉尔：有多快？
+> 艾登：三天。
+
+他把条款放在桌上。
+
+> 艾登：他们签得快，是因为他们怕德国人，怕我们还排在后头。
+> 丘吉尔：这有区别吗？
+> 艾登：对条款没有。对战后有。
+
+@end
+
+@option honour_terms
+@label 严格按条款办
+@hint 意大利会成为共同交战方。国王会留在位子上。
+@effects
+  flag.italy_co_belligerent = true
+  stat.press += 0.5
+  people.eden.trust += 3
+  diary.add "意大利停战条款我严格照办。"
+@end
+
+@option demand_more
+@label 追加条件：要他们先交出舰队
+@hint 谈判会拖。德国人会先动手。
+@effects
+  flag.badoglio_more_terms = true
+  people.eden.respect -= 2
+  mind.stress += 2
+  diary.add "我向意大利人追加了条件：先交出舰队。"
+@end

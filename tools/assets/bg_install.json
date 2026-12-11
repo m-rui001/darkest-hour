@@ -1,0 +1,32 @@
+{
+  "_doc": "人工指定的 Commons 文件标题（titles）或沿用自动挑选（from_pick）。",
+  "items": {
+    "map_room": { "titles": ["File:Map Room, Churchill War Rooms.jpg", "File:Churchill War Rooms - the map room.JPG"] },
+    "war_cabinet_room": { "titles": ["File:20191102 Churchill War Rooms meeting room.jpg", "File:Churchill-War-Rooms-London Telephone Room.jpg"] },
+    "cabinet_room": { "titles": ["File:20191102 Churchill War Rooms conference room.jpg", "File:20191102 Churchill War Rooms meeting room.jpg"] },
+    "no10_study": { "titles": ["File:1272626 I CHARTWELL, The Secratary's Room Westerham 20250908 0019.jpg", "File:1272626 I CHARTWELL, The Drawing Room Westerham 20250908 0012.jpg"] },
+    "no10_dining": { "titles": ["File:1272626 I CHARTWELL, The Dining Room Westerham 20250908 0004.jpg"] },
+    "no10_bathroom": { "titles": ["File:Bathroom, 10 Downing Street.jpg", "File:Chartwell bathroom.jpg"] },
+    "chequers_drawing": { "titles": ["File:1272626 I CHARTWELL, The Drawing Room Westerham 20250908 0012.jpg"] },
+    "chequers_dining": { "titles": ["File:1272626 I CHARTWELL, The Dining Room Westerham 20250908 0010.jpg"] },
+    "chequers_garden": { "titles": ["File:Chequers House from the drive - geograph.org.uk - 1304645.jpg", "File:Chequers (cropped).jpg"] },
+    "admiralty_map_room": { "titles": ["File:Admiralty House - Music Room.jpeg", "File:Gorgeous staircase, Admiralty House.jpg"] },
+    "no10_bedroom": { "from_pick": true },
+    "no10_garden": { "from_pick": true },
+    "commons_chamber": { "from_pick": true },
+    "commons_lobby": { "from_pick": true },
+    "chartwell_studio": { "from_pick": true },
+    "chartwell_garden": { "from_pick": true },
+    "chartwell_pond": { "from_pick": true },
+    "bletchley_hut": { "from_pick": true },
+    "bomber_command": { "from_pick": true },
+    "white_house": { "from_pick": true },
+    "sussex_square": { "from_pick": true },
+    "nursing_home": { "from_pick": true },
+    "train": { "from_pick": true },
+    "plane": { "from_pick": true },
+    "cairo": { "from_pick": true },
+    "gibraltar": { "from_pick": true },
+    "tehran": { "from_pick": true }
+  }
+}

@@ -1,0 +1,573 @@
+# 分支回响（六）：1940 年本土
+# 规则同 echo_people.scn。
+
+# ---------------- 大翼之争 ----------------
+
+@scene echo_big_wing
+@kind daily
+@level C
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast dowding park
+@when flag.bob_big_wing && flagdays.bob_big_wing >= 10 && flagdays.bob_big_wing <= 120
+@once
+@weight 420
+@cooldown 9999
+
+@brief "大翼编队在肯特上空打了一仗。战报很厚。"
+@brief "道丁没有说话。帕克说了一句。"
+
+@text
+乌克斯布里奇。大翼编队在肯特上空打了一仗。
+
+道丁没有说话。帕克说了一句。
+
+> 帕克：首相，今天我们击落敌机四十一架。
+> 丘吉尔：损失呢？
+> 帕克：十一架。
+
+道丁把战报翻到最后一页。
+
+> 道丁：今天在肯特上空，我们的喷火有六架是被自己人的轰炸机打下来的。
+> 帕克：那是识别问题。
+> 道丁：识别问题在三千米高空上不是问题。
+
+两个人都没有再说话。
+
+@end
+
+@option back_big_wing
+@label 支持大翼：集中兵力是对的
+@hint 战果会继续。误伤会继续。
+@effects
+  flag.adler_big_wing = true
+  people.park.trust += 4
+  people.dowding.respect -= 3
+  stat.generals -= 0.5
+  diary.add "大翼编队在肯特打了胜仗。我支持继续集中兵力。"
+@end
+
+@option back_dowding
+@label 支持道丁：按中队分散作战
+@hint 帕克会失望。道丁会松一口气。
+@effects
+  people.dowding.trust += 5
+  people.park.respect -= 2
+  diary.add "大翼编队在肯特打了胜仗。我支持道丁的分散作战。"
+@end
+
+# ---------------- 柏林空袭 ----------------
+
+@scene echo_berlin_1940
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.adler_berlin_raid && flagdays.adler_berlin_raid >= 7 && flagdays.adler_berlin_raid <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "我们炸了柏林。波特尔把照片放在你面前。"
+@brief "他说这不是报复。他说这是让德国人知道我们还活着。"
+
+@text
+地图室。我们炸了柏林。
+
+> 波特尔：首相，柏林的仓库区和铁路编组站起火。
+> 丘吉尔：我们的损失？
+> 波特尔：两架轰炸机。
+
+他把照片收起来。
+
+> 波特尔：首相，这不是报复。
+> 丘吉尔：那是什么？
+> 波特尔：是让德国人知道我们还活着。而且离他们很近。
+
+@end
+
+@option keep_going
+@label 继续：每周一次
+@hint 战果不大。士气会涨。
+@effects
+  flag.adler_fighters_up = true
+  stat.public += 1
+  people.portal.trust += 3
+  diary.add "我们炸了柏林。我下令每周一次。"
+@end
+
+@option stop_berlin
+@label 到此为止：把炸弹留给工厂
+@hint 波特尔会同意。
+@effects
+  people.portal.respect += 2
+  diary.add "我们炸了柏林。我下令到此为止。"
+@end
+
+# ---------------- 海峡冲刺 ----------------
+
+@scene echo_channel_dash
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.channel_dash_attack && flagdays.channel_dash_attack >= 7 && flagdays.channel_dash_attack <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "沙恩霍斯特和格奈森瑙冲过了海峡。庞德把海图铺在桌上。"
+@brief "他说这是海军部这一年的耻辱。"
+
+@text
+地图室。沙恩霍斯特和格奈森瑙冲过了海峡。
+
+庞德把海图铺在桌上。他的手很稳。
+
+> 庞德：首相，它们从布雷斯特出发，穿过英吉利海峡，进了北海。
+> 丘吉尔：我们的船在哪里？
+> 庞德：在错误的地点。
+
+他用铅笔在海图上画了一个圈。
+
+> 庞德：这是海军部这一年的耻辱。我请求把这份报告原样呈给下院。
+
+@end
+
+@option publish_report
+@label 原样公开：让下院看
+@hint 海军部会难堪。庞德会感激。
+@effects
+  people.pound.trust += 6
+  people.pound.respect += 4
+  stat.commons += 0.5
+  stat.opposition_threat += 1
+  diary.add "德国战列舰冲过海峡。庞德要求把报告原样交给下院，我同意了。"
+@end
+
+@option suppress_it
+@label 压下来：现在不是追究的时候
+@hint 庞德会照办。他会记住。
+@effects
+  people.pound.trust -= 4
+  stat.opposition_threat -= 0.5
+  diary.add "德国战列舰冲过海峡。我把报告压了下来。"
+@end
+
+# ---------------- 俾斯麦号 ----------------
+
+@scene echo_bismarck
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.bismarck_hunt && flagdays.bismarck_hunt >= 7 && flagdays.bismarck_hunt <= 90
+@once
+@weight 420
+@cooldown 9999
+
+@brief "俾斯麦号击沉了胡德号。庞德在地图室里站了一夜。"
+@brief "他说现在只剩两条船能拦住它。"
+
+@text
+地图室。俾斯麦号击沉了胡德号。
+
+庞德在地图前站了一夜。
+
+> 庞德：首相，胡德号上有一千四百人。
+> 丘吉尔：俾斯麦号在哪里？
+> 庞德：朝布雷斯特去。
+
+他用铅笔点了两个位置。
+
+> 庞德：现在只剩两条船能拦住它。英王乔治五世号和威尔士亲王号。
+> 丘吉尔：那就派出去。
+> 庞德：已经派出去了。
+
+@end
+
+@option all_in
+@label 全部压上：不惜代价
+@hint 舰队会疲惫。这是丘吉尔式的一赌。
+@effects
+  flag.bismarck_all_in = true
+  mind.meaning_sources.destiny += 0.03
+  mind.stress += 4
+  people.pound.trust += 2
+  diary.add "俾斯麦号击沉胡德号。我下令全部压上。"
+@end
+
+@option keep_the_home_fleet
+@label 留一支舰队看家
+@hint 庞德会同意。战果会慢。
+@effects
+  flag.bismarck_cautious = true
+  people.pound.respect += 3
+  diary.add "俾斯麦号击沉胡德号。我留了一支舰队看家。"
+@end
+
+# ---------------- 避难所 ----------------
+
+@scene echo_shelters
+@kind daily
+@level C
+@place east_end_street
+@cg east_end_street
+@music theme_war
+@cast clementine
+@when flag.blitz_shelters_visited && flagdays.blitz_shelters_visited >= 7 && flagdays.blitz_shelters_visited <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你去了一趟地铁里的避难所。回来以后，克莱门汀问你他们说了什么。"
+@brief "你说他们没有谈战争。"
+
+@text
+你去了一趟地铁里的避难所。
+
+回来以后，克莱门汀在书房门口等你。
+
+> 克莱门汀：他们说了什么？
+> 丘吉尔：他们没有谈战争。
+> 克莱门汀：那他们谈什么？
+> 丘吉尔：谈孩子，谈房租，谈谁家的猫丢了。
+
+她笑了一下。
+
+> 克莱门汀：那你去了有什么用？
+> 丘吉尔：他们看见我去了。
+
+@end
+
+@option go_again
+@label 再去一次：带克莱门汀一起
+@hint 她会同意。伦敦人会记住首相夫妇。
+@effects
+  stat.public += 2
+  people.clementine.intimacy += 4
+  mind.meaning_sources.civilization += 0.03
+  diary.add "我带克莱门汀一起去了避难所。"
+@end
+
+@option send_ministers
+@label 让大臣们轮流去
+@hint 效果会摊薄。但会常态化。
+@effects
+  stat.public += 1
+  stat.cabinet_unity += 0.5
+  diary.add "我让大臣们轮流去地铁避难所。"
+@end
+
+# ---------------- 考文垂 ----------------
+
+@scene echo_coventry
+@kind daily
+@level C
+@place coventry_cathedral
+@cg coventry_cathedral
+@music theme_darkest_hour
+@cast clementine
+@when flag.coventry_silence && flagdays.coventry_silence >= 5 && flagdays.coventry_silence <= 90
+@once
+@weight 420
+@cooldown 9999
+
+@brief "考文垂被炸了。你没有提前警告任何人。"
+@brief "你在书房里坐了一夜。克莱门汀没有问为什么。"
+
+@text
+考文垂被炸了。你没有提前警告任何人。
+
+你在书房里坐了一夜。克莱门汀没有问为什么。
+
+> 克莱门汀：教堂还在。
+> 丘吉尔：只剩墙了。
+> 克莱门汀：墙还在。
+
+她把一件外套放在你椅背上。
+
+> 克莱门汀：温斯顿，如果有一天这件事被人知道——
+> 丘吉尔：那就让人知道。
+
+@end
+
+@option confess_to_cabinet
+@label 告诉内阁：这是我的决定
+@hint 内阁会震动。你会失去一点信任。
+@effects
+  stat.cabinet_unity -= 2
+  mind.stress -= 4
+  mind.insight += 0.03
+  diary.add "考文垂之后，我告诉了内阁：这是我的决定。"
+@end
+
+@option carry_it_alone
+@label 一个人扛：不必让任何人知道
+@hint 你会睡不好。这件事会跟着你。
+@effects
+  mind.stress += 6
+  mind.sleep_debt += 1.0
+  diary.add "考文垂之后，我一个人扛着。"
+@end
+
+# ---------------- 拆除贫民窟 ----------------
+
+@scene echo_dehousing
+@kind daily
+@level C
+@place east_end_street
+@cg east_end_street
+@music theme_politics
+@cast bevin
+@when flag.dehousing_minute && flagdays.dehousing_minute >= 14 && flagdays.dehousing_minute <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你那份"拆除贫民窟"的指令被泄漏了。贝文来问是不是真的。"
+@brief "他说工党不会支持。"
+
+@text
+书房。你那份"拆除贫民窟"的指令被泄漏了。
+
+> 贝文：首相，是您签的吗？
+> 丘吉尔：是。
+> 贝文：工党不会支持。
+
+他把报纸放在桌上。上面是那两页指令的照片。
+
+> 贝文：您写的是"贫民窟里的居民应该被安置到别处"。伦敦人会读成另一句话。
+> 丘吉尔：哪一句？
+> 贝文：读成"把他们赶走"。
+
+@end
+
+@option withdraw_it
+@label 撤回指令：改由地方议会自行安置
+@hint 贝文会满意。伦敦东区的问题会继续。
+@effects
+  people.bevin.trust += 5
+  stat.public += 1
+  diary.add "拆除贫民窟的指令被泄漏。我撤回了它。"
+@end
+
+@option push_through
+@label 坚持：战时不能有贫民窟
+@hint 工党会记仇。战后会有用。
+@effects
+  people.bevin.resentment += 6
+  stat.public -= 1.5
+  stat.opposition_threat += 1
+  diary.add "拆除贫民窟的指令被泄漏。我坚持不撤。"
+@end
+
+# ---------------- 乔治十字 ----------------
+
+@scene echo_george_cross
+@kind daily
+@level C
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_family
+@cast george_vi
+@when flag.gc_civilian && flagdays.gc_civilian >= 7 && flagdays.gc_civilian <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "国王把一枚乔治十字勋章别在一个十四岁的男孩胸前。"
+@brief "男孩是第一个拿到它的平民。"
+
+@text
+白金汉宫。国王把一枚乔治十字勋章别在一个十四岁的男孩胸前。
+
+男孩是第一个拿到它的平民。他站得很直，眼睛看着国王的肩章。
+
+> 乔治六世：你叫什么？
+> 男孩：托马斯，陛下。
+> 乔治六世：你做了什么？
+> 男孩：我把妹妹从废墟里背出来了。
+
+国王没有再问。他把勋章别正。
+
+@end
+
+@option invite_the_boy
+@label 请他和他妹妹来唐宁街
+@hint 一个下午。伦敦人会知道。
+@effects
+  stat.public += 1.5
+  mind.valence += 0.04
+  mind.stress -= 3
+  diary.add "国王给一个十四岁的男孩授了乔治十字勋章。我请他们兄妹来唐宁街。"
+@end
+
+@option let_it_be
+@label 不打扰他们
+@hint 这件事本来就该是安静的。
+@effects
+  mind.stress -= 1
+  diary.add "国王给一个男孩授了乔治十字勋章。我没有打扰他们。"
+@end
+
+# ---------------- 张伯伦去世 ----------------
+
+@scene echo_chamberlain
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast clementine
+@when flag.chamberlain_obituary && flagdays.chamberlain_obituary >= 3 && flagdays.chamberlain_obituary <= 60
+@once
+@weight 440
+@cooldown 9999
+
+@brief "张伯伦去世了。克莱门汀问你要不要去参加葬礼。"
+@brief "你说他签过慕尼黑。"
+
+@text
+张伯伦去世了。
+
+克莱门汀在书房门口。
+
+> 克莱门汀：你去吗？
+> 丘吉尔：他签过慕尼黑。
+> 克莱门汀：我知道。但他也签了今天。
+
+她把一份名单放在桌上。
+
+> 克莱门汀：这是他要见的人。你在上面。
+
+@end
+
+@option state_funeral
+@label 举行国葬：他是前任首相
+@hint 保守党会记住。工党会议论。
+@effects
+  flag.chamberlain_state_funeral = true
+  stat.commons += 1
+  people.attlee.respect -= 1
+  mind.stress += 2
+  diary.add "张伯伦去世。我为他举行了国葬。"
+@end
+
+@option private_memorial
+@label 只去参加私人悼念
+@hint 低调。两边都不满意。
+@effects
+  flag.chamberlain_private_memorial = true
+  stat.commons -= 0.5
+  diary.add "张伯伦去世。我只去参加了私人悼念。"
+@end
+
+# ---------------- 莫斯利 ----------------
+
+@scene echo_mosley
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast attlee
+@when flag.mosley_detained && flagdays.mosley_detained >= 14 && flagdays.mosley_detained <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "莫斯利被拘留了。艾德礼来问一件事：他的妻子和孩子怎么办。"
+@brief "他说这不是法律问题。"
+
+@text
+书房。莫斯利被拘留了。
+
+> 艾德礼：首相，奥斯瓦尔德·莫斯利已经关进布里克斯顿。
+> 丘吉尔：他有什么话说？
+> 艾德礼：他说这是政治迫害。
+
+他停了一下。
+
+> 艾德礼：我来问的不是这个。他的妻子黛安娜·米特福德和两个孩子，现在没有人管。
+> 丘吉尔：法律怎么写？
+> 艾德礼：法律没有写。这不是法律问题。
+
+@end
+
+@option house_the_family
+@label 安置他们：孩子不能跟着父亲坐牢
+@hint 艾德礼会记你的好。右翼会骂你。
+@effects
+  people.attlee.trust += 5
+  people.attlee.respect += 3
+  stat.press -= 0.5
+  mind.meaning_sources.civilization += 0.03
+  diary.add "莫斯利被拘留。我安排了他的妻子和孩子。"
+@end
+
+@option leave_to_officials
+@label 交给内政部处理
+@hint 艾德礼会照办。他不会满意。
+@effects
+  people.attlee.respect -= 2
+  diary.add "莫斯利被拘留。他的家眷交给内政部处理。"
+@end
+
+# ---------------- SOE ----------------
+
+@scene echo_soe
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.soe_approved && flagdays.soe_approved >= 21 && flagdays.soe_approved <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "SOE 成立三个月了。伊斯梅带来一份名单，上面是第一批派出去的人。"
+@brief "他说名单上有两个名字他不认识。"
+
+@text
+书房。SOE 成立三个月了。
+
+> 伊斯梅：首相，这是第一批派出去的人。三十七个。
+> 丘吉尔：都训练过了？
+> 伊斯梅：都训练过了。
+
+他把名单翻到第二页。
+
+> 伊斯梅：有两个名字我不认识。
+> 丘吉尔：为什么？
+> 伊斯梅：因为他们不在我们的档案里。SOE 的人自己招的。
+
+@end
+
+@option demand_oversight
+@label 要求每两周报一次名单
+@hint 效率会低。伊斯梅会松一口气。
+@effects
+  people.ismay.trust += 4
+  stat.intelligence += 1
+  mind.insight += 0.02
+  diary.add "我要求 SOE 每两周报一次名单。"
+@end
+
+@option let_them_work
+@label 放手让他们干
+@hint 战果会更快。名单会更长。
+@effects
+  people.ismay.respect -= 2
+  stat.intelligence += 2
+  diary.add "我让 SOE 放手去干。"
+@end

@@ -1,0 +1,468 @@
+# 分支回响：1942–43 年的七项决定
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；不确定处标 TODO-VERIFY。
+# 史实边界：这一卷不改写战役脚本既定的战争进程，回响只演决定之后的人事、电报与报纸。
+# TODO-VERIFY: 克里普斯离印日期与国大党、穆斯林联盟答复的先后次序；总督林利思戈的私信内容各家记载不一。
+# TODO-VERIFY: 英苏条约签署日与批准程序；1942 年 6 月苏方照会所列物资与船期；真理报评论的口径。
+# TODO-VERIFY: 比尔哈凯姆空投运输机的来源与架次；戴高乐 1942 年 6 月在伦敦的公开表态。
+# TODO-VERIFY: 亚历山大单独签发开罗电报的执行情况；奥金莱克 1942 年 8 月离埃赴印与东方军司令部职务的交涉。
+# TODO-VERIFY: 停战声明推迟后巴多里奥政府与盟军之间的往来；布林迪西方面提出要求的日期。
+# TODO-VERIFY: 意大利舰队赴马耳他的日期与英国舰队在地中海的位置；马耳他燃料的补充方式。
+# TODO-VERIFY: 德黑兰会议记录中波兰条款的措辞；波兰流亡政府 1943 年 12 月的声明内容。
+
+# ---------------- 克里普斯的方案 ----------------
+# 玩家坚持"战后自治领地位"的原方案；这条回响演使团破裂以后，那份文本在伦敦成了什么。
+
+@scene echo_v8_cripps_offer
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast cripps amery
+@when flag.cripps_offer && flagdays.cripps_offer >= 23 && flagdays.cripps_offer <= 75
+@once
+@weight 440
+@cooldown 9999
+
+@brief "克里普斯从德里回来了。方案原样带回伦敦，没有一个人签字。"
+@brief "艾默里说：这份文本以后每一场谈判都要从它谈起。"
+
+@text
+书房。克里普斯从德里回来了，箱子里的方案一份没有少。
+
+> 克里普斯：首相，我在德里待了三周。尼赫鲁要的是现在，甘地要的也是现在。穆斯林联盟要的是另一句话。
+> 丘吉尔：总督怎么说？
+> 克里普斯：总督说，谁都不签，联合政府就成立不了。
+
+艾默里把几份答复按日期排开。
+
+> 艾默里：国大党的答复只有半页。联盟的答复长一些，后面附了一份备忘录。
+> 丘吉尔：备忘录写的是什么？
+> 艾默里：写的是印度教徒和穆斯林的地位，战后由各自决定。这句话我们没有答应。
+
+他把方案的打印稿放回桌上，稿子的边角已经卷了。
+
+> 艾默里：首相，这份文本现在有两重用处。对我们，它是一句已经说出口的话。对印度人，它是他们拒绝过的东西。
+> 克里普斯：以后再谈，起点就是这两样。
+> 丘吉尔：起点是这份方案。
+> 艾默里：也可能是他们的拒绝。
+
+伦敦的报纸在登使团破裂的消息。有一家写，伦敦许给印度人的是战后的事，印度人没有收。
+
+> 艾默里：还有总督的一封私信。他问这份方案要不要公布。公布了，英国对印度的话就有了字据；不公布，这就是一次使团的记录。
+> 克里普斯：我在德里说过，方案是伦敦的诚意。这句话要不要公开，伦敦得自己定。
+
+@end
+
+@option publish_the_offer
+@label 公布方案全文：这是英国对印度的政策
+@hint 国大党会更硬。以后每一场谈判都要从这份文本出发。
+@effects
+  stat.imperial_integrity += 1.5
+  stat.india -= 2
+  politics.press += 1
+  people.amery.trust += 2
+  mind.stress += 2
+  diary.add "克里普斯从德里回来。我把方案全文公布，作为英国对印度的政策。"
+@end
+
+@option keep_it_in_the_file
+@label 不公布：让它留在使团的档案里
+@hint 以后怎么谈都留有余地。印度人会说伦敦没有政策。
+@effects
+  stat.india -= 1
+  people.cripps.respect -= 2
+  people.amery.respect += 1
+  mind.stress += 1
+  diary.add "克里普斯从德里回来。方案留在使团的档案里，没有公布。"
+@end
+
+# ---------------- 只签条约 ----------------
+# 玩家只签了英苏同盟条约，没有承诺第二战场；这条回响演签字以后，莫斯科拿这张纸来要什么。
+
+@scene echo_v8_anglo_soviet_1942
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden maisky
+@when flag.anglo_soviet_1942 && flagdays.anglo_soviet_1942 >= 7 && flagdays.anglo_soviet_1942 <= 30
+@once
+@weight 440
+@cooldown 9999
+
+@brief "条约在伦敦签了字，文本送到了莫斯科。真理报把它登在头版。"
+@brief "迈斯基带来一份照会，要的是船期。"
+
+@text
+书房。条约在伦敦签了字，文本已经送到了莫斯科。
+
+> 艾登：驻莫斯科大使馆的报告。真理报把条约登在头版，旁边还有一篇社论。
+> 丘吉尔：社论说什么？
+> 艾登：社论说，条约签了，东线的压力还在。莫斯科现在要的是船期。
+
+迈斯基坐在靠门的那把椅子上。
+
+> 迈斯基：首相先生，我今天带来的是一份照会。
+> 丘吉尔：照会写的是什么？
+> 迈斯基：苏联政府请英国把下个月的船期往前挪。坦克、飞机、铝，每一项后面都有日期。
+
+艾登把船期表摊开。日期一栏写在右边，字很小。
+
+> 艾登：首相，下个月的船期已经排满。要往前挪，就得从地中海那边抽。
+> 迈斯基：俄国的工厂在乌拉尔，运到前线要两千公里。这句话我五月在伦敦说过。
+> 丘吉尔：我记得。
+> 迈斯基：那您现在告诉我，日期能不能往前挪。
+
+窗外有雨。壁炉里的火没有生。
+
+@end
+
+@option move_the_dates_up
+@label 把下个月的船期往前挪
+@hint 俄国人记得。地中海的护航要薄一层。
+@effects
+  stat.ussr += 2
+  people.maisky.trust += 2
+  war.theater.mediterranean.strength -= 0.1
+  mind.stress += 2
+  diary.add "条约签了，莫斯科要的是船期。我把下个月的船期往前挪了。"
+@end
+
+@option let_the_treaty_speak
+@label 不动船期：条约已经签了
+@hint 省下护航舰。莫斯科会说英国人只给了纸。
+@effects
+  stat.ussr -= 1.5
+  people.eden.trust += 2
+  mind.stress += 1
+  diary.add "条约签了，莫斯科要的是船期。我没有动下个月的船期。"
+@end
+
+# ---------------- 比尔哈凯姆 ----------------
+# 玩家让自由法国第一旅死守；这条回响演守到第二个星期，空投和报纸各要伦敦付什么。
+
+@scene echo_v8_bir_hakeim_held
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay de_gaulle
+@when flag.bir_hakeim_held && flagdays.bir_hakeim_held >= 6 && flagdays.bir_hakeim_held <= 15
+@once
+@weight 440
+@cooldown 9999
+
+@brief "柯尼希上校的电报还是那一句话。空投量加了一倍。"
+@brief "戴高乐要的不是弹药。他要伦敦正式说一声，这支部队是谁的。"
+
+@text
+地图室。比尔哈凯姆的电报压在沙丘图上，纸角是湿的。
+
+> 伊斯梅：首相，柯尼希上校今天上午的电报。弹药靠空投，水也靠空投。
+> 丘吉尔：运输机从哪里抽的？
+> 伊斯梅：马耳他那边。那条航线上个月已经损失了三条船。
+
+戴高乐站在地图旁边。
+
+> 戴高乐：首相，我的旅从五月底守到现在。伦敦的报纸登了他们的名字。
+> 丘吉尔：名字登了，弹药和飞机还是那么多。
+> 戴高乐：我要的是一件简单的事。伦敦正式说一声，这支部队是自由法国的部队。
+> 丘吉尔：他们本来就是。
+> 戴高乐：报纸上登的是柯尼希上校的名字，没有写自由法国。维希的电台说他们是叛徒。我要一句英国政府的话。
+
+伊斯梅把空投的吨位表推过来。
+
+> 伊斯梅：首相，空投量这几天加了一倍。抽一处薄一处。
+> 戴高乐：抽的是马耳他的航线。那条航线是我们的，也是你们的。
+> 伊斯梅：马耳他的粮食和燃料也走同一条航线。
+
+> 丘吉尔：柯尼希上校还能守几天？
+> 伊斯梅：他没有给数字。他说，命令到之前，旅不撤。
+
+@end
+
+@option recognise_the_brigade
+@label 以英国政府的名义，正式承认这支部队
+@hint 戴高乐要的就是这一句。华盛顿对维希还留着门。
+@effects
+  stat.free_france += 3
+  people.de_gaulle.trust += 3
+  politics.press += 1
+  stat.usa -= 1
+  mind.stress += 1
+  diary.add "比尔哈凯姆的自由法国旅还在守。我以英国政府的名义正式承认了这支部队。"
+@end
+
+@option keep_the_airlift_for_malta
+@label 把运输机调回马耳他航线
+@hint 马耳他的补给能接上。比尔哈凯姆要靠剩下的东西守。
+@effects
+  war.theater.mediterranean.strength += 0.1
+  stat.free_france -= 1.5
+  people.de_gaulle.resentment += 2
+  mind.stress += 2
+  diary.add "我把运输机调回马耳他航线。比尔哈凯姆的空投减了一半。"
+@end
+
+# ---------------- 开罗换人 ----------------
+# 玩家一次换掉两级指挥；这条回响演命令执行以后，开罗那条电报线变成了什么。
+
+@scene echo_v8_aluks_change
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay alan_brooke
+@when flag.aluks_change && flagdays.aluks_change >= 20 && flagdays.aluks_change <= 70
+@once
+@weight 420
+@cooldown 9999
+
+@brief "开罗的电报现在只有一个签名。"
+@brief "蒙哥马利要整训，亚历山大在最后一封后面加了一行：请伦敦不要催。"
+
+@text
+地图室。开罗换人以后，伦敦收到的电报变了样。
+
+> 伊斯梅：首相，开罗的来电现在只有一个签名。
+> 丘吉尔：以前是三个。
+> 伊斯梅：以前三个人各发各的。现在伦敦听到的是一个声音。
+
+伊斯梅把开罗换人以后的四封电报按日期排开。
+
+> 伊斯梅：头两封说，到任第一周开了两次准将以上的会，第二周改了部署图。
+> 伊斯梅：第三封说，第 8 集团军要先停下来整训，整训完了再谈进攻。
+> 伊斯梅：第四封是亚历山大将军签的。他同意这个判断，请伦敦不要催。
+
+你在第四封下面画了一道线。
+
+伦敦的报纸把这次换人写成"撤换"。开罗的报纸写的是"改组"。
+
+> 伊斯梅：首相，还有一封。奥金莱克将军的。
+> 丘吉尔：他说什么？
+> 伊斯梅：他问东方军司令部的事，伦敦什么时候给答复。他没有提开罗。
+
+艾伦·布鲁克把四封电报收成一叠。
+
+> 艾伦·布鲁克：首相，两个人一起换是我的建议。现在帝国总参谋长手里只有一条线。伦敦要什么，开罗答什么，都走这一条。
+
+@end
+
+@option write_to_auchinleck
+@label 给奥金莱克写一封亲笔信，把换人的理由讲明白
+@hint 他会回信。印度那头的指挥会稳一些。
+@effects
+  people.auchinleck.resentment -= 3
+  people.auchinleck.respect += 1
+  politics.generals += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "开罗换人以后，我给奥金莱克写了信，把换人的理由讲明白。"
+@end
+
+@option back_the_new_men
+@label 不写信：让新指挥官自己立住
+@hint 亚历山大和蒙哥马利会记着这份信任。奥金莱克不会。
+@effects
+  people.alexander.trust += 2
+  people.montgomery.trust += 2
+  people.auchinleck.resentment += 2
+  mind.stress -= 1
+  diary.add "开罗换人以后，我没有给奥金莱克写信。开罗的电报现在只有一个签名。"
+@end
+
+# ---------------- 停战声明压后 ----------------
+# 玩家把停战的公布压过了原定的钟点；这条回响演声明发出去以后，意大利的部队还是没有等到命令。
+
+@scene echo_v8_armistice_delayed
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay alan_brooke
+@when flag.armistice_delayed && flagdays.armistice_delayed >= 9 && flagdays.armistice_delayed <= 22
+@once
+@weight 440
+@cooldown 9999
+
+@brief "停战的声明压过了原定的钟点。意大利那边没有人接到过通知。"
+@brief "布林迪西来了一封电报，问伦敦为什么没有给一个钟点。"
+
+@text
+地图室。停战的声明压过了原定的钟点。
+
+> 伊斯梅：首相，声明是压着发的。意大利那边没有人接到过通知。
+> 丘吉尔：意大利的部队呢？
+> 伊斯梅：半岛上的师没有接到命令。德国人已经到了营房和仓库。
+
+艾伦·布鲁克把登陆场的报告放在海图上。
+
+> 艾伦·布鲁克：首相，登陆场那边最要紧的几天已经过去了。
+> 丘吉尔：代价呢？
+> 艾伦·布鲁克：意大利本土有几十个师，巴尔干还有几十个。没有人给他们下过命令。
+
+伊斯梅翻出另一封电报。
+
+> 伊斯梅：巴多里奥从布林迪西来的电报只有两行。他们是在广播里听到的，伦敦没有给他们钟点。
+> 丘吉尔：他们要什么？
+> 伊斯梅：要英国政府说明下一步。国王和他都在布林迪西。
+
+伦敦的报纸在问同一件事：声明为什么压过了钟点。
+
+@end
+
+@option explain_to_badoglio
+@label 回电布林迪西：讲明推迟的理由，给意大利军队一个明确的立场
+@hint 意大利的部队会知道该站在哪一边。报纸会追问那个钟点。
+@effects
+  war.theater.mediterranean.strength += 0.1
+  people.badoglio.trust += 2
+  politics.press -= 1.5
+  mind.stress += 2
+  diary.add "停战声明压过了原定的钟点。我给布林迪西回了电，把推迟的理由讲明了。"
+@end
+
+@option leave_it_to_algiers
+@label 不回电：让阿尔及尔去答复
+@hint 伦敦不沾这件事。意大利人拿到的是美国人的答复。
+@effects
+  people.badoglio.resentment += 2
+  stat.usa += 1
+  politics.whitehall += 1
+  mind.stress += 1
+  diary.add "停战声明压过了原定的钟点。布林迪西来的电报我没有回，让阿尔及尔去答复。"
+@end
+
+# ---------------- 舰队后撤 ----------------
+# 玩家把舰队拉回来保住船；这条回响演船省下来以后，塔兰托和马耳他各自怎么过。
+
+@scene echo_v8_fleet_held_back
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_war
+@cast pound ismay
+@when flag.fleet_held_back && flagdays.fleet_held_back >= 8 && flagdays.fleet_held_back <= 30
+@once
+@weight 440
+@cooldown 9999
+
+@brief "舰队按命令后撤，船保住了。"
+@brief "塔兰托的意大利舰队自己开去了马耳他，路上没有我们的船。"
+
+@text
+海军部地图室。地中海的海图上，舰队的标记从意大利半岛的海岸退了回来。
+
+> 庞德：首相，舰队按您的命令后撤。船保住了。
+> 丘吉尔：塔兰托呢？
+> 庞德：意大利人自己把船开出来了。
+
+伊斯梅把坎宁安的电报摊开。
+
+> 伊斯梅：塔兰托的意大利舰队起航去了马耳他。路上没有我们的船护航。
+> 丘吉尔：德国人到了吗？
+> 伊斯梅：到了。大船已经离港。
+
+庞德用蓝铅笔在海图上画了一条线，从塔兰托到马耳他。
+
+> 庞德：首相，马耳他的燃料只够那些意大利军舰开到港口。现在还得给他们油。
+> 丘吉尔：油从哪里来？
+> 庞德：从我们的储备里。储备一动，下个月的船期就得改。
+
+> 伊斯梅：坎宁安将军最后问了一句：舰队下一步放在哪里，请伦敦示下。
+
+@end
+
+@option send_the_fleet_back
+@label 把舰队派回那不勒斯外海
+@hint 半岛上的陆军会多一层掩护。船又要回到德国飞机的航程里。
+@effects
+  war.theater.mediterranean.strength += 0.15
+  people.cunningham.trust += 2
+  people.pound.respect -= 1
+  mind.stress += 2
+  diary.add "舰队后撤以后，我让坎宁安把舰队派回那不勒斯外海。"
+@end
+
+@option keep_them_at_alexandria
+@label 留在亚历山大：把船用在马耳他航线上
+@hint 船保住了，运力能接上。半岛上的陆军少一层掩护。
+@effects
+  stat.tonnage += 0.5
+  people.pound.trust += 2
+  war.theater.mediterranean.strength -= 0.05
+  mind.stress += 1
+  diary.add "舰队后撤以后，我没有让坎宁安把舰队派回去。船留在亚历山大，用在马耳他航线上。"
+@end
+
+# ---------------- 寇松线 ----------------
+# 玩家在德黑兰接受了寇松线；这条回响演会议记录到了伦敦，波兰人来要那几行字。
+
+@scene echo_v8_curzon_accepted
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden mikolajczyk
+@when flag.curzon_accepted && flagdays.curzon_accepted >= 30 && flagdays.curzon_accepted <= 110
+@once
+@weight 420
+@cooldown 9999
+
+@brief "德黑兰的会议记录抄件压在案头，波兰那一段只有三行。"
+@brief "米科拉伊奇克来要那三行字的原文。"
+
+@text
+书房。德黑兰的会议记录抄件压在案头，波兰那一段只有三行。
+
+> 艾登：首相，记录里写的是：英国方面不反对以寇松线为波兰东部边界。西部的补偿另议。
+> 丘吉尔：斯大林怎么说？
+> 艾登：他说这条线是一九一九年英国人自己提的。
+
+米科拉伊奇克坐在桌子的另一头，手里是一份波兰政府的声明。
+
+> 米科拉伊奇克：首相，我今天来要一份东西。
+> 丘吉尔：什么？
+> 米科拉伊奇克：德黑兰那三行的原文。我们的政府只听到了消息，没有看到字。
+> 艾登：米科拉伊奇克先生，记录是三个政府的会议文件。
+> 米科拉伊奇克：文件里写的是我们的国家。
+
+他把声明放在桌上。
+
+> 米科拉伊奇克：声明里写的是，波兰的边界只有波兰人自己能谈。
+> 艾登：莫斯科不会等这份声明。
+> 米科拉伊奇克：我知道。我要的是那三行字。给不给，伦敦今天定。
+
+波兰人的报纸在伦敦登了德黑兰的消息，说波兰的边界在那里谈过。英文报纸跟着转载了一段。
+
+@end
+
+@option hand_over_the_record
+@label 把那三行字的抄件交给波兰政府
+@hint 波兰人会拿着它去质问莫斯科。斯大林会说伦敦在两头下注。
+@effects
+  people.mikolajczyk.trust += 2
+  stat.ussr -= 1
+  politics.commons -= 1
+  mind.stress += 2
+  mind.meaning_sources.civilization += 0.02
+  diary.add "德黑兰的记录到了伦敦。我把波兰那一段的抄件交给了米科拉伊奇克。"
+@end
+
+@option defer_to_the_peace_conference
+@label 不给抄件，只说边界留待战后和会决定
+@hint 波兰人拿到的是一句空话。斯大林已经拿到了他要的那条线。
+@effects
+  people.mikolajczyk.resentment += 3
+  stat.ussr += 1
+  politics.press -= 1
+  mind.stress += 1
+  diary.add "德黑兰的记录到了伦敦。我对波兰人说，边界留待战后和会决定。"
+@end

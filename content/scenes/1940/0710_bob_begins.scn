@@ -1,0 +1,119 @@
+# 1940-07-10 上午 · 阿克斯布里奇第十一战斗机大队作战室
+# 不列颠空战开始。德国空军首次大规模袭击多佛尔海峡的运输船队；"大翼"与"小队"之争。
+# 史料：道丁《Fighter Command》（1955）；帕克 1940 年 7–9 月第 11 大队作战日志；Richard Hough & Denis Richards《The Battle of Britain》；
+#       丘吉尔《Their Finest Hour》第 14–16 章；辛克莱 1940-07-10 空军部简报。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 7 月 10 日遭袭船队的代号与规模（一般称"Booty"船队，约二十艘），以及当日双方战损数字。
+# TODO-VERIFY: 阿克斯布里奇作战室电话代号"Dakota"、斯坦莫尔"Starlight"、沃顿诺尔第 12 大队番号，均为通行说法。
+
+@scene 1940-07-10-bob-begins
+@kind decision
+@level B
+@date 1940-07-10
+@phase day
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_darkest_hour
+@cast dowding park leigh_mallory portal sinclair ismay colville
+@once
+@priority 90
+
+@text
+阿克斯布里奇。第十一战斗机大队地下作战室，电台呼叫代号叫“达科他”。
+
+这是一座下沉在水泥屋顶底下的长方形大厅。正中央摆着一张巨大的地图桌，铺着英格兰南部与英吉利海峡海图；四边站着十来名头戴黑色耳麦的女子辅助空军标图员，手里握着长柄推杆，专管挪动带磁性的圆筹码。高悬在正面墙上的“托特指示板”正一格格闪着灯，旁边用粉笔写满各战斗机中队的即时去向：待命、准备、升空、接敌、返航、着陆。
+
+> 帕克：首相，这是今早刚交过手的局面。清晨一支二十艘货轮的“战利品”船队驶进多佛尔海峡，德国空军整群扑了下来——头一回摆出这么大阵仗。
+
+台边一名年轻女标图员听见耳机里报数，利落地拿长杆把一枚黑字圆筹码从肯特郡机场推到海峡上空；正对面墙上的粉笔字也跟着“沙沙”擦掉重写。
+
+> 帕克：照我的法子，护航战斗机分拨两架到四架小队轮番扑上去接力拦截——他们压下来一拨，咱们就咬住撕扯一拨，船队愣是一条也没沉！
+> 道丁：首相，我的章法不变。本土雷达链捕捉到敌机编队，留给地面起飞爬升的空档顶多十五到二十分钟。这点功夫只够放一个中队迎头痛击，绝来不及把五个中队在半空捏成团。
+> 利-马洛里：司令官，那是因为第 11 大队嫌麻烦不肯提早升空！只要把第 12 大队三到五个中队在剑桥郡拉起我的“大翼”编队，扑过去一锤子就能敲掉德国人二三十架！眼下这样两三架零敲碎打，纯属往火里添油！
+> 帕克：往火里添油的是柏林！他们每回拉出上百架护航大机群飞过海来耗汽油，咱们就拿敏捷的小编队一茬接一茬缠着打——耗干了油箱的是戈林，我这二十个中队可一滴也没少！
+
+利-马洛里瞬间涨红了脖子，嘴巴抿紧了，硬生生憋住没接下茬。
+
+> 辛克莱：空军部里头两派争得不可开交，波特尔将军刚履新没几天，正盯着战损表掂量呢。
+> 波特尔：我只认硬数字。第 11 大队满打满算手里只有二十来个可用中队，而戈林摆在海峡对岸机场的飞机足有咱们三倍多。
+> 丘吉尔：所以绝不能跟德国人一架换一架硬拼消耗。拿一位受过半年训练的小伙子去兑德国人的铁皮，这种赔本买卖大英帝国做不起。
+> 道丁：正因如此，每一架喷火都得攥在指头缝里省着用，专挑咽喉要害咬。
+
+你站在栏杆边俯瞰那张忙而不乱的大桌，看着年轻姑娘们用木杆把一个个中队圆筹码推过去、拉回来，墙上粉笔字擦了又写。这格局跟海军部地下海图桌何其相似——只不过那张桌上推的是造价百万、工期三年的战列舰，而这方绿呢台上推的，是一架架油箱只够飞九十分钟的战斗机。
+
+{mood:manic}
+你脑子里已经替利-马洛里算好了一记重拳：五个中队六十架喷火排成严整方阵同时压过去，一举轰碎德国轰炸机群，明天早报头版能把全伦敦看哭！真恨不得现在就伸手抓过桌边电话直接下令。
+{/mood}
+{mood:depressive}
+台面上每推过一枚塑料圆筹码，背后就意味着十二名二十出头的年轻飞行员爬进狭窄座舱。你下意识顺着托特板从上往下默数，数到第七个中队番号时，喉咙发干，再没数下去。
+{/mood}
+
+> 帕克：首相，我别无他求，只请让我按第 11 大队的规矩打完这个夏天。九月里如果伦敦还在挨炸，您再问我的罪不迟。
+> 利-马洛里：只怕拖不到九月，首相，第 11 大队的草皮跑道早被炸成泥坑了！
+
+身后的伊斯梅翻动了一页牛皮纸夹，没插嘴，只拿那声纸页响提醒你钟点不早了。
+
+> 柯尔维尔：首相，唐宁街那头留好了冷肉午饭……
+> 丘吉尔：晚十分钟再回。我想亲眼看着这几个中队平安着陆。
+
+@end
+
+@option support_park
+@label 支持帕克：小队接力，省着用
+@hint 雷达、观察员、大队、中队，一环扣一环——朴茨茅斯和道丁的打法最稳妥。
+@effects
+  flag.bob_park = true
+  mind.stress += 5
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 0.5
+  people.park.trust += 5
+  people.dowding.trust += 4
+  people.leigh_mallory.resentment += 5
+  people.sinclair.trust += 1
+  politics.radar += 3
+  politics.air_defense += 4
+  politics.generals += 2
+  diary.add "七月十日。不列颠空战开始了。帕克要用小队接力，道丁支持他。我准了。"
+  toast "1940年7月10日：不列颠空战开始"
+@end
+
+@option support_big_wing
+@label 支持利-马洛里：集中"大翼"
+@hint 大机群一次压过去打掉一个编队，飞行员会死得更快，可机场也许能守住。
+@effects
+  flag.bob_big_wing = true
+  mind.stress += 7
+  mind.valence += 0.03
+  mind.meaning_sources.destiny += 0.03
+  mind.sleep_debt += 1.0
+  people.leigh_mallory.trust += 6
+  people.park.resentment += 5
+  people.dowding.resentment += 3
+  people.portal.trust += 2
+  politics.air_defense -= 3
+  politics.generals -= 2
+  headline.national_will += 1
+  diary.add "七月十日。不列颠空战开始。我支持了利-马洛里的大翼。帕克没有再说话。"
+  toast "1940年7月10日：不列颠空战开始"
+@end
+
+@option split_command
+@label 折中：第 11 大队照旧，第 12 大队试大翼
+@hint 两种打法各打各的，到了九月我手里会有两份战报，却没有一份能说明问题。
+@effects
+  flag.bob_split_command = true
+  mind.stress += 6
+  mind.valence += 0.01
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 0.5
+  people.park.trust += 1
+  people.leigh_mallory.trust += 2
+  people.dowding.resentment += 2
+  people.sinclair.resentment += 2
+  politics.air_defense += 1
+  politics.whitehall -= 2
+  politics.cabinet_unity -= 1
+  diary.add "七月十日。不列颠空战开始。我让两个大队各打各的。这不是决定，这是把决定推到九月。"
+  toast "1940年7月10日：不列颠空战开始"
+@end

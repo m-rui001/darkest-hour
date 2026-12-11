@@ -1,0 +1,530 @@
+# 分支回响（八）：1942–43 年
+# 规则同 echo_people.scn。
+
+# ---------------- 霸王行动的时间 ----------------
+
+@scene echo_overlord_timing
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.overlord_1943 && flagdays.overlord_1943 >= 14 && flagdays.overlord_1943 <= 240
+@once
+@weight 440
+@cooldown 9999
+
+@brief "总参谋部把 1943 年登陆的方案摊在桌上。布鲁克一项一项算。"
+@brief "他说登陆艇不够，缺四成。"
+
+@text
+内阁会议室。总参谋部把 1943 年登陆的方案摊在桌上。
+
+> 艾伦·布鲁克：登陆艇缺四成。
+> 丘吉尔：能不能造？
+> 艾伦·布鲁克：能。要到明年秋天。
+
+伊斯梅把另一份文件推过来。
+
+> 伊斯梅：还有美国的部分。他们答应给船，但要在太平洋先拿到一批。
+> 丘吉尔：那就是说，我们等他们。
+
+布鲁克把铅笔放下。
+
+> 艾伦·布鲁克：首相，1943 年不是不能打。是打起来会很难看。
+
+@end
+
+@option insist_1943
+@label 坚持 1943：政治上不能失信
+@hint 斯大林会高兴。登陆会准备不足。
+@effects
+  flag.molotov_1943_promised = true
+  stat.ussr += 3
+  people.alan_brooke.trust -= 3
+  mind.stress += 4
+  diary.add "我坚持 1943 年登陆。布鲁克说准备会不足。"
+@end
+
+@option slip_to_1944
+@label 推到 1944：把准备做足
+@hint 斯大林会记仇。登陆会稳。
+@effects
+  flag.overlord_may_1944 = true
+  stat.ussr -= 3
+  people.alan_brooke.trust += 4
+  people.alan_brooke.respect += 3
+  diary.add "我把登陆推迟到 1944 年。"
+@end
+
+# ---------------- 萨莱诺 ----------------
+
+@scene echo_salerno
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.salerno_hold && flagdays.salerno_hold >= 7 && flagdays.salerno_hold <= 120
+@once
+@weight 420
+@cooldown 9999
+
+@brief "萨莱诺的滩头守住了。布鲁克说差一点就要撤。"
+@brief "他说德军比我们以为的多两个师。"
+
+@text
+地图室。萨莱诺的滩头守住了。
+
+> 艾伦·布鲁克：差一点就要撤。
+> 丘吉尔：差多少？
+> 艾伦·布鲁克：德军比我们以为的多两个师。
+
+他把战报翻到中间一页。
+
+> 艾伦·布鲁克：首相，这次是美国人救了我们。他们的炮兵打得很准。
+> 丘吉尔：那就告诉他们。
+> 艾伦·布鲁克：已经告诉了。艾森豪威尔将军说，他会记住。
+
+@end
+
+@option praise_the_americans
+@label 公开表彰美军的炮兵
+@hint 美军会高兴。英军会酸。
+@effects
+  stat.usa += 2
+  people.alan_brooke.respect -= 1
+  diary.add "萨莱诺守住了。我公开表彰了美军的炮兵。"
+@end
+
+@option keep_pushing
+@label 继续向那不勒斯推进
+@hint 补给线会拉长。布鲁克会提醒。
+@effects
+  flag.naples_push_north = true
+  people.alan_brooke.trust += 2
+  mind.stress += 2
+  diary.add "萨莱诺守住了。我下令继续向那不勒斯推进。"
+@end
+
+# ---------------- 莱罗斯 ----------------
+
+@scene echo_leros
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.leros_operation && flagdays.leros_operation >= 10 && flagdays.leros_operation <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "莱罗斯丢了。布鲁克没有提丘吉尔当初的坚持。"
+@brief "他只说了一句：这场仗从一开始就不该打。"
+
+@text
+地图室。莱罗斯丢了。
+
+布鲁克没有提你当初的坚持。他只说了一句。
+
+> 艾伦·布鲁克：这场仗从一开始就不该打。
+> 丘吉尔：德军比我们想的少。
+> 艾伦·布鲁克：不是少。是他们快。
+
+他把爱琴海的海图卷起来。
+
+> 艾伦·布鲁克：首相，意大利投降以后，我们在那边要基地没基地，要油没油，船更是一条没有。每一件东西都要从别处运。
+> 丘吉尔：那现在怎么办？
+> 艾伦·布鲁克：现在不办了。
+
+@end
+
+@option admit_the_mistake
+@label 承认判断失误：以后不再在爱琴海用兵
+@hint 布鲁克会尊重你。其他人会记着。
+@effects
+  people.alan_brooke.trust += 5
+  people.alan_brooke.respect += 4
+  mind.insight += 0.04
+  mind.stress -= 2
+  diary.add "莱罗斯丢了。我承认了判断失误。"
+@end
+
+@option blame_resources
+@label 归因于兵力不足
+@hint 布鲁克不会反驳。他会在日记里写。
+@effects
+  people.alan_brooke.respect -= 3
+  mind.insight -= 0.02
+  diary.add "莱罗斯丢了。我说这是兵力不足。"
+@end
+
+# ---------------- 普洛耶什蒂 ----------------
+
+@scene echo_ploesti
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.ploesti_continue && flagdays.ploesti_continue >= 14 && flagdays.ploesti_continue <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "普洛耶什蒂的油田炸了。波特尔说效果要看三个月。"
+@hint 提示：这次出击的损失很大。
+
+@text
+地图室。普洛耶什蒂的油田炸了。
+
+> 波特尔：效果要看三个月。
+> 丘吉尔：损失呢？
+> 波特尔：五十三架轰炸机。
+
+他把照片放在桌上。
+
+> 波特尔：首相，这次出击，我们用五十三架飞机换了一个炼油厂停工。
+> 丘吉尔：值得吗？
+> 波特尔：从战略上值得。从那些飞行员身上看，不值得。
+
+@end
+
+@option stop_such_raids
+@label 停止这类远程奔袭
+@hint 波特尔会同意。德国人的油还会流。
+@effects
+  flag.ploesti_stop = true
+  people.portal.trust += 4
+  mind.stress -= 2
+  diary.add "普洛耶什蒂之后，我停止了这类远程奔袭。"
+@end
+
+@option continue_with_escorts
+@label 继续：下次带护航
+@hint 他会照办。损失会小一点。
+@effects
+  flag.ploesti_lessons = true
+  people.portal.respect += 2
+  diary.add "普洛耶什蒂之后，我决定继续，下次带护航。"
+@end
+
+# ---------------- 汉堡 ----------------
+
+@scene echo_gomorrah
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.gomorrah_paused && flagdays.gomorrah_paused >= 10 && flagdays.gomorrah_paused <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "汉堡的大火被扑灭了。波特尔送来一份报告，没有照片。"
+@brief "他说火是自己灭的。"
+
+@text
+地图室。汉堡的大火被扑灭了。
+
+波特尔送来一份报告，没有照片。
+
+> 波特尔：火是自己灭的。
+> 丘吉尔：烧了多久？
+> 波特尔：三个晚上。
+
+他停了一下。
+
+> 波特尔：首相，我没有把照片附上。
+> 丘吉尔：为什么？
+> 波特尔：因为我认为您不需要看。
+
+@end
+
+@option ask_for_the_photos
+@label 让他把照片送来：我要看
+@hint 你会看到。看完以后你会记住。
+@effects
+  mind.stress += 5
+  mind.meaning_sources.civilization -= 0.02
+  people.portal.respect += 3
+  diary.add "汉堡大火之后，我让波特尔把照片送来了。"
+@end
+
+@option do_not_ask
+@label 不看：把报告归档
+@hint 波特尔会松一口气。
+@effects
+  people.portal.trust += 4
+  mind.stress += 2
+  diary.add "汉堡大火之后，我没有看照片。"
+@end
+
+# ---------------- 魁北克与原子 ----------------
+
+@scene echo_quebec_atomic
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.quebec_atomic && flagdays.quebec_atomic >= 14 && flagdays.quebec_atomic <= 240
+@once
+@weight 420
+@cooldown 9999
+
+@brief "魁北克会议以后，伊斯梅把一份文件锁进了你的抽屉。"
+@brief "他说这是美国人的条件。"
+
+@text
+书房。魁北克会议以后，伊斯梅把一份文件锁进了你的抽屉。
+
+> 伊斯梅：首相，这是美国人的条件。
+> 丘吉尔：念。
+> 伊斯梅：他们出机器，出钱，出场地。我们出人。
+
+他把钥匙放在桌上。
+
+> 伊斯梅：未经他们同意，我们不能对任何人使用它。
+> 丘吉尔：任何人。
+> 伊斯梅：任何人，首相。包括我们自己的敌人。
+
+@end
+
+@option accept_the_terms
+@label 接受：这是唯一的路
+@hint 合作会继续。战后你会记得这条限制。
+@effects
+  flag.tube_alloys_pool = true
+  stat.usa += 2
+  people.ismay.trust += 2
+  mind.stress += 3
+  diary.add "魁北克会议。我接受了美国人的条件。"
+@end
+
+@option keep_our_own_program
+@label 保留英国自己的研究
+@hint 资源不够。进度会慢。
+@effects
+  flag.tube_alloys_minimum = true
+  people.ismay.respect -= 2
+  mind.meaning_sources.destiny += 0.03
+  diary.add "魁北克会议。我保留了英国自己的研究。"
+@end
+
+# ---------------- 库尔斯克 ----------------
+
+@scene echo_kursk
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay
+@when flag.kursk_observe && flagdays.kursk_observe >= 10 && flagdays.kursk_observe <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "库尔斯克的战报到了。伊斯梅说苏德两边的损失都很惊人。"
+@brief "他说斯大林没有再提第二战场。"
+
+@text
+地图室。库尔斯克的战报到了。
+
+> 伊斯梅：苏军损失四十万人。德军损失二十万。
+> 丘吉尔：坦克呢？
+> 伊斯梅：两边加起来三千辆。
+
+他把战报放下。
+
+> 伊斯梅：首相。斯大林这个月没有提第二战场。
+> 丘吉尔：一次都没有？
+> 伊斯梅：一次都没有。
+
+@end
+
+@option send_aid
+@label 追加物资：现在他们最需要
+@hint 船队会多跑。苏联人会记着。
+@effects
+  stat.ussr += 3
+  war.naval.tonnage -= 0.2
+  mind.meaning_sources.duty += 0.02
+  diary.add "库尔斯克之后，我追加了对苏物资。"
+@end
+
+@option press_for_second_front
+@label 趁机提出第二战场的具体计划
+@hint 斯大林会听。现在是好时机。
+@effects
+  flag.kursk_second_front = true
+  stat.ussr += 1
+  people.ismay.trust += 2
+  diary.add "库尔斯克之后，我向斯大林提出了第二战场的具体计划。"
+@end
+
+# ---------------- 迪耶普 ----------------
+
+@scene echo_dieppe
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.dieppe_lessons && flagdays.dieppe_lessons >= 10 && flagdays.dieppe_lessons <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "迪耶普的教训写成了报告。布鲁克在最后一页加了一句。"
+@brief "他说这次是加拿大人的血买的。"
+
+@text
+地图室。迪耶普的教训写成了报告。
+
+布鲁克在最后一页加了一句。
+
+> 艾伦·布鲁克：首相，这次是加拿大人的血买的。
+> 丘吉尔：两千人伤亡。
+> 艾伦·布鲁克：其中一千八百是加拿大人。
+
+他把报告合上。
+
+> 艾伦·布鲁克：教训有三条：不能正面登陆，不能没有坦克，不能没有空中掩护。这三条我们以前也知道。
+> 丘吉尔：那为什么还要打？
+> 艾伦·布鲁克：因为我们需要在真的打之前，先知道一次。
+
+@end
+
+@option share_with_canada
+@label 把报告全文交给加拿大政府
+@hint 加拿大人会记住。自治领的信任会涨。
+@effects
+  stat.dominions += 3
+  people.alan_brooke.trust += 3
+  mind.stress += 2
+  diary.add "迪耶普的教训，我全文交给了加拿大政府。"
+@end
+
+@option keep_it_internal
+@label 内部消化：不发给自治领
+@hint 加拿大人会从别的渠道知道。
+@effects
+  stat.dominions -= 1
+  people.alan_brooke.respect -= 1
+  diary.add "迪耶普的教训，我决定内部消化。"
+@end
+
+# ---------------- 百分比协定 ----------------
+
+@scene echo_percentages
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.percentages_deal && flagdays.percentages_deal >= 21 && flagdays.percentages_deal <= 300
+@once
+@weight 400
+@cooldown 9999
+
+@brief "百分比协定签了。艾登把那张纸翻过来给你看。"
+@brief "背面是空的。"
+
+@text
+书房。百分比协定签了。
+
+艾登把那张纸翻过来给你看。背面是空的。
+
+> 艾登：首相，这就是全部。
+> 丘吉尔：罗马尼亚、匈牙利、保加利亚、南斯拉夫、希腊。
+> 艾登：还有土耳其。
+
+他把纸放在桌上。
+
+> 艾登：我们和斯大林在一张纸上把东南欧分了。没有问过那里的人。
+> 丘吉尔：那里的人现在做不了主。
+> 艾登：我知道。但这张纸会留下来。
+
+@end
+
+@option defend_the_deal
+@label 为它辩护：这是避免流血的唯一办法
+@hint 艾登会沉默。历史会照它自己的样子写。
+@effects
+  stat.ussr += 2
+  people.eden.respect -= 2
+  mind.meaning_sources.civilization -= 0.02
+  diary.add "百分比协定签了。我为它辩护：这是避免流血的唯一办法。"
+@end
+
+@option keep_it_secret
+@label 不公开：不承认有过这张纸
+@hint 艾登会照办。
+@effects
+  people.eden.trust += 2
+  mind.stress += 2
+  diary.add "百分比协定签了。我决定不公开。"
+@end
+
+# ---------------- 墨索里尼 ----------------
+
+@scene echo_mussolini
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_politics
+@cast eden
+@when flag.mussolini_unconditional && flagdays.mussolini_unconditional >= 10 && flagdays.mussolini_unconditional <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "墨索里尼倒台了。艾登说意大利人现在要的是退出战争。"
+@hint 提示：他们不知道该怎么退出。
+
+@text
+地图室。墨索里尼倒台了。
+
+> 艾登：首相，巴多里奥接替了他。
+> 丘吉尔：意大利人要什么？
+> 艾登：要退出战争。
+
+他把罗马的来电放下。
+
+> 艾登：但他们不知道该怎么退出。他们怕德国人，也怕我们提条件。
+> 丘吉尔：我们的条件只有一条。
+> 艾登：无条件投降。我知道。
+
+@end
+
+@option insist_unconditional
+@label 坚持无条件投降
+@hint 意大利人会拖。德国人会先动手。
+@effects
+  people.eden.trust += 2
+  mind.stress += 2
+  diary.add "墨索里尼倒台。我坚持无条件投降。"
+@end
+
+@option offer_terms
+@label 给出具体条件：换他们立刻停火
+@hint 艾登会赞成。罗斯福会犹豫。
+@effects
+  flag.badoglio_terms_accepted = true
+  people.eden.trust += 4
+  stat.usa -= 1
+  diary.add "墨索里尼倒台。我给意大利人开了具体条件。"
+@end

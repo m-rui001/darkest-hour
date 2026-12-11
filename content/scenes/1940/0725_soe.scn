@@ -1,0 +1,134 @@
+# 1940-07-25 晚 · 唐宁街十号书房
+# 成立"不绅士的战争部"（SOE）。道尔顿 7 月 19 日备忘录；战时内阁 7 月 22 日原则批准。
+# 史料：道尔顿 1940-07-19 致丘吉尔备忘录（CAB 66/10）；战时内阁 1940-07-22 纪要（CAB 65/8）；
+#       道尔顿《The Fateful Years》第 6 章；M. R. D. Foot《SOE in France》；丘吉尔《Their Finest Hour》。
+# 对话为基于史料的文学再现。
+# 史实说明：SOE 于 7 月 22 日由战时内阁批准成立；本场写 7 月 25 日——道尔顿拿到批复、开始物色人选之夜。
+# TODO-VERIFY: "让欧洲燃烧起来"（set Europe ablaze）一语的归属——道尔顿回忆录自称所写，亦有说法出自丘吉尔的批注。
+# TODO-VERIFY: SOE 成立初期的四个处（爆破、颠覆、财务、研究）的准确番号与分工。
+
+@scene 1940-07-25-soe
+@kind decision
+@level B
+@date 1940-07-25
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast dalton attlee ismay colville
+@once
+@priority 90
+
+@text
+唐宁街十号书房。七月的夜晚闷热，壁炉洞黑着；遮光帘外是沉睡的后花园，唐宁街的路灯一盏未亮。
+
+经济战大臣休·道尔顿把一份厚实的牛皮纸文件夹摆上桌面。这位工党出身、早年在伦敦经济学院教书的威尔士大汉说话一向嗓门洪亮，书桌对面的椅子坐得满满当当。
+
+> 道尔顿：首相，这就是我草拟的全盘构想。单独成立一个直辖机构，直接向您和战时内阁负责——甩开陆军部参谋那套咬文嚼字，也别让外交部老爷瞻前顾后。专门负责去纳粹占领的欧洲放火：炸铁路桥、搞工厂怠工、策动暗杀、散布扰乱德军后方的流言。
+> 丘吉尔：外交部那群老绅士见了这张纸，岂不要跳脚？
+> 道尔顿：他们准会骂这有失不列颠绅士体统。所以我头一页就先把丑话说在前头了。
+
+你翻开首页，头一行赫然用红铅笔重重圈着六个大字。
+
+> 道尔顿：“让欧洲燃烧起来！”
+> 丘吉尔：这句口号是你自个儿攒的？
+> 道尔顿：我写的。我不指望您光批后头那十二页行政预算，我求您签下的是这一句话。
+
+你哗啦往后翻过整整十二页。文件将新机构一分为四：爆破、颠覆、秘密财务、器材研发。每页边角都用红字标着刺眼的数字——多少英镑现金、多少名潜伏无线电报务员、多少吨塑性炸药。
+
+> 艾德礼：首相，道尔顿与我同出工党，大方向我绝不阻拦。但我必须先亮明一句底线：破坏铁路和刺杀是两码事。我们眼下是替文明世界守住门面；干这种黑夜摸刀勾当的人，即便熬到战后凯旋，体面的史书里也多半没他们的名分。
+> 道尔顿：艾德礼先生，先把文明从希特勒的炉膛里抢救出来，咱们再坐下来慢条斯理挑拣刀子干不干净！
+
+艾德礼没再顶嘴，只掏出袖珍记事本记上一笔——他永远拿那本小册子压火气。
+
+> 伊斯梅：首相，三军参谋部唯一揪心的是泄密。多摊开一个新衙门，伦敦就多几百张知情的嘴，德国密探在酒吧里可长着耳朵。
+> 道尔顿：所以绝不能挂“特别行动处”或“秘密破坏局”这种惹眼招牌。我已经替它起好了一个外号——“不绅士的战争部”。就算泰晤士报记者打听风声，八成也会当作陆军部的冷笑话一笑了之。
+
+你忍不住仰头笑了一声，紧绷了整周的腮帮总算松快下来。
+
+> 道尔顿：首相，流亡伦敦的波兰人和捷克人早就憋着一口气了。他们有现成跳伞老兵、有懂德语和波兰土话的报务员，只缺伦敦给个名分、拨一笔经费和炸药包。
+> 丘吉尔：想要多少经费只管开口。
+> 道尔顿：从哪笔款里拨才瞒得住外交部查款？
+> 丘吉尔：从我名下的首相特别秘密经费里划走。外交部若多嘴问起，只推说是新闻部添购短波发射机。
+
+{mood:manic}
+你手里捏着钢笔，脑子里早点起了一串滚烫的人名——懂爆破的采矿工程师、常跑莱茵河的黑市船商、能讲一口地道法语的女记者、满腔血仇的波兰军官。整片黑暗欧陆铺在眼前，每条铁路岔道都等着这把火烧过去！
+{/mood}
+{mood:depressive}
+你翻完那十二页冰冷的预算表。预算表上写满了雷管、烈酒与伪造护照的价码，可沦陷区里头千千万万挨饿受冻的普通人家，秋天就要刮风了，冬天就要断煤了，这一箱子黑夜里的炸药，究竟能不能替他们早一天把日子熬过去？
+{/mood}
+
+> 道尔顿：最后还有一桩要紧人事——这个部的主官千万别从正规军将领里头抓差。职业军官一上手，准把它办成又一座按资排辈的情报官邸。得找一个摸过黑市货船、懂做买卖、敢跟走私犯打交道的老手。
+> 丘吉尔：人选你来挑，挑准了带来见我。
+> 道尔顿：下周三我就带人来。
+
+花园那头有人“喀哒”关严了一扇木百叶窗。红盒子还敞在台灯下。
+
+> 柯尔维尔：首相，道尔顿大臣在门外候着回话，要不要留下什么批示？
+> 丘吉尔：告诉道尔顿先生——全数照准。欧洲黑夜太冷了，是时候该点一把火。
+
+@end
+
+@option approve
+@label 批准：不绅士的战争部成立
+@hint 批准成立特别行动处！去法国、巴尔干和北欧放火，把德国人的仓库烧个精光。
+@effects
+  flag.soe_approved = true
+  mind.stress += 5
+  mind.valence += 0.04
+  mind.meaning_sources.destiny += 0.04
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 0.5
+  people.dalton.trust += 6
+  people.attlee.trust += 2
+  people.ismay.trust += 1
+  people.halifax.resentment += 3
+  politics.soe += 18
+  politics.deception += 6
+  politics.whitehall -= 2
+  headline.political_capital += 2
+  diary.add "七月二十五日。批准了道尔顿的方案：让欧洲燃烧起来。艾德礼说，干这种事的人战后不会变成英雄。"
+  toast "1940年7月25日：批准成立特别行动处（SOE）"
+@end
+
+@option limit_scope
+@label 限制范围：只做破坏和宣传，不做暗杀
+@hint 少干点脏活是体面，可用处也少一半——德国人可不会因此少杀我们一个人。
+@effects
+  flag.soe_limited = true
+  mind.stress += 4
+  mind.valence += 0.01
+  mind.meaning_sources.civilization += 0.03
+  mind.meaning_sources.duty += 0.01
+  people.dalton.resentment += 4
+  people.attlee.trust += 4
+  people.ismay.trust += 2
+  politics.soe += 7
+  politics.deception += 3
+  politics.cabinet_unity += 2
+  headline.national_will += 1
+  diary.add "七月二十五日。批准了道尔顿的方案，但划掉了暗杀。艾德礼松了一口气，道尔顿没有。"
+  toast "1940年7月25日：批准成立特别行动处（SOE）"
+@end
+
+@option reject
+@label 驳回：这不应该是我们打仗的方式
+@hint 否决掉，外交部倒是可以松一口气，可欧洲的抵抗运动就只能靠伦敦广播吊命了。
+@effects
+  flag.soe_rejected = true
+  mind.stress += 7
+  mind.valence -= 0.03
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.destiny -= 0.03
+  mind.sleep_debt += 1.0
+  people.dalton.resentment += 8
+  people.attlee.trust += 2
+  people.halifax.trust += 3
+  people.ismay.resentment += 2
+  politics.soe -= 5
+  politics.cabinet_unity += 1
+  politics.whitehall += 2
+  headline.national_will -= 1
+  diary.add "七月二十五日。驳回了道尔顿。我对他说，欧洲现在很冷。他没有回答。"
+  toast "1940年7月25日：驳回成立特别行动处的提议"
+@end

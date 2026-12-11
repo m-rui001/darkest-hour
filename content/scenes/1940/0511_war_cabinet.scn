@@ -1,0 +1,140 @@
+# 1940-05-11 上午 · 唐宁街十号内阁会议室
+# 首次战时内阁（五人）。B 级决策场景。
+# 史料：CAB 65/1 战时内阁纪要；柯尔维尔《权力的边缘》；丘吉尔《风云紧急》。
+# 对话为基于史料的文学再现。哈利法克斯"法国人完了"与意大利斡旋试探见其外交部发言与柯尔维尔日记。
+
+@scene 1940-05-11-war-cabinet
+@kind decision
+@level B
+@date 1940-05-11
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast chamberlain halifax attlee greenwood colville
+@when flag.pm_appointed
+@once
+@priority 100
+
+@text
+唐宁街十号内阁会议室的绿呢长桌略呈椭圆，边沿沾着几十年历任内阁留下的墨水渍与烟斗烫痕。
+
+你头一回坐进主位那把高背皮椅里。这房间你以前在别人手下进出过十几次，可坐在这个位置上往下看，连吊灯的高度都变了。
+
+五个人围坐两旁。左手边是张伯伦，面前端正地摆着一把象牙柄裁纸刀与折成四折的《泰晤士报》；对面是哈利法克斯，高瘦的身子微微前倾，幼年落下的左臂毛病让他习惯把那只手揣在西装兜里。工党的艾德礼和格林伍德肩并肩坐在一起，两个闷声抽烟斗的工党人加起来，分量刚够压住张伯伦这一侧。门边的小折椅上，柯尔维尔已经拧开钢笔帽，翻开了战时内阁会议录的头一页。
+
+> 丘吉尔：诸位先生，今天先把规矩讲明。从今往后，这间屋子里只有我们五个人拍板决定打还是和；其余部长只管执行，不该问的事不必问。
+> 艾德礼：工党同意。
+> 格林伍德：就这么定。
+
+张伯伦始终低着眼皮，没接话。三天前他还坐在这把椅子上，如今改任枢密院议长，只换了半张桌子的距离。
+
+伊斯梅快步推进门，把刚译完的红框急电放到你手边。墨水还没干，字迹斜飞：荷兰防线崩溃，比利时运河桥未及炸毁，德军先头部队正压出阿登森林。
+
+> 格林伍德：法国人能把他们顶住吗？
+
+屋里静了两秒。哈利法克斯放下裁纸刀，薄薄的刀尖恰好指向桌面正中。
+
+> 哈利法克斯：法国人完了。
+
+昨天他在外交部私下说过一遍，今天当着全内阁的面摆上台面，语气反而比昨天更冷、更笃定。
+
+{mood:depressive}
+你盯着绿呢桌布上一块洗不掉的旧墨渍。一九一五年谈达达尼尔的时候，这间屋子里也是这样一片笃定的叹息——那回他们还真说对了。
+{/mood}
+{mood:manic}
+你的指关节隔着桌沿重重磕了三下。你差点当场拍案站起来，话到嘴边还是被牙齿咬住了——现在掀桌子，只会让艾德礼以为你疯了。
+{/mood}
+
+> 丘吉尔：甘末林昨天还向我们保证，阿登森林过不去坦克。
+> 哈利法克斯：首相，他昨天确实是这么保证的。
+
+话卡在这里。你无从反驳一个昨天刚被现实打肿了脸的盟军总司令。
+
+> 张伯伦：我们在挪威北边还有三个营。
+
+他抬起眼皮，这句话半是冲着哈利法克斯，半是刺向刚从海军部过来的你。纳尔维克的雪地里，英国小伙子们冻得三个月没换过干袜子，而白厅昨天刚刚为了那场败仗换掉首相。
+
+> 丘吉尔：撤回来。挪威人已经停火了，不能把三个整编营白白留在冰窟窿里陪葬。
+> 艾德礼：我赞成立刻下令撤军。
+
+柯尔维尔的钢笔尖在纸面上顿了半拍，把这条决议重重划下来。
+
+> 哈利法克斯：首相，还有一件紧要事——关于意大利。
+
+他把声音压低了半度，字句却咬得格外平稳。
+
+> 哈利法克斯：墨索里尼至今还没跟着柏林动兵。倘若法国果真守不住，迟早得有个人替我们去敲一敲门。眼下通往罗马的那扇门，门闩还没插死。
+
+他避开了“求和”两个字，只谈“敲门”与“居中斡旋”。
+
+> 张伯伦：罗马那边向来是愿意做交易的。在座诸位里，这一点我比谁都清楚。
+
+屋里没人提“我们时代的和平”，可那句话就在这位前首相的银发上方转悠。
+
+> 艾德礼：首相，工党绝不同意一边往前线送人命，一边派人去打听投降的价码。
+> 格林伍德：我完全附议艾德礼先生。
+
+四个人同时抬眼看你。只有哈利法克斯垂着眼，盯着那把闪亮的裁纸刀。
+
+@end
+
+@option fight_on
+@label 拒绝："我们没有别的路，只有打"
+@hint 法国人昨天判断错了，但人还活着，军队也还在——只要还没死绝，就得接着打。
+@effects
+  flag.first_cabinet = true
+  flag.mediation_rejected_first = true
+  mind.stress += 6
+  mind.valence += 0.03
+  mind.meaning_sources.duty += 0.06
+  mind.meaning_sources.civilization += 0.04
+  people.halifax.resentment += 6
+  people.attlee.trust += 4
+  people.greenwood.trust += 4
+  people.chamberlain.resentment += 3
+  politics.cabinet_unity += 2
+  headline.national_will += 2
+  diary.add "首次战时内阁。哈利法克斯说法国人完了。我说不必急着去找人敲门。挪威撤兵。"
+  toast "1940年5月11日：战时内阁首次会议"
+@end
+
+@option explore_mediation
+@label 让外交部去探一探罗马的口风
+@hint 门缝开着一条不代表非得走进去，可真要留着这条缝，内阁里那帮人准会顺杆爬。
+@effects
+  flag.first_cabinet = true
+  flag.mediation_channel_open = true
+  mind.stress += 8
+  mind.valence -= 0.04
+  mind.meaning_sources.duty -= 0.05
+  mind.insight -= 0.02
+  people.halifax.trust += 8
+  people.halifax.resentment -= 4
+  people.chamberlain.trust += 5
+  people.attlee.trust -= 6
+  people.greenwood.trust -= 6
+  politics.cabinet_unity -= 2
+  headline.political_capital -= 3
+  diary.add "首次战时内阁。我同意让外交部去探罗马的口风。艾德礼和格林伍德没有说话。"
+  toast "外交部获准试探意大利的调停"
+@end
+
+@option defer
+@label 暂留外交余地：先听巴黎前线战报再议
+@hint 艾登和工党想立刻把门关死，哈利法克斯却死盯着意大利这条线。先把决断压到巴黎战报出来，能保住今天的内阁不裂，代价是明天还得再吵一轮。
+@effects
+  flag.first_cabinet = true
+  flag.halifax_probe_deferred = true
+  mind.stress += 10
+  mind.valence -= 0.05
+  mind.sleep_debt += 1.0
+  mind.willpower -= 0.03
+  people.halifax.resentment += 8
+  people.halifax.trust -= 4
+  people.attlee.respect -= 3
+  politics.cabinet_unity -= 4
+  headline.political_capital -= 4
+  diary.add "首次战时内阁。我把意大利的事搁下了。哈利法克斯把裁纸刀留在了桌上。"
+  toast "战时内阁未就调停问题作出决定"
+@end

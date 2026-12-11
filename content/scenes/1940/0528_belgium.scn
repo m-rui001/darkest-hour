@@ -1,0 +1,120 @@
+# 1940-05-28 下午 · 地下地图室
+# 比利时投降（利奥波德三世）。
+# 史料：CAB 65/8；丘吉尔《风云紧急》第 9 章；利奥波德三世《声明》与战后争议。
+# TODO-VERIFY: 比利时军队投降时间（5 月 28 日凌晨 4 时）与利奥波德国王是否同时被俘；
+#              丘吉尔当日对利奥波德的公开谴责措辞（"背信弃义"一类的定性出自战后回忆，写作时作转述）。
+
+@scene 1940-05-28-belgium
+@kind decision
+@level B
+@date 1940-05-28
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay alan_brooke halifax attlee
+@when !flag.halifax_peace
+@once
+@priority 100
+
+@text
+凌晨四点整，比利时国王利奥波德三世下令全军放下武器。
+
+消息最先是从布鲁塞尔电台的明码广播里漏出来的，皮姆截抄下来，拿枚铜图钉直接按在作战图比利时版图正中。地下室墙上那只二十四小时制挂钟刚走过十四点十分，可在不见天日的地堡里，白天和半夜只差盏灯的亮度。
+
+> 伊斯梅：首相，核实过了——利奥波德国王在签降书前没有知会英法任何一方，他本人执意留在布鲁塞尔做俘虏。
+> 艾伦·布鲁克：左翼整整二十英里的防线一下子撕开了个大口子，现在海滩外围只剩英国人和法国人硬顶。
+> 伊斯梅：更糟的是法国第一集团军还在里尔城外被合围，退往敦刻尔克的公路眼瞅着要被彻底掐死。
+
+你抽出一支短铅笔贴在敦刻尔克以南的走廊上量了量——二十公里，还不到成年男人一根食指宽。
+
+{mood:depressive}
+你盯着“利奥波德”那几个译名。一位君主拒绝流亡国外、选择留在臣民身边停火保命，照世俗算盘来看挑不出半点错；可偏偏正是这份无懈可击的算盘，把侧翼战友整整几十万人的脖颈暴露在德国坦克炮口底下。
+{/mood}
+{mood:manic}
+“真是背信弃义！”你拍案低吼，嗓门在地堡水泥壁间撞出嗡嗡回声，“连提前两个钟头打声招呼都不肯！英国士兵流着血在阿拉斯替他顶住反扑，他倒一觉睡醒直接举了白旗！”
+{/mood}
+
+> 哈利法克斯：首相，在下院措辞务必慎之又慎。比利时陆军已经苦撑了十八天，比好些中立小国体面得多。
+> 艾德礼：外相说得在理，在前线流血的普通比利时士兵并没有辜负盟友。
+> 艾伦·布鲁克：眼下也不是在广播里吵嘴的当口，首相——海滩上还有二十多万弟兄等着上船。
+
+你心里暗暗一沉。一九三六年在巴黎沙龙里你同这位年轻的比利时国王握过手，高高大大一个沉默青年，临别时还亲笔签了张照片送你，谁料今日落成这般田地。
+
+> 艾伦·布鲁克：据情报站零星回报，德国人待比利时降军倒给足了面子，甚至许诺利奥波德保留随行侍从和礼节。
+> 伊斯梅：布鲁塞尔广播电台下午也没断，德国兵接管了机房，正轮流播放瓦格纳和莫扎特唱片。
+> 艾德礼：柏林这回学乖了，特意把一场投降办成体体面面的休战仪式，好拿去做给巴黎看。
+
+你抽出一页首相专用稿纸，在上面疾书了三行愤慨之辞，盯着墨迹读了一遍，又拎起钢笔狠狠划掉前两行，只留下最后那句最短也最硬的定论。
+
+> 丘吉尔：今天下午我要在下院做一次正式声明。
+> 伊斯梅：首相，口风上是否稍微留点余地……
+> 丘吉尔：用不着修饰，我照实把战场真相端给议员和全英国百姓看。
+> 丘吉尔：另外别忘了巴黎那一头——法国第一集团军还卡在里尔死战，雷诺今天早晨发急电质问，英国海军是不是只顾着抢救英国兵！
+> 艾伦·布鲁克：船舱里每趟都塞了不少法国兵，首相，咱们根本没偏心。
+> 丘吉尔：我晓得你没偏心。可到头来，法国人绝不会记住那些登上英格兰码头的人，他们只会数着没来得及上船的同胞骂娘。
+
+皮姆走上前，默不作声把一支刚削好的红铅笔搁回你手边——只要你揉皱了一张稿纸，地图室的值班参谋就会顺手递上一支新笔。
+
+@end
+
+@option denounce_leopold
+@label 公开谴责利奥波德：背弃了盟国
+@hint 利奥波德这么一降，这句话会跟着我，也会跟着他，一直背到战后。
+@effects
+  flag.belgium_surrendered = true
+  flag.leopold_denounced = true
+  mind.stress += 10
+  mind.valence -= 0.05
+  mind.meaning_sources.duty += 0.05
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 1.5
+  people.halifax.resentment += 5
+  people.attlee.trust -= 2
+  people.alan_brooke.trust += 2
+  people.ismay.trust += 2
+  headline.national_will += 3
+  headline.press += 2
+  diary.add "比利时投降。利奥波德没有通知盟国。我发表了声明，说他背弃了我们。哈利法克斯说太重了。"
+  toast "1940年5月28日：比利时投降"
+@end
+
+@option accept_belgian_surrender
+@label 不谴责：把力气留给敦刻尔克
+@hint 十八天，一个小国已经把能流干的血都流干了，我还能苛求他什么呢。
+@effects
+  flag.belgium_surrendered = true
+  flag.leopold_spared = true
+  mind.stress += 6
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.civilization += 0.03
+  mind.sleep_debt += 1.0
+  people.halifax.trust += 5
+  people.attlee.trust += 4
+  people.alan_brooke.trust += 3
+  politics.cabinet_unity += 2
+  headline.national_will += 1
+  diary.add "比利时投降。我没有谴责利奥波德。艾德礼说，士兵们没有错。"
+  toast "比利时停止抵抗"
+@end
+
+@option urge_belgian_forces_escape
+@label 要求比利时军队突围：向敦刻尔克靠拢
+@hint 他们已经放下武器了，这道命令发出去，鬼知道战壕里还有没有人肯听。
+@effects
+  flag.belgium_surrendered = true
+  flag.belgian_breakout_urged = true
+  mind.stress += 10
+  mind.valence -= 0.04
+  mind.meaning_sources.duty += 0.02
+  mind.impulsivity += 0.03
+  mind.sleep_debt += 1.5
+  people.alan_brooke.resentment += 4
+  people.ismay.resentment += 3
+  people.attlee.respect -= 2
+  headline.national_will -= 1
+  headline.generals -= 2
+  diary.add "比利时投降。我还是给布鲁塞尔发了电报，要他们向敦刻尔克突围。伊斯梅说没有回电。"
+  toast "英方要求比利时军队突围"
+@end

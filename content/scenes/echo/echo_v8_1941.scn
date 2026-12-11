@@ -1,0 +1,259 @@
+# 分支回响：1941 年的四项决定
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天到若干周之后演它的后果。
+# 说明：对话为基于史料的文学再现。
+
+# ---------------- 大西洋第一优先 ----------------
+
+@scene echo_v8_atlantic_first
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_war
+@cast pound portal ismay
+@when flag.atlantic_top_priority && flagdays.atlantic_top_priority >= 7 && flagdays.atlantic_top_priority <= 45
+@once
+@weight 400
+@cooldown 9999
+
+@brief "轰炸机司令部收到了一份副本。波特尔要求把他的异议写进备忘录用印。"
+@brief "伊斯梅把两边的要求排成了一张表：护航舰、巡逻机、轰炸机，三个栏位都是空的。"
+
+@text
+海军部地图室。三月六日那份备忘录的副本已经发到各部，空军部是最后一个回话的。
+
+> 波特尔：首相，轰炸机司令部要我转一句话：他们排在第二，这句话他们认了。
+> 丘吉尔：认了就好。
+> 波特尔：他们认的是排序，不是别的。柏林、汉堡、埃森，三个目标都已经排进了夏季计划。计划里没有一艘船。
+
+伊斯梅把一张纸摊在海图上。三个栏位：护航舰、岸基巡逻机、轰炸机。三个栏位下面都是空的。
+
+> 伊斯梅：首相，这是这个月的缺口。护航舰还差十艘，巡逻机还差六个中队，轰炸机那边缺的是另一种东西，他们要的是允许。
+> 丘吉尔：允许什么？
+> 伊斯梅：允许他们把炸弹挂在飞机上，飞到德国上空去。他们说，没有这个允许，前面两项都只是防守。
+
+你看着那张表。表上的数字你在三月六日就见过，那时候它们写在另一张纸上，纸上只有一句话。
+
+> 丘吉尔：告诉波特尔，他可以把异议写进备忘录用印。排序一个字不改。
+> 波特尔：他会写。
+> 丘吉尔：写完以后，请他再写一份：哪些船队因为他的轰炸机少了一艘护航舰。这份我要自己看。
+
+@end
+
+@option let_portal_minute
+@label 准他写进备忘录：排序不动
+@hint 异议留在纸上，往后谁都能翻出来。波特尔会记得你让他说了话。
+@effects
+  people.portal.respect += 2
+  people.portal.resentment -= 2
+  stat.cabinet_unity += 1
+  stat.whitehall += 1
+  diary.add "波特尔把轰炸机司令部的异议写进了备忘录用印。大西洋的排序没有改。"
+@end
+
+@option back_portal_with_escorts
+@label 安抚空军：把本土防空的一部分交给轰炸机司令部
+@hint 给他们一点东西，夏季计划就不至于全盘搁置。护航舰那边会再紧一紧。
+@effects
+  war.theater.home.readiness += 0.03
+  stat.generals += 1
+  people.portal.trust += 3
+  people.pound.resentment += 3
+  stat.political_capital -= 1
+  diary.add "我给轰炸机司令部拨了一部分本土防空的份额。庞德那边又紧了一圈。"
+@end
+
+# ---------------- 四月二十七日广播 ----------------
+
+@scene echo_v8_westward_full
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast colville bracken
+@when flag.westward_broadcast && flagdays.westward_broadcast >= 5 && flagdays.westward_broadcast <= 40
+@once
+@weight 380
+@cooldown 9999
+
+@brief "那一夜的听众来信堆在两个纸箱里。新闻署的人来问，最后一句能不能在重播里用。"
+@brief "布拉肯带来一份剪报：雅典的报纸转载了结尾那一行。"
+
+@text
+书房。五月了，壁炉已经不生火。
+
+柯尔维尔把两个纸箱放在桌边。箱子是 BBC 转来的，听众来信，没有拆。
+
+> 柯尔维尔：首相，这两个箱子是四月二十七日那一夜的。BBC 的人说，这是今年以来最多的一次。
+> 丘吉尔：念两封。
+> 柯尔维尔：第一封是设菲尔德的一个寡妇，她丈夫在希腊。她问，您说的“向西看”是不是说他们的儿子也要去。
+> 丘吉尔：回信。就说：不是。
+
+布拉肯手里捏着一份剪报，是雅典的报纸，排在第二版。
+
+> 布拉肯：希腊人把结尾那一行译出来登了。标题是《英国首相对希腊人说的话》。
+> 丘吉尔：我那天晚上只说我们自己。
+> 布拉肯：登出来就不是了。新闻署的人今天上午来问，重播的时候这一句能不能留。
+> 丘吉尔：重播是哪一天？
+> 布拉肯：下星期日。新闻署担心的是另一头：国内有人写文章，说这一句太乐观，雅典刚丢。
+
+你把那页剪报拿起来。译文的字很小，行距挤得很紧。
+
+> 柯尔维尔：首相，回信我自己拟。还有一封是巴斯的一个人，他问您今年几岁。
+> 丘吉尔：六十六。照实写。
+
+@end
+
+@option keep_the_line
+@label 留着：重播一句不删
+@hint 话已经说出口，删掉只会让人再问一遍。报界的文章会跟着来。
+@effects
+  stat.public += 1.5
+  stat.press -= 1
+  stat.national_will += 1
+  people.colville.trust += 2
+  mind.meaning_sources.civilization += 0.02
+  diary.add "四月二十七日的广播要重播。最后一句我留着了。巴斯的听众来信，我照实回了。"
+@end
+
+@option cut_from_repeat
+@label 重播时删去最后一句
+@hint 国内的文章会少一篇。希腊那头的报纸不会再登第二遍。
+@effects
+  stat.press += 1
+  stat.public -= 0.5
+  people.bracken.trust += 2
+  people.colville.respect -= 1
+  diary.add "重播的稿子里我把最后一句删了。布拉肯说这样更稳。"
+@end
+
+# ---------------- 六月二十二日广播 ----------------
+
+@scene echo_v8_barbarossa_broadcast
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden colville
+@when flag.barbarossa_broadcast && flagdays.barbarossa_broadcast >= 5 && flagdays.barbarossa_broadcast <= 45
+@once
+@weight 400
+@cooldown 9999
+
+@brief "广播之后的第二天，白厅的走廊里分成了两种说法。"
+@brief "艾登带来几封回信：莫斯科的、柏林的，还有保守党后座的。"
+
+@text
+书房。广播是六月二十二日晚上九点的事，现在桌上是三天里攒下的回信。
+
+> 艾登：首相，莫斯科的回电昨天到的。措辞很短，只说援助的事由两国代表另议。
+> 丘吉尔：他们没有提广播。
+> 艾登：一个字也没有。
+
+柯尔维尔把另外几封摊开。
+
+> 柯尔维尔：这一封是《泰晤士报》的社论，说首相把意识形态留在了门外，是必要的克制。
+> 柯尔维尔：这一封是保守党后座的一个议员，他问您是不是打算把大英帝国交给莫斯科。
+> 丘吉尔：他叫什么？
+> 柯尔维尔：我记下了。
+
+> 艾登：外交部今天收到柏林的广播稿，是翻译过来的。柏林说，您在广播里把苏联叫作盟友。
+> 丘吉尔：我没有用这个词。
+> 艾登：他们替您用了。
+
+你把那几封信按顺序叠好。广播稿还压在最底下，六页，页边有你的铅笔字。
+
+> 柯尔维尔：首相，还有一件事。BBC 的人问，这篇稿子要不要印成小册子发给部队。
+> 丘吉尔：发。
+> 柯尔维尔：印多少？
+> 丘吉尔：先印五万。印出来以后，请艾登先生给莫斯科寄一份，不署名。
+
+@end
+
+@option send_the_pamphlet
+@label 印成小册子发给部队
+@hint 部队会读到。莫斯科会知道这份东西存在。保守党后座会再写一封信。
+@effects
+  stat.national_will += 1.5
+  stat.ussr += 2
+  stat.commons -= 1
+  people.eden.trust += 2
+  mind.stress += 2
+  diary.add "六月二十二日的广播稿印成了小册子，五万份，发给部队。"
+@end
+
+@option let_the_press_argue
+@label 不印：让报界去争论
+@hint 一篇广播是一次性的，印成册子就成了立场。国内安静一些，部队少一点东西读。
+@effects
+  stat.press += 1
+  stat.commons += 1
+  stat.national_will -= 0.5
+  people.colville.trust += 1
+  diary.add "广播稿没有印。报界为那几句话吵了三天，部队那边没有人再提。"
+@end
+
+# ---------------- 冻结日本资产 ----------------
+
+@scene echo_v8_japan_freeze
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast eden amery attlee
+@when flag.uk_freezes_japan && flagdays.uk_freezes_japan >= 10 && flagdays.uk_freezes_japan <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "冻结令的副本到了孟买。艾默里把总督的回电放在桌上，没有说话。"
+@brief "新加坡来电：日本的商行已经关门，码头上的货没有人提。"
+
+@text
+内阁会议室。八月的第一个星期，窗外热得发白。
+
+> 艾登：首相，冻结令的副本到了孟买和马德拉斯。总督的回电是昨天到的。
+> 艾默里：回电是我要来的。总督说，印度的商行没有闹，只是把货都停了。停得很整齐。
+> 丘吉尔：整齐是什么意思？
+> 艾默里：意思是他们事先商量过。没有人写信抗议，也没有人来求情。他们停了发货，伦敦的会也不来开了。
+
+艾德礼把一份电报推到桌子中间。
+
+> 艾德礼：新加坡的。日本商行在那边已经关了门，码头上的货没有人提。提货要付仓储费，日本人不付。
+> 艾登：东京的广播这两天一直在说，这是英美对日本的包围。
+> 艾默里：首相，我当初说过的话，现在还是那句话。印度人不会因为我们冻结了几笔存款就更安全。
+> 丘吉尔：他们也不会因为我们不冻结就更安全。
+
+你看着桌上这几份纸。每一份都只有几行字，每一份后面都拖着一整片地方。
+
+> 艾登：还有一件事。华盛顿希望我们把冻结的范围扩大到荷属东印度的石油转运。
+> 艾默里：那要看荷兰人。
+> 丘吉尔：先问荷兰人。问完以前，我们不动。
+
+@end
+
+@option reassure_india
+@label 给总督一笔补偿性拨款
+@hint 钱不多，姿态够大。艾默里会满意，财政部会记下来。
+@effects
+  stat.india += 2
+  stat.political_capital -= 2
+  people.amery.trust += 3
+  people.amery.resentment -= 2
+  stat.imperial_integrity += 1
+  diary.add "冻结令之后，我给印度总督拨了一笔补偿款。艾默里没有再提这件事。"
+@end
+
+@option hold_the_line
+@label 不补偿：冻结令照旧
+@hint 帝国的事不能靠花钱买安静。印度的商行会继续沉默。
+@effects
+  stat.india -= 1.5
+  stat.imperial_integrity += 1
+  people.amery.resentment += 3
+  people.eden.trust += 1
+  diary.add "我没有给印度拨款。艾默里把回电收进了文件夹。"
+@end

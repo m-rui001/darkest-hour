@@ -1,0 +1,136 @@
+# 1940-08-25 晚 · 唐宁街十号书房
+# 下令轰炸柏林。起因是 8 月 24 日德国轰炸机误炸伦敦；戈林曾夸口"没有一架敌机能飞到柏林上空"。
+# 史料：丘吉尔《Their Finest Hour》第 17 章；CAB 65/8（1940-08-25）；波特尔 1940-08-26 轰炸机司令部战报；
+#       戈林 1939-08-25 广播讲话；Hough & Richards《The Battle of Britain》。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 8 月 24 日德国炸弹落在伦敦城内的地点与伤亡（通行说法：克里普尔门、老贝利、圣吉尔斯一带，9 人死亡）。
+# TODO-VERIFY: 8 月 25–26 日夜袭柏林的架次（通行说法：出动 81 架，29 架找到目标）与损失数字。
+
+@scene 1940-08-25-berlin
+@kind decision
+@level B
+@date 1940-08-25
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast portal sinclair lindemann ismay colville martin
+@once
+@priority 90
+
+@text
+唐宁街十号书房，夜里十点。八月的夏夜本该闷热，连日阴雨却逼着壁炉重新升起了浅火。
+
+> 柯尔维尔：首相，刚从空军部情报科核实过来——前夜砸进伦敦的炸弹本是冲着布里斯托尔飞机制造厂去的。德国轰炸机群在厚云里迷失航向，顺手把弹舱清空在了伦敦市区。
+> 丘吉尔：具体落在哪几块地界？
+> 柯尔维尔：克里普尔门、老贝利法院边上，还有圣吉尔斯教堂区。一共炸死九名市民。
+
+九条人命。从克里普尔门破败的商铺抬头往南望，便是圣保罗大教堂的铅皮圆顶。夜深人静店铺早落了铁闸，谁也没料到灾难从云缝里砸进街心。
+
+> 丘吉尔：戈林去年在德国广播里夸过什么海口来着？
+> 柯尔维尔：去年八月二十五日他对着全国麦克风打包票，说柏林上空是铜墙铁壁，绝不许任何一架敌机飞进德意志首都！
+
+正好整整一年前。这句狂话此刻嚼在嘴里，格外顺口。
+
+> 波特尔：首相，轰炸机司令部手头够得着柏林的远程重机确实凑得出几十架。难题在于航程太远——单程四百多英里，大半抹黑飞过北海，还要硬闯德国人探照灯群与高射炮火网。
+> 丘吉尔：飞过去放得下炸弹吗？
+> 波特尔：飞得过去，可老实讲，深夜能摸准柏林市区投弹的机组只怕屈指可数。
+> 丘吉尔：缘故何在？
+> 波特尔：夜航全靠星象罗盘与微弱无线电定向。遇上厚云和柏林城外探照灯晃眼，出去的轰炸机少说有一半得在黑夜里偏航。
+> 教授：首相，从纯粹算术效费比来看，不如集中轰炸鲁尔的合成燃料厂与滚珠轴承厂。柏林固然响亮，却纯粹是个政治靶子，军事损益微乎其微。
+> 辛克莱：空军部大部分参谋与教授所见略同。
+
+你推开扶手椅，走到挂着黑绒帘的窗前。
+
+> 丘吉尔：教授，柏林是政治靶子，这话半分不假。可赫尔曼·戈林去年当着全欧洲夸口“柏林绝不会挨一颗炸弹”，那句话本身就是天大的政治！
+> 教授：首相，我是替皇家空军盘算每一吨炸药的毁伤当量。
+> 丘吉尔：炸药的效费比交由波特尔去算，这口憋了整整一年的闷气归我来出。
+
+身后的伊斯梅极轻地翻开一份防空部简报，喉咙略微发紧。
+
+> 伊斯梅：首相，还有一层深浅非提不可。一旦英国飞机在柏林市区甩下炸弹，希特勒盛怒之下必然撤回空军部的原定限制，立刻下令报复性地毯式轰炸伦敦市区。这个口子一旦开了头，往后几十万人要跟着挨炸。
+> 丘吉尔：前夜伦敦已经死了九个人，伊斯梅！
+> 伊斯梅：前夜那是德国飞行员迷航误投；彻底撕破脸招来全面报复是另一回事——报复的火头只要点着，双方就再也刹不住车了。
+
+这几句冷言冷语把屋里压得没人出声，只剩壁炉火苗舔着木柴吱吱作响。
+
+{mood:manic}
+早在柯尔维尔念出“九个人死了”那一瞬，你的主意就已经铁板钉钉了！今晚非叫戈林站在柏林阳台仰着脖子数英国轰炸机不可——明早全欧洲报纸和电台都会逼着德国人解释，看他这回怎么往回圆谎！
+{/mood}
+{mood:depressive}
+你重重坐回椅垫，手肘压住微凉的扶手。伦敦城里躺下的九个人还没进棺材，可这一道令旗挥出去，下礼拜泰晤士河两岸被砸塌屋顶的将不只是九条命——偏偏戈林又绝不会替东区码头的老百姓挨半片弹片。
+{/mood}
+
+> 波特尔：首相，倘若今晚决意出击，轰炸机部队必须在两小时内挂弹起飞，赶在天亮前飞回北海。
+> 丘吉尔：马丁这会儿在哪儿？
+> 柯尔维尔：就在楼下机要室候着。
+> 丘吉尔：叫他上来，准备拟签训令。
+
+红盒子正敞在桌面中央，削尖的红铅笔压在镇纸边上。
+
+@end
+
+@option raid_berlin
+@label 炸柏林：让戈林看看
+@hint 话赶话说到这儿，我就想直接点那帮罢工者的名！工会和工党要跳脚随他们去。
+@effects
+  flag.berlin_raid_ordered = true
+  mind.stress += 7
+  mind.valence += 0.05
+  mind.meaning_sources.destiny += 0.04
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 1.5
+  people.portal.trust += 3
+  people.lindemann.resentment += 4
+  people.sinclair.resentment += 2
+  people.ismay.trust += 1
+  war.air.bombers -= 6
+  politics.national_will += 3
+  politics.press += 2
+  headline.political_capital += 2
+  diary.add "八月二十五日。下令轰炸柏林。戈林说没有一架敌机能飞到柏林上空。我要他今晚数一数。"
+  toast "1940年8月25日：下令轰炸柏林"
+@end
+
+@option hold_back
+@label 忍下这口气：不炸柏林
+@hint 八十一架轰炸机夜袭柏林，只要有二十九架找着目标，戈林的牛皮就彻底穿帮。
+@effects
+  flag.berlin_hold_back = true
+  mind.stress += 9
+  mind.valence -= 0.04
+  mind.loss += 0.4
+  mind.meaning_sources.duty += 0.02
+  mind.meaning_sources.destiny -= 0.03
+  mind.sleep_debt += 1.5
+  people.portal.resentment += 3
+  people.lindemann.trust += 3
+  people.sinclair.trust += 2
+  people.ismay.trust += 2
+  politics.national_will -= 2
+  politics.press -= 3
+  politics.cabinet_unity += 1
+  diary.add "八月二十五日。我没有下令炸柏林。伊斯梅说，报复一旦开始就不会再停。我听他的。"
+  toast "1940年8月25日：德国空军误炸伦敦后，英国未予报复"
+@end
+
+@option raid_industrial
+@label 改炸工业目标：合成油厂和轴承厂
+@hint 要是忍住不炸，伦敦城里死掉的那九个人找谁说理去？德国佬明天照样会来。
+@effects
+  flag.berlin_industrial = true
+  mind.stress += 5
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.0
+  people.lindemann.trust += 6
+  people.portal.trust += 2
+  people.sinclair.trust += 3
+  people.colville.trust += 1
+  war.air.bombers -= 4
+  politics.national_will += 1
+  politics.press -= 1
+  headline.political_capital += 1
+  diary.add "八月二十五日。改炸合成油厂。教授是对的：打柏林是出一口气，打油厂是打机器。"
+  toast "1940年8月25日：轰炸机司令部转攻德国工业目标"
+@end

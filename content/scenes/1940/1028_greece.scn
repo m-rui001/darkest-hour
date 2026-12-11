@@ -1,0 +1,118 @@
+# 1940-10-28 下午 · 唐宁街十号内阁会议室
+# 意大利入侵希腊。是否派空军与远征军。
+# 史料：CAB 65/9（1940-10-28 战时内阁纪要）；丘吉尔《伟大的同盟》第 1 章；
+#       Eden《清算》；Wavell 战时日记与电讯（WO 106）；希腊总理迈塔克萨斯当日复电。
+# TODO-VERIFY: 10 月 28 日丘吉尔所在地点（一般记为迪奇利庄园度周末，28 日返伦敦），
+#              以及当日战时内阁是否正式开会、决议的确切措辞。
+# TODO-VERIFY: 11 月间派往希腊的英国皇家空军中队（第 80、208 中队"角斗士"式与第 30 中队"布伦海姆"式）
+#              与先期派往克里特的部队番号。
+# TODO-VERIFY: 1941 年 1–3 月远征军（澳军第 6 师、新西兰第 2 师为主）的具体兵力与登船日期，
+#              以及 1941 年 4 月希腊战役的损失数字。
+# TODO-VERIFY: 韦维尔与中东司令部对希腊行动的保留态度，见其本人日记与电讯。
+
+@scene 1940-10-28-greece
+@kind decision
+@level B
+@date 1940-10-28
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast halifax eden attlee ismay wavell
+@once
+@priority 100
+
+@text
+十月二十八日，星期一，下午三点。
+
+凌晨三点钟在雅典，意大利公使馆递来一纸最后通牒；希腊总理迈塔克萨斯只冷冷顶回了一个词——“不”。清晨五点半，墨索里尼的山地师便越过阿尔巴尼亚边界扑了进去。
+
+内阁绿呢桌上此刻摊着两份急电：一份自雅典发来，一份从开罗发来。
+
+> 艾登：首相，希腊军民在北边山地狠狠顶住了头一阵！迈塔克萨斯报过来说，意大利部队只往前拱了十几公里便卡在山沟里。他开口求援——要战斗机、要高射炮、要步枪子弹。
+> 哈利法克斯：这可是难得的转机。意大利人在阿尔巴尼亚打得灰头土脸，据说墨索里尼在罗马气得整整三天没敢露面。
+> 艾德礼：换个角度看，这也可能是一口深陷的泥潭。德军已经在罗马尼亚囤了八个整编师；希腊人顶得住意大利山地兵，绝对扛不住德国装甲师南下。
+
+你顺手把开罗那份译电推到桌面正中。
+
+> 韦维尔：首相，中东司令部手里拢共就这点家当。意大利第十集团军上个月才闯进埃及境内，我还没腾出手把他们赶回利比亚去；此时若再往巴尔干半岛撒出一支部队，苏伊士和亚历山大港就真成空壳架子了。
+
+伊斯梅抓起桌边蓝铅笔，在东地中海地图上狠狠划出一道折线：由亚历山大港渡海去克里特岛，再跨过爱琴海直插雅典。
+
+> 伊斯梅：首相，折中之策是先抽调皇家空军过去——三个中队从埃及飞过去就能撑场子；可若真要派地面远征军，就得从驻守苏伊士的澳大利亚师和新西兰师里硬往外挖。
+> 艾登：如果伦敦只肯派几架飞机敷衍、一兵一卒不肯踏上希腊本土，迈塔克萨斯绝熬不过这个冬天。届时整个巴尔干诸国都会冷眼瞧着，认定大英帝国只管在电台里送空话。
+
+你盯住铺在桌上的巴尔干半岛，脑海里竟一晃闪过今年春天巴黎那间办公室——甘末林拿着同样一支铅笔指向色当河岸，话还没讲透防线已经垮掉。窗外十月末的冷雾正贴上白厅的玻璃窗格。
+
+@end
+
+@option send_forces
+@label 派兵：空军与远征军一起过去，希腊必须守住
+@hint 贝文说有几个孩子干出了连大人都办不到的事，名单就在他兜里，该给他们添一枚。
+@effects
+  flag.greece_expedition_sent = true
+  stat.imperial_integrity += 3
+  mind.stress += 8
+  mind.valence += 0.03
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.destiny += 0.02
+  people.eden.trust += 6
+  people.halifax.trust += 2
+  people.attlee.trust -= 2
+  people.wavell.trust -= 5
+  people.wavell.resentment += 4
+  people.ismay.trust += 1
+  politics.cabinet_unity -= 2
+  headline.national_will += 3
+  headline.political_capital += 2
+  diary.add "希腊。我答应派兵。韦维尔说他在埃及只有这么多东西。我对他说：那你就在两个地方都用光它。"
+  toast "1940年10月28日：意大利入侵希腊——英国决定派兵援助"
+@end
+
+@option air_only
+@label 只派空军：三个中队，从埃及调
+@hint 派兵去希腊！哪怕心里隐隐觉得这支部队在巴尔干凶多吉少，盟友求救我也不能装聋。
+@effects
+  flag.greece_air_only = true
+  mind.stress += 5
+  mind.valence += 0.01
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.civilization += 0.02
+  people.eden.trust -= 3
+  people.halifax.trust += 1
+  people.attlee.trust += 2
+  people.wavell.trust += 3
+  people.ismay.trust += 1
+  politics.cabinet_unity += 1
+  politics.generals += 1
+  headline.national_will += 1
+  headline.political_capital += 1
+  diary.add "希腊。我只批了三个飞行中队。艾登说希腊人撑不过冬天。我没有回答他。"
+  toast "1940年10月28日：意大利入侵希腊——英国仅派空军援助"
+@end
+
+@option refuse
+@label 拒绝：埃及优先，巴尔干不归我们管
+@hint 光派空军去撑着，让希腊人多顶一阵——至少别把陆军的血全押在巴尔干。
+@effects
+  flag.greece_refused = true
+  stat.imperial_integrity -= 3
+  mind.stress += 6
+  mind.valence -= 0.03
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty -= 0.02
+  mind.meaning_sources.civilization -= 0.04
+  people.eden.trust -= 8
+  people.eden.resentment += 6
+  people.halifax.trust -= 3
+  people.attlee.trust += 1
+  people.wavell.trust += 6
+  politics.cabinet_unity -= 3
+  politics.generals += 2
+  headline.national_will -= 2
+  headline.public -= 2
+  diary.add "希腊。我回绝了雅典。艾登说这是战后要写进书里的一页。我说是，那一页由我来写。"
+  toast "1940年10月28日：意大利入侵希腊——英国拒绝提供军事援助"
+@end

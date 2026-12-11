@@ -1,0 +1,105 @@
+# 1940-05-10 晨 · 海军部 —— 开场场景
+
+@scene 1940-05-10-morning
+@kind setpiece
+@level A
+@date 1940-05-10
+@phase morning
+@place admiralty_boardroom
+@cg admiralty_boardroom
+@illust pm_morning
+@music theme_darkest_hour
+@cast martin thompson
+@when !flag.pm_appointed
+@once
+@priority 200
+
+@text
+一九四〇年五月十日，星期五。
+
+凌晨五点三十五分，德国空军越过荷兰边境；六点整，装甲纵队开进比利时与卢森堡。
+
+你在海军部顶楼那张窄铁床上被摇醒。走廊的煤气灯还亮着，几个值夜班的文书抱着牛皮纸卷宗匆匆穿过，鞋底踩在油毡地上发出沙沙的急响。你今年六十五岁，昨夜三点才合眼，只睡了三个钟头，太阳穴正一跳一跳地发紧。
+
+> 马丁：大臣，陆军部刚接进来的急电。德国人在三个方向同时越境了。
+
+你披着睡袍一把抓过红色听筒。电话那头的参谋声音还带着年轻人的干涩，显然是在强压着喘息。
+
+> 战争部：大臣，荷兰、比利时、卢森堡。伞兵和轰炸机先动，装甲集群跟在后面。
+> 丘吉尔：法国人呢？甘末林的总预备队动了没有？
+> 战争部：法军正在向北机动，大臣，详细战报还没传回来。
+
+你扣下听筒。窗外的泰晤士河被清晨薄雾罩成一片铅灰，白厅对面的烟囱刚吐出第一道煤烟。
+
+{mood:depressive}
+你在窗前站住，肩胛骨忽然沉得抬不起来。那股熟悉而阴冷的乏力顺着腰背往上爬，叫人连拿起雪茄盒的力气都凑不齐。
+{/mood}
+{mood:manic}
+你的指关节在冷冰冰的窗台上敲了三下。三个月——再给法国人三个月，整条战线就得掀翻，接着就是英吉利海峡。可只要今天上午海军把船调出去，局面未必就死透了。
+{/mood}
+@page
+八点整，勤务兵把海军部的红皮文件箱放到桌上。盒盖铜扣“啪”地弹开，最上面叠着今天早上的《泰晤士报》社论——墨迹还没干透，还在追究挪威战役究竟该算谁的责任。
+
+三天前你在下院议事厅替张伯伦顶住了倒阁的炮火，拍着胸脯说挪威的锅该由海军大臣来背。那时你说得不算全假，至少一半出于骑士气，一半出于焦躁。
+
+> 马丁：大臣，九点整唐宁街十号召开紧急内阁会议。张伯伦先生请您务必准时到场。
+
+门框边闪出汤普森矮壮的身影。他替你挡了二十年子弹和记者，此刻手里只捏着你那顶宽檐黑礼帽，下巴朝门外微微一点。
+
+> 汤普森：车已经发动了，大臣。
+> 丘吉尔：不急，再等一分钟。
+
+昨夜临睡前柯尔维尔顺嘴递来的一句闲话，这时候冒了上来。据说哈利法克斯昨天在外交部茶室里对人摇头叹气，说了一句“法国人完了”。
+
+法国人完了。这句话今天早晨在白厅的走廊里，不知还得被人念叨多少遍。
+
+> 丘吉尔：马丁。
+> 马丁：在，大臣。
+> 丘吉尔：把怀表和记事本带上。记下今天的日期——五月十日。
+> 马丁：写上哪件事，大臣？
+> 丘吉尔：只写日期就行。剩下的晚上再补。
+@end
+
+@option attend_cabinet
+@label 去唐宁街十号
+@hint 老头子怕是撑不住了，今天这场内阁会，多半要把摊子往我手里塞。
+@effects
+  mind.stress += 6
+  mind.meaning_sources.duty += 0.04
+  people.martin.trust += 2
+  people.chamberlain.trust += 3
+  politics.cabinet_unity += 1
+  diary.add "德军越过荷比卢边境。内阁紧急会议。"
+  toast "1940年5月10日 08:00：德军入侵低地国家"
+@end
+
+@option call_halifax
+@label 先给哈利法克斯打个电话
+@hint 哈利法克斯是上院领袖，国王也更偏爱他——我得先探探他到底想不想接。
+@tone manic
+@effects
+  mind.stress += 4
+  mind.meaning_sources.destiny += 0.05
+  mind.impulsivity += 0.05
+  people.halifax.resentment += 8
+  people.halifax.trust -= 4
+  people.martin.trust -= 2
+  diary.add "德军越过边境。我先给哈利法克斯打了电话。"
+  toast "你拨通了外交部的电话"
+@end
+
+@option stay_admiralty
+@label 留在海军部
+@hint 舰队在海上漂着，荷兰海岸在冒烟，内阁那帮人爱等就让他们先等着。
+@tone depressive
+@effects
+  mind.stress += 3
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty += 0.06
+  mind.meaning_sources.destiny -= 0.05
+  people.chamberlain.trust -= 6
+  people.martin.trust -= 3
+  politics.cabinet_unity -= 2
+  diary.add "德军越过边境。我留在了海军部。"
+  toast "你留在了海军部"
+@end

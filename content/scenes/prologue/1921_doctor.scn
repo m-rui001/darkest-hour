@@ -1,0 +1,91 @@
+# 序章 · 荒野岁月（二）1921-08-19 · 医生
+# 史料：Mary Soames 编《Winston and Clementine: The Personal Letters》；Gilbert 传记第 4 卷。
+# 1921 年尚无"双相障碍"概念；当时的诊断用语是"神经衰弱""忧郁症"。本场医生为泛指，不指认具体历史人物。
+# TODO-VERIFY: 当时家庭医生的姓名与克莱门汀的诊断；丘吉尔 1921 年秋是否曾遵医嘱休养。
+
+@scene 1921-08-19-doctor
+@kind decision
+@level B
+@date 1921-08-19
+@phase day
+@place sussex_square
+@cg sussex_square
+@music theme_black_dog
+@cast clementine
+@when flag.prologue
+@once
+@priority 290
+
+@text
+八月十九日。肯萨尔绿地公墓的泥土还没翻干，小石碑立在槐树荫下。回程的汽车里，你盯着窗外一排排红砖屋顶，整整四十分钟没有吐出一个字。
+
+家庭医生已经在苏塞克斯广场的书房里等着。他合上牛皮纸病历本，他隔着镜片打量你发青的眼睑。
+
+> 医生：先生，这三天一共睡了几个小时？
+> 丘吉尔：够支撑工作。
+> 医生：上一次正经吃一顿饭呢？
+> 丘吉尔：……前天中午。
+
+他停了一下，从公文包里抽出一张处方纸，上面只写了“神经衰弱”四个字——那是眼下英国体面人之间唯一肯摆上台面的诊断。
+
+> 医生：丘吉尔先生，这不是咬紧牙关就能顶过去的毛病。心神彻底耗空了，身体就替您记下这一笔。您得让它把这一场哭完。
+> 丘吉尔：殖民部积了半桌爱尔兰电报，我没有两周的清闲。
+> 医生：您有时间。您只是不敢停下来腾出那段空白。
+
+你张了张嘴想反驳，喉咙却发干，一时间竟找不到一句像样的辩词。
+
+> 医生：三条路。彻底卧床两周，不见客、不拆电报；或者带上画架去乡下换个空气；第三条——您最想选的那条——继续连轴转，直到某天倒在办公桌前。
+> 医生：前两条您挑一个。第三条我不会在上面签字。
+
+门缝动了一下。克莱门汀披着黑色披肩站在走廊阴影里，手搭在门把手上，没有推门进来。
+
+{mood:depressive}
+你心里比谁都清楚他说中了。一旦把笔搁下、把门关上，书房四壁就只剩儿童室那只空掉的小铁床。
+{/mood}
+@end
+
+@option rest_cure
+@label 卧床休息
+@hint 躺两周什么也不干？我脑子里还转着半个中东呢，可莫兰那副架势真像要绑我上床。
+@effects
+  mind.stress -= 6
+  body.energy += 0.10
+  mind.sleep_debt -= 2.0
+  mind.meds.therapy += 0.1
+  people.clementine.trust += 3
+  mind.meaning_sources.family += 0.03
+  flag.prologue_rested = true
+  jump "1938-09-30"
+  diary.add "医生说是神经衰弱。我躺了两周。克莱门汀每天进来一次，不说话。"
+  toast "你躺了两周"
+@end
+
+@option change_of_air
+@label 去乡下
+@hint 换个地方喘口气也好，带上画架——至少油彩和画布不会跟我顶嘴。
+@effects
+  mind.stress -= 4
+  mind.meaning_sources.art += 0.06
+  body.energy += 0.05
+  people.clementine.intimacy += 3
+  flag.prologue_country = true
+  jump "1938-09-30"
+  diary.add "去了乡下。带上了画架。"
+  toast "你去了乡下"
+@end
+
+@option work_through
+@label 继续工作
+@hint 哪有工夫躺着！桌面上的电报堆得比我还高，歇一天我就得落后两天。
+@tone manic
+@effects
+  mind.stress += 8
+  mind.sleep_debt += 3.0
+  mind.willpower -= 0.05
+  mind.meaning_sources.duty += 0.05
+  people.clementine.resentment += 5
+  flag.prologue_worked = true
+  jump "1938-09-30"
+  diary.add "医生让我休息。我去了殖民部。"
+  toast "你回到了办公室"
+@end

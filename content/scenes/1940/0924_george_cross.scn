@@ -1,0 +1,112 @@
+# 1940-09-24 下午 · 白金汉宫
+# 乔治十字勋章与乔治勋章设立（9 月 24 日英王手令）：表彰平民在空袭中的英勇行为。
+# 史料：1940-09-24 英王手令原文（London Gazette 1940-09-24）；丘吉尔《他们最光辉的时刻》第 4 册；
+#       CAB 65/8；C. H. P. Mayo《帝国英勇勋章与乔治十字》（Spink）；《泰晤士报》1940-09-25。
+# TODO-VERIFY: 乔治十字由 Percy Metcalfe 设计、绶带为深蓝底红色中线；乔治勋章为银质、
+#              正面为英王侧面像。初批授予日期（一般记为 1941 年 1 月 30 日）及首批获奖者姓名。
+# TODO-VERIFY: 帝国英勇勋章（EGM）持有者改授乔治十字的换发安排。
+# TODO-VERIFY: 设立动议的提出者（一般认为英王本人与内政部、工党大臣共同推动），无单一原始文件可证。
+
+@scene 1940-09-24-george-cross
+@kind decision
+@level B
+@date 1940-09-24
+@phase day
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_darkest_hour
+@cast george_vi attlee bevin
+@once
+@priority 100
+
+@text
+九月二十四日，星期二。白金汉宫书房。
+
+国王摊开一张厚磅铜版图纸铺上御案。上面画着一枚造型端庄的四臂等长银质十字，正中圆徽浮雕着圣乔治持矛屠龙的纹样，外圈刻着一圈古体拉丁英文字：“为英勇（FOR GALLANTRY）”。图纸右下方留着工匠铅笔签下的小名。
+
+> 国王：首相，陆海空三军历来皆有维多利亚十字勋章与各类战功奖章。可眼下这半个月，一个普通伦敦消防员爬进快塌下来的燃烧屋顶拖出两个孩子，他身上没穿军装、手里没握步枪，照旧例却连一枚铜章也够不着。
+> 艾德礼：陛下虑得极周全。自九月开炸以来，英伦伤亡簿上过半数都是平民百姓——扛担架的是街坊，刨砖头救人的是义工，死守阀门不肯跑的也是煤气厂老工人。
+> 贝文：还有地下矿井里的矿工、码头装卸工、半夜烤面包和清晨蹬车送牛奶的汉子。他们既没长官替他们写请功报告，也没有什么部队番号。
+> 国王：我拟了高低两档：最高一等“乔治十字”，专门颁给在极端危险境地表现出最卓越英勇行为的平民与非前线人员；另设一枚银质“乔治勋章”，褒奖其余见义勇为的百姓。
+> 艾德礼：两枚手令应当尽快印制颁发，各地民防队递上来的好人名单怕已经积了厚厚一叠。
+> 贝文：首相，临拍板前我还有一桩偏心事想多嘴提一句——那些半大孩子们。
+
+你微微抬起眼皮。
+
+> 贝文：九月七日东区大火烧起来以后，好多才十一二岁的少年钻进瓦砾堆传水桶、背婴儿、替消防队引路，干出了成年男人都未必扛得住的壮举。难道教他们只领一张市政厅印的纸质奖状打发了事？
+
+国王停住话头，安静地望住你。
+
+你低头盯着图纸上那尊执矛的圣乔治，忽然闪回九月七日夜里斯特普尼仓库地下室门口那个坐在木楼梯上、怀里死死抱紧一只满身灰土的白猫的小男孩。当时屋里火光摇曳，你忙着过问地铁门锁，连小家伙的名字都没来得及问上一声。
+
+@end
+
+@option civilian_gallantry
+@label 批准两枚：乔治十字与乔治勋章，平民与军人同列
+@hint 意大利人已经踩进埃及了，开罗和亚历山大港都在等着我派援兵。
+@effects
+  flag.george_cross_created = true
+  flag.gc_civilian = true
+  mind.stress -= 2
+  mind.valence += 0.05
+  mind.meaning_sources.civilization += 0.05
+  mind.meaning_sources.duty += 0.02
+  people.george_vi.trust += 5
+  people.george_vi.respect += 3
+  people.attlee.trust += 3
+  people.bevin.trust += 4
+  politics.cabinet_unity += 2
+  politics.public += 4
+  headline.national_will += 4
+  headline.crown += 3
+  headline.public += 3
+  diary.add "乔治十字。今天下午在白金汉宫定的。国王画的那张图我带回来了。一个抱白猫的男孩也该有一枚。"
+  toast "1940年9月24日：乔治十字勋章与乔治勋章设立"
+@end
+
+@option military_only
+@label 只设军功章：平民的英勇由地方政府奖励
+@hint 给平民也设一枚银质乔治十字勋章，深蓝底配红中线——他们配得上这份体面。
+@effects
+  flag.george_cross_created = true
+  flag.gc_military_only = true
+  mind.stress += 3
+  mind.valence -= 0.02
+  mind.meaning_sources.civilization -= 0.03
+  mind.meaning_sources.duty += 0.02
+  people.george_vi.trust -= 4
+  people.george_vi.resentment += 3
+  people.attlee.trust -= 3
+  people.bevin.trust -= 6
+  people.bevin.resentment += 5
+  politics.cabinet_unity -= 3
+  politics.public -= 3
+  headline.national_will -= 2
+  headline.crown -= 2
+  headline.public -= 3
+  diary.add "我主张勋章只给军人。贝文说，抬担架的不是军人。他是对的。我没有改口。"
+  toast "1940年9月24日：设立军功章——平民英勇行为不在授勋之列"
+@end
+
+@option add_medal_for_children
+@label 三枚：再加一枚专门给孩子的奖章
+@hint 勋章向来是军人的东西，只发给军队，名单倒是能短得多。
+@effects
+  flag.george_cross_created = true
+  flag.gc_children_medal = true
+  mind.stress -= 1
+  mind.valence += 0.06
+  mind.meaning_sources.civilization += 0.05
+  mind.meaning_sources.family += 0.03
+  people.george_vi.trust += 6
+  people.bevin.trust += 5
+  people.attlee.trust += 2
+  people.mary.intimacy += 2
+  politics.public += 5
+  politics.cabinet_unity += 2
+  headline.national_will += 4
+  headline.public += 5
+  headline.press += 2
+  diary.add "乔治十字之外，我加了一枚给孩子的奖章。贝文从口袋里掏出一张名单，上面有四个名字，最小的十一岁。"
+  toast "1940年9月24日：乔治十字勋章设立，并增设儿童英勇奖章"
+@end

@@ -1,0 +1,836 @@
+{
+  "_doc": "国策树：分支的骨架。互斥组里选一个国策 = 选一条分支。req 全部完成才解锁；excl 任一完成或进行中即锁定；from 是最早可选日期。效果语法与剧本 @effects 相同。",
+  "focuses": [
+    {
+      "id": "fight_on",
+      "name": "战斗到底",
+      "branch": "BR01",
+      "tier": 0,
+      "days": 1,
+      "from": "1940-05-26",
+      "desc": "无论敦刻尔克发生什么，你都要把这场战争打下去。这是主线。",
+      "excl": [
+        "peace_probe"
+      ],
+      "effects": [
+        "flag.branch_fight_on = true",
+        "headline.national_will += 3",
+        "people.halifax.resentment += 4"
+      ]
+    },
+    {
+      "id": "peace_probe",
+      "name": "和平试探",
+      "branch": "BR02",
+      "tier": 0,
+      "days": 7,
+      "from": "1940-05-26",
+      "desc": "让哈利法克斯去探一探墨索里尼的口风。这条路很短，也可能很长。",
+      "excl": [
+        "fight_on"
+      ],
+      "effects": [
+        "flag.branch_peace_probe = true",
+        "people.halifax.trust += 5",
+        "headline.national_will -= 4",
+        "mind.stress += 6",
+        "mind.meaning_sources.destiny -= 0.05"
+      ],
+      "scene": "1940-05-27-halifax-mission"
+    },
+    {
+      "id": "war_production",
+      "name": "战时生产",
+      "branch": "BR01",
+      "tier": 1,
+      "days": 28,
+      "from": "1940-06-15",
+      "desc": "把工厂排成两班。坦克、飞机、护航舰，一切按吨位算。",
+      "req": [
+        "fight_on"
+      ],
+      "effects": [
+        "stat.ic += 4",
+        "headline.political_capital += 2"
+      ]
+    },
+    {
+      "id": "women_conscription",
+      "name": "妇女征召",
+      "branch": "BR10",
+      "tier": 1,
+      "days": 35,
+      "from": "1940-07-01",
+      "desc": "十九岁到四十岁的妇女进工厂、进军队、进农场。",
+      "req": [
+        "fight_on"
+      ],
+      "effects": [
+        "stat.manpower += 0.4",
+        "headline.public -= 2",
+        "mind.meaning_sources.duty += 0.03"
+      ]
+    },
+    {
+      "id": "rationing",
+      "name": "配给与节约",
+      "branch": "BR10",
+      "tier": 1,
+      "days": 28,
+      "from": "1940-07-15",
+      "desc": "黄油、糖、汽油、衣服。每一磅进口物资都要算清楚。",
+      "req": [
+        "fight_on"
+      ],
+      "effects": [
+        "war.import_need -= 0.05",
+        "headline.public -= 1",
+        "mind.meaning_sources.duty += 0.02"
+      ]
+    },
+    {
+      "id": "atlantic_first",
+      "name": "大西洋海战置于一切之上",
+      "branch": "BR03",
+      "tier": 2,
+      "days": 35,
+      "from": "1941-01-01",
+      "desc": "护航舰、岸基航空兵、密码情报。船沉光了，别的都免谈。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "mediterranean_first",
+        "bomber_first"
+      ],
+      "effects": [
+        "flag.branch_atlantic = true",
+        "war.naval.escorts += 12",
+        "war.air.bombers -= 15",
+        "mind.meaning_sources.duty += 0.03"
+      ]
+    },
+    {
+      "id": "mediterranean_first",
+      "name": "地中海优先",
+      "branch": "BR04",
+      "tier": 2,
+      "days": 35,
+      "from": "1941-01-01",
+      "desc": "苏伊士、中东的油、意大利的软肋。帝国从这里开始。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "atlantic_first",
+        "bomber_first"
+      ],
+      "effects": [
+        "flag.branch_mediterranean = true",
+        "war.theater.middle_east.strength += 0.4",
+        "war.naval.escorts -= 6",
+        "stat.imperial_integrity += 3"
+      ]
+    },
+    {
+      "id": "bomber_first",
+      "name": "轰炸优先",
+      "branch": "BR05",
+      "tier": 2,
+      "days": 35,
+      "from": "1941-01-01",
+      "desc": "把炸弹扔到德国人的城市里去。代价以后再算。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "atlantic_first",
+        "mediterranean_first"
+      ],
+      "effects": [
+        "flag.branch_bomber = true",
+        "war.air.bombers += 40",
+        "war.naval.escorts -= 4",
+        "mind.meaning_sources.civilization -= 0.02"
+      ]
+    },
+    {
+      "id": "empire_first",
+      "name": "帝国优先",
+      "branch": "BR06",
+      "tier": 3,
+      "days": 35,
+      "from": "1941-07-01",
+      "desc": "自治领、印度、中东。帝国完整比美国的脸色重要。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "russia_first",
+        "science_first",
+        "social_first"
+      ],
+      "effects": [
+        "flag.branch_empire = true",
+        "stat.imperial_integrity += 5",
+        "stat.usa -= 3",
+        "stat.dominions += 3"
+      ]
+    },
+    {
+      "id": "russia_first",
+      "name": "苏联优先",
+      "branch": "BR07",
+      "tier": 3,
+      "days": 35,
+      "from": "1941-06-22",
+      "desc": "坦克、飞机、铝、橡胶。给斯大林，也给第二战场一个承诺。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "empire_first",
+        "science_first",
+        "social_first"
+      ],
+      "effects": [
+        "flag.branch_russia = true",
+        "stat.ussr += 8",
+        "stat.ic -= 3",
+        "mind.meaning_sources.friendship += 0.03"
+      ]
+    },
+    {
+      "id": "science_first",
+      "name": "科技优先",
+      "branch": "BR09",
+      "tier": 3,
+      "days": 35,
+      "from": "1941-07-01",
+      "desc": "雷达、巨人机、运筹学、合金管计划。用数学和电子管打仗。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "empire_first",
+        "russia_first",
+        "social_first"
+      ],
+      "effects": [
+        "flag.branch_science = true",
+        "stat.radar += 4",
+        "stat.ultra += 4",
+        "stat.intelligence += 3"
+      ]
+    },
+    {
+      "id": "social_first",
+      "name": "社会优先",
+      "branch": "BR10",
+      "tier": 3,
+      "days": 35,
+      "from": "1941-06-01",
+      "desc": "配给、征召、贝弗里奇委员会。打赢之后要有一个值得回去的国家。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "empire_first",
+        "russia_first",
+        "science_first"
+      ],
+      "effects": [
+        "flag.branch_social = true",
+        "stat.postwar_vision += 8",
+        "stat.ic -= 2",
+        "mind.meaning_sources.civilization += 0.04"
+      ]
+    },
+    {
+      "id": "germany_first",
+      "name": "先欧后亚",
+      "branch": "BR01",
+      "tier": 4,
+      "days": 14,
+      "from": "1941-12-08",
+      "desc": "美国人和英国人先打德国。澳大利亚人不会原谅你。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "pacific_first",
+        "step_back"
+      ],
+      "effects": [
+        "flag.branch_germany_first = true",
+        "stat.usa += 4",
+        "stat.dominions -= 5",
+        "mind.meaning_sources.duty += 0.03"
+      ]
+    },
+    {
+      "id": "pacific_first",
+      "name": "太平洋优先",
+      "branch": "BR08",
+      "tier": 4,
+      "days": 14,
+      "from": "1941-12-08",
+      "desc": "新加坡、缅甸、印度洋。先把日本挡住。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "germany_first",
+        "step_back"
+      ],
+      "effects": [
+        "flag.branch_pacific = true",
+        "war.theater.far_east.strength += 0.3",
+        "stat.usa -= 5",
+        "stat.dominions += 4"
+      ]
+    },
+    {
+      "id": "step_back",
+      "name": "退居幕后",
+      "branch": "BR13",
+      "tier": 4,
+      "days": 7,
+      "from": "1941-12-08",
+      "desc": "让艾德礼主持内阁。你只保留名义，把力气留给自己的病。",
+      "req": [
+        "war_production"
+      ],
+      "excl": [
+        "germany_first",
+        "pacific_first"
+      ],
+      "effects": [
+        "flag.branch_step_back = true",
+        "people.attlee.trust += 8",
+        "headline.political_capital -= 10",
+        "mind.stress -= 10",
+        "mind.meaning_sources.destiny -= 0.06"
+      ]
+    },
+    {
+      "id": "overlord",
+      "name": "霸王行动",
+      "branch": "BR01",
+      "tier": 5,
+      "days": 60,
+      "from": "1942-01-01",
+      "req": [
+        "germany_first"
+      ],
+      "excl": [
+        "soft_underbelly"
+      ],
+      "desc": "1943 年在法国登陆。把船、登陆器材和训练都押上去。",
+      "effects": [
+        "flag.branch_overlord = true",
+        "stat.second_front_pressure -= 10",
+        "war.theater.russia.strength += 0.3",
+        "stat.ussr += 4",
+        "stat.ic += 4",
+        "war.naval.escorts += 6",
+        "mind.meaning_sources.duty += 0.04"
+      ]
+    },
+    {
+      "id": "soft_underbelly",
+      "name": "巴尔干侧翼",
+      "branch": "BR14",
+      "tier": 5,
+      "days": 70,
+      "from": "1942-01-01",
+      "req": [
+        "mediterranean_first"
+      ],
+      "excl": [
+        "overlord"
+      ],
+      "desc": "你念念不忘的「柔软的下腹部」。美国人会不高兴。",
+      "effects": [
+        "flag.branch_balkans = true",
+        "war.theater.mediterranean.strength += 0.3",
+        "war.theater.balkans.strength += 0.3",
+        "stat.turkey += 5",
+        "stat.usa -= 5",
+        "stat.second_front_pressure -= 4",
+        "mind.meaning_sources.destiny += 0.04"
+      ]
+    },
+    {
+      "id": "area_offensive",
+      "name": "区域轰炸攻势",
+      "branch": "BR05",
+      "tier": 6,
+      "days": 45,
+      "from": "1942-01-01",
+      "req": [
+        "bomber_first"
+      ],
+      "excl": [
+        "tube_alloys"
+      ],
+      "desc": "承认我们只能炸面。把轰炸机数量推到极限。",
+      "effects": [
+        "flag.branch_area_offensive = true",
+        "war.air.bombers += 50",
+        "stat.bombing_area_level += 0.3",
+        "stat.bomber_crew_loss += 0.05",
+        "mind.meaning_sources.civilization -= 0.04",
+        "headline.press -= 2",
+        "politics.generals += 2"
+      ]
+    },
+    {
+      "id": "tube_alloys",
+      "name": "合金管计划",
+      "branch": "BR09",
+      "tier": 6,
+      "days": 90,
+      "from": "1942-01-01",
+      "req": [
+        "science_first"
+      ],
+      "excl": [
+        "area_offensive"
+      ],
+      "desc": "英国的铀计划。代价是工业产能，未来是另一种武器。",
+      "effects": [
+        "flag.branch_tube_alloys = true",
+        "stat.tube_alloys += 0.4",
+        "stat.usa += 3",
+        "stat.ultra += 3",
+        "stat.ic -= 3",
+        "mind.meaning_sources.destiny += 0.04",
+        "mind.meaning_sources.civilization -= 0.02"
+      ]
+    },
+    {
+      "id": "beveridge",
+      "name": "贝弗里奇报告",
+      "branch": "BR10",
+      "tier": 6,
+      "days": 60,
+      "from": "1942-06-01",
+      "req": [
+        "social_first"
+      ],
+      "excl": [
+        "cripps"
+      ],
+      "desc": "从摇篮到坟墓。打赢之后要有一个值得回去的国家。",
+      "effects": [
+        "flag.branch_beveridge = true",
+        "stat.beveridge_support += 0.3",
+        "stat.postwar_vision += 10",
+        "headline.public += 4",
+        "stat.ic -= 2",
+        "politics.cabinet_unity -= 2",
+        "mind.meaning_sources.civilization += 0.05"
+      ]
+    },
+    {
+      "id": "cripps",
+      "name": "克里普斯使团",
+      "branch": "BR06",
+      "tier": 6,
+      "days": 35,
+      "from": "1942-01-01",
+      "req": [
+        "empire_first"
+      ],
+      "excl": [
+        "beveridge"
+      ],
+      "desc": "给印度自治领地位，换它继续打仗。这是拆帝国。",
+      "effects": [
+        "flag.branch_cripps = true",
+        "stat.india += 8",
+        "stat.indian_unrest -= 15",
+        "stat.imperial_integrity -= 6",
+        "stat.postwar_vision += 4",
+        "politics.cabinet_unity -= 4",
+        "mind.meaning_sources.civilization += 0.03"
+      ]
+    },
+    {
+      "id": "unconditional",
+      "name": "无条件投降",
+      "branch": "BR01",
+      "tier": 7,
+      "days": 30,
+      "from": "1943-01-01",
+      "req": [
+        "overlord"
+      ],
+      "excl": [
+        "negotiated_peace"
+      ],
+      "desc": "不给希特勒任何讨价还价的余地。斯大林会满意，美国人会犹豫。",
+      "effects": [
+        "flag.branch_unconditional = true",
+        "stat.unconditional_surrender += 20",
+        "stat.ussr += 4",
+        "headline.press += 2",
+        "mind.meaning_sources.duty += 0.03"
+      ]
+    },
+    {
+      "id": "negotiated_peace",
+      "name": "谈判试探",
+      "branch": "BR02",
+      "tier": 7,
+      "days": 30,
+      "from": "1943-01-01",
+      "req": [
+        "overlord"
+      ],
+      "excl": [
+        "unconditional"
+      ],
+      "desc": "通过中立国探一探德国的口风。这条路很短，也很可能走不通。",
+      "effects": [
+        "flag.branch_negotiated = true",
+        "stat.unconditional_surrender -= 25",
+        "stat.ussr -= 8",
+        "stat.usa -= 5",
+        "headline.public += 2",
+        "mind.meaning_sources.destiny -= 0.04",
+        "mind.stress += 8"
+      ]
+    },
+    {
+      "id": "overlord_may",
+      "name": "霸王行动：1944 年 5 月",
+      "branch": "BR01",
+      "tier": 8,
+      "days": 45,
+      "from": "1943-06-01",
+      "req": [
+        "unconditional"
+      ],
+      "desc": "把登陆定在 1944 年 5 月。船、登陆艇、训练都要提前。",
+      "effects": [
+        "flag.branch_overlord_may = true",
+        "stat.overlord_date = 194405",
+        "stat.second_front_pressure -= 12",
+        "war.naval.escorts += 8",
+        "stat.ic += 3"
+      ]
+    },
+    {
+      "id": "anvil",
+      "name": "铁砧行动",
+      "branch": "BR14",
+      "tier": 8,
+      "days": 45,
+      "from": "1943-06-01",
+      "req": [
+        "soft_underbelly"
+      ],
+      "desc": "1944 年在法国南部再登陆一次，把地中海和西欧连起来。",
+      "effects": [
+        "flag.branch_anvil = true",
+        "war.theater.mediterranean.strength += 0.3",
+        "stat.usa -= 3",
+        "stat.turkey += 3"
+      ]
+    },
+    {
+      "id": "pacific_islands",
+      "name": "太平洋逐岛",
+      "branch": "BR01",
+      "tier": 8,
+      "days": 45,
+      "from": "1943-06-01",
+      "req": [
+        "germany_first"
+      ],
+      "excl": [
+        "pacific_first_1943"
+      ],
+      "desc": "支持美国在太平洋逐岛推进，同时守住缅甸。",
+      "effects": [
+        "flag.branch_pacific_islands = true",
+        "war.theater.far_east.strength += 0.4",
+        "stat.usa += 3",
+        "stat.dominions += 3"
+      ]
+    },
+    {
+      "id": "pacific_first_1943",
+      "name": "太平洋优先",
+      "branch": "BR08",
+      "tier": 8,
+      "days": 45,
+      "from": "1943-06-01",
+      "req": [
+        "germany_first"
+      ],
+      "excl": [
+        "pacific_islands"
+      ],
+      "desc": "把船和物资先给太平洋。斯大林不会高兴。",
+      "effects": [
+        "flag.branch_pacific_first = true",
+        "war.theater.far_east.strength += 0.6",
+        "stat.usa -= 6",
+        "stat.second_front_pressure += 10",
+        "stat.dominions += 5"
+      ]
+    },
+    {
+      "id": "overlord_june",
+      "name": "霸王行动：1944 年 6 月",
+      "branch": "BR01",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-01-15",
+      "req": [
+        "overlord_may"
+      ],
+      "excl": [
+        "balkans_1944"
+      ],
+      "desc": "把海峡上的船队定在六月。日期一旦写下来，就再没有人能把它往后挪。",
+      "effects": [
+        "flag.branch_overlord_june = true",
+        "stat.overlord_date = 194406",
+        "stat.second_front_pressure -= 15",
+        "war.naval.escorts += 10",
+        "stat.ic += 3"
+      ]
+    },
+    {
+      "id": "balkans_1944",
+      "name": "巴尔干侧翼（伊斯特拉）",
+      "branch": "BR14",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-01-15",
+      "req": [
+        "soft_underbelly"
+      ],
+      "excl": [
+        "overlord_june"
+      ],
+      "desc": "再争一次“欧洲柔软的下腹部”。罗斯福会派马歇尔来问你到底想要什么。",
+      "effects": [
+        "flag.branch_balkans_1944 = true",
+        "stat.balkans_lobby += 25",
+        "war.theater.balkans.strength += 0.3",
+        "stat.usa -= 6",
+        "stat.ussr -= 5",
+        "mind.stress += 8"
+      ]
+    },
+    {
+      "id": "area_offensive_1944",
+      "name": "区域轰炸攻势的顶点",
+      "branch": "BR05",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-02-01",
+      "req": [
+        "area_offensive"
+      ],
+      "excl": [],
+      "desc": "一千架飞机一夜出去。德国战斗机部队开始把力量转回本土。",
+      "effects": [
+        "flag.branch_area_1944 = true",
+        "war.air.bombers += 60",
+        "stat.bombing_area_level += 0.3",
+        "mind.meaning_sources.civilization -= 0.04"
+      ]
+    },
+    {
+      "id": "tube_alloys_1944",
+      "name": "合金管：海德公园备忘录",
+      "branch": "BR09",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-06-01",
+      "req": [
+        "tube_alloys"
+      ],
+      "excl": [],
+      "desc": "和罗斯福在海德公园把话说清楚：两家共享，谁也不许对第三家用。",
+      "effects": [
+        "flag.branch_tube_1944 = true",
+        "stat.tube_alloys += 0.4",
+        "stat.usa += 4",
+        "mind.stress += 5"
+      ]
+    },
+    {
+      "id": "beveridge_1944",
+      "name": "贝弗里奇白皮书",
+      "branch": "BR10",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-02-01",
+      "req": [
+        "beveridge"
+      ],
+      "excl": [],
+      "desc": "从摇篮到坟墓。士兵们会读到它，然后开始想战后的事。",
+      "effects": [
+        "flag.branch_beveridge_1944 = true",
+        "stat.beveridge_support += 0.3",
+        "stat.postwar_vision += 10",
+        "headline.public += 4",
+        "stat.ic -= 2"
+      ]
+    },
+    {
+      "id": "empire_1944",
+      "name": "帝国与自治领的战后地位",
+      "branch": "BR06",
+      "tier": 9,
+      "days": 30,
+      "from": "1944-03-01",
+      "req": [
+        "empire_first"
+      ],
+      "excl": [],
+      "desc": "自治领伸手要的是席位，恩赏他们不稀罕。美国人等着看我们付多少。",
+      "effects": [
+        "flag.branch_empire_1944 = true",
+        "stat.imperial_integrity += 8",
+        "stat.dominions += 5",
+        "stat.usa -= 3"
+      ]
+    },
+    {
+      "id": "yalta_terms",
+      "name": "雅尔塔的条件",
+      "branch": "BR01",
+      "tier": 10,
+      "days": 45,
+      "from": "1944-11-01",
+      "req": [
+        "overlord_june"
+      ],
+      "excl": [],
+      "desc": "先把字眼争到手：自由而不受干预的选举。字眼能不能兑现是另一件事。",
+      "effects": [
+        "flag.branch_yalta_terms = true",
+        "stat.yalta_terms += 20",
+        "stat.polish_trust_1944 += 8",
+        "stat.ussr -= 3",
+        "mind.meaning_sources.duty += 0.03"
+      ]
+    },
+    {
+      "id": "atomic_use",
+      "name": "原子弹的使用",
+      "branch": "BR09",
+      "tier": 10,
+      "days": 45,
+      "from": "1945-01-01",
+      "req": [
+        "tube_alloys_1944"
+      ],
+      "excl": [
+        "atomic_no_use"
+      ],
+      "desc": "如果它能少死几百万人的话。这一条不会改变广岛会不会发生。",
+      "effects": [
+        "flag.branch_atomic_use = true",
+        "stat.atomic_ready = 1",
+        "stat.japan_surrender_progress += 0.3",
+        "mind.meaning_sources.civilization -= 0.06",
+        "mind.stress += 10"
+      ]
+    },
+    {
+      "id": "atomic_no_use",
+      "name": "原子弹的不使用",
+      "branch": "BR09",
+      "tier": 10,
+      "days": 45,
+      "from": "1945-01-01",
+      "req": [
+        "tube_alloys_1944"
+      ],
+      "excl": [
+        "atomic_use"
+      ],
+      "desc": "把它留着，当作一种所有人都不敢先动手的东西。代价由登陆的人付。",
+      "effects": [
+        "flag.branch_atomic_no_use = true",
+        "stat.atomic_ready = 1",
+        "stat.japan_surrender_progress -= 0.2",
+        "war.theater.far_east.strength += 0.2",
+        "mind.meaning_sources.civilization += 0.06",
+        "mind.stress += 12"
+      ]
+    },
+    {
+      "id": "election_promise",
+      "name": "战后选举的承诺",
+      "branch": "BR10",
+      "tier": 10,
+      "days": 45,
+      "from": "1945-01-01",
+      "req": [
+        "beveridge_1944"
+      ],
+      "excl": [
+        "election_delay"
+      ],
+      "desc": "告诉选民战争结束以后会有什么。这是你唯一还能给他们的东西。",
+      "effects": [
+        "flag.branch_election_promise = true",
+        "stat.election_support += 10",
+        "stat.postwar_vision_1945 += 15",
+        "headline.public += 4"
+      ]
+    },
+    {
+      "id": "election_delay",
+      "name": "推迟大选",
+      "branch": "BR01",
+      "tier": 10,
+      "days": 45,
+      "from": "1945-01-01",
+      "req": [
+        "overlord_june"
+      ],
+      "excl": [
+        "election_promise"
+      ],
+      "desc": "对日战争还没有结束。联合政府可以再撑一阵子——只要工党愿意。",
+      "effects": [
+        "flag.branch_election_delay = true",
+        "stat.election_support -= 5",
+        "headline.commons -= 4",
+        "mind.stress += 8"
+      ]
+    },
+    {
+      "id": "iron_curtain",
+      "name": "铁幕之前",
+      "branch": "BR07",
+      "tier": 10,
+      "days": 45,
+      "from": "1945-03-01",
+      "req": [
+        "yalta_terms"
+      ],
+      "excl": [],
+      "desc": "把话说在前面，哪怕对方不高兴。有些话等到能说的时候已经太晚了。",
+      "effects": [
+        "flag.branch_iron_curtain = true",
+        "stat.ussr -= 10",
+        "stat.usa += 4",
+        "stat.polish_trust_1944 += 5",
+        "mind.meaning_sources.destiny += 0.03"
+      ]
+    }
+  ]
+}

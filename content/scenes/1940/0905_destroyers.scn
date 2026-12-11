@@ -1,0 +1,116 @@
+# 1940-09-05 晚 · 唐宁街十号书房
+# 驱逐舰换基地：丘吉尔致罗斯福信（署名"前海军人员"）；50 艘美国驱逐舰换取英国 8 处海外基地 99 年租借权。
+# 史料：丘吉尔《他们最光辉的时刻》第 3 册；Kimball 编《丘吉尔—罗斯福通信集》1940-08-30、1940-09-05 两函；
+#       FRUS 1940 年第 3 卷；洛锡安勋爵致外交部电（FO 371）；1940-12-02 华盛顿协定文本。
+# 丘吉尔信中语句只作短句引用，其余为基于史料的文学再现。
+# TODO-VERIFY: 9 月 5 日丘吉尔所在地点（一般记为契克斯；本场按用户设定置于唐宁街书房）。
+# TODO-VERIFY: 罗斯福 9 月 3 日在华盛顿记者会上宣布交易、首批 6 艘于 9 月 6 日抵贝尔法斯特、
+#              其余于 9 月 9 日在哈利法克斯移交的细节。
+# TODO-VERIFY: 8 处基地清单（纽芬兰、 百慕大、巴哈马、牙买加、安提瓜、圣卢西亚、特立尼达、英属圭亚那）
+#              与各基地具体地点名称。
+# TODO-VERIFY: 移交的 50 艘驱逐舰均为 1918–1922 年建造的 Caldwell、Wickes、Clemson 级，需入坞改装后方可投入护航。
+
+@scene 1940-09-05-destroyers-for-bases
+@kind decision
+@level B
+@date 1940-09-05
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast colville martin pound
+@once
+@priority 100
+
+@text
+九月五日，星期四，晚上九点。
+
+书桌正中摊着罗斯福八月三十日发来的长电抄本，旁边压着你刚拟定完的复信底稿，末尾早早就签上了老代号：“前海军人员”。去年九月你刚回海军部那天写信给华盛顿便用的这个落款；如今挪进唐宁街十号当了首相，这四个字偏偏一笔没换。
+
+> 马丁：首相，驻美大使洛锡安勋爵拍来急电，说罗斯福总统已于前日白宫记者会上当众宣布了这桩买卖：五十艘驱逐舰，换英国大西洋八处海外基地，租期九十九年。
+> 丘吉尔：他不等回音就先替我宣布了？
+> 马丁：九月三日早上在华盛顿公开的。
+
+你把复信底稿往桌边推开两寸。
+
+> 庞德：首相，海军部不得不先汇报实情。那五十条美国驱逐舰舰龄全在二十年上下，四根老式高烟囱，鱼雷发射管早过时了；接过来得先拖进船坞大修锅炉、重训英国水兵。最后能派进北大西洋护航的，撑死也就三十来艘，搞不好还凑不满。
+> 柯尔维尔：还有《泰晤士报》和几家晚报的社论清样，嘴上客气，字里行间却怨咱们把大英帝国祖产零敲碎打拆卖了——纽芬兰、百慕大、巴哈马、牙买加、安提瓜、圣卢西亚、特立尼达，外加英属圭亚那。
+> 丘吉尔：他们说的倒也实诚，白纸黑字写着租期九十九年。
+> 柯尔维尔：报馆编辑们嘀咕，九十九年租期跟永久割让差不离。
+
+七月底你头一回咬牙向罗斯福开口要这五十艘旧船时，信里措辞小心翼翼得像个上门典当的老绅士，只敢恳求“把那批封存老舰借给皇家海军抵挡潜艇”；如今美国总统自己倒抢先在记者面前兜了底。
+
+> 庞德：白宫还附了死规矩——这批美国老舰绝不准调去西半球海域执行战斗任务。
+> 丘吉尔：它们本该全守在北大西洋风浪口，跑去加勒比海作甚？
+
+壁炉里头橡木柴“噼啪”崩开一声，火星溅上铜栅栏。重读一遍罗斯福信纸最后一段：他特意写道，此举“对美国的安全与对英国的安全同样至关重要”，还加了一句“我们这一代人的天职，便是撑住大西洋两岸的航道”。
+
+马丁立在桌角静候着，钢笔已经拧开，只等首相在复信底稿上按实墨水。
+
+@end
+
+@option accept
+@label 签字：五十艘驱逐舰，换八处基地
+@hint 不派兵，光掐他们的供应线——都柏林会疼得直叫唤，可柏林那边怕是要偷笑。
+@effects
+  flag.destroyers_bases_accepted = true
+  stat.usa += 6
+  stat.tonnage += 0.6
+  mind.stress -= 2
+  mind.valence += 0.05
+  mind.meaning_sources.destiny += 0.05
+  mind.meaning_sources.civilization += 0.02
+  people.pound.trust += 2
+  people.martin.trust += 2
+  people.colville.trust += 2
+  politics.press -= 3
+  politics.cabinet_unity += 2
+  headline.political_capital += 4
+  headline.national_will += 3
+  diary.add "驱逐舰换基地。我签了字，署名"前海军人员"。罗斯福三天前就已经宣布了。他比我先动手。"
+  toast "1940年9月5日：丘吉尔致信罗斯福，确认驱逐舰换基地"
+@end
+
+@option demand_more
+@label 讨价还价：要求增派军舰，并保留基地主权
+@hint 这笔买卖划算！五十艘驱逐舰，九月六日第一批六艘就能开进贝尔法斯特。
+@effects
+  flag.destroyers_demanded_more = true
+  stat.usa -= 4
+  mind.stress += 6
+  mind.valence += 0.01
+  mind.sleep_debt += 1.0
+  mind.meaning_sources.duty += 0.02
+  people.pound.trust += 3
+  people.martin.trust -= 2
+  people.colville.trust -= 1
+  politics.press += 3
+  politics.cabinet_unity -= 1
+  headline.political_capital -= 2
+  headline.public += 1
+  diary.add "我给罗斯福回信加了条件：军舰要更多，基地的主权不能含糊。马丁说，华盛顿不会喜欢这样谈。"
+  toast "1940年9月5日：丘吉尔就驱逐舰换基地提出附加条件"
+@end
+
+@option refuse_conditions
+@label 拒绝：以帝国领土换军舰，代价太大
+@hint 罗斯福都已经向报界透了风，我现在再去加价，老狐狸怕是要嫌我贪得无厌。
+@effects
+  flag.destroyers_refused = true
+  stat.usa -= 10
+  stat.tonnage -= 0.3
+  mind.stress += 9
+  mind.valence -= 0.04
+  mind.sleep_debt += 1.5
+  mind.meaning_sources.duty -= 0.02
+  mind.meaning_sources.civilization -= 0.02
+  people.pound.trust -= 5
+  people.martin.trust -= 2
+  people.colville.trust -= 2
+  politics.press += 4
+  politics.cabinet_unity -= 3
+  headline.political_capital -= 4
+  headline.national_will -= 3
+  diary.add "我拒绝了驱逐舰换基地。庞德没有说话。北大西洋上，我们还是只有自己那几条船。"
+  toast "1940年9月5日：英国拒绝驱逐舰换基地条件"
+@end

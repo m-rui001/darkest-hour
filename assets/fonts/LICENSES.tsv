@@ -1,0 +1,6 @@
+名称	路径	来源	作者	授权	日期
+思源宋体（Noto Serif SC，Regular / Bold）	assets/fonts/SourceHanSerifSC-*.woff2	https://github.com/notofonts/noto-cjk	Google / Adobe（Noto CJK 项目）	SIL Open Font License 1.1	2026-12-03
+思源黑体（Noto Sans SC，可变字重）	assets/fonts/SourceHanSansSC-VF.woff2	https://github.com/google/fonts/tree/main/ofl/notosanssc	Google（Noto CJK 项目）	SIL Open Font License 1.1	2026-12-03
+霞鹜文楷（LXGW WenKai v1.501）	assets/fonts/LXGWWenKai-Regular.woff2	https://github.com/lxgw/LxgwWenKai	LXGW（霞鹜）	SIL Open Font License 1.1	2026-12-03
+Playfair Display（可变字重）	assets/fonts/PlayfairDisplay-VF.woff2	https://github.com/google/fonts/tree/main/ofl/playfairdisplay	Claus Eggers Sørensen	SIL Open Font License 1.1	2026-12-03
+Special Elite	assets/fonts/SpecialElite-Regular.woff2	https://github.com/google/fonts/tree/main/apache/specialelite	Astigmatic	Apache License 2.0	2026-12-03

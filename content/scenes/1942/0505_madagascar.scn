@@ -1,0 +1,102 @@
+# 1942-05-05 白天 · 唐宁街十号地图室
+# "铁甲舰"行动（Operation Ironclad）：英军进攻维希法国控制下的马达加斯加，夺取迭戈苏亚雷斯，
+# 保护印度洋航线。岛上的法军抵抗到 11 月 6 日才投降。
+# 史料：丘吉尔《命运的关键》第 7 章；Martin Kitchen《British Policy towards the Vichy French》；
+#       Roskill《The War at Sea》第 2 卷；Gilbert《Winston S. Churchill》第 7 卷。
+# 本场为基于史料的文学再现：地图室里的推演与对话为虚构，事件轮廓与取舍结构取自史料。
+# 伦理说明：马达加斯加是维希法国的殖民地，并非轴心国领土。这一仗在法理上站不住，
+#       自由法国被排除在外又是一次旧怨。本场不把它写成纯粹的军事必需。
+# TODO-VERIFY: 登陆日（05-05）与迭戈苏亚雷斯的占领经过；法军投降日（11-06）。
+# TODO-VERIFY: 行动前与戴高乐的沟通情况，以及自由法国被排除在外的经过。
+# TODO-VERIFY: 进攻时维希法军与英军的伤亡数字。
+
+@scene 1942-05-05-madagascar
+@kind decision
+@level B
+@date 1942-05-05
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast cunningham ismay de_gaulle
+@once
+@priority 80
+
+@text
+五月五日，地图室。马达加斯加岛在墙上横着，像一片被咬过的叶子，北端的迭戈苏亚雷斯湾用红笔圈住。
+
+（日本人的潜艇在印度洋上从南面绕。锡兰四月挨过空袭。如果他们拿下马达加斯加，印度洋的航线就断在中间。）
+
+> 伊斯梅：首相，登陆船队今天从英国和印度洋两侧出发。目标是迭戈苏亚雷斯，岛上的守军是维希法国的殖民地部队。
+> 坎宁安：从亚历山大出动的舰只已经就位。登陆要看天气，五月的东非海岸风浪大。
+> 丘吉尔：守军会打吗？
+
+（戴高乐站在图前，手指按在岛的西侧。）
+
+> 戴高乐：会打。他们是法国人，被贝当元帅的政府管着。他们会抵抗，然后被打败，然后法国人打法国人。
+> 丘吉尔：将军，我需要这个岛。
+> 戴高乐：您需要这个岛，我理解。我只要求一件事：自由法国参加登陆。法国人打法国人的时候，至少有一面我们的旗在场。
+> 伊斯梅：首相，政治上还有一层。维希在华盛顿有大使。罗斯福总统对维希一直留着门。
+
+（你在图上量了一下。岛北的港口距锡兰两千多海里，距开普敦一千多海里。）
+
+> 坎宁安：首相，如果只封锁不登陆，日本人照样可以在岛上补给潜艇，只是慢一些。封锁需要长期驻舰，印度洋的舰只本来就不够。
+> 伊斯梅：登陆的话，四十八小时之内要拿下港口。拿不下，岛上的丛林会把部队拖到雨季。
+> 戴高乐：首相，登陆之后呢？岛上有两百万马达加斯加人，有法国殖民政府，有印度人开的店铺。您打算让谁管？
+
+> 伊斯梅：首相，四月五日锡兰挨了空袭。日本人的潜艇四个月前在马达加斯加外海出现过。
+> 坎宁安：迭戈苏亚雷斯的港口拿下来，印度洋的船队在南面就多一层掩护。这一条比岛本身值钱。
+> 戴高乐：岛本身也值钱。首相，法国人在岛上经营了五十年。您用一支登陆船队把它拿走，总要有个说法。
+> 丘吉尔：说法我以后再想。
+
+（红圈在灯下很亮。你手里的铅笔停在岛的北端。）
+
+{mood:manic}
+你在图上把三支箭头画出来：登陆、封锁、还有一条给自由法国的旗。印度洋这条线只要打通，锡兰、埃及、澳大利亚就连成一条。
+{/mood}
+{mood:depressive}
+你看着那片岛。法国人的殖民地，我们去打，法国人打法国人。岛上的马达加斯加人跟这场仗一点关系都没有，却要住在战场中间。
+{/mood}
+
+@end
+
+@option invade
+@label 进攻迭戈苏亚雷斯
+@hint 史实。岛上的法军抵抗到十一月。
+@effects
+  flag.madagascar_invaded = true
+  war.theater.middle_east.strength -= 0.1
+  stat.free_france -= 3
+  mind.stress += 6
+  mind.positive += 4
+  mind.meaning_sources.civilization -= 0.02
+  people.cunningham.trust += 2
+  diary.add "马达加斯加今天登陆。法国人打法国人，自由法国被排除在外。迭戈苏亚雷斯的港口两天后拿下。"
+  toast "1942年5月5日：铁甲舰行动开始"
+@end
+
+@option invade_with_free_france
+@label 让自由法国参与登陆
+@hint 戴高乐要的是这个。维希在华盛顿会抗议。
+@effects
+  stat.free_france += 5
+  mind.stress += 8
+  people.de_gaulle.trust += 3
+  stat.usa -= 2
+  mind.meaning_sources.civilization += 0.02
+  diary.add "我同意自由法国参加马达加斯加登陆。戴高乐很高兴，华盛顿那边有些嘀咕。"
+  toast "马达加斯加：自由法国参与登陆"
+@end
+
+@option blockade_only
+@label 只封锁，不登陆
+@hint 日本人的潜艇照样能找到补给，只是慢一点。
+@effects
+  mind.stress += 5
+  stat.free_france += 1
+  war.theater.middle_east.morale -= 0.03
+  stat.usa += 1
+  people.cunningham.resentment += 2
+  diary.add "我决定只封锁马达加斯加，不登陆。舰只在印度洋上多驻了两个月。"
+  toast "马达加斯加：封锁而不登陆"
+@end

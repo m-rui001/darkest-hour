@@ -1,0 +1,126 @@
+# 1940-05-23 下午 · 唐宁街十号内阁会议室
+# 奥斯瓦尔德·莫斯利依 18B 条例被拘留。公民自由之争。
+# 史料：CAB 65/4（1940-05-22/23）；《18B 条例》原始条文；丘吉尔《风云紧急》第 8 章；艾德礼、贝文相关回忆。
+# TODO-VERIFY: 18B(1A) 条款生效日期（5 月 22 日）与莫斯利被捕日期（5 月 23 日）之细节，
+#              以及丘吉尔本人在内阁中的确切表态（一般认为由工党成员强力推动，丘吉尔支持）。
+# TODO-VERIFY: 内政大臣安德森未登记于 people.json，本场不列为出场人物。
+
+@scene 1940-05-23-mosley
+@kind decision
+@level B
+@date 1940-05-23
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast attlee bevin greenwood halifax chamberlain
+@once
+@priority 100
+
+@text
+绿呢桌上摊着一份内政部急件，头一行写着“奥斯瓦尔德·莫斯利爵士”。这位从前在牛津郡办沙龙、近几年却领着黑衫党人在伦敦东区街头敬举手礼的贵族，前些日子刚娶了那位跟柏林来往甚密的米特福德家姑娘。
+
+> 贝文：首相，昨晚柏林电台连续播了三遍他的大名，称他是“大英帝国境内的理智之友”。
+> 艾德礼：《18B(1A) 战时拘留条例》昨天刚刚生效。依我看，今天下午就该把伦敦警察厅派出去。
+
+你从名单上抬起头，想起一九一四年八月欧战刚开打时，你在海军部签过拘留敌侨的命令，从没料到有一天签下的名单里全是一口牛津腔的英国同胞。
+
+> 哈利法克斯：首相，我须得提一句逆耳话——今天拘押的这些人，既没经过大陪审团起诉，也没走法庭审讯。
+> 张伯伦：爱德华顾虑得有理。上回欧战咱们未经审判扣过三千多人，战后下了议会好几次台才赔完不是。
+> 贝文：上回欧战咱们可没在十天里把整支远征军丢在法国！
+
+{mood:depressive}
+名单一共两页，第一页密密麻麻印了十七个人名。一九三八年你赋闲在查特韦尔写专栏时，可没少替“不因政见与言论治罪”敲过边鼓，那些报刊剪报至今还夹在书架里。
+{/mood}
+{mood:manic}
+“才十七个？”你一把把纸页翻过去，“把后面的副手、干事、印刷所老板全都添上！凡是穿黑衬衫替希特勒喊话的家伙，趁天黑前统统请进铁栅栏！”
+{/mood}
+
+> 丘吉尔：诸位先生，我这辈子最厌恶两种东西——头一种便是穿起洋人制服、行着古怪军礼、替敌国帮腔的英国绅士。
+> 艾德礼：这么说，首相赞成立刻捕人？
+> 丘吉尔：抓莫斯利我不阻拦。我只想多问一句——
+
+你把名单翻到背面，用拇指重重点着公章旁的编号。
+
+> 丘吉尔：这份名单是内政部拟的。眼下战火烧在海峡对岸，拿它关几个法西斯党徒算应急；可等咱们哪天打赢了、停火了，内政部还留着这张不经审判就捕人的纸条干什么用？
+
+屋里一时没人接腔。贝文粗短的手指在桌面上重重叩了一记。
+
+> 格林伍德：首相，万一巴黎守不住，伦敦街头难保没有流氓跟着莫斯利起哄。咱们不能等到他们烧了邮局再来翻法典。
+> 哈利法克斯：可也不能因为提防明天有人上街，今天就先把大宪章锁进抽屉。
+
+你脑海里掠过早年下院走廊里那个年轻英俊的身影——一九三一年前莫斯利还是工党红人，步子走得生风，演说辞藻犀利，后来连换四次门庭，终于在台下找了一群打手给自己鼓掌。你当年私下批过他一句：这人天分不错，可惜是个沉迷悲剧戏码的三流角儿。
+
+> 贝文：首相，我说的是军工厂、船坞和报馆。工人兄弟在前线流血，后方总不能天天听这帮人在街角散传单！
+> 艾德礼：18B(1A) 写得很宽，“对作战努力怀有敌意”一句，确实能往任何一个不顺眼的人头上套。
+> 张伯伦：那就必须把钥匙攥在信得过的人手里，而且只签这一次。
+
+@end
+
+@option detain_mosley
+@label 拘留莫斯利，其余按名单执行
+@hint 把莫斯利关进霍洛威监狱，战后再说——这字我签了，战时容不得这种蠹虫。
+@effects
+  flag.mosley_detained = true
+  flag.detention_18b_limited = true
+  mind.stress += 6
+  mind.valence -= 0.02
+  mind.meaning_sources.civilization -= 0.05
+  mind.meaning_sources.duty += 0.04
+  mind.insight += 0.02
+  people.attlee.trust += 4
+  people.bevin.trust += 5
+  people.halifax.resentment += 4
+  people.chamberlain.trust += 2
+  politics.cabinet_unity += 2
+  headline.war_support += 3
+  headline.press += 2
+  diary.add "莫斯利依 18B 条例被拘留。名单两页。我签了字，然后问内政部这张名单以后会用来做什么。"
+  toast "1940年5月23日：莫斯利被拘留"
+@end
+
+@option refuse_detention
+@label 拒绝：不经审判不拘留任何人
+@hint 我三十年前写文章吹过自由，今天要是手软，内阁就得替我背这口黑锅。
+@effects
+  flag.mosley_detained = false
+  flag.detention_refused = true
+  mind.stress += 10
+  mind.valence += 0.03
+  mind.meaning_sources.civilization += 0.10
+  mind.meaning_sources.duty -= 0.03
+  mind.willpower -= 0.04
+  people.attlee.trust -= 8
+  people.bevin.trust -= 12
+  people.bevin.resentment += 10
+  people.halifax.trust += 6
+  people.chamberlain.trust += 4
+  politics.cabinet_unity -= 6
+  headline.war_support -= 4
+  headline.press -= 3
+  diary.add "我拒绝拘留莫斯利。贝文把椅子往后一推，走了出去。艾德礼没有走。"
+  toast "内阁否决拘留令"
+@end
+
+@option widen_detention
+@label 扩大范围：整肃法西斯联盟全部干部
+@hint 干脆利落点，把名单拉长——可我心里清楚，这口子一开，名单只会越拉越长。
+@effects
+  flag.mosley_detained = true
+  flag.detention_18b_wide = true
+  mind.stress += 8
+  mind.valence -= 0.04
+  mind.meaning_sources.civilization -= 0.12
+  mind.meaning_sources.duty += 0.03
+  mind.impulsivity += 0.04
+  people.bevin.trust += 6
+  people.attlee.trust += 2
+  people.halifax.resentment += 10
+  people.halifax.trust -= 8
+  people.chamberlain.resentment += 5
+  politics.cabinet_unity -= 2
+  headline.war_support += 4
+  headline.press -= 4
+  diary.add "我把拘留名单扩大了。哈利法克斯说，这张名单战后会用来对付我们。"
+  toast "18B 条例拘留范围扩大"
+@end

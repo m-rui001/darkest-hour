@@ -1,0 +1,126 @@
+# 1940-05-20 下午 · 地下地图室
+# 德军抵达英吉利海峡；阿拉斯反击（5 月 21 日）。
+# 史料：CAB 65/3；丘吉尔《风云紧急》第 7 章；皮姆地图室日志；艾伦·布鲁克《战时日记》。
+# TODO-VERIFY: 德军先头部队抵达海峡的具体日期（5 月 20 日下午，阿布维尔附近）与阿拉斯反击的兵力（两个马蒂尔达坦克营）细节。
+
+@scene 1940-05-20-channel
+@kind decision
+@level B
+@date 1940-05-20
+@phase day
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ismay alan_brooke pim colville
+@once
+@priority 100
+
+@text
+战时内阁的地下地图室藏在地面三层以下，空气里混着潮湿的水泥味和机要员们的烟草气。四壁钉着六幅巨型作战图，中央长桌上只亮着一盏绿色玻璃罩台灯。
+
+皮姆上尉正站在法北地图前，用削得极尖的红铅笔划下一道新线，笔尖擦过铜版纸沙沙作响。
+
+> 皮姆：首相，今日下午四时整，德军装甲先头部队已开进阿布维尔。
+
+阿布维尔。索姆河入海口。再往前一步便是英吉利海峡的潮水。
+
+你大步凑到地图前。从阿登森林边缘到阿布维尔海岸，整整三百公里，德国人只用了十二天。
+
+> 丘吉尔：冲到海边了。
+> 皮姆：冲到海边了，首相。
+
+六个图板上同时插着同一批红箭头的终点，此刻全都死死钉在那片代表海水的浅蓝线上。
+
+{mood:depressive}
+“到海边了。”你咀嚼着这三个字。北面的英国远征军、法国第一集团军连同比利时陆军，一夜之间全被装进一只收了口的麻袋，袋口背后只剩一片冷冰冰的海。
+{/mood}
+{mood:manic}
+到海边又怎么样？他们的油罐车和弹药车拉出了三百公里的长蛇阵！你反手从皮姆手里夺过红铅笔：“正好！**我们**就从阿拉斯猛砸下去，一口咬断他们纤细的腰眼——”
+{/mood}
+
+> 艾伦·布鲁克：首相，戈特勋爵上午来电请示，主张全军调头向南突围，去和南岸法军靠拢。
+> 伊斯梅：巴黎方面也发来同样电报，魏刚将军催着我们南下会师。
+> 艾伦·布鲁克：可一旦全线掉头南撤，几十万人的后背就等于敞开着交给德国坦克宰割。
+
+布鲁克说话极快，铅笔尾端一下下轻叩着“阿拉斯”那个圆圈，每一记都落得寸步不移。
+
+> 艾伦·布鲁克：我的主意是在阿拉斯打一场狠的——不必等大部队合围，先推两个马蒂尔达重型坦克营出去，哪怕只有七十多辆，也足够逼德国人停下来回头顾盼！
+> 伊斯梅：拿两个营去顶三个德国装甲师？
+> 艾伦·布鲁克：至少打乱他们的节奏，抢出两天喘息的空当。
+
+皮姆一声不响，把刚送进来的另一张薄纸用图钉端端正正按上挂板。
+
+> 伊斯梅：海峡沿岸的麻烦才刚刚露头——德军闯进阿布维尔的时候，咱们还有几艘补给船正靠在索姆河口卸货。
+> 丘吉尔：船开出来没有？
+> 伊斯梅：有两条船没来得及砍缆绳，被岸炮打伤搁浅了。
+> 艾伦·布鲁克：眼下从南往北数，能靠大船的港口就只剩敦刻尔克和加来还悬在我们手里。
+
+你盯着地图上那道窄得可怜的水域，一句话也没说。最窄的地方不过三十四公里——晴天站在多佛尔白崖上，拿望远镜就能看清对岸加来港的塔吊；而从今晚起，一岸飘着米字旗，一岸已经架起了德国铁十字。
+
+> 柯尔维尔：首相，本土防卫司令部问，沿海防线的紧急征召令是否要提早颁布。
+> 艾伦·布鲁克：不等命令也得动了，肯特郡和苏塞克斯郡的几个步兵旅今天已经开始往海滩开拔。
+> 丘吉尔：海岸线上究竟能摆出多少家伙？
+> 艾伦·布鲁克：拼拼凑凑还能拉出几门老野战炮和机枪，再就是大批连实弹靶场都没进过的新兵蛋子。
+
+听见“没摸过枪的新兵”，你倒忽然想起上礼拜《泰晤士报》读者来信栏里的一封投稿：有位乡绅写信问地方防卫志愿军真遇上伞兵拿什么拼命，报社登的回信倒也干脆——“先用干草叉和老猎枪顶着，等陆军部把步枪分下去。”
+
+@end
+
+@option back_arr_attack
+@label 支持阿拉斯反击：两个坦克营打出去
+@hint 阿拉斯这一记反击要是打响了，够隆美尔喝一壶的——就算兵力单薄也得捅这一刀。
+@effects
+  flag.channel_reached = true
+  flag.arras_counterattack = true
+  mind.stress += 8
+  mind.valence += 0.04
+  mind.meaning_sources.duty += 0.05
+  mind.meaning_sources.destiny += 0.03
+  mind.sleep_debt += 1.5
+  people.alan_brooke.trust += 6
+  people.ismay.trust += 3
+  people.pim.trust += 2
+  headline.national_will += 3
+  headline.generals += 3
+  diary.add "德国人到了阿布维尔。我批准阿拉斯反击：两个坦克营。"
+  toast "1940年5月20日：德军抵达英吉利海峡"
+@end
+
+@option order_south_withdrawal
+@label 命令戈特南下突围：与法军会合
+@hint 法国人想往南撤，可布鲁克说得对，那等于把光秃秃的后背直接亮给德国坦克。
+@effects
+  flag.channel_reached = true
+  flag.bef_ordered_south = true
+  mind.stress += 10
+  mind.valence -= 0.03
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 1.5
+  people.alan_brooke.resentment += 8
+  people.alan_brooke.trust -= 6
+  people.ismay.respect -= 2
+  headline.national_will -= 2
+  headline.generals -= 5
+  diary.add "德国人到了海峡。我命令戈特南下与法军会合。布鲁克把铅笔放下了。"
+  toast "英军奉命向南突围"
+@end
+
+@option hold_and_await_orders
+@label 维持联军协同：按魏刚既定部署待命
+@hint 陆军部反对擅自单方面撤退，怕把法国友军的侧翼彻底卖掉。可原地等魏刚的命令，远征军随时可能被包进敦刻尔克口袋。
+@effects
+  flag.channel_reached = true
+  flag.channel_delay = true
+  mind.stress += 10
+  mind.valence -= 0.05
+  mind.meaning_sources.duty -= 0.03
+  mind.willpower -= 0.03
+  mind.sleep_debt += 1.5
+  people.alan_brooke.resentment += 5
+  people.ismay.resentment += 3
+  people.pim.trust -= 2
+  headline.national_will -= 3
+  headline.generals -= 3
+  diary.add "德国人到了海峡。我决定等魏刚的方案。皮姆把电报纸钉在墙上，没有说话。"
+  toast "战时内阁等待法军统帅部方案"
+@end

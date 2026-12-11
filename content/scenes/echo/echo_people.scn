@@ -1,0 +1,420 @@
+# 分支回响（一）：人事与将领
+# 规则：玩家在别处做了决定（设置 flag），若干天到若干周之后，这里演"这件事后来怎么了"。
+#       条件用 flag.X && flagdays.X >= N && flagdays.X <= M；@once 保证只演一次。
+# 说明：对话为基于史料的文学再现。人物去留的时间点以 docs/08–13 的时间线为准。
+
+# ---------------- 道丁被撤 ----------------
+
+@scene echo_dowding_dismissed
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast dowding
+@when flag.dowding_dismissed && flagdays.dowding_dismissed >= 10 && flagdays.dowding_dismissed <= 90
+@once
+@weight 440
+@cooldown 9999
+
+@brief "道丁来交最后一份报告。他把战斗机指挥部的最后一叠报表也带来了。"
+@brief "他说他不后悔。他说喷火和飓风是他这辈子最好的东西。"
+
+@text
+地图室。道丁来交最后一份报告。他把战斗机指挥部的最后一叠报表也带来了，一页一页摊在桌上。
+
+> 道丁：首相，这是最后一份。击落比、损失比、各中队的人员缺口。
+> 丘吉尔：坐。
+> 道丁：我站着说完就走。
+
+他翻到最后一页。
+
+> 道丁：八月到十一月，我们损失了四百一十五架战斗机。德国人损失了六百零八架。
+> 丘吉尔：我知道这个数字。
+> 道丁：您知道。我也知道。但换一个人来，未必会这么打。
+
+他把手放在那叠报表上，停了一下。
+
+> 道丁：我不后悔，首相。喷火和飓风是我这辈子最好的东西。
+
+@end
+
+@option thank_dowding
+@label 向他道谢：把报表留作纪念
+@hint 他会记住这一句。空军部的人也会记住。
+@effects
+  people.dowding.trust += 6
+  people.dowding.respect += 4
+  stat.generals += 1
+  diary.add "道丁来交最后一份报告。我向他道了谢。"
+@end
+
+@option explain
+@label 解释：换人是战时的需要
+@hint 他会点头。他不会同意。
+@effects
+  people.dowding.trust += 1
+  people.dowding.respect -= 2
+  diary.add "道丁来交最后一份报告。我解释了换人的理由。"
+@end
+
+# ---------------- 帕克调任 ----------------
+
+@scene echo_park_promoted
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast park
+@when flag.park_promoted && flagdays.park_promoted >= 14 && flagdays.park_promoted <= 120
+@once
+@weight 360
+@cooldown 9999
+
+@brief "帕克来辞行。他带了一张第十一大队指挥官的照片。"
+@brief "他说第十一大队现在每天起飞两次。"
+
+@text
+地图室。帕克来辞行。他带了一张照片：第十一大队的指挥官们站在机库前。
+
+> 帕克：首相，第十一大队现在每天起飞两次。
+> 丘吉尔：两次够吗？
+> 帕克：不够。但我们的人已经飞得比他们训练时多了三倍。
+
+他把照片放在桌上。
+
+> 帕克：这张留给您。我听说您喜欢把东西放在抽屉里。
+
+@end
+
+@option keep_photo
+@label 收下照片：放进抽屉
+@hint 你会记得他。第十一大队会记得你。
+@effects
+  people.park.trust += 5
+  people.park.respect += 4
+  mind.meaning_sources.duty += 0.02
+  diary.add "帕克来辞行。他把第十一大队的照片留给了我。"
+@end
+
+@option ask_about_malta
+@label 问他去马耳他的打算
+@hint 他会说那里缺喷火。他会说他想去。
+@effects
+  people.park.trust += 3
+  stat.generals += 0.5
+  diary.add "帕克来辞行。我问了他去马耳他的打算。"
+@end
+
+# ---------------- 韦维尔被撤 ----------------
+
+@scene echo_wavell_sacked
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast wavell
+@when flag.wavell_sacked && flagdays.wavell_sacked >= 7 && flagdays.wavell_sacked <= 90
+@once
+@weight 440
+@cooldown 9999
+
+@brief "韦维尔来辞行。他带了一本诗集。"
+@brief "他说他要去印度。他说那里现在更需要他。"
+
+@text
+书房。韦维尔来辞行。他腋下夹着一本书。
+
+> 韦维尔：首相，我明天走。
+> 丘吉尔：去印度。
+> 韦维尔：去印度。总督的位子。
+
+他把书放在桌上。是一本诗集。
+
+> 韦维尔：我在中东的时候，晚上读这个。读得很慢。
+> 丘吉尔：你早该多读一点军事史。
+> 韦维尔：也许。但我读诗。
+
+他站起来。
+
+> 韦维尔：首相，中东现在是一个人在管两场战争。您要是再换人，请挑一个能同时管两场的。
+
+@end
+
+@option wish_him_well
+@label 祝他好运：印度需要他
+@hint 他会在德里替你说话。这不是小事。
+@effects
+  people.wavell.trust += 5
+  people.wavell.respect += 3
+  stat.imperial_integrity += 1
+  diary.add "韦维尔来辞行。他要去印度做总督。"
+@end
+
+@option defend_decision
+@label 为撤换辩解：战时不能等
+@hint 他会听完。他会记住你说的每一个字。
+@effects
+  people.wavell.trust -= 3
+  people.wavell.respect -= 2
+  diary.add "韦维尔来辞行。我为撤换他辩解。他听完了。"
+@end
+
+# ---------------- 奥金莱克 ----------------
+
+@scene echo_auchinleck_kept
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast auchinleck
+@when flag.auchinleck_kept && flagdays.auchinleck_kept >= 20 && flagdays.auchinleck_kept <= 150
+@once
+@weight 360
+@cooldown 9999
+
+@brief "奥金莱克发来一份电报：他要一个明确的训令，不要模棱两可的。"
+@brief "他说他宁可被撤，也不要被放在那里等。"
+
+@text
+地图室。奥金莱克的电报放在桌上，只有两行。
+
+> 伊斯梅：首相，奥金莱克将军要求一个明确的训令。
+> 丘吉尔：他想要什么？
+> 伊斯梅：他没说。他只说不要模棱两可的。
+
+你把电报翻过来。背面是空的。
+
+> 伊斯梅：还有一句。他说如果不能给他明确的训令，请直接撤他。
+
+@end
+
+@option give_clear_order
+@label 给他明确训令：死守并准备反攻
+@hint 他会执行。他也会抱怨补给。
+@effects
+  people.auchinleck.trust += 4
+  people.auchinleck.respect += 3
+  war.theater.middle_east.strength += 0.3
+  stat.generals += 1
+  diary.add "奥金莱克要明确训令。我给了他：死守并准备反攻。"
+@end
+
+@option leave_him_alone
+@label 不答复：让他自己判断
+@hint 他会照他自己的想法打。后果由你们两个承担。
+@effects
+  people.auchinleck.trust -= 4
+  people.auchinleck.resentment += 5
+  diary.add "奥金莱克要明确训令。我没有答复。"
+@end
+
+# ---------------- 蒙哥马利 ----------------
+
+@scene echo_montgomery_free
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast montgomery
+@when flag.alamein_montgomery_free && flagdays.alamein_montgomery_free >= 14 && flagdays.alamein_montgomery_free <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "蒙哥马利发来三封电报，间隔各一天。三封都在说同一件事：再给我两个星期。"
+@brief "他的参谋长在最后一封后面附了一句：将军已经七天没有换袜子。"
+
+@text
+地图室。蒙哥马利的三封电报摊在桌上，间隔各一天。
+
+> 伊斯梅：三封都在说同一件事：再给他两个星期。
+> 丘吉尔：两个星期。
+> 伊斯梅：他说如果不给，他就在没有命令的情况下开打。
+
+你翻到第三封。后面附了一行小字。
+
+> 伊斯梅：这是他的参谋长写的。将军已经七天没有换袜子了。
+
+@end
+
+@option give_two_weeks
+@label 给他两个星期：不催
+@hint 他会打赢。他会把功劳算在自己头上。
+@effects
+  people.montgomery.trust += 4
+  people.montgomery.respect += 3
+  stat.generals += 1
+  mind.stress -= 2
+  diary.add "蒙哥马利要两个星期。我给了。"
+@end
+
+@option press_him
+@label 催他：下个星期必须动手
+@hint 他会提前开打。准备会差一截。
+@effects
+  people.montgomery.trust -= 3
+  people.montgomery.resentment += 4
+  mind.stress += 3
+  diary.add "蒙哥马利要两个星期。我只给他一星期。"
+@end
+
+# ---------------- 里思被撤 ----------------
+
+@scene echo_reith_dismissed
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast reith
+@when flag.reith_dismissed && flagdays.reith_dismissed >= 7 && flagdays.reith_dismissed <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "里思写了一封短信。他没有来。"
+@brief "信里只有两行：工程大臣的印信已交回；广播公司的档案他带走了。"
+
+@text
+书房。里思没有来。他托人送来一封短信。
+
+信里只有两行：工程大臣的印信已交回；广播公司的档案他带走了。
+
+> 柯尔维尔：首相，还有一句口信。
+> 丘吉尔：说。
+> 柯尔维尔：他说，他不后悔在广播公司做的那些事。
+
+你把信折起来。
+
+> 柯尔维尔：他说，如果首相有一天想知道英国广播公司是怎么走到今天的，可以去问他。
+
+@end
+
+@option reply_courteously
+@label 回一封短信：感谢他的服务
+@hint 他会把这封信留着。他不会再提。
+@effects
+  people.reith.trust += 4
+  people.reith.resentment -= 3
+  stat.press += 0.5
+  diary.add "里思托人送来一封短信。我回了一封。"
+@end
+
+@option no_reply
+@label 不回
+@hint 他会告诉别人首相连一封信都不回。
+@effects
+  people.reith.resentment += 4
+  stat.press -= 0.5
+  diary.add "里思托人送来一封短信。我没有回。"
+@end
+
+# ---------------- 哈里斯 ----------------
+
+@scene echo_harris_backed
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast harris
+@when flag.harris_backed && flagdays.harris_backed >= 21 && flagdays.harris_backed <= 180
+@once
+@weight 380
+@cooldown 9999
+
+@brief "哈里斯送来一份计划：把轰炸机司令部全部改成区域轰炸。"
+@brief "他说这不是最聪明的打法，但这是唯一能压住德国的打法。"
+
+@text
+地图室。哈里斯送来一份计划，厚得像一本电话簿。
+
+> 哈里斯：首相，我要求把轰炸机司令部全部改成区域轰炸。
+> 丘吉尔：精确轰炸呢？
+> 哈里斯：精确轰炸要求我们在白天飞进德国腹地。我们没有护航。
+
+他把计划翻到中间一页。
+
+> 哈里斯：这不是最聪明的打法，首相。这是我能想到的唯一能压住德国的打法。
+> 丘吉尔：代价呢？
+> 哈里斯：代价是德国城市的居民。我不打算对您隐瞒这一点。
+
+@end
+
+@option back_area_bombing
+@label 批准：区域轰炸
+@hint 他会执行到底。战后的争论会落在你身上。
+@effects
+  flag.bombing_area = true
+  people.harris.trust += 6
+  people.harris.respect += 4
+  stat.generals += 1
+  diary.add "哈里斯要区域轰炸。我批准了。"
+  toast "批准区域轰炸方针"
+@end
+
+@option insist_precision
+@label 坚持精确轰炸：等护航机
+@hint 他会服从。战果会慢。
+@effects
+  flag.bombing_precision = true
+  people.harris.respect -= 3
+  people.harris.resentment += 3
+  diary.add "哈里斯要区域轰炸。我坚持精确轰炸。"
+@end
+
+# ---------------- 火炬行动指挥权 ----------------
+
+@scene echo_torch_command
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.torch_british_command && flagdays.torch_british_command >= 10 && flagdays.torch_british_command <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "布鲁克把一份名单放在你面前。上面是火炬行动英军各级指挥官的名字。"
+@brief "他说他删掉了三个名字。"
+
+@text
+地图室。布鲁克把一份名单放在你面前。
+
+> 艾伦·布鲁克：火炬行动的英军指挥官，我拟了一份名单。
+> 丘吉尔：美国人那边呢？
+> 艾伦·布鲁克：艾森豪威尔将军统一指挥。这是没法争的。
+
+他用铅笔在名单上点了三下。
+
+> 艾伦·布鲁克：我删掉了三个名字。
+> 丘吉尔：为什么？
+> 艾伦·布鲁克：因为他们三个都认为这次行动应该由英国人指挥。这种想法会传染。
+
+@end
+
+@option approve_list
+@label 批准名单
+@hint 布鲁克会松一口气。他已经很久没有松过一口气了。
+@effects
+  people.alan_brooke.trust += 5
+  people.alan_brooke.respect += 4
+  stat.generals += 1
+  diary.add "布鲁克拟了火炬行动的英军指挥官名单。我批准了。"
+@end
+
+@option restore_one
+@label 恢复其中一个名字
+@hint 布鲁克会照办。他会在日记里写一句。
+@effects
+  people.alan_brooke.trust -= 2
+  mind.meaning_sources.destiny += 0.02
+  diary.add "布鲁克删掉三个名字。我恢复了一个。"
+@end

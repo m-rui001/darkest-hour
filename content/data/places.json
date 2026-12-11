@@ -1,0 +1,496 @@
+{
+ "places": [
+  {
+   "id": "admiralty_boardroom",
+   "zh": "海军部会议室",
+   "en": "Admiralty Board Room",
+   "background": "admiralty_boardroom"
+  },
+  {
+   "id": "admiralty_map_room",
+   "zh": "海军部地图室",
+   "en": "Admiralty Map Room",
+   "background": "admiralty_map_room"
+  },
+  {
+   "id": "admiralty_exterior",
+   "zh": "海军部大楼",
+   "en": "Admiralty",
+   "background": "admiralty_exterior"
+  },
+  {
+   "id": "cabinet_room",
+   "zh": "内阁会议室",
+   "en": "Cabinet Room, No. 10",
+   "background": "cabinet_room"
+  },
+  {
+   "id": "no10_study",
+   "zh": "唐宁街十号书房",
+   "en": "No. 10 Study",
+   "background": "no10_study"
+  },
+  {
+   "id": "no10_bedroom",
+   "zh": "唐宁街十号卧室",
+   "en": "No. 10 Bedroom",
+   "background": "no10_bedroom"
+  },
+  {
+   "id": "no10_bathroom",
+   "zh": "浴室",
+   "en": "Bathroom",
+   "background": "no10_bathroom"
+  },
+  {
+   "id": "no10_garden",
+   "zh": "唐宁街十号花园",
+   "en": "No. 10 Garden",
+   "background": "no10_garden"
+  },
+  {
+   "id": "no10_dining",
+   "zh": "唐宁街十号餐厅",
+   "en": "No. 10 Dining Room",
+   "background": "no10_dining"
+  },
+  {
+   "id": "storeys_gate",
+   "zh": "斯托里门首相办公厅",
+   "en": "Storey's Gate",
+   "background": "storeys_gate"
+  },
+  {
+   "id": "map_room",
+   "zh": "地下地图室",
+   "en": "Map Room, Cabinet War Rooms",
+   "background": "map_room"
+  },
+  {
+   "id": "war_cabinet_room",
+   "zh": "地下战时内阁室",
+   "en": "Cabinet War Rooms",
+   "background": "war_cabinet_room"
+  },
+  {
+   "id": "chequers_drawing",
+   "zh": "契克斯客厅",
+   "en": "Chequers Drawing Room",
+   "background": "chequers_drawing"
+  },
+  {
+   "id": "chequers_dining",
+   "zh": "契克斯餐厅",
+   "en": "Chequers Dining Room",
+   "background": "chequers_dining"
+  },
+  {
+   "id": "chequers_garden",
+   "zh": "契克斯花园",
+   "en": "Chequers Garden",
+   "background": "chequers_garden"
+  },
+  {
+   "id": "chartwell_garden",
+   "zh": "查特韦尔花园",
+   "en": "Chartwell Garden",
+   "background": "chartwell_garden"
+  },
+  {
+   "id": "chartwell_pond",
+   "zh": "查特韦尔金鱼池",
+   "en": "Chartwell Goldfish Pond",
+   "background": "chartwell_pond"
+  },
+  {
+   "id": "chartwell_studio",
+   "zh": "查特韦尔画室",
+   "en": "Chartwell Studio",
+   "background": "chartwell_studio"
+  },
+  {
+   "id": "chartwell_swing",
+   "zh": "查特韦尔秋千",
+   "en": "Chartwell Swing",
+   "background": "chartwell_swing"
+  },
+  {
+   "id": "chartwell_terrace",
+   "zh": "查特韦尔露台",
+   "en": "Chartwell Terrace",
+   "background": "chartwell_terrace"
+  },
+  {
+   "id": "marrakech_villa",
+   "zh": "马拉喀什画家别墅",
+   "en": "La Saadia, Marrakech",
+   "background": "marrakech_villa"
+  },
+  {
+   "id": "commons_chamber",
+   "zh": "下院议事厅",
+   "en": "House of Commons",
+   "background": "commons_chamber"
+  },
+  {
+   "id": "commons_lobby",
+   "zh": "下院前厅",
+   "en": "Members' Lobby",
+   "background": "commons_lobby"
+  },
+  {
+   "id": "buckingham_palace",
+   "zh": "白金汉宫",
+   "en": "Buckingham Palace",
+   "background": "buckingham_palace"
+  },
+  {
+   "id": "whitehall",
+   "zh": "白厅",
+   "en": "Whitehall",
+   "background": "whitehall"
+  },
+  {
+   "id": "east_end_street",
+   "zh": "东区街道",
+   "en": "East End Street",
+   "background": "east_end_street"
+  },
+  {
+   "id": "st_pauls",
+   "zh": "圣保罗大教堂",
+   "en": "St Paul's Cathedral",
+   "background": "st_pauls"
+  },
+  {
+   "id": "coventry_cathedral",
+   "zh": "考文垂大教堂",
+   "en": "Coventry Cathedral",
+   "background": "coventry_cathedral"
+  },
+  {
+   "id": "dunkirk_beach",
+   "zh": "敦刻尔克海滩",
+   "en": "Dunkirk",
+   "background": "dunkirk_beach"
+  },
+  {
+   "id": "calais",
+   "zh": "卡尔韦尔",
+   "en": "Calais",
+   "background": "calais"
+  },
+  {
+   "id": "paris_quai_dorsay",
+   "zh": "巴黎奥赛码头",
+   "en": "Quai d'Orsay",
+   "background": "paris_quai_dorsay"
+  },
+  {
+   "id": "bordeaux",
+   "zh": "波尔多",
+   "en": "Bordeaux",
+   "background": "bordeaux"
+  },
+  {
+   "id": "mers_el_kebir",
+   "zh": "凯比尔",
+   "en": "Mers-el-Kébir",
+   "background": "mers_el_kebir"
+  },
+  {
+   "id": "uxbridge_ops",
+   "zh": "阿克斯布里奇作战室",
+   "en": "Uxbridge Operations Room",
+   "background": "uxbridge_ops"
+  },
+  {
+   "id": "bletchley_hut",
+   "zh": "布莱切利小屋",
+   "en": "Bletchley Park Hut",
+   "background": "bletchley_hut"
+  },
+  {
+   "id": "hospital",
+   "zh": "医院",
+   "en": "Hospital",
+   "background": "hospital"
+  },
+  {
+   "id": "nursing_home",
+   "zh": "疗养院",
+   "en": "Nursing Home",
+   "background": "nursing_home"
+  },
+  {
+   "id": "train",
+   "zh": "专列",
+   "en": "Train",
+   "background": "train"
+  },
+  {
+   "id": "plane",
+   "zh": "专机",
+   "en": "Aircraft",
+   "background": "plane"
+  },
+  {
+   "id": "cairo",
+   "zh": "驻开罗总部",
+   "en": "Cairo HQ",
+   "background": "cairo"
+  },
+  {
+   "id": "alexandria",
+   "zh": "亚历山大港",
+   "en": "Alexandria",
+   "background": "alexandria"
+  },
+  {
+   "id": "gibraltar",
+   "zh": "直布罗陀",
+   "en": "Gibraltar",
+   "background": "gibraltar"
+  },
+  {
+   "id": "washington",
+   "zh": "华盛顿",
+   "en": "Washington",
+   "background": "washington"
+  },
+  {
+   "id": "berlin",
+   "zh": "柏林",
+   "en": "Berlin",
+   "background": "berlin"
+  },
+  {
+   "id": "rome",
+   "zh": "罗马",
+   "en": "Rome",
+   "background": "rome"
+  },
+  {
+   "id": "dublin",
+   "zh": "都柏林",
+   "en": "Dublin",
+   "background": "dublin"
+  },
+  {
+   "id": "london_rooftops",
+   "zh": "伦敦屋顶",
+   "en": "London Rooftops",
+   "background": "london_rooftops"
+  },
+  {
+   "id": "countryside",
+   "zh": "英格兰乡间",
+   "en": "English Countryside",
+   "background": "countryside"
+  },
+  {
+   "id": "stanmore",
+   "zh": "斯坦莫尔",
+   "en": "Stanmore",
+   "background": "stanmore"
+  },
+  {
+   "id": "london",
+   "zh": "伦敦",
+   "en": "London",
+   "background": "london_rooftops"
+  },
+  {
+   "id": "sussex_square",
+   "zh": "苏塞克斯广场十一号",
+   "en": "11 Sussex Square",
+   "background": "sussex_square"
+  },
+  {
+   "id": "bladon",
+   "zh": "布莱登",
+   "en": "Bladon",
+   "background": "countryside"
+  },
+  {
+   "id": "belfast_street",
+   "zh": "贝尔法斯特街巷",
+   "en": "Belfast street",
+   "background": "east_end_street"
+  },
+  {
+   "id": "prince_of_wales_deck",
+   "zh": "“威尔士亲王”号甲板",
+   "en": "Deck of HMS Prince of Wales",
+   "background": "london_rooftops"
+  },
+  {
+   "id": "white_house",
+   "zh": "白宫",
+   "en": "The White House",
+   "background": "washington"
+  },
+  {
+   "id": "scapa_flow",
+   "zh": "斯卡帕湾",
+   "en": "Scapa Flow",
+   "background": "map_room"
+  },
+  {
+   "id": "malta_luqa",
+   "zh": "马耳他卢卡",
+   "en": "Luqa, Malta",
+   "background": "alexandria"
+  },
+  {
+   "id": "singapore_fortress",
+   "zh": "新加坡要塞",
+   "en": "Singapore fortress",
+   "background": "map_room"
+  },
+  {
+   "id": "moscow_kremlin",
+   "zh": "莫斯科克里姆林宫",
+   "en": "Moscow Kremlin",
+   "background": "map_room"
+  },
+  {
+   "id": "bomber_command",
+   "zh": "轰炸机司令部",
+   "en": "Bomber Command",
+   "background": "uxbridge_ops"
+  },
+  {
+   "id": "alamein_ridge",
+   "zh": "阿拉曼高地",
+   "en": "Alam el Alamein",
+   "background": "cairo"
+  },
+  {
+   "id": "algiers_hq",
+   "zh": "阿尔及尔盟军司令部",
+   "en": "Allied HQ, Algiers",
+   "background": "gibraltar"
+  },
+  {
+   "id": "madagascar_diego",
+   "zh": "迭戈苏亚雷斯",
+   "en": "Diego Suarez",
+   "background": "alexandria"
+  },
+  {
+   "id": "casablanca_hq",
+   "zh": "卡萨布兰卡",
+   "en": "Casablanca",
+   "background": "gibraltar"
+  },
+  {
+   "id": "tehran",
+   "zh": "德黑兰",
+   "en": "Tehran",
+   "background": "moscow_kremlin"
+  },
+  {
+   "id": "quebec",
+   "zh": "魁北克",
+   "en": "Quebec",
+   "background": "washington"
+  },
+  {
+   "id": "salerno_beach",
+   "zh": "萨莱诺滩头",
+   "en": "Salerno beachhead",
+   "background": "alexandria"
+  },
+  {
+   "id": "cassino",
+   "zh": "蒙特卡西诺",
+   "en": "Monte Cassino",
+   "background": "rome"
+  },
+  {
+   "id": "tunis",
+   "zh": "突尼斯城",
+   "en": "Tunis",
+   "background": "cairo"
+  },
+  {
+   "id": "sicily_hq",
+   "zh": "西西里盟军司令部",
+   "en": "Allied HQ, Sicily",
+   "background": "cairo"
+  },
+  {
+   "id": "yalta",
+   "zh": "雅尔塔（利瓦几亚宫）",
+   "en": "Livadia Palace, Yalta",
+   "background": "moscow_kremlin"
+  },
+  {
+   "id": "potsdam",
+   "zh": "波茨坦（塞西琳霍夫宫）",
+   "en": "Cecilienhof, Potsdam",
+   "background": "berlin"
+  },
+  {
+   "id": "athens",
+   "zh": "雅典（英国使馆）",
+   "en": "British Embassy, Athens",
+   "background": "alexandria"
+  },
+  {
+   "id": "warsaw",
+   "zh": "华沙",
+   "en": "Warsaw",
+   "background": "berlin"
+  },
+  {
+   "id": "tokyo_bay",
+   "zh": "东京湾（密苏里号）",
+   "en": "Tokyo Bay (USS Missouri)",
+   "background": "scapa_flow"
+  },
+  {
+   "id": "luneburg_heath",
+   "zh": "吕讷堡石楠地",
+   "en": "Lüneburg Heath",
+   "background": "countryside"
+  },
+  {
+   "id": "bastogne",
+   "zh": "巴斯托涅",
+   "en": "Bastogne",
+   "background": "calais"
+  },
+  {
+   "id": "remagen",
+   "zh": "雷马根（鲁登道夫桥）",
+   "en": "Ludendorff Bridge, Remagen",
+   "background": "calais"
+  },
+  {
+   "id": "san_francisco",
+   "zh": "旧金山（联合国大会）",
+   "en": "San Francisco (UN Conference)",
+   "background": "washington"
+  },
+  {
+   "id": "hiroshima",
+   "zh": "广岛",
+   "en": "Hiroshima",
+   "background": "london_rooftops"
+  },
+  {
+   "id": "droxford",
+   "zh": "德罗克斯福德（南威克）",
+   "en": "Droxford (Southwick Park)",
+   "background": "uxbridge_ops"
+  },
+  {
+   "id": "anzio_beach",
+   "zh": "安齐奥滩头",
+   "en": "Anzio Beachhead",
+   "background": "salerno_beach"
+  }
+ ]
+}

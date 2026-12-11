@@ -1,0 +1,369 @@
+# V4 政策因果连锁与丘吉尔性格冲突日常事件（8 场，@once 永不重复）
+# 覆盖：性格冲突茶会、比弗布鲁克军工夜、女工三班倒视察、轻躁狂奇谋争执、
+# 伤亡电报深夜独白、保守党后座议员走廊拦路、克莱门汀饭桌直谏、东区征用街头偶遇。
+
+# 1. 哈利法克斯与主和派贵族茶会（morning）
+@scene daily_v4_appeaser_tea
+@kind daily
+@level C
+@phase morning
+@place no10_dining
+@cg no10_dining
+@cast halifax
+@when day >= 12
+@weight 105
+@once
+
+@brief "十一点的茶室里坐着三位上院贵族和哈利法克斯。银茶壶擦得发亮，空气里全是礼貌。"
+
+@text
+银茶壶在长桌正中冒着白气，哈利法克斯把方糖夹进骨瓷杯，动作慢得像在教堂里布道。
+
+坐在他对面的两位老贵族刚刚把一份关于“体面休战条件”的备忘录推到桌心。他们说话声音不高，每个词都包着丝绒，意思却直白：德国人已经占了半个欧洲，帝国不该再往无底洞里填钱和儿子。
+
+> 哈利法克斯：温斯顿，贵族院里有不少声音，只是希望政府能留一扇体面的窗。
+> 丘吉尔：窗户开在城墙上，风一吹，整座房子都会塌。
+
+哈利法克斯没有接话，只是端起茶杯抿了一口，抬眼等着你表态。
+@end
+
+@option polite_endure
+@label 强忍脾气，陪笑敷衍过去
+@hint 我真想把茶壶扣在他们头上，但上院还有几十张票捏在这帮老顽固手里，今天不能翻脸。
+@effects
+  stat.cabinet_unity += 1
+  stat.political_capital += 1
+  mind.stress += 4
+  mind.valence -= 2
+  people.halifax.respect += 1
+  diary.add "上午陪哈利法克斯和几个主和派贵族喝茶。笑得腮帮子发酸，胃里全是火。"
+@end
+
+@option slam_table
+@label 拍案而起，当面撕破脸
+@hint 留什么体面的窗？跟这帮人客气一分钟，前线的小伙子就多一分被出卖的危险。
+@effects
+  stat.national_will += 2
+  stat.cabinet_unity -= 2
+  mind.stress -= 2
+  mind.activation += 3
+  people.halifax.resentment += 3
+  diary.add "茶会上我拍了桌子。哈利法克斯脸色铁青，但我心里痛快多了。"
+@end
+
+
+# 2. 比弗布鲁克深夜书房白兰地与军工突击（night）
+@scene daily_v4_beaverbrook_brandy
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@cast beaverbrook
+@when day >= 18
+@weight 105
+@once
+
+@brief "凌晨一点，比弗布鲁克提着半瓶白兰地推门进来，手里还攥着铝锅回收的加急单。"
+
+@text
+比弗布鲁克连敲门都省了，直接用肩膀顶开书房的厚木门。他把一只水晶矮脚杯墩在你手边，自己先往杯底倒了两指厚的琥珀色酒液。
+
+> 比弗布鲁克：温斯顿，空军部那帮官僚又在卡我的铝材配额。他们说要走三道委员会审批。等他们盖完章，德国人的轰炸机都飞到利物浦了。
+> 丘吉尔：那就别等他们盖章。
+
+他咧嘴笑起来，从大衣口袋里掏出一张揉得皱巴巴的电报纸，上面列着十二家私营车床厂的名字。只要你今晚签个特批条，明天一早卡车就能直接开进厂区拉货。代价是供应部和财政部明天早上一定会把投诉信塞满你的红盒子。
+@end
+
+@option sign_with_max
+@label 碰杯签字，特批绕过部委
+@hint 跟麦克斯喝酒拍板才叫打仗！至于白厅那帮文官明天怎么跳脚，天亮再说。
+@effects
+  stat.political_capital -= 1
+  stat.cabinet_unity -= 1
+  mind.stress -= 4
+  mind.valence += 3
+  people.beaverbrook.trust += 3
+  people.beaverbrook.intimacy += 2
+  diary.add "深夜和比弗布鲁克喝白兰地，当场特批了十二家车床厂的铝材调拨。"
+@end
+
+@option insist_procedure
+@label 按住酒杯，要求补齐部委联署
+@hint 麦克斯这小子总想把规矩全拆了。今晚我若顺着他签了，明天整个内阁的规矩都会乱套。
+@effects
+  stat.cabinet_unity += 2
+  mind.stress += 2
+  people.beaverbrook.resentment += 2
+  diary.add "拒绝了比弗布鲁克深夜绕过部委的特批要求。他拎着半瓶白兰地摔门走了。"
+@end
+
+
+# 3. 战时女工三班倒现场视察与薪资争论（day）
+@scene daily_v4_women_factory_shift
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@cast bevin
+@when day >= 24
+@weight 100
+@once
+
+@brief "考文垂军工厂夜班刚换下来，车间主任和工会代表把薪资核算表递到你眼前。"
+
+@text
+车床刚停下的余震还在鞋底发麻。二十多名系着油污围裙的女工站在铁皮棚外喝热茶，好几个人的指关节上缠着白布条。
+
+随行的劳工大臣贝文把一份薪资对照表摊在木箱上：女工和男工干着一模一样的三班倒装弹活计，到手的周薪却只有男工的六成。财政部昨天刚发过通函，死死咬住“战时不得突破工薪基线”。
+
+> 贝文：首相，她们每天在车床边站十个小时。再压着工钱，下个月招工海报贴满伦敦也没人进厂。
+> 丘吉尔：财政部那边说，一旦开了同工同酬的口子，全国军费预算会立刻多出一个大窟窿。
+@end
+
+@option back_equal_pay
+@label 顶住财政部压力，核准同工同酬
+@hint 没有这些姑娘夜里守着车床，皇家空军连一颗像样的炮弹都凑不齐。财政部的算盘再精，也算不出胜负。
+@effects
+  stat.public += 3
+  stat.national_will += 2
+  stat.political_capital -= 2
+  people.bevin.trust += 3
+  diary.add "视察军工厂后核准女工同工同酬。财政部肯定要闹，但工人眼里有光。"
+@end
+
+@option hold_wage_line
+@label 维持战时薪资纪律，改发生活补贴券
+@hint 口子一开就收不住了。先用配给补贴稳住她们，军费的盘子眼下绝对不能散。
+@effects
+  stat.political_capital += 2
+  stat.public -= 2
+  people.bevin.resentment += 2
+  diary.add "压下了女工同工同酬的直接调薪，改用生活补贴券安抚。贝文脸色不好看。"
+@end
+
+
+# 4. 轻躁狂深夜奇谋：布鲁克摔门进来说理（night）
+@scene daily_v4_brooke_clash_plan
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@cast ismay
+@when day >= 30
+@weight 100
+@once
+
+@brief "凌晨两点，你刚在地图上用红铅笔圈出三个奇袭登陆点，伊斯梅就气急败坏地推门进来了。"
+
+@text
+你脑子转得飞快，困意早就散得一干二净。欧洲大陆海岸线在地图上铺开，几处守备空虚的港口像熟透的果子一样摆在眼前。
+
+门被一把推开，伊斯梅穿着睡衣外头套了件大衣，手里拿着刚从值班室截下来的备忘录，下巴绷得死紧。
+
+> 伊斯梅：首相，您不能在凌晨两点凭空画三个两栖登陆箭头！我们连足够的登陆艇和护航驱逐舰都凑不齐！
+> 丘吉尔：将军，你总是看见我们缺少的东西，却看不见敌人害怕的东西。只要在侧翼点起一把火，德国人就得调回三个师。
+> 伊斯梅：那火烧不到柏林，只会把我们仅剩的突击旅烧光在海滩上！
+@end
+
+@option push_bold_raid
+@label 坚持下令制定奇袭预案
+@hint 伊斯梅太保守了！打仗靠的就是趁敌人打盹时狠狠捅上一刀，光靠算术赢不了。
+@effects
+  mind.activation += 4
+  mind.stress -= 1
+  stat.national_will += 1
+  people.ismay.resentment += 3
+  diary.add "凌晨和伊斯梅大吵一架，我坚持让参谋部拿出侧翼奇袭方案。"
+@end
+
+@option yield_to_brooke
+@label 收起红铅笔，采纳伊斯梅的稳守意见
+@hint 他骂得对，船不够就是不够。我这股子热劲上来了容易把底牌全押出去。
+@effects
+  mind.activation -= 3
+  mind.stress += 3
+  people.ismay.trust += 3
+  people.ismay.respect += 2
+  diary.add "深夜被伊斯梅拦住了奇袭念头。心里憋屈，但他说得有道理。"
+@end
+
+
+# 5. 前线惨重伤亡与城市失守电报后的深夜地图室独白（night）
+@scene daily_v4_casualty_telegram_solo
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@cast ismay
+@when day >= 36
+@weight 105
+@once
+
+@brief "伊斯梅把最后一份伤亡汇总放在台灯下，退了出去。纸上的数字比昨天又厚了一倍。"
+
+@text
+地图室里只剩下一盏绿罩台灯亮着。伊斯梅退出去时没有关严门，走廊尽头值班打字机的声音一声一声传进来。
+
+你把那张印着紫色印章的电报摊平。阵亡、失踪、被俘，还有两座刚失守的港口名字，一行行排在白纸黑字里。新闻部已经拟好了两份明早见报的通稿：一份只提“战略转进与有限接触”，另一份把真实伤亡数字和失守事实原原本本写出来。
+
+> 丘吉尔：如果连真相都端不稳，这个国家还拿什么去打下一仗？
+@end
+
+@option publish_truth
+@label 公开真实伤亡与失守实情，号召全国死战
+@hint 瞒得了一天瞒不了一世。把血淋淋的实情摊在英国人面前，他们才会明白退无可退。
+@effects
+  stat.national_will += 3
+  stat.public -= 2
+  stat.press += 2
+  mind.stress += 3
+  diary.add "决定明早公布真实伤亡数字。谎言护不住士气。"
+@end
+
+@option soften_bulletin
+@label 暂缓公布具体数字，先稳住后方民心
+@hint 今晚刚传回噩耗，明早报纸若全版登满阵亡数字，伦敦的防空洞里会立刻乱起来。
+@effects
+  stat.public += 2
+  stat.press -= 2
+  stat.national_will -= 1
+  mind.stress += 2
+  diary.add "压下了今晚的详细伤亡数字，先稳住后方再说。"
+@end
+
+
+# 6. 保守党后座议员在走廊堵人抱怨战时管制太狠（day）
+@scene daily_v4_tory_backbencher
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@when day >= 42
+@weight 95
+@once
+
+@brief "刚走出下院议事厅，两位保守党后座议员就在石柱旁拦住了你的去路。"
+
+@text
+走廊里人来人往，两位穿着深色三件套西装的保守党老议员却刻意放慢脚步，一左一右把你夹在石柱边。
+
+> 议员甲：首相，选区里的商人都在写信抱怨。原料配给、物价管制、还有工党那帮人天天喊的国有化——再这么管下去，我们和欧洲大陆那些统制经济还有什么区别？
+> 议员乙：党内不少朋友觉得，您在联合政府里让给工党的位子太多了。
+
+远处楼梯口，工党副首相艾德礼正夹着公文包朝这边看了一眼，显然在等你处理完这桩麻烦。
+@end
+
+@option soothe_tories
+@label 安抚本党议员，承诺战后立即恢复自由贸易
+@hint 保守党才是我的根基。下院要是后院起火，我连下个月的信任投票都过不去。
+@effects
+  stat.commons += 2
+  stat.political_capital += 1
+  stat.cabinet_unity -= 1
+  diary.add "在走廊里安抚了几个抱怨战时管制的保守党议员，答应战后一定松绑。"
+@end
+
+@option defend_coalition
+@label 当面驳回抱怨，重申战时联合政府纪律
+@hint 眼下在打仗，哪有功夫做买卖！我若对本党让步，艾德礼和贝文明天就会觉得联合政府靠不住。
+@effects
+  stat.cabinet_unity += 2
+  stat.commons -= 2
+  stat.national_will += 1
+  diary.add "在走廊里顶回去了保守党后座议员的抱怨。联合政府绝不能散。"
+@end
+
+
+# 7. 克莱门汀在饭桌上批评你对下属太凶、把秘书骂哭了（evening）
+@scene daily_v4_clementine_secretary
+@kind daily
+@level C
+@phase evening
+@place no10_dining
+@cg no10_dining
+@cast clementine
+@when day >= 48
+@weight 100
+@once
+
+@brief "晚饭端上桌时，克莱门汀没有动刀叉，只是把餐巾叠得方方正正放在盘子边。"
+
+@text
+餐厅里只有你们两个人。汤已经凉了一半，克莱门汀却一直看着你面前的酒杯。
+
+> 克莱门汀：我下午看见佩里小姐红着眼睛从书房跑出来。
+> 丘吉尔：她把两份电报的编号抄反了。
+> 克莱门汀：她昨天晚上陪你口授到凌晨三点半，今天早上七点又来上班。温斯顿，你以前从不这样对待替你拼命的年轻人。战争把你的耐心都磨光了，可你不能拿身边的人出气。
+
+她把声音放轻了一点，却半步没退。
+@end
+
+@option apologize_to_staff
+@label 放下架子，饭后去向秘书道个歉
+@hint 克莱门汀说得对。是我今天火气太大，不能寒了底下人的心。
+@effects
+  mind.stress -= 3
+  people.clementine.intimacy += 3
+  people.clementine.trust += 2
+  people.colville.trust += 2
+  diary.add "克莱门汀在饭桌上批评了我。饭后我去向秘书道了歉，她反而吓了一跳。"
+@end
+
+@option stay_stubborn
+@label 嘴硬不认错，说战时容不得半点马虎
+@hint 我得盯着整个战局，没法像幼儿园老师那样哄着谁。今天抄反编号，明天就可能害死一船水手。
+@effects
+  mind.stress += 2
+  people.clementine.resentment += 3
+  people.colville.resentment += 1
+  diary.add "和克莱门汀在饭桌上闹得有点僵。打仗的时候顾不上那么多客套。"
+@end
+
+
+# 8. 战地疗养院与民用住房征用后的东区街头偶遇（day）
+@scene daily_v4_east_end_requisition
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@when day >= 54
+@weight 95
+@once
+
+@brief "汽车在东区一条被炸塌半边的街口停下，几个抱着棉被的妇人正围着征用告示牌争吵。"
+
+@text
+冷风卷着砖灰吹过街角。墙上新贴的白色征用告示墨迹还没干：这排幸存的三层砖房将被征作防空高炮部队宿营地和战地疗养院，原有住户须在四十八小时内搬去郊区临时棚屋。
+
+一个头发花白的老妇人认出了刚下车的你，拎着一只缺口茶壶走上前，身后跟着几个抱着孩子的年轻母亲。
+
+> 老妇人：先生，我们不是不让兵哥住。可郊区那片棚屋漏雨，孩子夜里咳得喘不上气，您能不能给拨点钱修修屋顶？
+
+随行的市政官员在你耳边低声提醒：财政部本月给东区的修缮预算已经见底，如果要拨款，只能从防空工事的应急款里挪。
+@end
+
+@option fund_repair
+@label 当场批款，从应急款里拨钱修缮棚屋
+@hint 不能让老百姓淋着雨替我们挨炸。这笔钱必须出，哪怕参谋部那边少买几卷铁丝网。
+@effects
+  stat.public += 3
+  stat.national_will += 2
+  stat.political_capital -= 2
+  diary.add "在东区街头被老妇人拦住，当场批了笔钱修缮郊区临时棚屋。"
+@end
+
+@option stick_to_military
+@label 坚持军事征用优先，要求市政厅按原计划安置
+@hint 眼下德国人的炸弹随时还会落下来，高炮阵地和疗养院一天都耽搁不得。
+@effects
+  stat.political_capital += 1
+  stat.public -= 3
+  stat.national_will -= 1
+  diary.add "坚持了东区住房的军事征用计划。妇人们看我的那副神情，让我一路上都不舒服。"
+@end

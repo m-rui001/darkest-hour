@@ -1,0 +1,496 @@
+# 1942 日常片段（C 级）—— D1–D8
+# 规格：docs/11_1942时间线与场景清单.md §二 2.3、§六 6.6。
+# 规则：带 @date 的日常不写 @weight/@cooldown；无 @date 的必须写 @weight 与 @cooldown。
+# 史料出处：
+#   丘吉尔《第二次世界大战回忆录》第四卷《命运的关键》（Hinge of Fate）；
+#   Martin Gilbert《Winston S. Churchill》第 7 卷；
+#   John Colville《The Fringes of Power》；Alan Brooke《War Diaries》；
+#   Kimball 编《Churchill & Roosevelt: The Complete Correspondence》第 2 卷；
+#   Mary Soames《A Daughter's Tale》；Sarah Churchill《Keep on Dancing》；
+#   Webster & Frankland《The Strategic Air Offensive against Germany》第 2 卷；
+#   Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；
+#   《贝弗里奇报告》Cmd. 6404；José Harris《William Beveridge》。
+# 说明：以下对话、书信内容与细节为基于上述史料的文学再现，不照录原始文件；日期、人名、事件梗概与
+#       效果数值依据 docs/11 §二 2.3。丘吉尔的演说与公开言论只作短句引用。
+# TODO-VERIFY: D1 伦道夫与帕梅拉 1942 年初关系紧张的具体时间与导火索（清单记为 02-10），以及伦道夫 1942 年的行踪。
+# TODO-VERIFY: D2 克莱门汀访美的年份。我的记忆是 1943 年春（应埃莉诺·罗斯福之邀）；若查证为 1943 年，本篇删除，
+#              改用备选日常"玛丽在 ATS 的第一封信"。另：1942-05-08 丘吉尔本人在伦敦，地点按清单写 washington，
+#              正文按"电话那头是华盛顿"处理，未断言丘吉尔在美国。
+# TODO-VERIFY: D3 1942 年 6 月访美期间是否有生日性质的晚宴；出席者名单。
+# TODO-VERIFY: D5 1942-11-30 当晚在场者（玛丽、萨拉是否在场）。
+# TODO-VERIFY: D7 1942 年轰炸机司令部的损失率（清单记约 5% 每架次，待查）与机组损失表的呈现形式。
+# TODO-VERIFY: D8 《贝弗里奇报告》首日销量（60 万份）与书店排队报道的细节。
+
+# ---------------- D1 伦道夫与帕梅拉 ----------------
+
+@scene daily_1942_randolph_pamela
+@kind daily
+@level C
+@date 1942-02-10
+@phase evening
+@place sussex_square
+@cg sussex_square
+@music theme_black_dog
+@cast randolph clementine
+
+@text
+二月十日。伦道夫又喝多了。
+
+他从团里回来，靴子上是肯特郡的泥。晚饭前开了一瓶威士忌，晚饭时又开了一瓶。帕梅拉坐在客厅的另一头，膝上摊着一本没翻开的书。
+
+克莱门汀在门口站了一会儿，没有进去。
+
+> 克莱门汀：他们这样已经两个月了。
+> 丘吉尔：两个月。
+> 克莱门汀：她昨天跟我说，想带孩子回她母亲那里住一阵。
+
+“年轻人闹完脾气都会过去”——这句话刚涌到舌尖，你自己先咽了回去；二十年前你也拿同一句话敷衍过别人。
+
+客厅里伦道夫提高了嗓门，说的是马来亚，说那帮人在新加坡连枪都没开。帕梅拉站起来，把书放回架子，上楼了。楼梯响到一半，伦道夫的声音停了。
+
+> 伦道夫：爸爸。
+> 丘吉尔：嗯。
+> 伦道夫：你们都听见了。
+> 丘吉尔：听见了。
+
+他站在门框边上，杯子是空的。三十岁，脾气跟你一模一样，偏偏运气远不如你。
+
+> 伦道夫：新加坡的事，你知道多少？
+> 丘吉尔：比报纸上多。
+> 伦道夫：那你还在这里坐着。
+
+红盒子在书房里等着。六份文件，最上面一份是海军部的。
+@end
+
+@option talk_to_randolph
+@label 和他谈一次
+@hint 内政部那儿有地址，还有一百户遭难的人家等着我回信呢。
+@effects
+  people.randolph.trust += 3
+  people.randolph.intimacy += 2
+  mind.meaning_sources.family += 0.04
+  mind.stress += 4
+  diary.add "伦道夫喝多了。我和他谈了一次。"
+@end
+
+@option side_with_pamela
+@label 站在帕梅拉一边
+@hint 四万三千条人命……这是我自己的记录，躲不过去的。
+@effects
+  people.randolph.resentment += 5
+  mind.meaning_sources.family += 0.02
+  mind.stress += 5
+  diary.add "伦道夫喝多了。我站在帕梅拉一边。"
+@end
+
+@option go_back_to_work
+@label 回到书房
+@hint 只聊聊他自己，别提战局——父子俩难得坐下来，少扯那些糟心事。
+@effects
+  people.randolph.resentment += 3
+  mind.stress += 3
+  mind.sleep_debt += 1
+  diary.add "伦道夫喝多了。我回了书房。"
+@end
+
+# ---------------- D2 克莱门汀在美国 ----------------
+
+@scene daily_1942_washington_67
+@kind daily
+@level C
+@date 1942-06-18
+@phase evening
+@place white_house
+@cg white_house
+@music theme_darkest_hour
+@cast roosevelt colville harriman
+
+@text
+六月十八日。华盛顿。
+
+你的生日在十一月三十日。罗斯福不管这个，他今晚坚持要办一次晚宴。
+
+白宫二楼的餐厅，蜡烛，银器，窗外的南草坪还亮着。哈里曼坐在你右手边，租借法案的事他已经跑了三个月。柯尔维尔坐在桌子另一头，笔记本扣在膝盖上。
+
+> 罗斯福：温斯顿，你今年多大？
+> 丘吉尔：六十七。
+> 罗斯福：那就为六十七干杯。明年我再给你办一次。
+
+> 哈里曼：首相，敬您。
+> 丘吉尔：敬什么？
+> 哈里曼：敬您还愿意到这儿来。
+
+明天上午九点便是第二战场的硬仗谈判，马歇尔那张铁板脸少不了又要摆出来；可眼下主菜刚刚撤下去，蛋糕端上了桌，厨师在奶油糖霜上挤的数字竟然是 68，满屋子没一个人拆穿。
+
+> 柯尔维尔：先生，您今晚可以早点回房。
+> 丘吉尔：回房也睡不着。
+> 柯尔维尔：那就少喝一杯。
+> 丘吉尔：这一杯是总统倒的。
+
+罗斯福在桌子那头笑。他今晚心情很好，好得让你有点警觉。
+@end
+
+@option accept_the_toast
+@label 接受祝酒
+@hint 她在这个家里已经站了六年了，这次我得站她这边。
+@effects
+  people.roosevelt.trust += 3
+  mind.positive += 6
+  mind.meaning_sources.friendship += 0.04
+  body.alcohol += 0.10
+  mind.sleep_debt += 1.5
+  diary.add "在华盛顿。罗斯福为我六十七岁办了晚宴，我接受了祝酒。"
+@end
+
+@option work_through_dinner
+@label 晚宴上继续谈公事
+@hint 海军部的文件今晚等着签字呢，家里的事只能先放一放。
+@effects
+  stat.usa += 3
+  people.roosevelt.respect += 2
+  mind.sleep_debt += 2.5
+  mind.meaning_sources.family -= 0.02
+  diary.add "在华盛顿。晚宴上我接着谈第二战场。"
+@end
+
+@option early_night
+@label 提前回房
+@hint 今晚不谈公事！至少干掉这一杯之前，谁也别提工作。
+@effects
+  mind.sleep_debt -= 2
+  mind.regularity += 0.04
+  body.energy += 0.03
+  diary.add "在华盛顿。我提前回房睡了。"
+@end
+
+# ---------------- D4 玛丽戈德忌日 ----------------
+
+@scene daily_1942_marigold_anniversary
+@kind daily
+@level C
+@date 1942-08-17
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_black_dog
+
+@text
+八月十七日。
+
+二十一年前的今天，玛丽戈德走了，才两岁零九个月。医生说是败血症，煎熬了四个星期；这日子哪怕隔着整整一个战局，每逢八月仍会准时堵在胸口。
+
+床头柜上那只小银杯还在，是她受洗时的礼物。杯沿有一处磕痕，是她两岁时从桌上碰下来的。擦银器的人每周都擦它，磕痕擦不掉。
+
+你今天从开罗回来第四天。行李还堆在更衣室里，箱子上的标签是莫斯科的。过两天便是迪耶普登陆突袭，地图室那边早把海图钉在墙上排了三个礼拜。
+
+楼下有人在工作。走廊尽头是打字机的声音，一行一停。
+
+窗户开着一条缝。今晚有风，风里是八月的味道。
+
+床头的钟指着两点十分。跟去年一样。
+@end
+
+@option paint
+@label 画一张小画
+@hint 明天九点就要开会，今晚干脆边吃边把一半议题先敲定。
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.meaning_sources.family += 0.03
+  mind.valence += 0.02
+  diary.add "玛丽戈德的忌日。我画了一张小画。"
+@end
+
+@option write_to_clementine
+@label 给克莱门汀写一封短信
+@hint 明天议会里准得吵翻天，今晚得早点睡，养足精神去跟他们干架。
+@effects
+  people.clementine.intimacy += 4
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 2
+  diary.add "玛丽戈德的忌日。我给克莱门汀写了一封短信。"
+@end
+
+@option work_through_it
+@label 继续工作到天亮
+@hint 手边只有一支铅笔和一张信纸，凑合着涂两笔解解闷吧。
+@effects
+  mind.sleep_debt += 2.5
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.02
+  mind.valence -= 0.02
+  diary.add "玛丽戈德的忌日。我工作到天亮。"
+@end
+
+# ---------------- D5 六十八岁 ----------------
+
+@scene daily_1942_birthday_68
+@kind daily
+@level C
+@date 1942-11-30
+@phase evening
+@place chequers_dining
+@cg chequers_dining
+@music theme_darkest_hour
+@cast clementine mary sarah randolph
+
+@text
+十一月三十日。你六十八岁了。
+
+契克斯的餐厅里生着火。克莱门汀亲自定了菜单：汤，烤牛肉，约克郡布丁，苹果馅饼。牛肉是配给之外的，厨娘为此排了两天队。
+
+阿拉曼打完了。火炬登陆十九天。俄国人十九号在斯大林格勒北面合围。报纸上的字比过去两年任何一天都大。
+
+> 玛丽：爸爸，祝你生日快乐。
+> 丘吉尔：谢谢。
+> 玛丽：六十八。
+> 伦道夫：拿破仑死的时候五十一。
+> 克莱门汀：伦道夫。
+> 伦道夫：我只是说数字。
+
+今年餐桌上谁也没真笑得出来，可谁也没有真动怒。
+
+> 萨拉：我在电台里听见了。"开始的结束"。
+> 丘吉尔：那句话是市长官邸说的。
+> 萨拉：全英国都记住了。
+
+伦道夫举起杯子，手有一点晃。他今年三十一岁。
+
+> 伦道夫：为数字干杯。为所有还在的数字。
+
+窗外是柴郡的田野。十一月的雨下了三天，玻璃上一道一道往下淌。
+
+壁炉里的火响了一声，一块炭塌下去。
+@end
+
+@option toast_the_family
+@label 为家人干杯
+@hint 她今天还是没提，分明是在等我先开口——写几句贴心话给她吧。
+@effects
+  mind.meaning_sources.family += 0.06
+  people.clementine.intimacy += 3
+  people.mary.intimacy += 2
+  mind.stress -= 4
+  mind.valence += 0.05
+  diary.add "六十八岁。为家人干杯。"
+@end
+
+@option toast_the_eighth_army
+@label 为第 8 集团军干杯
+@hint 楼下还有公文压着呢，红盒子不会自己空掉，还是去干活吧。
+@effects
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.destiny += 0.03
+  mind.positive += 4
+  diary.add "六十八岁。为第 8 集团军干杯。"
+@end
+
+@option go_to_bed_early
+@label 提前上楼
+@hint 今晚不谈战报，难得一家人聚齐，好好吃顿饭。
+@effects
+  mind.sleep_debt -= 2
+  mind.regularity += 0.04
+  body.heart += 0.02
+  people.clementine.trust += 2
+  diary.add "六十八岁。我提前上楼睡了。"
+@end
+
+# ---------------- D6 查特韦尔：画布或者砖 ----------------
+
+@scene daily_1942_paint_chartwell
+@when date > "1942-01-01"
+@kind daily
+@level C
+@phase day
+@place chartwell_studio
+@cg chartwell_studio
+@music theme_darkest_hour
+@weight 7
+@cooldown 18
+
+@brief "画室在庄园西头，窗朝北，光从早到晚都一样。画布上那棵枯树已经画完，山还是空的。墙角堆着新到的砖，灰浆桶上盖着一块湿麻袋。"
+@brief "下午难得清静。调色板上的颜料干了一半，钛白只剩一小截。窗台上放着一只红盒子，管家放下就退出去了，一句话没说。"
+@brief "你站在画布前，池塘和山谷还只是铅笔线。身后的门被推开，托盘上是红盒子。门外那二十码围墙缺了一段，灰浆在变硬。"
+@text
+查特韦尔。下午有两个钟头是空的。
+
+画室在庄园西头，窗朝北，光从早上到傍晚都一样。调色板上的颜料干了一半，镉黄和群青挤得太多，钛白只剩一小截。这幅描绘山谷与池塘的油画断断续续拖了三个礼拜，水边那棵枯死的老橡树倒是勾完了，背后的远山还没着墨。
+
+墙角的砖堆是新到的。庄园的围墙缺了一段，管家说是去年冬天冻塌的。你让人把砖和灰浆送到画室门口，灰浆桶上盖着一块湿麻袋。
+
+管家站在门口，手里拿着一只托盘。
+
+托盘上是红盒子。他没有说话，把它放在窗台上，退了出去。
+
+窗台上现在有两样东西：一只红盒子，一罐洗笔用的松节油。
+@end
+
+@option paint
+@label 画画
+@hint 阿拉曼之后，这杯酒必须敬第八集团军！
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.stress -= 5
+  mind.regularity += 0.03
+  mind.valence += 0.03
+  diary.pick "在查特韦尔画了一个下午的池塘。树画完了，山还差一半。|画室里的光从早到晚都一样。钛白只剩一小截。|调色板上的颜料干了一半。画到傍晚，山谷还是不像。|在画布前站了两个钟头。没有人来叫我。|又动了那幅画。镉黄挤得太多，池塘总是画得太绿。|画画。松节油的味道盖过了门外灰浆的味道。"
+@end
+
+@option lay_bricks
+@label 砌墙
+@hint 这一个月瘦了四磅，莫兰天天念叨要我早睡，今晚就顺他一回吧。
+@effects
+  mind.meaning_sources.art += 0.03
+  mind.stress -= 4
+  body.energy -= 0.03
+  mind.regularity += 0.03
+  diary.pick "砌了一下午的墙。二十码长，砌了不到一半。|灰浆桶上盖着湿麻袋。砌到天黑，手指上全是砂。|砌了一个钟头的砖。剩下的还堆在画室墙角。"
+@end
+
+@option answer_the_box
+@label 回去批文件
+@hint 树已经画完了，山还没动笔呢，趁光线好再画几笔。
+@effects
+  mind.meaning_sources.art -= 0.01
+  mind.stress += 4
+  headline.political_capital += 1
+  diary.pick "放下画笔去批文件。灰浆在桶里硬了。|红盒子在窗台上等着。我洗了手才去开铜扣。|画了半个钟头就回屋了。文件比那座山更难画完。"
+@end
+
+# ---------------- D7 机组损失表 ----------------
+
+@scene daily_1942_bomber_crew
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast harris
+@when date > "1942-02-22" && flag.area_bombing_official
+@weight 8
+@cooldown 14
+
+@brief "哈里斯把表放下就走了。三页纸，打字机打的，每一行一个机组，名字后面跟着军衔和年龄。书房里只剩你和这张表，还有窗外的风。"
+@brief "夜里十一点四十。损失表摊在书桌上，名单按中队排下来。机枪手那一栏的平均年龄是二十岁。哈里斯说，这样的表每个月都会厚一点。"
+@brief "昨夜出去二百零四架，回来一百八十一架。哈里斯站在桌边没有坐下，等你把三页纸看完。走廊尽头的打字机还在响。"
+@text
+哈里斯把损失表放在桌上。三页纸，打字机打的，每一行一个机组。
+
+昨夜出去二百零四架，回来一百八十一架。
+
+> 哈里斯：百分之十一点三。按架次算，这个月是百分之五上下。
+> 丘吉尔：二十三个机组。
+> 哈里斯：二十三个机组。其中四个机组全员跳伞，被俘或者在逃。剩下的，名单在这里。
+
+名单按中队排。每个名字后面有军衔、年龄、职务。机枪手那一栏的平均年龄是二十岁。看到第三页中段，一个熟悉的姓氏撞进眼帘——他父亲正是你在下院走廊共事多年的同僚，两年前还曾并肩站在大堂聊过儿子的差事。
+
+> 哈里斯：首相，这份表每个月都有。每个月都会厚一点。
+> 丘吉尔：我知道。
+> 哈里斯：导航瞄准具还在改，夜间云层一厚，投弹误差按英里算。
+> 丘吉尔：巴特报告说过。
+> 哈里斯：巴特报告说得对。
+
+二月十四日批准“区域轰炸”指令的那页纸还没翻过去，此刻全落成这三页沉甸甸的姓名。
+
+窗外有风。书房的钟指着十一点四十。
+@end
+
+@option read_the_names
+@label 把名单读完
+@hint 围墙还缺二十码长没砌完，干脆去搬砖，比看那帮政客顺眼多了。
+@effects
+  mind.loss += 0.5
+  mind.stress += 6
+  mind.meaning_sources.duty += 0.03
+  mind.valence -= 0.03
+  diary.pick "夜里读完了那份名单。机枪手那一栏，平均年龄二十岁。|三页纸，二十三个机组。我一个名字一个名字读下去。|名单读到第三页。有一个姓，我认得，是他父亲。|哈里斯放下表就走了。我一直读到钟走过十一点四十。|把损失表读完了。四个机组跳了伞，其余十九个没有。|读完名单，窗外起了风。我把三页纸摞齐。"
+@end
+
+@option ask_about_accuracy
+@label 问命中率
+@hint 灰浆放着会干，可红盒子里的文件放着也会误事啊。
+@effects
+  mind.stress += 5
+  stat.bombing_area_level += 0.02
+  people.harris.respect += 2
+  diary.pick "问了哈里斯命中率。夜间云层一厚，误差按英里算。|跟哈里斯对了一遍数字。巴特报告说得对。|问他投弹误差。他没有绕开这个词。"
+@end
+
+@option close_the_file
+@label 合上文件
+@hint 整整三页纸的阵亡名单，读完得二十分钟——可我总得念完。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 1
+  diary.pick "把损失表合上了。明天早上再看也一样。|三页纸留在桌上。我没有再翻开。|哈里斯走后我合上文件。钟指着十一点四十。"
+@end
+
+# ---------------- D8 书店门口的队 ----------------
+
+@scene daily_1942_beveridge_queues
+@kind daily
+@level C
+@date 1942-12-03
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast beveridge colville
+
+@text
+十二月三日。书店门口的队排到了街角。
+
+柯尔维尔上午去了一趟舰队街，回来的时候外套上还有雨。
+
+> 柯尔维尔：先生，队伍从书店门口拐过街角，有两百多人。报摊上三天的报纸全卖光了。
+> 丘吉尔：他们买的是哪一份？
+> 柯尔维尔：报告。两先令六便士一本。有的人买两本。
+> 柯尔维尔：排在前面的有工人制服。地铁工人，码头工人，都有。
+> 丘吉尔：他们说了什么？
+> 柯尔维尔：有一个说，他想知道他缴的保险金将来能换回什么。
+
+贝弗里奇坐在桌子对面，报告的校样在他手边。他瘦得厉害，头发全白了，说话的语速很快。
+
+> 贝弗里奇：首相，这份报告里没有写钱从哪里来。
+> 丘吉尔：我看过了。
+> 贝弗里奇：写的是从摇篮到坟墓。疾病，失业，养老，住房。
+> 丘吉尔：我看过了。
+
+一份卖两先令六便士的政府白皮书竟卖得比畅销小说还快。贝弗里奇打战前起就是你在自由党改革年代的老相识，如今坐在你书桌对面只等着听首相吐出一句准话，可偏偏战火正烧在头上，这句话今天还真吐不出口。
+
+桌上摊着报告的第一页。页边有人用铅笔画了一道线。
+@end
+
+@option go_and_look
+@label 亲自去看一眼
+@hint 数字对数字，得问清楚这统计到底准不准，别拿糊涂数字来蒙我。
+@effects
+  headline.public += 3
+  mind.positive += 6
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.destiny += 0.03
+  people.beveridge.trust += 3
+  diary.add "贝弗里奇报告出版第三天。我亲自去书店门口看了一眼排队的人。"
+@end
+
+@option send_colville
+@label 让柯尔维尔去看
+@hint 合上卷宗吧，这堆烂摊子明早再看也一样，今晚先喘口气。
+@effects
+  mind.positive += 3
+  people.beveridge.resentment += 2
+  mind.stress += 3
+  diary.add "贝弗里奇报告出版第三天。我让柯尔维尔再去看一趟。"
+@end
+
+@option stay_and_read
+@label 留在书房把报告读完
+@hint 让车队停在街口就行，我就在车里看看，别下车惊动大家。
+@effects
+  stat.postwar_vision += 3
+  mind.meaning_sources.civilization += 0.03
+  mind.sleep_debt += 1.5
+  diary.add "贝弗里奇报告出版第三天。我在书房里读报告。"
+@end

@@ -1,0 +1,94 @@
+# 1942-12-31 晚 · 契克斯
+# 1942 年结束。年度回顾。
+# 史料：丘吉尔《命运的关键》；Gilbert《丘吉尔传》第 7 卷；柯尔维尔《权力边缘》1942-12-31 条。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 1942 年 12 月下旬丘吉尔自开罗返英的日期与除夕所在地。
+# TODO-VERIFY: 1942 年除夕丘吉尔是否发表过新年广播或文告。
+
+@scene 1942-12-31-year-end
+@kind decision
+@level B
+@date 1942-12-31
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine colville
+@once
+@priority 100
+
+@text
+十二月三十一日。契克斯。夜里十一点。
+
+（桌上一张纸，是你自己列的。）
+
+国家意志：{var:headline.national_will}。内阁团结：{var:politics.cabinet_unity}。商船吨位：{var:stat.tonnage} 百万吨。战后愿景：{var:stat.postwar_vision}。
+
+{flag:singapore_fallen}
+二月十五日，新加坡陷落。八万人投降。那是英国军事史上最大的一次投降。
+{/flag}
+{flag:tobruk_fallen}
+六月二十一日，托卜鲁格陷落。三万三千人。你是在华盛顿听到的。
+{/flag}
+{flag:area_bombing_official}
+二月十四日，区域轰炸成了正式方针。吕贝克之后是科隆，然后是汉堡。
+{/flag}
+{flag:el_alamein_won}
+十一月十一日，阿拉曼打完了。你在下院说：这不是结束，甚至不是结束的开始，但也许是开始的结束。
+{/flag}
+{flag:torch}
+十一月八日，美国人在北非登陆。阿尔及尔、奥兰、卡萨布兰卡。
+{/flag}
+
+> 克莱门汀：温斯顿。
+> 丘吉尔：嗯。
+> 克莱门汀：今年有几天你是笑着的？
+> 丘吉尔：……阿拉曼那天。
+
+（她点了点头。她没有说别的。）
+
+> 柯尔维尔：首相，电台问您要不要说几句。
+
+（窗外没有钟声。战争期间，教堂的钟只在入侵警报时才敲。）
+
+（你想的是：这一年最坏的事情发生在二月和六月，最好的事情发生在十月和十一月。）
+
+（把它们放在一起看，你算不清。）
+@end
+
+@option new_year_broadcast
+@label 新年广播
+@hint 向全国说几句。稿子你自己写。
+@effects
+  headline.public += 3
+  headline.national_will += 2
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.5
+  mind.stress += 3
+  diary.add "一九四二年最后一天。向全国广播。"
+  toast "1942年12月31日：丘吉尔新年广播"
+@end
+
+@option note_to_roosevelt
+@label 给罗斯福写信
+@hint 谈北非，谈下一年的船。
+@effects
+  stat.usa += 2
+  stat.second_front_pressure -= 2
+  mind.meaning_sources.friendship += 0.02
+  mind.sleep_debt += 1.0
+  diary.add "一九四二年最后一天。给罗斯福写信。"
+  toast "1942年12月31日：丘吉尔致信罗斯福"
+@end
+
+@option sit_with_clementine
+@label 和克莱门汀坐一会儿
+@hint 钟不敲。火还旺。
+@effects
+  mind.stress -= 4
+  mind.sleep_debt -= 1.0
+  people.clementine.intimacy += 3
+  mind.meaning_sources.family += 0.03
+  diary.add "一九四二年最后一天。和克莱门汀在壁炉前坐到十二点。"
+  toast "1942年12月31日"
+@end

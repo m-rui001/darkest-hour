@@ -1,0 +1,121 @@
+# 1944-05-11 昼 · 唐宁街地图室
+# 史料：丘吉尔《第二次世界大战回忆录》第六卷《胜利与悲剧》；Alexander《Memoirs 1940-1944》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Atkinson《The Guns at Last Light》；Ismay《Memoirs》。
+# 本场为基于史料的文学再现：地图室陈设与对话措辞为虚构；战役轮廓与取舍结构取自史料。
+# 史实说明：05-11→05-18"戴亚德姆"行动（第四次卡西诺战役），亚历山大指挥二十五个师；
+#          法国远征军（朱安）突破奥龙奇山，波兰第 2 军（安德斯）从北面进攻修道院。
+# 史实说明：这是 1944 年第一个真正的胜仗；05-18 波兰第 2 军攻占卡西诺修道院（见 B7）。
+# TODO-VERIFY: 参战师数（25）与各国部队的构成；炮兵与空军的准备数字。
+# TODO-VERIFY: 丘吉尔 05-11 前后在伦敦还是契克斯（docs/13 记 05-17 前后在契克斯/伦敦）。
+# TODO-VERIFY: 亚历山大 1944 年 5 月的实际指挥关系（第 15 集团军群 → 第 21 集团军群）。
+
+@scene 1944-05-11-diadem
+@kind decision
+@level B
+@date 1944-05-11
+@phase day
+@place map_room
+@music theme_darkest_hour
+@cast alexander ismay
+@once
+@priority 80
+
+@text
+五月十一日，地图室。卡西诺周围的图钉一夜之间换了大半，整条古斯塔夫防线被压在一排蓝色箭头下面。
+
+> 伊斯梅：今晨五点开始。二十五个师，沿着六十公里的正面一起压上去。
+> 亚历山大：北面是波兰第二军，中路是英国第十三军，南面是法国远征军。美国的第五集团军在东段。
+> 伊斯梅：炮兵准备了二十五个昼夜。空军从昨天起压着德国人的补给线。
+> 亚历山大：德国人在意大利的预备队已经抽给安齐奥了。这一次山上的伞兵师没有后援。
+
+（你在图上找到奥龙奇山。它在卡西诺的西侧，标高一千多公尺。）
+
+> 亚历山大：法国人要从奥龙奇山穿过去。那条路他们的北非士兵爬得动，骡子也上得去。
+> 伊斯梅：波兰人打修道院。那座废墟他们已经看了四个月。
+> 亚历山大：这两处都是硬仗。波兰人的炮兵不足，法国人的补给线最远。
+> 伊斯梅：美国的飞机今天上午有五百架次可以给中路。给谁，就看今天上午怎么分。
+
+（你把雪茄按熄。四个月里三次失败，都压在这一张图上。）
+
+> 亚历山大：首相，还有一点。德国人在罗马附近还有一个装甲师没动。
+> 伊斯梅：如果我们打得慢，那个师就会上来。打快了，罗马在六月初就是我们的。
+> 亚历山大：我也想慢一点。部队需要歇一个冬天。可安齐奥那边每天都在挨炮。
+
+{mood:manic}
+二十五个师，六十万人的正面。压上去，把山踩平。
+{/mood}
+{mood:depressive}
+四个月，三次。地图上的箭头这一次画得最密，密到看不清底下那条河。
+{/mood}
+
+> 伊斯梅：首相，参战部队的物资在四月底才运完。炮弹按每天两千吨消耗，储备只有十天。
+> 亚历山大：所以这一仗不能拖。拖到第十一天，炮兵就要省着打。
+> 伊斯梅：安齐奥的滩头现在每天挨德国人的炮。克拉克在电报里用了"困住"这个词。
+> 亚历山大：安齐奥是我的第二梯队。他们等到今天，就是为了这一天。
+> 伊斯梅：还有南斯拉夫的铁托。他要求我们把物资送进他的山区，答应在德国人背后动手。
+> 亚历山大：铁托的人能牵制住两个德国师。代价是意大利的补给再少一成。
+> 丘吉尔：给他。
+> 亚历山大：给他可以。我要记下来，这是从我的炮弹里分出去的。
+
+（伊斯梅在电报上写了两行。）
+
+> 伊斯梅：法国远征军的士兵里，有一半是北非的穆斯林。
+> 亚历山大：他们爬山比谁都强。奥龙奇山那条道，德国人以为没人能走。
+> 伊斯梅：意大利的报纸已经在说，罗马将由法国人解放。
+> 亚历山大：随他们说。罗马谁先到都一样，只要六月之前到。
+
+@end
+
+@option full_force
+@label 全力压上
+@hint 二十五个师一起推，不留预备队。快，狠，也最容易在中间断掉。
+@effects
+  stat.diadem_progress += 0.30
+  stat.cassino_progress += 0.25
+  stat.manpower_1944 -= 0.03
+  war.theater.mediterranean.morale += 0.05
+  mind.stress += 3
+  people.alexander.respect += 3
+  diary.add "戴亚德姆开始。二十五个师一起压上古斯塔夫防线，我要求不留预备队。"
+  toast "1944年5月11日：戴亚德姆行动"
+@end
+
+@option french_flank
+@label 让法国人走奥龙奇山
+@hint 北非的部队能爬那条山道。侧翼一破，正面就不用硬啃。
+@effects
+  stat.diadem_progress += 0.22
+  stat.free_france += 3
+  war.theater.mediterranean.strength += 0.03
+  mind.stress += 2
+  people.alexander.trust += 2
+  diary.add "我把最难的侧翼交给法国远征军。奥龙奇山那条山道，只有他们爬得上去。"
+  toast "奥龙奇山交给法军"
+@end
+
+@option polish_corps
+@label 让波兰人打卡西诺
+@hint 他们要打那座废墟。炮兵要补给他们，胜利要还给一个已经没有的祖国。
+@effects
+  stat.diadem_progress += 0.20
+  stat.polish_trust_1944 += 6
+  war.theater.mediterranean.strength -= 0.02
+  mind.meaning_sources.civilization += 0.01
+  mind.stress += 3
+  diary.add "我把卡西诺修道院交给波兰第二军。炮兵先给他们补齐。"
+  toast "卡西诺交给波兰第 2 军"
+@end
+
+@option air_first
+@label 先炸三天
+@hint 让飞机先把防线犁一遍。战果会更好看，地面上的兵要等。
+@effects
+  stat.diadem_progress += 0.15
+  war.air.bombers -= 3
+  stat.bomber_crew_loss_1944 += 0.02
+  war.theater.mediterranean.morale += 0.02
+  mind.stress += 2
+  people.alexander.resentment += 2
+  diary.add "我要求先炸三天再让步兵上。亚历山大说，步兵等得起，安齐奥等不起。"
+  toast "戴亚德姆先期轰炸"
+@end

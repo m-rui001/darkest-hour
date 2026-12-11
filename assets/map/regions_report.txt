@@ -1,0 +1,157 @@
+regions.json 校验报告
+============================================================
+region 数: 93 / 规格 93
+海区数  : 21 / 规格 21
+城市数  : 80    标签数: 10
+文件大小: 581.6 KB
+投影    : LCC lat0=50.0 lon0=20.0, 地图 3200x2000, 覆盖 lon -26.0..72.0 lat 26.0..67.0
+比例尺  : 3.082 km/px   简化容差 1.2 km
+
+错误 (0):
+  (无)
+
+显著重叠 (>1% 较小区域面积, 0):
+  (无)
+
+逐区明细:
+id                     owner       面积km²   环数   邻居  邻居列表
+uk_london              GBR          1596    1    2  uk_east,uk_southeast
+uk_southeast           GBR         19032    3    5  sea_channel,uk_east,uk_london,uk_midlands,uk_southwest
+uk_southwest           GBR         23827    1    4  sea_channel,uk_midlands,uk_southeast,uk_wales
+uk_east                GBR         18929    1    5  sea_channel,sea_north_sea,uk_london,uk_midlands,uk_southeast
+uk_midlands            GBR         28644    1    6  sea_north_sea,uk_east,uk_north,uk_southeast,uk_southwest,uk_wales
+uk_north               GBR         29859    1    5  sea_north_sea,uk_midlands,uk_northeast,uk_scotland,uk_wales
+uk_northeast           GBR          8759    1    3  sea_north_sea,uk_north,uk_scotland
+uk_wales               GBR         20791    2    6  sea_atlantic_north,sea_channel,sea_north_sea,uk_midlands,uk_north,uk_southwest
+uk_scotland            GBR         78741   22    5  sea_atlantic_north,sea_north_sea,sea_norwegian,uk_north,uk_northeast
+uk_northern_ireland    GBR         14292    1    2  eire,sea_atlantic_north
+eire                   EIR         69609    2    2  sea_atlantic_north,uk_northern_ireland
+fr_north               FRA         32011    1    6  be_flanders,be_wallonia,fr_east,fr_normandy,fr_paris,sea_channel
+fr_paris               FRA         12089    1    4  fr_east,fr_normandy,fr_north,fr_west
+fr_normandy            FRA         30119    1    5  fr_brittany,fr_north,fr_paris,fr_west,sea_channel
+fr_brittany            FRA         59441    2    3  fr_normandy,fr_west,sea_channel
+fr_west                FRA        125027    3    9  es_north,fr_brittany,fr_east,fr_normandy,fr_paris,fr_south,fr_southwest,sea_channel,sea_med_west
+fr_southwest           FRA         74394    1    5  es_east,es_north,fr_south,fr_west,sea_med_west
+fr_south               FRA        111891    2    7  ch,fr_east,fr_southwest,fr_west,it_north,sea_med_central,sea_med_west
+fr_east                FRA        105535    1    8  be_wallonia,ch,de_southwest,fr_north,fr_paris,fr_south,fr_west,lu
+nl_west                NEU         17574    4    5  be_flanders,de_west,nl_east,sea_channel,sea_north_sea
+nl_east                NEU         19423    2    6  be_flanders,be_wallonia,de_north,de_west,nl_west,sea_north_sea
+be_flanders            NEU         13677    1    5  be_wallonia,fr_north,nl_east,nl_west,sea_channel
+be_wallonia            NEU         16947    2    7  be_flanders,de_southwest,de_west,fr_east,fr_north,lu,nl_east
+lu                     NEU          2613    1    3  be_wallonia,de_southwest,fr_east
+de_north               GER         87380    6    8  de_berlin,de_central,de_wartheland,de_west,dk,nl_east,sea_baltic,sea_north_sea
+de_west                GER         34582    1    6  be_wallonia,de_central,de_north,de_southwest,nl_east,nl_west
+de_central             GER         57791    1    6  de_berlin,de_north,de_saxony,de_south,de_southwest,de_west
+de_berlin              GER         30921    1    4  de_central,de_north,de_saxony,de_wartheland
+de_south               GER         70090    1    6  ch,de_central,de_ostmark,de_saxony,de_southwest,de_sudeten
+de_southwest           GER         58803    1    8  be_wallonia,ch,de_central,de_ostmark,de_south,de_west,fr_east,lu
+de_saxony              GER         18145    1    6  de_berlin,de_central,de_silesia,de_south,de_sudeten,de_wartheland
+de_ostmark             GER         84150    1    8  ch,de_south,de_southwest,de_sudeten,hu,it_north,sk,yu_north
+de_sudeten             GER         21781    1    6  de_bohemia,de_ostmark,de_saxony,de_silesia,de_south,sk
+de_bohemia             GER         56947    1    3  de_silesia,de_sudeten,sk
+de_wartheland          GER         86200    1    8  de_berlin,de_east_prussia,de_north,de_saxony,de_silesia,pl_east,pl_gov,sea_baltic
+de_silesia             GER         41164    1    6  de_bohemia,de_saxony,de_sudeten,de_wartheland,pl_gov,sk
+de_east_prussia        GER         13460    1    4  baltic,de_wartheland,pl_east,sea_baltic
+pl_gov                 GER        122907    1    6  by,de_silesia,de_wartheland,pl_east,sk,ua_west
+pl_east                SOV         63992    2    7  baltic,by,de_east_prussia,de_wartheland,pl_gov,sk,ua_west
+baltic                 SOV        178036    6    6  by,de_east_prussia,pl_east,sea_baltic,su_leningrad,su_smolensk
+by                     SOV        208392    1    6  baltic,pl_east,pl_gov,su_smolensk,ua_east,ua_west
+ua_west                SOV        131522    1    7  by,hu,pl_east,pl_gov,ro,sk,ua_east
+ua_east                SOV        468187    2    6  by,ro,sea_black,su_caucasus,su_volga,ua_west
+ch                     SWI         41584    1    6  de_ostmark,de_south,de_southwest,fr_east,fr_south,it_north
+es_north               SPR        214393    1    7  es_east,es_south,fr_southwest,fr_west,pt,sea_channel,sea_med_west
+es_south               SPR        245574    8    6  es_east,es_north,gi,pt,sea_atlantic_south,sea_med_west
+es_east                SPR         61951    6    4  es_north,es_south,fr_southwest,sea_med_west
+pt                     POR         92443    4    4  es_north,es_south,sea_atlantic_south,sea_med_west
+it_north               ITA        120531    1    7  ch,de_ostmark,fr_south,it_central,sea_adriatic,sea_med_central,yu_north
+it_central             ITA         94600    4    4  it_north,it_south,sea_adriatic,sea_med_central
+it_south               ITA         91458    3    3  it_central,sea_adriatic,sea_med_central
+al                     ITA         28980    1    4  gr_north,sea_adriatic,sea_aegean,yu_south
+gr_dodecanese          ITA          5180   36    2  sea_aegean,sea_med_east
+gr_north               GRE         95453    7    6  al,bg,gr_south,sea_aegean,tr_west,yu_south
+gr_south               GRE         35065   15    4  gr_north,sea_aegean,sea_med_east,tr_west
+yu_north               YUG        206248   12    7  bg,de_ostmark,hu,it_north,ro,sea_adriatic,yu_south
+yu_south               YUG         50890    1    5  al,bg,gr_north,sea_adriatic,yu_north
+hu                     HUN         93484    1    5  de_ostmark,ro,sk,ua_west,yu_north
+ro                     ROM        237629    1    6  bg,hu,sea_black,ua_east,ua_west,yu_north
+bg                     BUL        114554    1    7  gr_north,ro,sea_aegean,sea_black,tr_west,yu_north,yu_south
+tr_west                TUR        472604    4    8  bg,gr_north,gr_south,sea_aegean,sea_black,sea_med_east,su_caucasus,tr_east
+tr_east                TUR        335198    2    7  iq,ir,sea_black,sea_med_east,su_caucasus,sy,tr_west
+sy                     FRA        208810    1    4  iq,pa,sea_med_east,tr_east
+pa                     GBR        128877    1    5  eg_canal,iq,sea_med_east,sea_red,sy
+iq                     IRQ        474375    1    5  ir,pa,sea_red,sy,tr_east
+ir                     IRN       1739927    4    5  iq,sea_indian_north,sea_red,su_caucasus,tr_east
+eg_nile                GBR        286884    1    4  eg_canal,ly_east,sea_med_east,sea_red
+eg_canal               GBR         79833    2    4  eg_nile,pa,sea_med_east,sea_red
+ly_west                ITA        703693    2    5  dz_sahara,ly_east,sea_med_central,sea_med_east,tn
+ly_east                ITA        386686    1    3  eg_nile,ly_west,sea_med_east
+tn                     FRA        168198    3    4  dz,dz_sahara,ly_west,sea_med_central
+dz                     FRA        470157    2    5  dz_sahara,ma,sea_med_central,sea_med_west,tn
+ma                     FRA        358944    1    4  dz,dz_sahara,sea_atlantic_south,sea_med_west
+mt                     GBR           334    2    1  sea_med_central
+gi                     GBR             3    1    2  es_south,sea_med_west
+cy                     GBR          9288    4    1  sea_med_east
+no_south               GER        146660   10    6  no_north,se_north,se_south,sea_baltic,sea_north_sea,sea_norwegian
+no_north               GER         92693   20    3  no_south,se_north,sea_norwegian
+dk                     GER         43094   13    3  de_north,sea_baltic,sea_north_sea
+se_south               SWE        146605    7    3  no_south,se_north,sea_baltic
+se_north               SWE        272890    2    5  fi,no_north,no_south,se_south,sea_baltic
+fi                     FIN        282163    7    4  se_north,sea_baltic,su_leningrad,su_russia
+is                     DEN        110550    1    1  sea_norwegian
+fo                     GBR          1325   10    1  sea_norwegian
+su_russia              SOV       1425838    6    7  fi,sea_arctic,sea_baltic,su_leningrad,su_moscow,su_ural,su_volga
+su_leningrad           SOV        250258    1    6  baltic,fi,sea_baltic,su_moscow,su_russia,su_smolensk
+su_smolensk            SOV        130961    1    4  baltic,by,su_leningrad,su_moscow
+su_moscow              SOV        321389    1    4  su_leningrad,su_russia,su_smolensk,su_volga
+su_volga               SOV        465819    1    5  su_caucasus,su_moscow,su_russia,su_ural,ua_east
+su_caucasus            SOV        591535    3    6  ir,sea_black,su_volga,tr_east,tr_west,ua_east
+su_ural                SOV       1604957    2    3  sea_arctic,su_russia,su_volga
+sk                     GER         48535    1    8  de_bohemia,de_ostmark,de_silesia,de_sudeten,hu,pl_east,pl_gov,ua_west
+dz_sahara              FRA       1147184    1    4  dz,ly_west,ma,tn
+
+海区明细:
+id                          面积km²   环数   沿海region
+sea_channel                468287    3         11
+sea_north_sea              552751    5         11
+sea_norwegian             1312652    2          5
+sea_arctic                  78269    3          2
+sea_atlantic_north        1686961    1          4
+sea_atlantic_west         1361704    1          0
+sea_atlantic_south        2456294    1          3
+sea_baltic                 441763    3         11
+sea_med_west               625560    2         10
+sea_med_central            811444    1          8
+sea_med_east               835894    1         11
+sea_adriatic               158704    1          6
+sea_aegean                 371192    1          6
+sea_black                  459706    2          6
+sea_red                    201810    3          5
+sea_indian_north            47666    1          1
+sea_indian_bay               1367    1          0
+sea_pacific_north            1367    1          0
+sea_pacific_south            1367    1          0
+sea_south_china              1367    1          0
+sea_caribbean                1367    1          0
+
+说明:
+  * poly 为“环数组”：poly[i] 是一条闭合外环 [[x,y],...]（多岛/多块区域有多个环，
+    不含内环/孔洞）。单块区域也是 poly=[ring]，前端遍历 poly 逐环绘制即可。
+  * neighbors 已包含陆上相邻 region 与接触的海区 id（对称）。
+  * 规格未覆盖的陆地（苏联本土、斯洛伐克、丹麦海峡对岸等）在 regions.json 中没有对象。
+
+近似记录 (15):
+  - de_sudeten: parts 全部未匹配（border strip of Czechia along Germany/Austria (approx. 30km)），退回国家多边形 ['CZE']
+  - de_bohemia: parts 全部未匹配（Czechia minus the Sudeten strip），退回国家多边形 ['CZE']
+  - yu_north: 未匹配的 parts Vojvodina（已用其余单元近似）
+  - de_sudeten: 由捷克整体按距德/奥边境 30km 缓冲切分（近似）
+  - de_bohemia: 由捷克整体按距德/奥边境 30km 缓冲切分（近似）
+  - cy: 由 admin_0 的 CYP + CYN（北塞浦路斯）合并而成
+  - sea_indian_bay: 位于地图范围外，poly 为贴边占位方块
+  - sea_pacific_north: 位于地图范围外，poly 为贴边占位方块
+  - sea_pacific_south: 位于地图范围外，poly 为贴边占位方块
+  - sea_south_china: 位于地图范围外，poly 为贴边占位方块
+  - sea_caribbean: 位于地图范围外，poly 为贴边占位方块
+  - city narvik: 位于地图范围外，按经纬度贴边近似
+  - city washington: 位于地图范围外，按经纬度贴边近似
+  - city new_york: 位于地图范围外，按经纬度贴边近似
+  - city norfolk: 位于地图范围外，按经纬度贴边近似

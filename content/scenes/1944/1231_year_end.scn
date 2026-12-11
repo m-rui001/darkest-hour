@@ -1,0 +1,120 @@
+# 1944-12-31 晚 · 契克斯
+# 1944 年结束。年度回顾。这一年有登陆，有巴黎，有阿纳姆，有阿登。
+# 史料：丘吉尔《胜利与悲剧》；Gilbert《丘吉尔传》第 7 卷；柯尔维尔《权力边缘》1944-12 条；
+#       丘吉尔 1944 年致罗斯福、斯大林信件（Kimball 编《Churchill & Roosevelt》第 3 卷）。
+# 对话与内心活动为基于史料的文学再现；丘吉尔演说只作短句引用。
+# TODO-VERIFY: 1944 年除夕丘吉尔是否在契克斯；除夕当晚是否发表新年文告。
+# TODO-VERIFY: 1944 年圣诞节前后丘吉尔在雅典的行程（12-25 抵雅典，28 日前后返英），
+#              除夕是否已回到契克斯，本场按"已返英"处理。
+# TODO-VERIFY: 1944 年末丘吉尔对德黑兰会议承诺的"无条件投降"与对苏关系的私下表述。
+
+@scene 1944-12-31-year-end
+@kind decision
+@level B
+@date 1944-12-31
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine moran colville
+@once
+@priority 100
+
+@text
+十二月三十一日。契克斯。夜里十一点。
+
+（你三天前还在雅典。希腊人打希腊人，英国人站在中间。）
+
+（桌上一张纸，是你自己列的。）
+
+国家意志：{var:headline.national_will}。内阁团结：{var:politics.cabinet_unity}。商船吨位：{var:stat.tonnage} 百万吨。战后愿景：{var:stat.postwar_vision}。美苏关系：{var:stat.usa} / {var:stat.ussr}。
+
+{flag:overlord_landed}
+六月六日。诺曼底。七千艘船。早上七点，登陆艇的跳板放下来的时候，你在下院。
+{/flag}
+{flag:paris_liberated}
+八月二十五日，巴黎解放。你在唐宁街看着地图上的那个点变蓝。
+{/flag}
+{flag:arnhem_failed}
+九月十七日，市场花园。一座太远的桥。英第 1 空降师撤下来的时候只剩下一个营。
+{/flag}
+{flag:percentages_deal}
+十月九日，莫斯科。你在一张纸条上写了百分比，斯大林在上面画了个钩。
+{/flag}
+{flag:bulge}
+十二月十六日，阿登。德军从雪里冲出来。巴斯托涅被围。
+{/flag}
+{flag:v1_first}
+六月十三日，第一枚 V-1 落在伦敦。此后每天都有。
+{/flag}
+
+> 莫兰医生：首相，今年您的心脏比去年累。
+> 丘吉尔：去年你也这么说。
+> 莫兰医生：去年您没有在雅典的街上走过。
+
+（窗外没有钟声。战争期间，教堂的钟只在入侵警报时才敲。）
+
+> 克莱门汀：温斯顿。
+> 丘吉尔：嗯。
+> 克莱门汀：明年这个时候，战争还在打吗？
+> 丘吉尔：……在。也许再打一年。
+
+（她没有再问。她去把灯调暗了一盏。）
+
+> 柯尔维尔：首相，电台问您要不要说几句。
+
+（你想的是：这一年是赢的一年，也是最长的一年。你赢了诺曼底，赢了巴黎，赢了一个会开完又一个会。）
+
+（你丢的是力气，和六个人——他们死在阿纳姆的桥头。）
+
+（你还丢了一件东西：你现在说的话，越来越少人当真了。）
+@end
+
+@option new_year_message
+@label 新年文告
+@hint 稿子你自己写。写得很短。
+@effects
+  headline.public += 3
+  headline.national_will += 2
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.0
+  mind.stress += 3
+  diary.add "一九四四年最后一天。向全国发新年文告。"
+  toast "1944年12月31日：丘吉尔新年文告"
+@end
+
+@option letter_to_stalin
+@label 给斯大林写信
+@hint 谈波兰，谈巴尔干，谈那些斯大林不打算照办的事。
+@effects
+  stat.ussr += 2
+  stat.polish_trust_1944 -= 2
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 1.0
+  diary.add "一九四四年最后一天。给斯大林写信。"
+  toast "1944年12月31日：丘吉尔致信斯大林"
+@end
+
+@option obey_moran
+@label 听莫兰的，早点睡
+@hint 钟不敲。火还旺。
+@effects
+  mind.sleep_debt -= 2.0
+  mind.regularity += 0.06
+  body.energy += 0.04
+  mind.stress -= 5
+  diary.add "一九四四年最后一天。莫兰要我早睡。我答应了。"
+  toast "1944年12月31日：丘吉尔早睡"
+@end
+
+@option sit_by_fire
+@label 在火边坐到天亮
+@hint 什么也不批。什么也不想。
+@effects
+  mind.stress -= 3
+  mind.sleep_debt += 2.0
+  mind.positive += 4
+  mind.meaning_sources.family += 0.02
+  diary.add "一九四四年最后一天。我在火边坐到天亮。"
+  toast "1944年12月31日：丘吉尔在火边坐到天亮"
+@end

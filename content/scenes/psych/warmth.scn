@@ -1,0 +1,235 @@
+# 怜悯 / 忧愁 / 温馨：三个由玩家处境触发的短场景
+# 触发条件都绑在玩家当下的处境上刚吃了败仗、正在闪电战里、睡眠债很高，不是纯日期。
+# 史料：
+#   - 阵亡通知：丘吉尔亲自给阵亡将士的家属写信《Winston S. Churchill》第 6 卷；Mary Soames《Clementine Churchill》；
+#       陆军部有制式电报模板。他坚持自己写一部分。
+#   - 闪电战中的伦敦：1940 年 9 月起；丘吉尔多次在空袭后走上街头Colville《The Fringes of Power》；
+#       John Lukacs《Five Days in London》；《泰晤士报》1940-09-10 等。
+#   - 查特韦尔的花园：丘吉尔在查特韦尔种树、砌墙Martin Gilbert 第 5、6 卷；Mary Soames《Clementine Churchill》。
+# 本场为基于史料的文学再现：对话措辞与先后次序为虚构。丘吉尔演说只作短句引用。
+# TODO-VERIFY: 丘吉尔亲笔写阵亡通知信的具体数量与保存情况多数记载为"数以百计"。
+# TODO-VERIFY: 1940 年 9 月丘吉尔走访伦敦东区的具体日期与同行者9 月 8 日前后、伊斯梅同行。
+# TODO-VERIFY: 查特韦尔花园里克莱门汀亲自栽种的树木种类与年份。
+
+# ---------------- 一、怜悯：一份阵亡通知 ----------------
+
+@scene pity_telegram
+# 触发：巴黎陷落之后1940-06-14三十天内；或者 1941-41 年间任意一次失守之后。
+@when (flagdays.paris_fallen >= 3 && flagdays.paris_fallen <= 30) || (flagdays.b41_benghazi_lost >= 3 && flagdays.b41_benghazi_lost <= 30) || (flagdays.singapore_fallen >= 3 && flagdays.singapore_fallen <= 30)
+@kind setpiece
+@level B
+@place no10_study
+@music theme_black_dog
+@cast colville
+@once
+@priority 65
+@cooldown 9999
+
+@brief "陆军部的电报稿放在桌上。收信人是一位母亲。"
+@brief "模板写好了。你可以把名字换成自己的字。"
+
+@text
+书房。夜里。
+
+今天前线送回来的名单比昨天长。陆军部照例拟好了电报：
+
+"我们怀着沉痛的心情通知您，您的儿子……"
+
+模板里留着空，等填名字。
+
+> 柯尔维尔：首相，电报稿在桌上。陆军部今晚发。
+> 丘吉尔：多少份？
+> 柯尔维尔：这一批四十一份。
+
+四十一份。模板是一样的，只有名字不一样。
+
+你把最上面那份拿过来。收信人是一位母亲，住在肯特郡一个村子里。
+
+@page
+你在模板下面加了一行。写的时候手很稳，写完了才发现自己写得很慢。
+
+你写的是：他是在执行命令的时候牺牲的，他的死不是没有意义的。
+
+写完你看了很久。这句话是真的，也是没有用的。
+
+> 柯尔维尔：首相，这一份……按规矩要您签。
+> 丘吉尔：四十一份我都签。
+
+柯尔维尔没有说话。他把四十一份电报按顺序排好，一份一份推到你面前。
+
+签到第二十份的时候，窗外响起了警报。
+
+@end
+
+@option pity_write_all
+@label 全部亲笔签完
+@hint 答应她早点歇着——我说话算话，她准会写信向她妈妈报喜。
+@effects
+  mind.stress += 8
+  mind.meaning_gain += 4
+  mind.hubris -= 0.03
+  stat.public += 1
+  diary.add "四十一份阵亡通知，我一份一份签完了。"
+
+@option pity_sign_only
+@label 只签这一份，其余按模板发
+@hint 给她点钱吧，她会收下、会说谢谢，然后什么也不会再说了。
+@effects
+  mind.stress += 3
+  mind.hubris -= 0.01
+  diary.add "我签了一份阵亡通知。剩下四十份按模板发了。"
+
+@option pity_leave
+@label 交给陆军部
+@hint 花两小时一封封回吧，心里头会空一块，可总算觉得自己干了点人事。
+@effects
+  mind.stress += 5
+  mind.loss += 0.5
+  diary.add "阵亡通知交给陆军部办了。"
+
+# ---------------- 二、忧愁：走在被炸过的街上 ----------------
+
+@scene sorrow_ruins
+@when flag.blitz && day >= 251 && day <= 516 && stat.national_will >= 30
+@kind setpiece
+@level B
+@place east_end_street
+@music theme_darkest_hour
+@cast colville ismay
+@once
+@priority 60
+@cooldown 9999
+
+@brief "空袭刚过。街上还有热气。"
+@brief "有一户人家的门开着，屋里没有人。"
+
+@text
+东区。一条你叫不出名字的街。
+
+空袭刚过。救火队的梯子还靠在墙上，水龙带里的水在往外淌。热气从烧过的窗框里冒出来。
+
+伊斯梅走在前面，柯尔维尔跟在你后面，手里拿着大衣。
+
+> 伊斯梅：首相，车在街口。
+> 丘吉尔：等一下。
+
+有一户人家的门开着。门框上还挂着门牌号，号码被熏黑了，认不出来。
+
+屋里没有人。桌子摆好了四副碗筷，其中一副是孩子的。
+
+你站在门口。伊斯梅没有催。
+
+@page
+一个消防员从梯子上下来，认出了你。他没有敬礼，只是把头盔摘下来抱在手里。
+
+> 消防员：先生，这一家人都出来了。在教堂那边。
+> 丘吉尔：孩子呢？
+> 消防员：孩子也在。
+
+你点了点头。你想说的是"谢谢"，说出来的是"很好"。
+
+回程的车上没有人说话。柯尔维尔把大衣搭在你肩上。
+
+你在心里算了一下：这一夜，伦敦一共塌了多少栋这样的房子。算完之后你把数字放下了。
+
+@end
+
+@option sorrow_stay
+@label 再走一条街
+@hint 花半小时签个名算了，这是规矩，虽说算不上什么真正的安慰。
+@effects
+  mind.stress += 6
+  mind.meaning_gain += 5
+  mind.sleep_debt += 0.5
+  stat.national_will += 1
+  diary.add "我在东区走了两条街。有一户人家的桌上摆着四副碗筷。"
+
+@option sorrow_back
+@label 上车回唐宁街
+@hint 没工夫写了，把这事记在心里吧，以后总得还这一笔。
+@effects
+  mind.stress += 3
+  mind.meaning_gain += 2
+  diary.add "我去看了一眼，然后回来了。"
+
+# ---------------- 三、温馨：查特韦尔的花园 ----------------
+
+@scene warm_chartwell
+@when mind.sleep_debt >= 5 && day >= 182
+@kind setpiece
+@level B
+@place chartwell_garden
+@music theme_home
+@cast clementine colville
+@once
+@priority 55
+@cooldown 9999
+
+@brief "克莱门汀在花园里栽一棵树。她没有叫人帮忙。"
+@brief "铲子在土里。你已经三个星期没有在太阳底下站过这么久了。"
+
+@text
+查特韦尔。下午。
+
+克莱门汀在花园里栽一棵树。她没有叫人帮忙。铲子插在土里，两只手上都是泥。
+
+你从书房出来，站了一会儿。太阳照在草地上，草是新剪过的。
+
+> 克莱门汀：你站在那里干什么？
+> 丘吉尔：看你。
+> 克莱门汀：那就过来扶一下。
+
+你走过去，把树苗扶正。她的手比你的凉。
+
+> 克莱门汀：这一棵是橡树。长得慢。
+> 丘吉尔：多久能长成？
+> 克莱门汀：二十年。也许更久。
+
+二十年。你算了一下：那时你八十五岁。
+
+@page
+柯尔维尔从屋里出来，手里拿着两份文件。他站在台阶上，没有过来。
+
+> 柯尔维尔：首相，首相府来电话。
+> 克莱门汀：让他等十分钟。
+
+柯尔维尔看了你一眼。你没有说话。他把文件放在台阶上，回屋去了。
+
+克莱门汀把土踩实，浇了水。然后她直起腰，看着那棵树。
+
+> 克莱门汀：它会活。
+> 丘吉尔：它当然会活。
+> 克莱门汀：我不是跟树说话。
+
+她拍了拍手上的土，转身进屋。你在花园里又站了一会儿。
+
+@end
+
+@option warm_stay
+@label 留在花园里
+@hint 再多待一小时，是会更累，但也更清楚自己到底在为什么打仗。
+@effects
+  mind.sleep_debt -= 2.5
+  mind.stress -= 10
+  mind.positive += 8
+  people.clementine.intimacy += 4
+  mind.hubris -= 0.02
+  diary.add "我在查特韦尔的花园里站了一下午。克莱门汀栽了一棵橡树。"
+
+@option warm_ten_minutes
+@label 陪她十分钟，然后回去
+@hint 没时间多待了，把这份心意揣在怀里，回去干活。
+@effects
+  mind.sleep_debt -= 0.8
+  mind.stress -= 3
+  mind.positive += 3
+  people.clementine.intimacy += 1
+  diary.add "我陪克莱门汀栽了一棵树，栽完就回书房了。"
+
+@option warm_work
+@label 回书房：文件在等你
+@hint 去睡一觉把睡眠债降下来，文件不会跑，让它们等着吧。
+@effects
+  people.clementine.intimacy -= 2
+  mind.stress += 4
+  diary.add "克莱门汀在栽树。我回书房了。"

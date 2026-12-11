@@ -1,0 +1,510 @@
+# 分支回响（七）：1941 年
+# 规则同 echo_people.scn。
+
+# ---------------- 希腊远征成行 ----------------
+
+@scene echo_greece_sent
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.greece_expedition_sent && flagdays.greece_expedition_sent >= 14 && flagdays.greece_expedition_sent <= 120
+@once
+@weight 420
+@cooldown 9999
+
+@brief "远征军到了希腊。布鲁克把两份地图并排铺在桌上：希腊和利比亚。"
+@brief "他说我们同时在两个地方用同一支军队。"
+
+@text
+地图室。远征军到了希腊。
+
+布鲁克把两份地图并排铺在桌上。
+
+> 艾伦·布鲁克：希腊，利比亚。两份。
+> 丘吉尔：兵力够吗？
+> 艾伦·布鲁克：不够。
+
+他用铅笔在两份地图之间画了一条线。
+
+> 艾伦·布鲁克：首相，我们现在是在两个地方用同一支军队。韦维尔在利比亚要人，您在希腊要人。
+> 丘吉尔：希腊必须守住。
+> 艾伦·布鲁克：我知道。所以我要您知道，另外一边会出事。
+
+@end
+
+@option hold_both
+@label 两边都要守
+@hint 布鲁克会照办。他会在日记里写一句。
+@effects
+  people.alan_brooke.trust -= 2
+  war.theater.middle_east.strength -= 0.3
+  mind.stress += 3
+  diary.add "远征军到了希腊。布鲁克说两边都要守。"
+@end
+
+@option shift_to_greece
+@label 把利比亚的兵力挪给希腊
+@hint 韦维尔会失去罗盘行动的成果。
+@effects
+  war.theater.middle_east.strength -= 0.5
+  people.wavell.resentment += 5
+  diary.add "我把利比亚的兵力挪给了希腊。"
+@end
+
+# ---------------- 爪哇 ----------------
+
+@scene echo_java
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.java_fleet_withdrawn && flagdays.java_fleet_withdrawn >= 7 && flagdays.java_fleet_withdrawn <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "爪哇的舰队撤回来了。庞德把损失表放在你面前。"
+@brief "他说四条船换了一个判断。"
+
+@text
+地图室。爪哇的舰队撤回来了。
+
+> 庞德：首相，我们撤回了四艘驱逐舰。
+> 丘吉尔：爪哇呢？
+> 庞德：丢了。
+
+他把损失表放下。
+
+> 庞德：荷兰人损失了两条巡洋舰。我们损失了四条驱逐舰。
+> 丘吉尔：值吗？
+> 庞德：这不是值不值的问题。如果不撤，现在这几条船也在海底。
+
+@end
+
+@option say_it_plainly
+@label 对下院照实说：这是撤退
+@hint 保守党会骂。海军会感激。
+@effects
+  stat.commons -= 0.5
+  people.pound.trust += 4
+  mind.stress += 2
+  diary.add "爪哇丢了。我对下院照实说：这是撤退。"
+@end
+
+@option frame_as_saving
+@label 说成保存舰队
+@hint 报纸会照着写。庞德会沉默。
+@effects
+  stat.press += 1
+  people.pound.respect -= 2
+  diary.add "爪哇丢了。我对报纸说：这是保存舰队。"
+@end
+
+# ---------------- 瓜达尔卡纳尔 ----------------
+
+@scene echo_guadalcanal
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.guadalcanal_uk_fleet && flagdays.guadalcanal_uk_fleet >= 14 && flagdays.guadalcanal_uk_fleet <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "我们派了舰队去瓜岛。庞德说美国人在那里打得很苦。"
+@brief "他说英国在太平洋没有补给线。"
+
+@text
+地图室。我们派了舰队去瓜岛。
+
+> 庞德：首相，美国人在瓜岛打得很苦。
+> 丘吉尔：我们要给多少？
+> 庞德：两条巡洋舰，四条驱逐舰。
+
+他翻到海图背面。
+
+> 庞德：我们在太平洋没有补给线。船出去以后，要靠澳大利亚的港口。
+> 丘吉尔：澳大利亚人怎么说？
+> 庞德：他们说他们也在打。
+
+@end
+
+@option send_more
+@label 再派：不能让美国人独自打
+@hint 太平洋的船会更薄。澳大利亚会记你的好。
+@effects
+  war.theater.far_east.strength += 0.3
+  stat.dominions += 2
+  people.pound.trust -= 2
+  diary.add "瓜岛苦战。我又派了舰队。"
+@end
+
+@option hold_the_line
+@label 维持现状：欧洲优先
+@hint 庞德会同意。美国人会记着。
+@effects
+  stat.usa -= 1
+  people.pound.respect += 2
+  diary.add "瓜岛苦战。我维持现状，坚持欧洲优先。"
+@end
+
+# ---------------- 伊朗与伊拉克 ----------------
+
+@scene echo_iran
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast eden
+@when flag.iran_invaded && flagdays.iran_invaded >= 10 && flagdays.iran_invaded <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "我们和苏联人一起进了伊朗。艾登带来德黑兰的消息。"
+@brief "他说国王退位了，礼萨汗上了船。"
+
+@text
+地图室。我们和苏联人一起进了伊朗。
+
+> 艾登：德黑兰的消息。礼萨汗退位了。
+> 丘吉尔：他去了哪里？
+> 艾登：南非。上了船。
+
+他把一份名单放在桌上。
+
+> 艾登：首相。我们和苏联人现在是同一场战争里的两支军队，在同一个国家里。
+> 丘吉尔：他们要什么？
+> 艾登：他们要石油，要铁路，还要我们承认他们在北方的势力。
+
+@end
+
+@option agree_zones
+@label 划定势力范围：南方归我们
+@hint 苏联人会同意。这条线战后会有用。
+@effects
+  flag.percentages_deal = true
+  stat.ussr += 1
+  people.eden.trust += 3
+  diary.add "我们和苏联人一起进了伊朗。我同意划定势力范围。"
+@end
+
+@option keep_it_fluid
+@label 不划线：以后再说
+@hint 艾登会担心。战后会更难谈。
+@effects
+  people.eden.respect -= 2
+  mind.stress += 2
+  diary.add "我们和苏联人一起进了伊朗。我没有划定势力范围。"
+@end
+
+# ---------------- 马达加斯加 ----------------
+
+@scene echo_madagascar
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.madagascar_invaded && flagdays.madagascar_invaded >= 10 && flagdays.madagascar_invaded <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "马达加斯加打下来了。布鲁克说这场仗打得很漂亮。"
+@hint 提示：维希法国的守军抵抗得比预想的久。
+
+@text
+地图室。马达加斯加打下来了。
+
+> 艾伦·布鲁克：迪耶果-苏亚雷斯拿下了。
+> 丘吉尔：守军抵抗得久吗？
+> 艾伦·布鲁克：比预想的久。维希的人打得很认真。
+
+他把战报翻到最后一页。
+
+> 艾伦·布鲁克：首相，这说明一件事。法国人不是不愿意打，他们只是不知道为谁打。
+
+@end
+
+@option keep_pressure_on_vichy
+@label 继续对维希施压
+@hint 戴高乐会高兴。法国人会更分裂。
+@effects
+  stat.free_france += 2
+  people.de_gaulle.trust += 3
+  diary.add "马达加斯加打下来了。我决定继续对维希施压。"
+@end
+
+@option offer_terms
+@label 向维希抛出条件：合作可以换宽容
+@hint 戴高乐会反对。可能会有法国人倒过来。
+@effects
+  people.de_gaulle.resentment += 4
+  stat.free_france -= 1
+  diary.add "马达加斯加打下来了。我向维希抛出了条件。"
+@end
+
+# ---------------- 莫斯科：含糊其辞 ----------------
+
+@scene echo_moscow_hedge
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.moscow_hedge && flagdays.moscow_hedge >= 14 && flagdays.moscow_hedge <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "伊斯梅把莫斯科的往来电报按日期排好。"
+@brief "他说斯大林现在每十天问一次。"
+
+@text
+书房。伊斯梅把莫斯科的往来电报按日期排好。
+
+> 伊斯梅：首相，斯大林现在每十天问一次。
+> 丘吉尔：问什么？
+> 伊斯梅：问我们什么时候开第二战场。
+
+他抽出其中一封。
+
+> 伊斯梅：这一封是昨天的。他没有问第二战场。他问的是我们给苏联的物资。
+> 丘吉尔：那说明什么？
+> 伊斯梅：说明他已经不指望我们的答复了。
+
+@end
+
+@option commit_to_a_year
+@label 给一个年份：1943
+@hint 承诺会变成债务。
+@effects
+  flag.second_front_promised_1943 = true
+  stat.ussr += 3
+  mind.stress += 3
+  diary.add "斯大林不再问第二战场。我主动给了年份：1943。"
+@end
+
+@option keep_hedging
+@label 继续含糊：不承诺任何日期
+@hint 苏联人会自己想办法。
+@effects
+  stat.ussr -= 2
+  people.ismay.trust -= 1
+  diary.add "斯大林不再问第二战场。我继续含糊。"
+@end
+
+# ---------------- PQ-17 ----------------
+
+@scene echo_pq17
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.pq17_scattered && flagdays.pq17_scattered >= 7 && flagdays.pq17_scattered <= 120
+@once
+@weight 440
+@cooldown 9999
+
+@brief "PQ-17 的船队散了。庞德把护航舰撤回的命令抄了一份。"
+@brief "他说这道命令是海军部下的。"
+
+@text
+地图室。PQ-17 的船队散了。
+
+庞德把一道命令的抄本放在你面前。
+
+> 庞德：这是护航舰撤回的命令。是我签的。
+> 丘吉尔：船队呢？
+> 庞德：二十四艘船，损失了十一艘。
+
+他停了一下。
+
+> 庞德：首相，如果护航舰不撤，损失会更大。这一点我认。但船队是在接到命令以后散的，这一点我也认。
+
+@end
+
+@option take_responsibility
+@label 由我承担：这是我的决定
+@hint 庞德会记一辈子。海军部会松一口气。
+@effects
+  people.pound.trust += 8
+  people.pound.respect += 5
+  stat.cabinet_unity += 1
+  mind.stress += 4
+  diary.add "PQ-17 之后，我把责任揽了过来。"
+@end
+
+@option let_admiralty_answer
+@label 让海军部对外解释
+@hint 庞德会照办。他会记住。
+@effects
+  people.pound.trust -= 5
+  stat.press -= 0.5
+  diary.add "PQ-17 之后，我让海军部对外解释。"
+@end
+
+# ---------------- 意大利参战 ----------------
+
+@scene echo_italy_war
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast eden
+@when flag.italy_at_war && flagdays.italy_at_war >= 5 && flagdays.italy_at_war <= 90
+@once
+@weight 420
+@cooldown 9999
+
+@brief "意大利宣战了。艾登说墨索里尼选了一个他以为会赢的时刻。"
+@brief "他说现在地中海是一条被切断的路。"
+
+@text
+内阁会议室。意大利宣战了。
+
+> 艾登：墨索里尼选了一个他以为会赢的时刻。
+> 丘吉尔：他会不会赢？
+> 艾登：不会。但他现在相信会。
+
+他把地中海的海图拉过来。
+
+> 艾登：首相，现在地中海是一条被切断的路。亚历山大到直布罗陀，要绕好望角。
+> 丘吉尔：马耳他呢？
+> 艾登：马耳他会被围。
+
+@end
+
+@option fortify_malta
+@label 死守马耳他：把它变成要塞
+@hint 补给会很难。地中海舰队会更忙。
+@effects
+  war.theater.mediterranean.strength += 0.3
+  stat.national_will += 1
+  people.eden.trust += 3
+  diary.add "意大利宣战。我下令死守马耳他。"
+@end
+
+@option evacuate_malta
+@label 把马耳他的非战斗人员撤走
+@hint 岛上会更挤。士气会受影响。
+@effects
+  stat.public -= 0.5
+  people.eden.respect -= 2
+  diary.add "意大利宣战。我下令撤走马耳他的非战斗人员。"
+@end
+
+# ---------------- 土耳其 ----------------
+
+@scene echo_turkey
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.press_turkey_1943 && flagdays.press_turkey_1943 >= 14 && flagdays.press_turkey_1943 <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "土耳其人还是不肯参战。艾登说他们想等到最后。"
+@brief "他说这是所有中立国的算盘。"
+
+@text
+书房。土耳其人还是不肯参战。
+
+> 艾登：首相，他们还是那句话：等局势明朗。
+> 丘吉尔：什么时候算明朗？
+> 艾登：等德国人开始输。
+
+他把安卡拉的来电放下。
+
+> 艾登：这是所有中立国的算盘。输的一边他们不站，赢的一边他们要沾。
+> 丘吉尔：那我们就让他们看清楚哪一边会赢。
+
+@end
+
+@option invite_to_conference
+@label 邀请土耳其参加开罗会议
+@hint 他们会来。他们还是会不签字。
+@effects
+  stat.turkey += 2
+  people.eden.trust += 2
+  diary.add "土耳其不肯参战。我邀请他们参加开罗会议。"
+@end
+
+@option stop_asking
+@label 不再问：把注意力放在意大利
+@hint 艾登会同意。土耳其会记着。
+@effects
+  stat.turkey -= 1
+  people.eden.respect += 2
+  diary.add "土耳其不肯参战。我不再问。"
+@end
+
+# ---------------- 罗马 ----------------
+
+@scene echo_rome
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.rome_bombed_early && flagdays.rome_bombed_early >= 7 && flagdays.rome_bombed_early <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "我们炸了罗马。波特尔说炸的是铁路编组站。"
+@brief "他说教皇的城梵蒂冈没有事。"
+
+@text
+地图室。我们炸了罗马。
+
+> 波特尔：炸的是铁路编组站和机场。
+> 丘吉尔：梵蒂冈呢？
+> 波特尔：没有碰。
+
+他把照片摊开。
+
+> 波特尔：首相，意大利人现在知道我们能炸罗马。这件事在意大利国内会比在战场上更有用。
+> 丘吉尔：墨索里尼会怎么说？
+> 波特尔：他会说这是暴行。然后他会说罗马不设防。
+
+@end
+
+@option declare_open_city
+@label 宣布罗马为不设防城市
+@hint 意大利人会感激。军事上会受限制。
+@effects
+  stat.press += 1
+  stat.turkey += 1
+  people.portal.respect -= 1
+  diary.add "我们炸了罗马。我宣布罗马为不设防城市。"
+@end
+
+@option keep_targeting_rail
+@label 继续炸铁路
+@hint 军事上更有效。舆论会继续。
+@effects
+  people.portal.trust += 3
+  stat.press -= 0.5
+  diary.add "我们炸了罗马。我下令继续炸铁路。"
+@end

@@ -1,0 +1,121 @@
+# 1943-06-17 日 · 唐宁街十号书房
+# 史料：Webster & Frankland《The Strategic Air Offensive against Germany》第 2–3 卷；Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；
+#       Harris《Bomber Offensive》；Sinclair 相关战时文件；丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Middlebrook《The Battle of Hamburg》。
+# 本场为基于史料的文学再现：书房的陈设与对话措辞均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明："直瞄"指令（Pointblank）由美英参谋长联席会议在 06-10 正式下达，目标是德国战斗机工业、轴承工业与合成燃料。
+#       docs/12 把 B11 定在 06-17，本场按"指令已经下达，首相与空军首脑在书房里谈怎么执行"处理。
+# 事实边界：英国是否把"区域轰炸"正式纳入"直瞄"指令，学界有争议；本场只写双方在争论，不下定论。
+# 伦理标记：区域轰炸的伦理代价在本场写明。精确轰炸在 1943 年的技术与气象条件下并不精确，
+#       夜间在云层上盲投的炸弹落在哪里，空军部自己也没有把握。四个选项都带代价。
+# TODO-VERIFY: "直瞄"指令下达的日期（06-10）与文本要点。
+# TODO-VERIFY: 06-17 前后是否有一次首相与空军首脑的正式会面（本场为有意的文学压缩）。
+# TODO-VERIFY: 辛克莱（空军大臣）在 1943 年对区域轰炸的立场与表态。
+# TODO-VERIFY: 丘吉尔在 1943 年 6 月对精确轰炸与区域轰炸的实际倾向。
+
+@scene 1943-06-17-direct-bombing
+@kind decision
+@level B
+@date 1943-06-17
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast harris portal sinclair lindemann
+@once
+@priority 80
+
+@text
+六月十七日。书房的桌上摊着两份文件：一份是十天前下达的"直瞄"指令，一份是空军部的夜间轰炸战果统计。
+
+> 波特尔：首相，指令写得很清楚。目标有三个：战斗机工厂、轴承厂、合成燃料厂。白天精确轰炸，摧毁德国的工业。
+> 哈里斯：白天精确轰炸是美国人干的事。他们的 B-17 飞得高，装甲厚，可以顶着战斗机往工厂上扔。
+> 教授：首相，我这里有统计。我们夜间轰炸的弹着点，离瞄准点的中位偏差是一英里左右。一英里。
+> 哈里斯：所以我说我们的城市才是目标。工厂在城里，工人住在城里，铁路穿过城里。炸城市，就是炸工业。
+> 辛克莱：首相，下院的质询每周都有。德国平民的伤亡数字，我们拿不出准确的，报纸上却登着各种数字。
+
+（你在那份统计表上找到了"房屋摧毁"与"工厂摧毁"两栏。两栏都在涨。）
+
+> 波特尔：首相，精确轰炸的难处在于两点。工厂白天有战斗机护航，我们自己的远程战斗机还没有足够的航程。
+> 教授：另一点更要紧。德国人的工厂在地下搬得越来越远，轴承厂去年被炸过一轮，产量掉下去一半。
+> 哈里斯：掉下去一半，半年又回来了。工厂是活的，工人是活的。房子炸平了，工人就没地方住，工厂就得停。
+> 辛克莱：这话说出来是要上报纸的。
+> 哈里斯：我知道。所以我在书里写，不在报上说。
+
+（你记得一九四二年三月自己写下的那份备忘录。你当时要的是"去住房化"。）
+
+> 教授：首相，还有一件我必须讲清楚。夜间在云层上盲投，机组只能靠雷达图像。雷达图像上，城市是一团亮斑。
+> 波特尔：所以"精确"这个词，在夜里是有水分的。
+> 辛克莱：首相，如果这份指令的执行变成两套，我们对美国人的说法就站不住。
+> 丘吉尔：美国人要的是打败德国空军。我们要的是少死人，早点结束。
+
+> 波特尔：首相，美国人今年在英格兰的机场要扩，B-17 的机群要翻倍。他们要的是白天的天空。
+> 哈里斯：白天的天空要用战斗机的血换。他们去年在圣纳泽尔上空损失的，比我们一整个月还多。
+> 教授：问题在护航战斗机。P-51 装上副油箱能飞到柏林，航程今年能解决。
+> 辛克莱：首相，还有一点。德国人的工厂在往东欧搬，搬到我们够不着的地方。
+> 哈里斯：搬到够不着的地方，就离工人和铁路远了。工厂可以搬，工人要吃饭。
+> 波特尔：首相，下院的质询里已经有人在问：我们炸的是工厂，还是人。
+
+{mood:manic}
+你在文件上签了字。两条腿走路：白天炸工厂，夜里炸城市。德国人的战斗机、轴承、燃料、住房，一样都不放过。
+{/mood}
+{mood:depressive}
+你把笔搁下。统计表上那两栏数字并排着。炸掉的是房子，住在里面的是人。
+{/mood}
+
+@end
+
+@option approve
+@label 批准
+@hint 按指令执行，精确轰炸为主。战斗机护航不够，损失会很大。
+@effects
+  flag.direct_bombing_approved = true
+  stat.bombing_area_level -= 0.1
+  war.air.losses_week += 10
+  war.air.air_superiority += 0.03
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.02
+  diary.add "我批准按直瞄指令执行：战斗机工业、轴承、合成燃料。白天精确，夜间照旧。"
+  toast "1943年6月17日：直瞄指令批准执行"
+@end
+
+@option area_instead
+@label 继续区域轰炸
+@hint 哈里斯的路。城市是目标。德国人会拿它做宣传，我们的人会拿它做噩梦。
+@effects
+  stat.bombing_area_level += 0.15
+  war.air.bombers += 5
+  mind.meaning_sources.civilization -= 0.05
+  mind.stress += 8
+  people.harris.respect += 2
+  people.sinclair.resentment += 2
+  diary.add "我让轰炸机司令部继续按区域轰炸执行。哈里斯是对的，工厂半年能重建。"
+  toast "轰炸机司令部继续区域轰炸"
+@end
+
+@option both
+@label 两条腿走路
+@hint 白天精确，夜里区域。资源要分，两边的效果都会打折扣。
+@effects
+  stat.bombing_area_level += 0.05
+  war.air.losses_week += 6
+  war.air.air_superiority += 0.01
+  war.air.bombers -= 3
+  mind.stress += 7
+  mind.meaning_sources.civilization -= 0.02
+  diary.add "直瞄指令照发，区域轰炸照旧。两边都做，两边都不够。"
+  toast "精确轰炸与区域轰炸并行"
+@end
+
+@option review
+@label 复查
+@hint 让空军部把弹着点与伤亡的统计每月送到你桌上。哈里斯会嫌烦，辛克莱会松一口气。
+@effects
+  mind.meaning_sources.civilization += 0.02
+  mind.stress += 6
+  people.harris.resentment += 3
+  people.sinclair.respect += 3
+  mind.insight += 0.02
+  diary.add "我要求空军部每月把弹着点偏差与平民伤亡的统计送来。哈里斯说这没有意义。"
+  toast "要求轰炸战果与伤亡统计送审"
+@end

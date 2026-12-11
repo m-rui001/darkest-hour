@@ -1,0 +1,1752 @@
+{
+ "_doc": "1940 年战略区规格。mapgen 工具据此生成 assets/map/regions.json。owner=法理归属，controller=1940-05-10 实际控制。src=现代 ISO3（Natural Earth admin_0），parts=现代 admin_1 名称或合并提示。（地图覆盖纬度 30–66，埃及 28°N 以南在地图外，不设区域。）",
+ "owners": {
+  "GBR": "英国（含帝国）",
+  "GER": "德国",
+  "FRA": "法国（含殖民地）",
+  "ITA": "意大利（含殖民地）",
+  "SOV": "苏联",
+  "USA": "美国",
+  "JPN": "日本",
+  "NEU": "中立国",
+  "EIR": "爱尔兰",
+  "SPR": "西班牙",
+  "POR": "葡萄牙",
+  "SWI": "瑞士",
+  "TUR": "土耳其",
+  "SWE": "瑞典",
+  "FIN": "芬兰",
+  "HUN": "匈牙利",
+  "ROM": "罗马尼亚",
+  "BUL": "保加利亚",
+  "YUG": "南斯拉夫",
+  "GRE": "希腊",
+  "IRQ": "伊拉克",
+  "IRN": "伊朗",
+  "DEN": "丹麦（冰岛共主）"
+ },
+ "regions": [
+  {
+   "id": "uk_london",
+   "zh": "伦敦",
+   "en": "London",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "urban",
+   "vp": 50,
+   "port": 5,
+   "airbase": 5,
+   "fort": 4,
+   "infra": 5,
+   "src": "GBR",
+   "parts": [
+    "Greater London"
+   ]
+  },
+  {
+   "id": "uk_southeast",
+   "zh": "英格兰东南",
+   "en": "South East England",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "plains",
+   "vp": 10,
+   "port": 4,
+   "airbase": 4,
+   "fort": 4,
+   "infra": 4,
+   "src": "GBR",
+   "parts": [
+    "South East England"
+   ]
+  },
+  {
+   "id": "uk_southwest",
+   "zh": "英格兰西南",
+   "en": "South West England",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 8,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 3,
+   "src": "GBR",
+   "parts": [
+    "South West England"
+   ]
+  },
+  {
+   "id": "uk_east",
+   "zh": "英格兰东部",
+   "en": "East of England",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "plains",
+   "vp": 8,
+   "port": 3,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 4,
+   "src": "GBR",
+   "parts": [
+    "East of England"
+   ]
+  },
+  {
+   "id": "uk_midlands",
+   "zh": "米德兰兹",
+   "en": "Midlands",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "plains",
+   "vp": 15,
+   "port": 0,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 5,
+   "src": "GBR",
+   "parts": [
+    "West Midlands",
+    "East Midlands"
+   ]
+  },
+  {
+   "id": "uk_north",
+   "zh": "英格兰北部",
+   "en": "North of England",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 15,
+   "port": 4,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 4,
+   "src": "GBR",
+   "parts": [
+    "North West England",
+    "Yorkshire and the Humber"
+   ]
+  },
+  {
+   "id": "uk_northeast",
+   "zh": "英格兰东北",
+   "en": "North East England",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 8,
+   "port": 3,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 3,
+   "src": "GBR",
+   "parts": [
+    "North East England"
+   ]
+  },
+  {
+   "id": "uk_wales",
+   "zh": "威尔士",
+   "en": "Wales",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 3,
+   "src": "GBR",
+   "parts": [
+    "Wales"
+   ]
+  },
+  {
+   "id": "uk_scotland",
+   "zh": "苏格兰",
+   "en": "Scotland",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 12,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 3,
+   "src": "GBR",
+   "parts": [
+    "Scotland"
+   ]
+  },
+  {
+   "id": "uk_northern_ireland",
+   "zh": "北爱尔兰",
+   "en": "Northern Ireland",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 5,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "GBR",
+   "parts": [
+    "Northern Ireland"
+   ]
+  },
+  {
+   "id": "eire",
+   "zh": "爱尔兰",
+   "en": "Éire",
+   "owner": "EIR",
+   "controller": "EIR",
+   "terrain": "hills",
+   "vp": 5,
+   "port": 3,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 2,
+   "src": "IRL",
+   "parts": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "fr_north",
+   "zh": "法国北部",
+   "en": "Northern France",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "plains",
+   "vp": 12,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 4,
+   "src": "FRA",
+   "parts": [
+    "Hauts-de-France"
+   ]
+  },
+  {
+   "id": "fr_paris",
+   "zh": "巴黎",
+   "en": "Paris",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "urban",
+   "vp": 50,
+   "port": 0,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 5,
+   "src": "FRA",
+   "parts": [
+    "Île-de-France"
+   ]
+  },
+  {
+   "id": "fr_normandy",
+   "zh": "诺曼底",
+   "en": "Normandy",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "plains",
+   "vp": 8,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "FRA",
+   "parts": [
+    "Normandie"
+   ]
+  },
+  {
+   "id": "fr_brittany",
+   "zh": "布列塔尼",
+   "en": "Brittany",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "FRA",
+   "parts": [
+    "Bretagne",
+    "Pays de la Loire"
+   ]
+  },
+  {
+   "id": "fr_west",
+   "zh": "法国西部",
+   "en": "Western France",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 2,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 3,
+   "src": "FRA",
+   "parts": [
+    "Centre-Val de Loire",
+    "Nouvelle-Aquitaine"
+   ]
+  },
+  {
+   "id": "fr_southwest",
+   "zh": "法国西南",
+   "en": "South-West France",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 2,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 3,
+   "src": "FRA",
+   "parts": [
+    "Occitanie"
+   ]
+  },
+  {
+   "id": "fr_south",
+   "zh": "法国南部",
+   "en": "Southern France",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "FRA",
+   "parts": [
+    "Provence-Alpes-Côte d'Azur",
+    "Auvergne-Rhône-Alpes",
+    "Corse"
+   ]
+  },
+  {
+   "id": "fr_east",
+   "zh": "法国东部",
+   "en": "Eastern France",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 3,
+   "fort": 4,
+   "infra": 4,
+   "src": "FRA",
+   "parts": [
+    "Grand Est",
+    "Bourgogne-Franche-Comté"
+   ]
+  },
+  {
+   "id": "nl_west",
+   "zh": "荷兰西部",
+   "en": "Western Netherlands",
+   "owner": "NEU",
+   "controller": "NEU",
+   "terrain": "marsh",
+   "vp": 12,
+   "port": 4,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 4,
+   "src": "NLD",
+   "parts": [
+    "North Holland",
+    "South Holland",
+    "Utrecht",
+    "Zeeland",
+    "Noord-Brabant"
+   ]
+  },
+  {
+   "id": "nl_east",
+   "zh": "荷兰东部",
+   "en": "Eastern Netherlands",
+   "owner": "NEU",
+   "controller": "NEU",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 1,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "NLD",
+   "parts": [
+    "Gelderland",
+    "Overijssel",
+    "Drenthe",
+    "Groningen",
+    "Friesland",
+    "Limburg"
+   ]
+  },
+  {
+   "id": "be_flanders",
+   "zh": "佛兰德斯",
+   "en": "Flanders",
+   "owner": "NEU",
+   "controller": "NEU",
+   "terrain": "plains",
+   "vp": 10,
+   "port": 4,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 4,
+   "src": "BEL",
+   "parts": [
+    "Flanders",
+    "Brussels"
+   ]
+  },
+  {
+   "id": "be_wallonia",
+   "zh": "瓦隆",
+   "en": "Wallonia",
+   "owner": "NEU",
+   "controller": "NEU",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 0,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 3,
+   "src": "BEL",
+   "parts": [
+    "Wallonia"
+   ]
+  },
+  {
+   "id": "lu",
+   "zh": "卢森堡",
+   "en": "Luxembourg",
+   "owner": "NEU",
+   "controller": "NEU",
+   "terrain": "hills",
+   "vp": 3,
+   "port": 0,
+   "airbase": 0,
+   "fort": 1,
+   "infra": 3,
+   "src": "LUX",
+   "parts": [
+    "Luxembourg"
+   ]
+  },
+  {
+   "id": "de_north",
+   "zh": "德国北部",
+   "en": "Northern Germany",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "plains",
+   "vp": 15,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 4,
+   "src": "DEU",
+   "parts": [
+    "Schleswig-Holstein",
+    "Hamburg",
+    "Niedersachsen",
+    "Bremen",
+    "Mecklenburg-Vorpommern"
+   ]
+  },
+  {
+   "id": "de_west",
+   "zh": "莱茵-鲁尔",
+   "en": "Rhine-Ruhr",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "urban",
+   "vp": 25,
+   "port": 0,
+   "airbase": 4,
+   "fort": 4,
+   "infra": 5,
+   "src": "DEU",
+   "parts": [
+    "Nordrhein-Westfalen"
+   ]
+  },
+  {
+   "id": "de_central",
+   "zh": "德国中部",
+   "en": "Central Germany",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "DEU",
+   "parts": [
+    "Hessen",
+    "Thüringen",
+    "Sachsen-Anhalt"
+   ]
+  },
+  {
+   "id": "de_berlin",
+   "zh": "柏林",
+   "en": "Berlin",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "urban",
+   "vp": 50,
+   "port": 0,
+   "airbase": 4,
+   "fort": 4,
+   "infra": 5,
+   "src": "DEU",
+   "parts": [
+    "Berlin",
+    "Brandenburg"
+   ]
+  },
+  {
+   "id": "de_south",
+   "zh": "巴伐利亚",
+   "en": "Bavaria",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 12,
+   "port": 0,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "DEU",
+   "parts": [
+    "Bayern"
+   ]
+  },
+  {
+   "id": "de_southwest",
+   "zh": "德国西南",
+   "en": "South-West Germany",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 4,
+   "src": "DEU",
+   "parts": [
+    "Baden-Württemberg",
+    "Rheinland-Pfalz",
+    "Saarland"
+   ]
+  },
+  {
+   "id": "de_saxony",
+   "zh": "萨克森",
+   "en": "Saxony",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "DEU",
+   "parts": [
+    "Sachsen"
+   ]
+  },
+  {
+   "id": "de_ostmark",
+   "zh": "奥地利",
+   "en": "Ostmark",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "mountains",
+   "vp": 12,
+   "port": 0,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "AUT",
+   "parts": [
+    "Austria"
+   ]
+  },
+  {
+   "id": "de_sudeten",
+   "zh": "苏台德",
+   "en": "Sudetenland",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 0,
+   "airbase": 1,
+   "fort": 3,
+   "infra": 3,
+   "src": "CZE",
+   "parts": [
+    "border strip of Czechia along Germany/Austria (approx. 30km)"
+   ]
+  },
+  {
+   "id": "de_bohemia",
+   "zh": "波希米亚-摩拉维亚",
+   "en": "Böhmen-Mähren",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "CZE",
+   "parts": [
+    "Czechia minus the Sudeten strip"
+   ]
+  },
+  {
+   "id": "de_wartheland",
+   "zh": "瓦尔特兰",
+   "en": "Wartheland",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 0,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "POL",
+   "parts": [
+    "Greater Poland",
+    "Pomerania",
+    "West Prussia"
+   ]
+  },
+  {
+   "id": "de_silesia",
+   "zh": "西里西亚",
+   "en": "Silesia",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "POL",
+   "parts": [
+    "Lower Silesia",
+    "Opole",
+    "Silesian Voivodeship"
+   ]
+  },
+  {
+   "id": "de_east_prussia",
+   "zh": "东普鲁士",
+   "en": "East Prussia",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 3,
+   "src": "RUS",
+   "parts": [
+    "Kaliningrad"
+   ]
+  },
+  {
+   "id": "pl_gov",
+   "zh": "波兰总督府",
+   "en": "General Government",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "plains",
+   "vp": 10,
+   "port": 0,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "POL",
+   "parts": [
+    "Masovia",
+    "Lesser Poland",
+    "Łódź",
+    "Lublin"
+   ]
+  },
+  {
+   "id": "pl_east",
+   "zh": "波兰东部",
+   "en": "Eastern Poland",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 0,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "POL",
+   "parts": [
+    "Podlaskie",
+    "Subcarpathian"
+   ]
+  },
+  {
+   "id": "baltic",
+   "zh": "波罗的海沿岸",
+   "en": "Baltic States",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "forest",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "LTU",
+   "parts": [
+    "Lithuania",
+    "Latvia",
+    "Estonia"
+   ]
+  },
+  {
+   "id": "by",
+   "zh": "白俄罗斯",
+   "en": "Byelorussia",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "forest",
+   "vp": 8,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "BLR",
+   "parts": [
+    "Belarus"
+   ]
+  },
+  {
+   "id": "ua_west",
+   "zh": "乌克兰西部",
+   "en": "Western Ukraine",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "plains",
+   "vp": 8,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "UKR",
+   "parts": [
+    "Lviv",
+    "Volhynia",
+    "Rivne",
+    "Ternopil",
+    "Ivano-Frankivsk",
+    "Zakarpattia",
+    "Chernivtsi"
+   ]
+  },
+  {
+   "id": "ua_east",
+   "zh": "乌克兰东部",
+   "en": "Eastern Ukraine",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "plains",
+   "vp": 12,
+   "port": 3,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "UKR",
+   "parts": [
+    "Kyiv",
+    "Kharkiv",
+    "Dnipropetrovsk",
+    "Donetsk",
+    "Luhansk",
+    "Zaporizhzhia",
+    "Odesa",
+    "Poltava",
+    "Chernihiv",
+    "Sumy"
+   ]
+  },
+  {
+   "id": "ch",
+   "zh": "瑞士",
+   "en": "Switzerland",
+   "owner": "SWI",
+   "controller": "SWI",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 0,
+   "airbase": 2,
+   "fort": 4,
+   "infra": 4,
+   "src": "CHE",
+   "parts": [
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "es_north",
+   "zh": "西班牙北部",
+   "en": "Northern Spain",
+   "owner": "SPR",
+   "controller": "SPR",
+   "terrain": "hills",
+   "vp": 8,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "ESP",
+   "parts": [
+    "Galicia",
+    "Asturias",
+    "Cantabria",
+    "Basque Country",
+    "Navarre",
+    "Castile and León",
+    "La Rioja",
+    "Aragon"
+   ]
+  },
+  {
+   "id": "es_south",
+   "zh": "西班牙南部",
+   "en": "Southern Spain",
+   "owner": "SPR",
+   "controller": "SPR",
+   "terrain": "hills",
+   "vp": 8,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "ESP",
+   "parts": [
+    "Andalusia",
+    "Extremadura",
+    "Murcia",
+    "Castilla-La Mancha"
+   ]
+  },
+  {
+   "id": "es_east",
+   "zh": "西班牙东部",
+   "en": "Eastern Spain",
+   "owner": "SPR",
+   "controller": "SPR",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "ESP",
+   "parts": [
+    "Catalonia",
+    "Valencia",
+    "Balearic Islands"
+   ]
+  },
+  {
+   "id": "pt",
+   "zh": "葡萄牙",
+   "en": "Portugal",
+   "owner": "POR",
+   "controller": "POR",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 4,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 3,
+   "src": "PRT",
+   "parts": [
+    "Portugal"
+   ]
+  },
+  {
+   "id": "it_north",
+   "zh": "意大利北部",
+   "en": "Northern Italy",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "plains",
+   "vp": 20,
+   "port": 4,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 5,
+   "src": "ITA",
+   "parts": [
+    "Piedmont",
+    "Lombardy",
+    "Veneto",
+    "Emilia-Romagna",
+    "Liguria",
+    "Trentino",
+    "Friuli"
+   ]
+  },
+  {
+   "id": "it_central",
+   "zh": "意大利中部",
+   "en": "Central Italy",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "hills",
+   "vp": 25,
+   "port": 4,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 4,
+   "src": "ITA",
+   "parts": [
+    "Tuscany",
+    "Umbria",
+    "Marche",
+    "Lazio",
+    "Abruzzo",
+    "Sardinia"
+   ]
+  },
+  {
+   "id": "it_south",
+   "zh": "意大利南部",
+   "en": "Southern Italy",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "ITA",
+   "parts": [
+    "Campania",
+    "Apulia",
+    "Basilicata",
+    "Calabria",
+    "Sicily",
+    "Molise"
+   ]
+  },
+  {
+   "id": "al",
+   "zh": "阿尔巴尼亚",
+   "en": "Albania",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "mountains",
+   "vp": 3,
+   "port": 2,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 1,
+   "src": "ALB",
+   "parts": [
+    "Albania"
+   ]
+  },
+  {
+   "id": "gr_dodecanese",
+   "zh": "佐泽卡尼索斯",
+   "en": "Dodecanese",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "hills",
+   "vp": 3,
+   "port": 2,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 1,
+   "src": "GRC",
+   "parts": [
+    "South Aegean"
+   ]
+  },
+  {
+   "id": "gr_north",
+   "zh": "希腊北部",
+   "en": "Northern Greece",
+   "owner": "GRE",
+   "controller": "GRE",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "GRC",
+   "parts": [
+    "Central Macedonia",
+    "Eastern Macedonia and Thrace",
+    "Western Macedonia",
+    "Epirus",
+    "Thessaly",
+    "Central Greece",
+    "Western Greece"
+   ]
+  },
+  {
+   "id": "gr_south",
+   "zh": "希腊南部",
+   "en": "Southern Greece",
+   "owner": "GRE",
+   "controller": "GRE",
+   "terrain": "hills",
+   "vp": 8,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "GRC",
+   "parts": [
+    "Attica",
+    "Peloponnese",
+    "Crete",
+    "Ionian Islands",
+    "North Aegean"
+   ]
+  },
+  {
+   "id": "yu_north",
+   "zh": "南斯拉夫北部",
+   "en": "Northern Yugoslavia",
+   "owner": "YUG",
+   "controller": "YUG",
+   "terrain": "plains",
+   "vp": 8,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "SRB",
+   "parts": [
+    "Serbia",
+    "Vojvodina",
+    "Slovenia",
+    "Croatia",
+    "Bosnia and Herzegovina"
+   ]
+  },
+  {
+   "id": "yu_south",
+   "zh": "南斯拉夫南部",
+   "en": "Southern Yugoslavia",
+   "owner": "YUG",
+   "controller": "YUG",
+   "terrain": "mountains",
+   "vp": 5,
+   "port": 2,
+   "airbase": 1,
+   "fort": 2,
+   "infra": 2,
+   "src": "MKD",
+   "parts": [
+    "North Macedonia",
+    "Montenegro",
+    "Kosovo"
+   ]
+  },
+  {
+   "id": "hu",
+   "zh": "匈牙利",
+   "en": "Hungary",
+   "owner": "HUN",
+   "controller": "HUN",
+   "terrain": "plains",
+   "vp": 8,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "HUN",
+   "parts": [
+    "Hungary"
+   ]
+  },
+  {
+   "id": "ro",
+   "zh": "罗马尼亚",
+   "en": "Romania",
+   "owner": "ROM",
+   "controller": "ROM",
+   "terrain": "plains",
+   "vp": 10,
+   "port": 3,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "ROU",
+   "parts": [
+    "Romania"
+   ]
+  },
+  {
+   "id": "bg",
+   "zh": "保加利亚",
+   "en": "Bulgaria",
+   "owner": "BUL",
+   "controller": "BUL",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "BGR",
+   "parts": [
+    "Bulgaria"
+   ]
+  },
+  {
+   "id": "tr_west",
+   "zh": "土耳其西部",
+   "en": "Western Turkey",
+   "owner": "TUR",
+   "controller": "TUR",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 2,
+   "fort": 3,
+   "infra": 3,
+   "src": "TUR",
+   "parts": [
+    "Marmara",
+    "Aegean",
+    "Central Anatolia",
+    "Black Sea"
+   ]
+  },
+  {
+   "id": "tr_east",
+   "zh": "土耳其东部",
+   "en": "Eastern Turkey",
+   "owner": "TUR",
+   "controller": "TUR",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 2,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "TUR",
+   "parts": [
+    "Eastern Anatolia",
+    "Southeastern Anatolia",
+    "Mediterranean"
+   ]
+  },
+  {
+   "id": "sy",
+   "zh": "叙利亚-黎巴嫩",
+   "en": "Syria-Lebanon",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "SYR",
+   "parts": [
+    "Syria",
+    "Lebanon"
+   ]
+  },
+  {
+   "id": "pa",
+   "zh": "巴勒斯坦-外约旦",
+   "en": "Palestine-Transjordan",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "ISR",
+   "parts": [
+    "Israel",
+    "Palestine",
+    "Jordan"
+   ]
+  },
+  {
+   "id": "iq",
+   "zh": "伊拉克",
+   "en": "Iraq",
+   "owner": "IRQ",
+   "controller": "IRQ",
+   "terrain": "desert",
+   "vp": 6,
+   "port": 1,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "IRQ",
+   "parts": [
+    "Iraq"
+   ]
+  },
+  {
+   "id": "ir",
+   "zh": "伊朗",
+   "en": "Iran",
+   "owner": "IRN",
+   "controller": "IRN",
+   "terrain": "mountains",
+   "vp": 8,
+   "port": 3,
+   "airbase": 2,
+   "fort": 1,
+   "infra": 2,
+   "src": "IRN",
+   "parts": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "eg_nile",
+   "zh": "埃及尼罗河",
+   "en": "Nile Egypt",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "desert",
+   "vp": 12,
+   "port": 3,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "EGY",
+   "parts": [
+    "Egypt north of 28N"
+   ]
+  },
+  {
+   "id": "eg_canal",
+   "zh": "苏伊士运河",
+   "en": "Suez Canal",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "desert",
+   "vp": 25,
+   "port": 4,
+   "airbase": 3,
+   "fort": 4,
+   "infra": 3,
+   "src": "EGY",
+   "parts": [
+    "Sinai",
+    "Suez",
+    "Port Said",
+    "Ismailia"
+   ]
+  },
+  {
+   "id": "ly_west",
+   "zh": "的黎波里塔尼亚",
+   "en": "Tripolitania",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "desert",
+   "vp": 6,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "LBY",
+   "parts": [
+    "Libya west of 20E"
+   ]
+  },
+  {
+   "id": "ly_east",
+   "zh": "昔兰尼加",
+   "en": "Cyrenaica",
+   "owner": "ITA",
+   "controller": "ITA",
+   "terrain": "desert",
+   "vp": 8,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 2,
+   "src": "LBY",
+   "parts": [
+    "Libya east of 20E"
+   ]
+  },
+  {
+   "id": "tn",
+   "zh": "突尼斯",
+   "en": "Tunisia",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 4,
+   "airbase": 3,
+   "fort": 3,
+   "infra": 3,
+   "src": "TUN",
+   "parts": [
+    "Tunisia"
+   ]
+  },
+  {
+   "id": "dz",
+   "zh": "阿尔及利亚",
+   "en": "Algeria",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "hills",
+   "vp": 6,
+   "port": 4,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "DZA",
+   "parts": [
+    "Algeria north of 32N"
+   ]
+  },
+  {
+   "id": "ma",
+   "zh": "摩洛哥",
+   "en": "Morocco",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 4,
+   "airbase": 3,
+   "fort": 2,
+   "infra": 3,
+   "src": "MAR",
+   "parts": [
+    "Morocco north of 30N"
+   ]
+  },
+  {
+   "id": "mt",
+   "zh": "马耳他",
+   "en": "Malta",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 3,
+   "fort": 4,
+   "infra": 3,
+   "src": "MLT",
+   "parts": [
+    "Malta"
+   ]
+  },
+  {
+   "id": "gi",
+   "zh": "直布罗陀",
+   "en": "Gibraltar",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 10,
+   "port": 4,
+   "airbase": 2,
+   "fort": 5,
+   "infra": 3,
+   "src": "GIB",
+   "parts": [
+    "Gibraltar"
+   ]
+  },
+  {
+   "id": "cy",
+   "zh": "塞浦路斯",
+   "en": "Cyprus",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 5,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 2,
+   "src": "CYP",
+   "parts": [
+    "Cyprus"
+   ]
+  },
+  {
+   "id": "no_south",
+   "zh": "挪威南部",
+   "en": "Southern Norway",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "mountains",
+   "vp": 6,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "NOR",
+   "parts": [
+    "Norway south of 62N"
+   ]
+  },
+  {
+   "id": "no_north",
+   "zh": "挪威北部",
+   "en": "Northern Norway",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "tundra",
+   "vp": 3,
+   "port": 3,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 1,
+   "src": "NOR",
+   "parts": [
+    "Norway north of 62N"
+   ]
+  },
+  {
+   "id": "dk",
+   "zh": "丹麦",
+   "en": "Denmark",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "plains",
+   "vp": 6,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 4,
+   "src": "DNK",
+   "parts": [
+    "Denmark"
+   ]
+  },
+  {
+   "id": "se_south",
+   "zh": "瑞典南部",
+   "en": "Southern Sweden",
+   "owner": "SWE",
+   "controller": "SWE",
+   "terrain": "forest",
+   "vp": 8,
+   "port": 4,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 4,
+   "src": "SWE",
+   "parts": [
+    "Sweden south of 60N"
+   ]
+  },
+  {
+   "id": "se_north",
+   "zh": "瑞典北部",
+   "en": "Northern Sweden",
+   "owner": "SWE",
+   "controller": "SWE",
+   "terrain": "tundra",
+   "vp": 3,
+   "port": 2,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 2,
+   "src": "SWE",
+   "parts": [
+    "Sweden north of 60N"
+   ]
+  },
+  {
+   "id": "fi",
+   "zh": "芬兰",
+   "en": "Finland",
+   "owner": "FIN",
+   "controller": "FIN",
+   "terrain": "forest",
+   "vp": 5,
+   "port": 3,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "FIN",
+   "parts": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "is",
+   "zh": "冰岛",
+   "en": "Iceland",
+   "owner": "DEN",
+   "controller": "GBR",
+   "terrain": "tundra",
+   "vp": 3,
+   "port": 2,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 1,
+   "src": "ISL",
+   "parts": [
+    "Iceland"
+   ]
+  },
+  {
+   "id": "fo",
+   "zh": "法罗群岛",
+   "en": "Faroe Islands",
+   "owner": "GBR",
+   "controller": "GBR",
+   "terrain": "hills",
+   "vp": 2,
+   "port": 2,
+   "airbase": 0,
+   "fort": 1,
+   "infra": 1,
+   "src": "FRO",
+   "parts": [
+    "Faroe Islands"
+   ]
+  },
+  {
+   "id": "su_russia",
+   "zh": "俄罗斯西部与北部",
+   "en": "Western and Northern Russia",
+   "owner": "SOV",
+   "controller": "SOV",
+   "terrain": "plains",
+   "vp": 25,
+   "port": 3,
+   "airbase": 4,
+   "fort": 3,
+   "infra": 4,
+   "src": "RUS",
+   "parts": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "su_leningrad", "zh": "列宁格勒", "en": "Leningrad", "owner": "SOV", "controller": "SOV",
+   "terrain": "forest", "vp": 18, "port": 4, "airbase": 3, "fort": 4, "infra": 3,
+   "src": "RUS", "bounds": [26, 57.5, 37, 62]
+  },
+  {
+   "id": "su_smolensk", "zh": "斯摩棱斯克", "en": "Smolensk", "owner": "SOV", "controller": "SOV",
+   "terrain": "forest", "vp": 8, "port": 0, "airbase": 2, "fort": 2, "infra": 3,
+   "src": "RUS", "bounds": [26, 52.5, 34, 57.5]
+  },
+  {
+   "id": "su_moscow", "zh": "莫斯科", "en": "Moscow", "owner": "SOV", "controller": "SOV",
+   "terrain": "urban", "vp": 35, "port": 0, "airbase": 4, "fort": 4, "infra": 5,
+   "src": "RUS", "bounds": [34, 53, 44, 57.5]
+  },
+  {
+   "id": "su_volga", "zh": "斯大林格勒与伏尔加", "en": "Stalingrad and the Volga", "owner": "SOV", "controller": "SOV",
+   "terrain": "plains", "vp": 20, "port": 0, "airbase": 3, "fort": 2, "infra": 4,
+   "src": "RUS", "bounds": [38, 47.5, 54, 53]
+  },
+  {
+   "id": "su_caucasus", "zh": "高加索与巴库", "en": "Caucasus and Baku", "owner": "SOV", "controller": "SOV",
+   "terrain": "mountains", "vp": 16, "port": 3, "airbase": 2, "fort": 2, "infra": 3,
+   "src": "RUS,GEO,ARM,AZE", "bounds": [35, 38, 54, 47.5]
+  },
+  {
+   "id": "su_ural", "zh": "乌拉尔工业区", "en": "Urals Industrial Region", "owner": "SOV", "controller": "SOV",
+   "terrain": "hills", "vp": 20, "port": 0, "airbase": 2, "fort": 2, "infra": 3,
+   "src": "RUS", "bounds": [54, 47.5, 72, 67]
+  },
+  {
+   "id": "sk",
+   "zh": "斯洛伐克",
+   "en": "Slovakia",
+   "owner": "GER",
+   "controller": "GER",
+   "terrain": "mountains",
+   "vp": 5,
+   "port": 0,
+   "airbase": 2,
+   "fort": 2,
+   "infra": 3,
+   "src": "SVK",
+   "parts": [
+    "Slovakia"
+   ]
+  },
+  {
+   "id": "dz_sahara",
+   "zh": "法属撒哈拉",
+   "en": "French Sahara",
+   "owner": "FRA",
+   "controller": "FRA",
+   "terrain": "desert",
+   "vp": 2,
+   "port": 0,
+   "airbase": 1,
+   "fort": 1,
+   "infra": 1,
+   "src": "DZA",
+   "parts": [
+    "Algeria south of 32N"
+   ]
+  }
+ ],
+ "sea_zones": [
+  {
+   "id": "sea_channel",
+   "zh": "英吉利海峡",
+   "en": "English Channel"
+  },
+  {
+   "id": "sea_north_sea",
+   "zh": "北海",
+   "en": "North Sea"
+  },
+  {
+   "id": "sea_norwegian",
+   "zh": "挪威海",
+   "en": "Norwegian Sea"
+  },
+  {
+   "id": "sea_arctic",
+   "zh": "北极海",
+   "en": "Arctic Ocean"
+  },
+  {
+   "id": "sea_atlantic_north",
+   "zh": "北大西洋",
+   "en": "North Atlantic"
+  },
+  {
+   "id": "sea_atlantic_west",
+   "zh": "西大西洋",
+   "en": "Western Atlantic"
+  },
+  {
+   "id": "sea_atlantic_south",
+   "zh": "南大西洋",
+   "en": "South Atlantic"
+  },
+  {
+   "id": "sea_baltic",
+   "zh": "波罗的海",
+   "en": "Baltic Sea"
+  },
+  {
+   "id": "sea_med_west",
+   "zh": "西地中海",
+   "en": "Western Mediterranean"
+  },
+  {
+   "id": "sea_med_central",
+   "zh": "第勒尼安海",
+   "en": "Tyrrhenian Sea"
+  },
+  {
+   "id": "sea_med_east",
+   "zh": "东地中海",
+   "en": "Eastern Mediterranean"
+  },
+  {
+   "id": "sea_adriatic",
+   "zh": "亚得里亚海",
+   "en": "Adriatic Sea"
+  },
+  {
+   "id": "sea_aegean",
+   "zh": "爱琴海",
+   "en": "Aegean Sea"
+  },
+  {
+   "id": "sea_black",
+   "zh": "黑海",
+   "en": "Black Sea"
+  },
+  {
+   "id": "sea_red",
+   "zh": "红海",
+   "en": "Red Sea"
+  },
+  {
+   "id": "sea_indian_north",
+   "zh": "阿拉伯海",
+   "en": "Arabian Sea"
+  },
+  {
+   "id": "sea_indian_bay",
+   "zh": "孟加拉湾",
+   "en": "Bay of Bengal"
+  },
+  {
+   "id": "sea_pacific_north",
+   "zh": "北太平洋",
+   "en": "North Pacific"
+  },
+  {
+   "id": "sea_pacific_south",
+   "zh": "南太平洋",
+   "en": "South Pacific"
+  },
+  {
+   "id": "sea_south_china",
+   "zh": "南海",
+   "en": "South China Sea"
+  },
+  {
+   "id": "sea_caribbean",
+   "zh": "加勒比海",
+   "en": "Caribbean Sea"
+  }
+ ]
+}

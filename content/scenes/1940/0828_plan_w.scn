@@ -1,0 +1,136 @@
+# 1940-08-28 上午 · 唐宁街十号内阁会议室
+# 爱尔兰中立与"W 计划"（入侵爱尔兰）。德·瓦莱拉拒绝交出港口；战时内阁决定不动武。
+# 史料：CAB 65/8（1940-08-28）；丘吉尔《Their Finest Hour》第 19 章；艾伦·布鲁克《War Diaries》；
+#       德·瓦莱拉 1940-05-16 声明；Eunan O'Halpin《Spying on Ireland》；Plan W 陆军部档案（WO 106/2972）。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 德·瓦莱拉"港口是我们的"一语的确切日期与场合（通行说法为 1940 年 5 月 16 日答记者问）。
+# TODO-VERIFY: 战时内阁 8 月 28 日议决的具体措辞——"W 计划"不实施，但德军一旦登陆爱尔兰即行启动。
+# TODO-VERIFY: W 计划的兵力编成与登陆方向（三个师，自北爱尔兰与威尔士出发）为通行说法。
+
+@scene 1940-08-28-plan-w
+@kind decision
+@level B
+@date 1940-08-28
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast halifax chamberlain attlee alan_brooke pound ismay de_valera
+@once
+@priority 90
+
+@text
+内阁会议室的绿呢长桌今天没铺北大西洋海图，摊在桌面正中的是一幅细部标得极清的爱尔兰全岛地形图。
+
+整座爱尔兰岛就像一片被咬去东北一角的碧绿树叶，唯独北爱尔兰那小块阿尔斯特地方还涂着英属粉红。
+
+> 伊斯梅：首相，陆军部这套“W 计划”今晨刚刚校对完毕：调动三个整编师，分头从北爱尔兰与威尔士港口启航抢滩，直扑都柏林、科克和高威机场。万一德国伞兵抢先落脚，咱们的大西洋命脉就断了。
+> 艾伦·布鲁克：爱尔兰正规军统共约四万人，既没重型坦克也没像样的高射炮。强行登岛易如反掌，难的是踏上岸以后怎么收场。
+> 丘吉尔：踏上岸以后还有什么难处？
+> 艾伦·布鲁克：一进内陆，每一座石头村落、每一道矮树篱笆后头都是拿着猎枪的爱尔兰乡民。首相，别忘了如今英军各步兵团里还编着好些爱尔兰籍子弟呢！都柏林城里确实还留着德国公使馆，可为了拔掉几只耳目去踢翻一个中立邻居的院门，实在下策。
+
+坐在对面的哈利法克斯轻咳了一声，显然打早晨起就备足了说词。
+
+> 哈利法克斯：首相，打从五月危机起我便反复进言——爱尔兰政府死活不肯交出条约军港给皇家海军避风泊靠，这是人家的中立国主权。德·瓦莱拉五月份答复记者那句硬话您也听真切了：“这些港口归爱尔兰所有，我们打算自己留着用。”
+> 丘吉尔：一字没忘。
+> 哈利法克斯：再往西看一眼华盛顿！美国国会山里头坐着大批爱尔兰裔参众议员。眼下罗斯福总统每每提英国还肯留三分温情；咱们大兵一旦踹开都柏林大门，大西洋对岸那张支票簿立刻就得锁死！
+> 张伯伦：爱德华顾虑得极深。帝国眼下四面起火，万万不可平白多树一个死敌。
+
+艾德礼自始至终抽着烟斗没插嘴，直到此刻才抬起眼皮盯住你。
+
+> 艾德礼：首相，我只请问一句实话——假若德国人抢先一步在爱尔兰西海岸空降，咱们怎么办？
+> 艾伦·布鲁克：那还用说？立刻发动“W 计划”全速抢救！德国人先踹门，英国兵只算顺理成章接招反打。
+> 艾德礼：既如此，今天早晨桌上摆着的无非一桩事：英国人要不要先下手去撬这扇门。
+
+思绪一下子把你拉回二十年前的一九二〇年。当年你在陆军部任上管过爱尔兰防务，“黑棕军”街头搜捕、夜半报复、戒严枪决——那几份血淋淋的清剿令末尾也曾签着你的姓氏。打到最后，爱尔兰还是独立成邦，如今更借着中立国招牌袖手旁观，签字那会儿你同样信誓旦旦笃定那是“万不得已”。
+
+{mood:manic}
+你俯下身，死死盯着那块缺了一角的绿岛——三个师、一次突袭、不出四十天就能把香农河口机场、雷达哨和深水军港统统攥回手里！护航船队立刻能往南挪出三百海里安全航道，柏林留在都柏林的谍报电台一夜之间全成瞎子！
+{/mood}
+{mood:depressive}
+盯着科克与戈尔韦那几个熟悉的地名，眼前浮出来的却是一九二〇年烧成黑炭的爱尔兰农舍和桥栏底下晃荡的尸体。难道往后的历史书真要大笔一挥记上：“温斯顿·丘吉尔在同一个夏天先轰炸了法国舰队，转身又出兵吞并了爱尔兰”？
+{/mood}
+
+> 庞德：首相，海军部不掺和政治算盘，只报航运的实数。科布与贝雷黑文两个军港原本就修在爱尔兰南端咽喉上；德国潜艇一旦摸进去补油装弹，咱们所有横跨大西洋的商船队都得再往北冰洋绕开五百海里。
+> 丘吉尔：所以必须派精锐情报网死死盯住都柏林和西海岸海湾。
+> 庞德：派眼睛盯着行，真派步兵上岸得慎之又慎。
+
+地图底下露出一角硬挺的白信纸——那是爱尔兰总理德·瓦莱拉亲手回寄的复信，打字机印出的公文末尾，手写签名小而倔强。
+
+> 德·瓦莱拉（信）：我国之中立乃我国民自主之事务。我国不打算把它交给任何人，也不打算把它交给任何人的舰队。
+> 丘吉尔：这老倔牛连半句外交客套的“请”字也懒得写。
+> 哈利法克斯：首相，这位爱尔兰人坐在都柏林官邸里头硬顶的话，跟信纸上写的横竖就是同一句。
+
+@end
+
+@option respect_neutrality
+@label 尊重中立：W 计划不动
+@hint 教授说得对，炸油厂才真打在德国人的命门上——可今晚伦敦人需要的是出这口恶气。
+@effects
+  flag.eire_respect = true
+  mind.stress += 5
+  mind.valence += 0.02
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 0.5
+  people.halifax.trust += 4
+  people.chamberlain.trust += 3
+  people.attlee.trust += 3
+  people.alan_brooke.trust += 2
+  people.pound.resentment += 3
+  politics.eire += 8
+  politics.usa += 3
+  politics.cabinet_unity += 3
+  headline.national_will += 1
+  diary.add "八月二十八日。爱尔兰。W 计划不动。德·瓦莱拉说港口是他们自己的。我在一九二〇年签过一次字，这一次不签。"
+  toast "1940年8月28日：战时内阁决定不进军爱尔兰"
+@end
+
+@option plan_w
+@label 批准 W 计划：准备进军爱尔兰
+@hint 先别动爱尔兰，让战时内阁按兵不动；真等德军敢登陆，W计划随时就能启动。
+@effects
+  flag.eire_plan_w = true
+  mind.stress += 10
+  mind.valence -= 0.02
+  mind.loss += 0.5
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.civilization -= 0.06
+  mind.sleep_debt += 1.5
+  people.alan_brooke.resentment += 4
+  people.pound.trust += 4
+  people.halifax.resentment += 6
+  people.attlee.trust -= 4
+  people.chamberlain.trust -= 3
+  politics.eire -= 15
+  politics.usa -= 8
+  politics.dominions -= 5
+  politics.cabinet_unity -= 5
+  headline.national_will -= 2
+  headline.press -= 4
+  diary.add "八月二十八日。批准了 W 计划。哈利法克斯说美国国会会记住这一天。我说我也会。"
+  toast "1940年8月28日：批准“W 计划”——准备进军爱尔兰"
+@end
+
+@option pressure_ports
+@label 施压：切断爱尔兰的煤和油
+@hint 港口、机场、雷达站一把全收回来！代价是整个英语世界都得骂我强盗。
+@effects
+  flag.eire_pressure_ports = true
+  mind.stress += 7
+  mind.valence -= 0.01
+  mind.meaning_sources.duty += 0.02
+  mind.meaning_sources.civilization -= 0.02
+  mind.sleep_debt += 1.0
+  people.halifax.trust += 2
+  people.pound.trust += 2
+  people.attlee.resentment += 3
+  people.bevin.resentment += 2
+  politics.eire -= 8
+  politics.usa -= 3
+  politics.cabinet_unity -= 2
+  politics.national_will += 1
+  headline.press -= 2
+  diary.add "八月二十八日。不进军，但是切断爱尔兰的煤和油。艾德礼问我：首相，我们是在跟谁打仗？"
+  toast "1940年8月28日：对爱尔兰实施燃料与物资禁运"
+@end

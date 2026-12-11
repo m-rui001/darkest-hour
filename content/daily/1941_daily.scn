@@ -1,0 +1,508 @@
+# 1941 日常片段（C 级）—— D1–D7
+# 规格：docs/08_1941时间线与场景清单.md §二 2.3。
+# 规则：带 @date 的日常不写 @weight/@cooldown；无 @date 的必须写 @weight 与 @cooldown。
+# 史料：Mary Soames《A Daughter's Tale》；Sarah Churchill《Keep on Dancing》；Soames 编《Clementine Churchill》；
+#       Purnell《Clementine Churchill》；Ina Zweiniger-Bargielowska《Austerity in Britain》；
+#       丘吉尔《第二次世界大战回忆录》第三卷《伟大的同盟》；John Colville《The Fringes of Power》。
+# 说明：以下对话与细节为基于史料的文学再现，不照录原始文件；日期、人名与事件梗概依据上述出处。
+# TODO-VERIFY: 萨拉婚礼的地点（据称在伦敦登记处）与丘吉尔是否出席，各家记载不一。
+# TODO-VERIFY: 玛丽入伍 ATS 的确切月份（1941 年 5–6 月间）与所在部队。
+# TODO-VERIFY: 克莱门汀 1941 年鼻窦与耳部疾患的具体发作时间与诊断。
+# TODO-VERIFY: 服装配给自 1941-06-01 起实行的品类范围（初期为成衣，后扩及布料）。
+
+# ---------------- D1 萨拉的婚礼 ----------------
+
+@scene daily_1941_sarah_wedding
+@kind daily
+@level C
+@date 1941-02-24
+@phase day
+@place sussex_square
+@cg sussex_square
+@music theme_black_dog
+@cast sarah clementine
+
+@text
+二月二十四日。萨拉今天结婚。
+
+登记处在伦敦西区，走路二十分钟。你没有去。上午十点，你让马丁把一封信和一只盒子送过去，盒子是克莱门汀挑的，一对银烛台。
+
+你在唐宁街连轴熬了三个通宵，可你自己清楚，这算不得借口。
+
+克莱门汀在客厅里坐着，没有碰她的针线。她今天穿的是那件深蓝色的裙子，出席葬礼也是这一件。
+
+> 克莱门汀：温斯顿，她会记一辈子的。
+> 丘吉尔：她已经记了三年了。
+
+下午三点，电话响了。
+
+> 萨拉：爸爸。
+> 丘吉尔：恭喜你。
+> 萨拉：……就这些？
+> 丘吉尔：烛台收到了吗？
+> 萨拉：收到了。
+
+听筒那头混着别人的哄笑和香槟开瓶的脆响，热闹得像另一个世界。
+
+> 萨拉：妈妈说你昨晚又没睡。
+> 丘吉尔：妈妈说得对。
+> 萨拉：那你至少吃一点东西。
+
+你听见她把听筒换到另一只手。有一秒钟，你听见的是她小时候在查特韦尔池塘边喊你的声音。
+
+> 萨拉：我要挂了。维克在等我。
+> 丘吉尔：去吧。
+
+电话挂断。克莱门汀看着你。
+
+> 克莱门汀：她说什么？
+> 丘吉尔：她说让我吃点东西。
+@end
+
+@option write_fatherly
+@label 再写一封信，今晚送去
+@hint 这封信得像个父亲写给女儿的话，绝不能像首相在发公文。
+@effects
+  mind.meaning_sources.family += 0.04
+  people.sarah.trust += 4
+  people.sarah.intimacy += 3
+  mind.stress += 3
+  diary.add "萨拉结婚。我没有去。给她补了一封信。"
+@end
+
+@option send_money_only
+@label 只再寄一笔钱
+@hint 直接寄张支票过去最省事……可我也知道，这么干实在太不像话了。
+@effects
+  people.sarah.resentment += 5
+  mind.stress += 6
+  mind.meaning_sources.family -= 0.03
+  diary.add "萨拉结婚。我没有去，只寄了钱。"
+@end
+
+@option refuse_to_acknowledge
+@label 不承认这桩婚事
+@hint 她嫁了个我最看不上眼的家伙，全家人谁不知道？这事我认不下。
+@effects
+  people.sarah.resentment += 8
+  people.clementine.resentment += 4
+  mind.stress += 8
+  mind.valence -= 0.04
+  diary.add "萨拉结婚。我没有去，也没有承认。"
+@end
+
+# ---------------- D2 玛丽回家 ----------------
+
+@scene daily_1941_mary_ats
+@when date > "1941-01-01"
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast mary
+@weight 8
+@cooldown 16
+
+@brief "玛丽今晚回家，穿的是卡其布制服，袖子长了一截。她把步枪靠在门框上，手里已经拿着布和一小瓶油。擦枪的规矩是二十分钟不许说话。"
+@brief "她问你晚上睡不睡觉。你没有回答。柯尔维尔还在楼下等着，护航船队的文件摊在桌上，最上面一份用铅笔写着「紧急」。"
+@brief "她今年十九岁，是三个孩子里最小的一个。枪托架在膝盖上，布上已经蹭出黑色的油泥。口粮是硬饼干，还有一种说是牛肉的罐头。"
+@text
+玛丽今晚回家，穿的是制服。
+
+附属领土服务队的卡其布上衣，袖子长了一截，帽子别在腰带上。她进门的时候你正在批一份关于护航船队的文件，抬头看了她一眼，又看了一眼——家里最小的那一个，眨眼也满十八九岁了。
+
+> 玛丽：爸爸。
+> 丘吉尔：嗯。
+> 玛丽：你要不要看我擦枪？
+
+她把一支步枪靠在门框上，手里已经拿着一块布和一小瓶油。动作很熟练，比你熟练。
+
+> 玛丽：我们班长说，擦枪要二十分钟不许说话。说话会分心。
+> 丘吉尔：你们班长多大？
+> 玛丽：二十二。
+> 丘吉尔：哪里人？
+> 玛丽：伯明翰。她爸爸在考文垂的工厂里。
+
+她把枪托架在膝盖上，一遍一遍擦过去。布上已经有黑色的油泥。
+
+> 玛丽：今天发了口粮。硬饼干。还有一种罐头，说是牛肉。
+> 丘吉尔：吃得惯吗？
+> 玛丽：吃得惯。爸爸，我问你一件事。
+> 丘吉尔：问。
+> 玛丽：你晚上睡觉吗？
+
+红盒子还开着。最上面一份是海军部的，页边有人用铅笔写了"紧急"两个字。
+@end
+
+@option ask_about_her_day
+@label 问她今天怎么样
+@hint 先问问她今天过得怎么样——枪炮可以等，文件也可以等。
+@effects
+  mind.meaning_sources.family += 0.05
+  people.mary.intimacy += 4
+  mind.stress -= 3
+  diary.pick "玛丽穿着制服回家。我问了她今天怎么样。|玛丽擦着枪，我问她在部队里吃不吃得惯。|问玛丽吃得惯吗。她说吃得惯，硬饼干和一种说是牛肉的罐头。|玛丽说她们班长二十二岁，伯明翰人，爸爸在考文垂的工厂里。|她擦枪的时候我在旁边看。布上全是黑色的油泥。"
+@end
+
+@option lecture_about_safety
+@label 讲一遍安全条例
+@hint 得好好训她一顿安全规矩：走火、枪口朝向、夜间集合，哪一样能马虎？
+@effects
+  people.mary.resentment += 3
+  mind.meaning_sources.duty += 0.02
+  diary.pick "玛丽穿着制服回家。我给她讲了一遍安全条例。|跟玛丽讲擦枪时枪口朝哪、怎么防走火。她听得很认真。|给玛丽讲夜间集合的规矩。她一边擦枪一边点头。|讲了一刻钟的安全条例。玛丽没有反驳，也没有停手。"
+@end
+
+@option back_to_papers
+@label 低头继续批文件
+@hint 护航船队今晚就要起锚了，我得赶紧回去把电报和文件处理完。
+@effects
+  people.mary.resentment += 2
+  mind.stress += 2
+  diary.pick "玛丽穿着制服回家。我没有抬头。|玛丽在门口擦枪。我低头批完了护航船队的文件。|她问我要不要看她擦枪。我批完了三页纸才抬头。|红盒子最上面那份写着「紧急」。玛丽在我对面擦完了枪。"
+@end
+
+# ---------------- D3 配给簿 ----------------
+
+@scene daily_1941_ration_book
+@when date > "1941-01-01"
+@kind daily
+@level C
+@phase day
+@place no10_dining
+@cg no10_dining
+@music theme_darkest_hour
+@cast landemare woolton
+@weight 7
+@cooldown 18
+
+@brief "午餐是鱼，已经凉了。兰德梅尔夫人把配给簿摊在餐桌上，用铅笔一项一项点。糖一磅，黄油八盎司，这个月还要排两次队。"
+@brief "伍尔顿坐在你对面。他本来是来谈下个月的进口计划，却被兰德梅尔夫人一句「先生们的衬衫谁做」问住了。盘子里的鱼是冷的。"
+@brief "服装配给六月一日起实行，成衣先开始，布料随后。兰德梅尔夫人跟了你三十年，她不关心内阁，只关心厨房里这个月还剩什么。"
+@text
+午餐是鱼。兰德梅尔夫人把配给簿摊在餐桌上，用铅笔在上面一项一项点。
+
+> 兰德梅尔夫人：先生，黄油这个月又少了。糖也是。
+> 丘吉尔：多少？
+> 兰德梅尔夫人：糖一磅，黄油八盎司。还要排两次队。
+
+她跟了你三十年，管钱，管厨房，管你的脾气。她不关心内阁，她关心这个月厨房里还剩什么。
+
+> 兰德梅尔夫人：还有衣服。六月开始，衣服也要配给了。
+> 伍尔顿：服装配给从六月一日起。成衣先开始，布料随后。
+> 兰德梅尔夫人：那我怎么办？先生们的衬衫谁做？
+
+伍尔顿是粮食大臣。他今天来是为了另一件事——下个月的进口计划——可是他被这个问题问住了。
+
+> 伍尔顿：……会有办法的。
+> 兰德梅尔夫人：您上个月也是这么说的。
+
+盘子里的炸鱼早凉透了。厨房里把省下来的最后半块黄油全留在了你碟边，一眼便看得出来。
+
+> 兰德梅尔夫人：先生，我不是在抱怨。我只是想知道数字。
+@end
+
+@option share_the_butter
+@label 把你的黄油让出来
+@hint 把黄油分给大家吧，厨房里还有那么多人呢，不能光顾着自己。
+@effects
+  headline.public += 1
+  people.landemare.trust += 3
+  mind.meaning_sources.duty += 0.02
+  diary.pick "兰德梅尔夫人抱怨黄油和糖。我把那份让了出来。|把盘子里的黄油让给了厨房。兰德梅尔夫人没有说什么。|黄油八盎司，糖一磅。我把黄油留在了餐桌上。|厨师把黄油省下来给我。我把它分给了厨房里的人。|兰德梅尔夫人用铅笔点着配给簿。我把黄油让了出来。"
+@end
+
+@option explain_the_math
+@label 给她讲一遍吨位
+@hint 得把这笔代价讲明白：大西洋上沉一艘船，咱们厨房里就少一磅黄油。
+@effects
+  people.landemare.resentment += 2
+  mind.stress += 2
+  diary.pick "兰德梅尔夫人抱怨配给。我给她讲了一遍吨位。|给她算了一遍：一艘船沉了，厨房里就少一磅黄油。她听完没有接话。|餐桌上讲起了吨位。兰德梅尔夫人把配给簿合上了。|讲了一刻钟的进口数字。伍尔顿在对面替我补充了两句。"
+@end
+
+@option second_bottle
+@label 再开一瓶香槟
+@hint 数字什么的晚点再算吧，先开第二瓶酒，今晚难得松快一下。
+@effects
+  body.alcohol += 0.12
+  mind.stress -= 3
+  mind.sleep_debt += 0.5
+  diary.pick "午餐时又开了一瓶香槟。|午饭的鱼凉了，我开了一瓶香槟。|伍尔顿来谈进口计划。我让兰德梅尔夫人先开了一瓶。|数字留到明天。桌上多了一只冰桶。|配给簿摊在桌上，我给自己倒了一杯。"
+@end
+
+# ---------------- D4 玛丽戈德忌日 ----------------
+
+@scene daily_1941_marigold_anniversary
+@kind daily
+@level C
+@date 1941-08-17
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_black_dog
+
+@text
+八月十七日。
+
+二十年前的今天，玛丽戈德走了，还不满三岁。那年医生说是扁桃体引发的败血症，折腾了整整四个星期，那四个星期里的每一个钟头至今都还刻在脑子里。
+
+床头柜上放着一只小银杯，是她受洗时的礼物。杯沿有一处磕痕，是她两岁时从桌上碰下来的。
+
+楼下还有人在工作。走廊尽头传来打字机的声音，间歇性的，一行一停。
+
+你坐在床边。窗户开着一条缝，今晚没有风。你今天在地图室待了十一个钟头，白厅上下没一个人晓得今天是什么日子——只有克莱门汀晓得，她下午打来过一次电话，话筒里一句也没提。
+
+床头的钟指着两点十分。
+@end
+
+@option paint
+@label 画一张小画
+@hint 画布全锁在查特韦尔的画室里，这儿就剩一支铅笔和一张信纸，凑合着画两笔吧。
+@effects
+  mind.meaning_sources.art += 0.05
+  mind.meaning_sources.family += 0.03
+  mind.valence += 0.02
+  diary.add "玛丽戈德的忌日。我画了一张小画。"
+@end
+
+@option write_to_clementine
+@label 给克莱门汀写一封短信
+@hint 她今天照样没提那件事，其实是在等我先开口——写封信给她吧。
+@effects
+  people.clementine.intimacy += 4
+  mind.meaning_sources.family += 0.04
+  mind.stress -= 2
+  diary.add "玛丽戈德的忌日。我给克莱门汀写了一封短信。"
+@end
+
+@option work_through_it
+@label 继续工作到天亮
+@hint 楼下还有一堆公文等着呢，红盒子可不会自己变空。
+@effects
+  mind.sleep_debt += 2.5
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.02
+  mind.valence -= 0.02
+  diary.add "玛丽戈德的忌日。我工作到天亮。"
+@end
+
+# ---------------- D5 六十七岁 ----------------
+
+@scene daily_1941_birthday_67
+@kind daily
+@level C
+@date 1941-11-30
+@phase evening
+@place chequers_dining
+@cg chequers_dining
+@music theme_darkest_hour
+@cast clementine mary sarah randolph
+
+@text
+十一月三十日。你六十七岁了。
+
+契克斯的餐厅里生着火。孩子们都回来了——玛丽穿着制服，萨拉瘦了一圈，伦道夫从他的团里请了三天假。
+
+克莱门汀今天精神很好。她亲自定了菜单：汤，烤牛肉，约克郡布丁，苹果馅饼。牛肉是配给之外的，厨娘为此排了两天队。
+
+> 伦道夫：爸爸，祝你生日快乐。
+> 丘吉尔：谢谢。
+> 伦道夫：六十七。拿破仑死的时候五十一。
+> 克莱门汀：伦道夫。
+> 伦道夫：我只是说数字。
+
+他已经灌下半瓶威士忌。整整三十岁了，那股冲动脾气跟你年轻时一模一样，偏偏运气远不如你。
+
+> 玛丽：哥哥，你少说两句。
+> 萨拉：让他说。他一年只有三天假。
+
+伦道夫举起杯子，手有一点晃。
+
+> 伦道夫：那就为数字干杯。为所有还在的数字。
+
+窗外是柴郡的田野。十一月的雨已经下了三天，玻璃上一道一道往下淌。
+
+壁炉里的火响了一声，一块炭塌了下去。
+@end
+
+@option toast_the_family
+@label 为家人干杯
+@hint 今晚不谈战报，谁提打仗谁罚酒——只敬家里人。
+@effects
+  mind.meaning_sources.family += 0.06
+  people.clementine.intimacy += 3
+  people.mary.intimacy += 2
+  mind.stress -= 4
+  mind.valence += 0.05
+  diary.add "六十七岁。为家人干杯。"
+@end
+
+@option toast_the_crew
+@label 为护航船队干杯
+@hint 阿拉曼打赢了，这杯酒说什么也得敬第八集团军的小伙子们！
+@effects
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.destiny += 0.02
+  mind.stress += 2
+  diary.add "六十七岁。为护航船队干杯。"
+@end
+
+@option go_to_bed_early
+@label 提前上楼
+@hint 这一个月我瘦了四磅，莫兰天天盯着我早睡……算了，今晚听他一回。
+@effects
+  mind.sleep_debt -= 2
+  mind.regularity += 0.04
+  people.clementine.trust += 2
+  diary.add "六十七岁。我提前上楼睡了。"
+@end
+
+# ---------------- D6 克莱门汀 ----------------
+
+@scene daily_1941_clementine_health
+@kind daily
+@level C
+@phase evening
+@place sussex_square
+@cg sussex_square
+@music theme_black_dog
+@cast clementine moran
+@when date > "1941-03-01"
+@weight 6
+@cooldown 20
+
+@brief "克莱门汀又躺下了，额头搭着一条湿毛巾。她这半年瘦了很多。莫兰下午来看过，说是鼻窦炎，开了滴鼻药和止痛片。床头那杯水她一口没动。"
+@brief "楼下的电话响了，是柯尔维尔从唐宁街打来的，海军部有一份文件今晚必须签字。她靠在枕头上，说你从来都忙。窗外天已经黑了。"
+@brief "莫兰说这种病靠休息。他说「首相夫人需要休息」的时候，看的是你。她这半年瘦了很多，夜里疼得睡不着。"
+@text
+克莱门汀又躺下了。
+
+她这半年瘦了很多。鼻窦和耳朵的毛病反复发作，夜里疼得睡不着。莫兰今天下午来看过，给了滴鼻药和止痛片。
+
+> 莫兰：鼻窦炎。耳部也有炎症。我已经处理过了。
+> 丘吉尔：她多久能好？
+> 莫兰：这种病靠休息。首相夫人需要休息。
+
+莫兰嘴上说着“首相夫人需要休息”，却盯着你发青的眼袋看了半天。
+
+你上楼。她靠在枕头上，额头搭着一条湿毛巾。床头放着一杯没动过的水。
+
+> 克莱门汀：你不用上来。
+> 丘吉尔：我想上来。
+> 克莱门汀：唐宁街那边呢？
+> 丘吉尔：唐宁街那边有艾德礼。
+
+她笑了一下。很小的一下，然后皱起眉——笑牵动了脸上的神经。
+
+> 克莱门汀：温斯顿，我没事。你去忙。
+> 丘吉尔：我不忙。
+> 克莱门汀：……你从来都忙。
+
+楼下的电话响了。是柯尔维尔，从唐宁街打来的，说海军部有一份文件今晚必须签字。
+@end
+
+@option stay_with_her
+@label 陪她一晚
+@hint 今晚大西洋上有四支船队在风浪里漂着呢，我得敬他们一杯。
+@effects
+  people.clementine.intimacy += 5
+  people.clementine.trust += 2
+  mind.meaning_sources.family += 0.05
+  headline.political_capital -= 0.5
+  mind.stress -= 3
+  diary.pick "克莱门汀病了。我陪了她一晚。|在苏塞克斯广场陪了克莱门汀一晚。艾德礼替我签了海军部的文件。|她额头上的毛巾我换了两回。天亮的时候她睡着了。|唐宁街的电话响了一次，我没有接。|陪克莱门汀坐到很晚。她笑了一下，牵动了脸上的神经。"
+@end
+
+@option send_moran
+@label 让莫兰每天去看她
+@hint 伦道夫那小子喝高了，我自己也快撑不住了，早点歇着吧。
+@effects
+  people.moran.trust += 2
+  people.clementine.resentment += 2
+  mind.stress += 3
+  diary.pick "克莱门汀病了。我让莫兰每天去看她。|请莫兰每天去一趟苏塞克斯广场。他答应了，没有多问。|莫兰留下了滴鼻药和止痛片。我让他每天去看她。|让莫兰替我守着她。医生能做的事比我多。"
+@end
+
+@option work_through
+@label 照常回唐宁街
+@hint 陪着她吧，文件可以让艾德礼代签一晚，天塌不下来。
+@effects
+  people.clementine.resentment += 5
+  mind.meaning_sources.duty += 0.02
+  mind.stress += 5
+  diary.pick "克莱门汀病了。我回了唐宁街。|回唐宁街签了海军部的文件。到的时候雨已经下起来了。|她说，你去忙。我就去了。车里一句话也没说。|十一点回到唐宁街。柯尔维尔把文件递过来，我签了字。"
+@end
+
+# ---------------- D7 没有警报的夜晚 ----------------
+
+@scene daily_1941_no_sirens
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast colville
+@when date > "1941-05-11" && !flag.blitz
+@weight 9
+@cooldown 10
+
+@brief "夜里没有警报。墙上没有挂钟，你只听得见自己的表。三点，四点。柯尔维尔问要不要拉窗帘，你说不用。街上安静得不像话。"
+@brief "桌上摊着两份东西：内政部的伤亡与损失统计，厚厚一叠；还有一叠空白的信纸。你已经在书房坐了三个钟头，街上一辆车也没有。"
+@brief "他们去了别处。伦敦已经三个月没有警报了。窗外没有探照灯。安静本身也是一种声音，你花了八个月才学会分辨它。"
+@text
+夜里没有警报。
+
+你坐在书房里，等着听那一声。墙上没有挂钟，你听得见自己的表。
+
+三点。四点。
+
+伦敦已经三个月没响过防空警报了。五月十日夜里德国空军倾巢砸过最后一场大火之后，轰炸机全调去了东线。
+
+> 柯尔维尔：首相，您在等什么？
+> 丘吉尔：没什么。
+> 柯尔维尔：要我拉窗帘吗？
+> 丘吉尔：不用。
+
+柯尔维尔前年进海军部时二十四岁，今年转眼二十六了，仍记得去年秋天在同一间书房陪你熬到天亮的样子。
+
+> 柯尔维尔：先生，街上很安静。
+> 丘吉尔：太安静了。
+
+你花了八个月轰炸夜，才学会听这种没有警报的安静。
+
+桌上摊着两份东西。一份是内政部的伤亡与损失统计，厚厚一叠。另一份是空白的信纸。
+@end
+
+@option enjoy_the_quiet
+@label 享受安静
+@hint 把莫兰叫来，医生能干的事可比我这个老头子干瞪眼强多了。
+@effects
+  mind.sleep_debt -= 1.5
+  mind.stress -= 4
+  mind.regularity += 0.03
+  diary.pick "夜里没有警报。我睡了一会儿。|三点钟没有声音，四点钟也没有。我上床睡了两个钟头。|柯尔维尔问我在等什么，我说没什么。后来我睡着了。|窗帘没有拉。街上一辆车也没有，我睡得比过去八个月都好。|没有警报的夜里，我在书房坐到四点，然后去睡了。"
+@end
+
+@option write_to_the_blitz_dead
+@label 给闪电战的死者家属写信
+@hint 海军部的文件今晚必须签字，耽误不得，我得回去干活。
+@effects
+  mind.meaning_sources.civilization += 0.04
+  mind.meaning_sources.duty += 0.02
+  mind.stress += 3
+  diary.pick "夜里没有警报。我给闪电战的死者家属写信。|内政部给了地址。我写了七封，还剩九十三户没有回。|给东区的一户人家回信。信里能写的话不多。|第二封信写到一半，我停下来看了很久窗外。|照着内政部的地址写回信。写到第三封，手已经酸了。"
+@end
+
+@option read_the_bombing_stats
+@label 翻一遍轰炸损失统计
+@hint 今晚总算没有空袭警报，真的可以踏踏实实睡一觉了。
+@effects
+  mind.stress += 6
+  mind.loss += 0.4
+  mind.valence -= 0.03
+  diary.pick "夜里没有警报。我翻了一遍轰炸损失统计。|内政部那叠统计，我从头翻到了尾。最后一页是四万三千人。|损失统计厚厚一叠。翻完的时候，表针指着四点半。|把伤亡数字按区看了一遍。数字不会自己变小。|没有警报的夜里，我一个人把统计读完了。"
+@end

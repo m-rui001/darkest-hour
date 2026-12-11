@@ -1,0 +1,125 @@
+# 1943-05-16 晚 · 唐宁街十号书房
+# 史料：丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》第 9 章；Webster & Frankland《The Strategic Air Offensive against Germany》第 2 卷；
+#       Sebastian Cox《The Strategic Air War Against Germany 1939-1945》；Harris《Bomber Offensive》；Wallis 自述与传记；
+#       Gilbert《Winston S. Churchill》第 7 卷下册。
+# 本场为基于史料的文学再现：书房的陈设与对话措辞均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明：05-16 至 05-17 "惩戒"行动，第 617 中队用"弹跳炸弹"炸开鲁尔河的三座水坝（默讷、埃德、索尔珀）。
+#       行动造成下游德国平民与被掳劳工的伤亡。
+# 史实说明：按 docs/12 的时间线，丘吉尔 05-11 至 05-25 在华盛顿参加"三叉戟"会议。本场地点与 cast 按 §二 2.2 处理，
+#       属有意的文学压缩：他在会上听取汇报与作出表态，而不是在唐宁街的书房里。
+# 伦理标记：区域轰炸的伦理代价在本场写明。下游死的是德国平民与被掳来的波兰人、俄国人、乌克兰人、比利时人。
+#       本场不把"惩戒"写成技术奇观，也不写成纯粹的罪。四个选项各有代价。
+# TODO-VERIFY: 三座水坝被炸的日期（05-16/17 夜）与第 617 中队的出发、返航情况。
+# TODO-VERIFY: 下游平民与被掳劳工的死亡人数（各来源差异大，需查证后再写进剧本）。
+# TODO-VERIFY: 丘吉尔 05-16 前后的所在地，以及他对"惩戒"行动的了解程度与表态。
+# TODO-VERIFY: 警告下游居民这一选项在 1943 年是否曾被认真讨论（一般认为没有）。
+
+@scene 1943-05-16-dams
+@kind decision
+@level B
+@date 1943-05-16
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast harris portal lindemann wallis
+@once
+@priority 80
+
+@text
+五月十六日，晚。书房桌上摊着一张默讷河谷的航拍图，图上用红笔圈着三道横线。
+
+> 沃利斯：首相，这三座坝是鲁尔的水龙头。默讷、埃德、索尔珀。炸开它们，洪水顺着河谷下去，工厂、电站、铁路都会被冲走。
+> 哈里斯：我的中队在今晚起飞。十九架"兰开斯特"，分三批。
+> 沃利斯：炸弹要贴着水面跳过去，撞到坝体再下沉起爆。投弹高度六十英尺，时速二百多英里。偏差不能超过几码。
+> 波特尔：天气预报说今晚有薄云，云底很低。
+> 哈里斯：所以要贴着河面飞。河面有水汽，云底压下来也够得着。
+
+（你在图上找到了索尔珀。它在默讷的上游，库容小得多。）
+
+> 教授：首相，从物理上说，默讷一座坝的库容最大，下游的破坏也最大。
+> 沃利斯：下游是鲁尔区的几个镇，还有集中营的附属营。坝下面干活的人里，有德国人，也有从波兰、俄国、乌克兰、比利时掳来的劳工。
+> 哈里斯：德国人把工厂修在坝下面的时候，没有问过他们下游住着谁。
+> 波特尔：洪水从默讷坝到下游的镇子，走不了半个小时。半夜的事，人都在睡觉。
+> 教授：首相，我算过。炸开默讷，河谷里的水位会涨到几米。洪水漫过去，整片河谷都会被冲掉。
+
+（你记得自己在备忘录里写过"去住房化"那三个字。那是一九四二年三月。）
+
+> 哈里斯：首相，机组成员训练了两个月。取消的话，这两个月就白费了。
+> 沃利斯：推迟到夏天也可以，等到水位合适、云底够高。
+> 波特尔：德国人已经知道我们在练低空飞行。推迟太久，坝上会加高射炮。
+
+> 沃利斯：首相，还要说明一点。弹跳炸弹只在水面平静的时候管用。风一大，浪起来，炸弹就跳歪。
+> 哈里斯：所以今晚的窗口只有几个小时。过了就得等下一个月。
+> 教授：下游的水位曲线我算过。默讷的库容是一亿三千万立方米，放空要好几个小时。
+> 波特尔：几个小时里，下游几万人要转移。没有人通知他们，只有跑得动的人跑。
+> 哈里斯：首相，德国人在他们的城市上放的是什么？一九四〇年他们炸伦敦的时候，给过通知吗？
+> 沃利斯：这是两笔代价。
+> 哈里斯：我知道是两笔代价。我只回答第一笔。
+
+> 教授：首相，中队里有一半人是志愿者。他们知道今晚要去的地方，也知道自己回不回得来。
+> 沃利斯：十九架里，我们算过能回来的不到一半。
+> 波特尔：他们今晚出发之前，已经写了信。
+
+{mood:manic}
+你在图上按了三枚图钉。三座坝，一夜之间，鲁尔的电和钢会停摆几个月。这是今年最漂亮的一击。
+{/mood}
+{mood:depressive}
+你盯着图上那片河谷。半小时的水，半夜的人。上游是钢，下游是命。
+{/mood}
+
+@end
+
+@option authorize
+@label 批准
+@hint 史实。今晚起飞。河谷里的德国人与被掳劳工不会得到警告。
+@effects
+  flag.dams_authorized = true
+  war.air.losses_week += 8
+  stat.bombing_area_level += 0.05
+  headline.public += 3
+  mind.positive += 4
+  mind.meaning_sources.civilization -= 0.04
+  mind.stress += 5
+  diary.add "惩戒行动，我批准了。沃利斯的炸弹贴水面跳过去。河谷下游的人不会知道。"
+  toast "1943年5月16日：惩戒行动批准"
+@end
+
+@option delay
+@label 推迟到夏天
+@hint 等云底高一点、水位合适。德国人会给坝加高射炮。
+@effects
+  stat.deception -= 2
+  mind.meaning_sources.civilization += 0.02
+  mind.stress += 5
+  people.harris.resentment += 3
+  war.air.losses_week -= 3
+  diary.add "我把惩戒行动推迟到夏天。哈里斯说，德国人会趁这两个月给坝加高炮。"
+  toast "惩戒行动推迟"
+@end
+
+@option civilian_warning
+@label 警告下游居民
+@hint 用传单或电台通知河谷里的人撤离。德国人会知道我们要炸坝。
+@effects
+  mind.meaning_sources.civilization += 0.05
+  stat.deception -= 6
+  war.air.losses_week += 15
+  people.harris.resentment += 5
+  mind.stress += 7
+  diary.add "我要求在动手之前通知下游居民。哈里斯反对，说这样等于告诉德国人坝是目标。"
+  toast "要求向鲁尔河谷居民发出警告"
+@end
+
+@option cancel
+@label 取消
+@hint 水坝是战俘营与劳工的集中地。两个月的心血作废，鲁尔的钢照样出炉。
+@effects
+  mind.meaning_sources.civilization += 0.04
+  mind.stress += 6
+  mind.loss += 0.2
+  people.harris.resentment += 6
+  people.wallis.resentment += 6
+  diary.add "惩戒行动，我取消了。沃利斯算了两个月，哈里斯等了很久。鲁尔的钢今晚照常出炉。"
+  toast "惩戒行动取消"
+@end

@@ -1,0 +1,153 @@
+/* ============================================================================
+ * 内阁室：深色"作战室"面板（参考 Vic3 / HOI4 的政治面板）
+ * 深底 + 黄铜标题 + 图标数值行 + 可展开的记录。只作用于 .cab，不影响纸面地图。
+ * ========================================================================== */
+.cab { color: var(--cream); }
+/* 深底上的语义色：默认的 --ok/--warn/--bad 是按纸面调的，放在深蓝上太暗 */
+.cab, .topbar, .agenda, .maproom__rail, .room-tab {
+  --ok: color-mix(in srgb, var(--baize-2) 20%, var(--cream));
+  --ok-deep: color-mix(in srgb, var(--baize-2) 52%, var(--cream));
+  --warn: color-mix(in srgb, var(--brass-2) 78%, var(--cream));
+  --bad: color-mix(in srgb, var(--war-red-2) 52%, var(--cream));
+  --bad-deep: color-mix(in srgb, var(--war-red-2) 72%, var(--cream));
+}
+
+.cab .cpanel {
+  border: 1px solid rgb(var(--brass-rgb) / 0.42);
+  background:
+    linear-gradient(180deg, rgb(var(--navy-rgb) / 0.92), rgb(var(--ink-rgb) / 0.94));
+  box-shadow: 0 1px 0 rgb(var(--brass-rgb) / 0.18), 0 6px 18px rgb(var(--ink-rgb) / 0.55);
+  color: var(--cream);
+}
+.cab .cpanel__head { border-bottom: 1px solid rgb(var(--brass-rgb) / 0.35); }
+.cab .cpanel__icon { color: var(--brass-2); }
+.cab .cpanel__title { color: var(--brass-2); text-transform: none; }
+.cab .cpanel__note { color: rgb(var(--cream-rgb) / 0.72); }
+.cab .cpanel__empty { color: rgb(var(--cream-rgb) / 0.7); }
+
+/* 七条支柱 */
+.cab .pillar {
+  border: 1px solid rgb(var(--brass-rgb) / 0.3);
+  background: linear-gradient(180deg, rgb(var(--navy-rgb) / 0.85), rgb(var(--ink-rgb) / 0.85));
+  color: var(--cream);
+}
+.cab .pillar__k { color: rgb(var(--cream-rgb) / 0.86); }
+.cab .pillar__v { color: var(--cream); }
+.cab .pillar .meter { background: rgb(var(--cream-rgb) / 0.16); }
+.cab .pillar__trend { color: rgb(var(--cream-rgb) / 0.4); }
+
+/* 政权资本 */
+.cab .capital__num { color: var(--cream); }
+.cab .capital__unit, .cab .capital__label { color: rgb(var(--cream-rgb) / 0.7); }
+.cab .capital__opp { border-left-color: rgb(var(--brass-rgb) / 0.35); }
+.cab .capital__opp-top { color: rgb(var(--cream-rgb) / 0.86); }
+.cab .capital__opp .meter { background: rgb(var(--cream-rgb) / 0.16); }
+
+/* ---- 合法性（Vic3 式：一个数字 + 档位 + 来源拆解）---- */
+.legit { display: flex; flex-direction: column; gap: 0.4rem; }
+.legit__big { display: flex; align-items: baseline; gap: 0.35rem; }
+.legit__num { font-size: var(--fs-4xl); font-weight: 700; line-height: 1; }
+.legit__unit { font-size: var(--fs-sm); color: rgb(var(--cream-rgb) / 0.6); }
+.legit__tier { margin-left: auto; padding: 0.1em 0.55em; font-family: var(--serif); font-weight: 700; letter-spacing: 0.12em; border: 1px solid currentColor; }
+.legit .meter { background: rgb(var(--cream-rgb) / 0.16); height: 6px; }
+.legit__scale { display: flex; justify-content: space-between; font-size: var(--fs-2xs); color: rgb(var(--cream-rgb) / 0.5); font-family: var(--type); }
+.legit__rows { display: flex; flex-direction: column; gap: 0.18rem; margin-top: 0.15rem; }
+.legit__row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding: 0.14rem 0; border-bottom: 1px dashed rgb(var(--cream-rgb) / 0.14); font-size: var(--fs-xs); }
+.legit__row:last-child { border-bottom: 0; }
+.legit__k { color: rgb(var(--cream-rgb) / 0.82); }
+.legit__row b { font-size: var(--fs-sm); }
+.v-ok { color: var(--ok); }
+.v-warn { color: var(--warn); }
+.v-bad { color: var(--bad); }
+
+/* ---- 派系好感记录 ---- */
+.cab .faction {
+  border: 1px solid rgb(var(--brass-rgb) / 0.28);
+  background: rgb(var(--navy-rgb) / 0.5);
+  color: var(--cream);
+}
+.cab .faction[data-hostile="true"] { border-color: rgb(var(--war-red-2-rgb) / 0.7); background: rgb(var(--war-red-rgb) / 0.16); }
+.cab .faction__name { color: var(--cream); }
+.cab .faction__bar .t-label { color: rgb(var(--cream-rgb) / 0.7); }
+.cab .faction__bar .meter { background: rgb(var(--cream-rgb) / 0.16); }
+.cab .faction__seat { margin-left: auto; font-size: var(--fs-2xs); color: rgb(var(--cream-rgb) / 0.65); }
+.cab .faction__top .chip { margin-left: 0; }
+.chip--ok { color: var(--ok); border-color: currentColor; }
+.chip--warn { color: var(--warn); border-color: currentColor; }
+.chip--bad { color: var(--bad); border-color: currentColor; }
+.faction__ledger { margin-top: 0.25rem; font-size: var(--fs-2xs); }
+.faction__ledger summary { cursor: pointer; color: rgb(var(--brass-2-rgb) / 0.95); letter-spacing: 0.06em; }
+.faction__ledger ul { list-style: none; margin: 0.3rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.18rem; }
+.faction__ledger li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.5rem; align-items: baseline; padding-bottom: 0.14rem; border-bottom: 1px dashed rgb(var(--cream-rgb) / 0.12); }
+.faction__ledger li:last-child { border-bottom: 0; }
+.faction__led-k { color: rgb(var(--cream-rgb) / 0.86); }
+.faction__led-w { color: rgb(var(--cream-rgb) / 0.55); font-family: var(--type); }
+
+/* ---- 阁员卡片 ---- */
+.cab .minister {
+  border: 1px solid rgb(var(--brass-rgb) / 0.28);
+  background: rgb(var(--navy-rgb) / 0.5);
+  color: var(--cream);
+}
+.cab .minister[data-self="true"] { border-color: rgb(var(--brass-2-rgb) / 0.85); background: rgb(var(--brass-rgb) / 0.14); }
+.cab .minister__name { color: var(--cream); }
+.cab .minister__role { color: rgb(var(--cream-rgb) / 0.75); }
+.cab .minister.is-vacant { opacity: 0.7; border-style: dashed; }
+.minister__stance { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.2rem; }
+.minister__stance i {
+  font-style: normal; white-space: nowrap; padding: 0 0.35em; font-size: var(--fs-2xs);
+  color: rgb(var(--brass-2-rgb) / 0.95); border: 1px solid rgb(var(--brass-rgb) / 0.35);
+}
+.cab .rel__k { color: rgb(var(--cream-rgb) / 0.7); }
+.cab .rel__v { color: rgb(var(--cream-rgb) / 0.9); }
+.cab .rel__v.t-num, .cab .mrow__v, .cab .t-num { color: rgb(var(--cream-rgb) / 0.92); }
+.cab .rel .meter { background: rgb(var(--cream-rgb) / 0.16); }
+.cab .minister__stage { background: rgb(var(--brass-rgb) / 0.5); color: var(--cream); }
+/* 深海军蓝卡片上的「首相 · 本人」徽记：黄铜底、深色字，看得清 */
+.cab .minister__self { color: var(--ink); background: rgb(var(--brass-2-rgb) / 0.85); border-color: var(--brass-2); }
+
+/* 战后与帝国 */
+.cab .vision__top { color: rgb(var(--cream-rgb) / 0.86); }
+.cab .vision .meter { background: rgb(var(--cream-rgb) / 0.16); }
+.cab .vision__hint { color: rgb(var(--cream-rgb) / 0.6); }
+
+/* ---- 阁员行动（EU5 式：职位绑定 + 冷却 + 成本）---- */
+/* 独占卡片底部一整行，横向排开，不压任何文字 */
+.minister__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-top: 0; padding-top: 0.35rem; border-top: 1px dashed rgb(var(--brass-rgb) / 0.3); }
+.minister__acts .btn { font-size: var(--fs-2xs); padding: 0.15em 0.5em; }
+.cab .minister__acts .btn--paper { background: rgb(var(--brass-rgb) / 0.18); color: var(--cream); border-color: rgb(var(--brass-rgb) / 0.55); }
+.cab .minister__acts .btn--paper:disabled { opacity: 0.58; }
+/* 深色卡上的好恶徽章：提亮文字与底色，绿 / 红 / 灰三档一眼分得开（契约 24 B5） */
+.cab .feel { color: rgb(var(--cream-rgb) / 0.92); }
+.cab .feel[data-feel='favored'] { color: #e9f7ec; background: linear-gradient(180deg, rgb(61 107 70 / 0.85), rgb(44 74 59 / 0.7)); border-color: #8fc09a; }
+.cab .feel[data-feel='disliked'] { color: #ffe9e4; background: linear-gradient(180deg, rgb(163 34 26 / 0.9), rgb(124 26 18 / 0.85)); border-color: #f0a59b; }
+.cab .feel[data-feel='neutral'] { color: rgb(var(--cream-rgb) / 0.9); background: rgb(var(--cream-rgb) / 0.12); border-color: rgb(var(--cream-rgb) / 0.5); }
+.cab .feel[data-feel='self'] { color: var(--ink); background: rgb(var(--brass-2-rgb) / 0.85); border: 1px solid var(--brass-2); }
+
+/* ---- 当前修正（衰减修正） ---- */
+.pillar__mod {
+  font-family: var(--sans); font-size: var(--fs-2xs); font-weight: 700;
+  padding: 0 0.25rem; border: 1px solid currentColor; border-radius: var(--r-sm);
+  line-height: 1.35; white-space: nowrap;
+}
+.pillar__mod.is-up { color: var(--ok); }
+.pillar__mod.is-down { color: var(--bad); }
+.modrows { display: flex; flex-direction: column; gap: 0.15rem; }
+.modrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-areas: 'src stat val days' 'bar bar bar bar';
+  align-items: baseline; column-gap: 0.55rem; row-gap: 0.2rem;
+  padding: 0.28rem 0.2rem 0.32rem;
+  border-bottom: 1px dashed rgb(var(--cream-rgb) / 0.16);
+  font-size: var(--fs-xs);
+}
+.modrow:last-child { border-bottom: 0; }
+.modrow__src { grid-area: src; font-family: var(--kai); color: var(--cream); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modrow__stat { grid-area: stat; color: rgb(var(--paper-rgb) / 0.78); white-space: nowrap; font-size: var(--fs-2xs); }
+.modrow__v { grid-area: val; min-width: 2.4rem; text-align: right; white-space: nowrap; }
+.modrow__v.is-up { color: var(--ok); }
+.modrow__v.is-down { color: var(--bad); }
+.modrow__days { grid-area: days; color: rgb(var(--paper-rgb) / 0.78); white-space: nowrap; font-size: var(--fs-2xs); text-align: right; min-width: 4.6rem; }
+.modrow__bar { grid-area: bar; height: 3px; background: rgb(var(--cream-rgb) / 0.14); display: block; }
+.modrow__bar i { display: block; height: 100%; background: var(--brass-2); }

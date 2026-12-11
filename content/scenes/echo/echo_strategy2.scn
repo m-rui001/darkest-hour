@@ -1,0 +1,1600 @@
+# 分支回响（十五）：战略与战役——海狮、克里特、罗盘、阿拉曼、轰炸、迪耶普、霸王、缅甸
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；丘吉尔演说只取短句；不确定处标 TODO-VERIFY。
+
+# ---------------- 1940 年夏：海狮 ----------------
+
+@scene echo_sealion_crust
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.sealion_crust && flagdays.sealion_crust >= 14 && flagdays.sealion_crust <= 120
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你选了海岸硬壳：据点加机动预备队。"
+@brief "三个星期后，布鲁克带来一张照片。"
+
+@text
+地图室。布鲁克把一张空中侦察照片搁在桌上。
+
+> 艾伦·布鲁克：首相，这是多佛尔海岸的据点。工兵按您的方案修的。
+> 丘吉尔：修得怎么样？
+> 艾伦·布鲁克：修得很好。问题是弹药。
+
+伊斯梅站在旁边，手里是一份清单。
+
+> 伊斯梅：每个据点的弹药按七天配的。
+> 艾伦·布鲁克：七天是按"德国人登陆后我们反冲击"算的。
+> 丘吉尔：那要是他们不反冲击呢？
+> 艾伦·布鲁克：那七天就是七天的命。
+
+布鲁克把照片收起来。
+
+> 艾伦·布鲁克：首相，硬壳的好处是，德国人一上岸就得啃石头。
+> 艾伦·布鲁克：坏处是，石头不会自己动。预备队要走公路，公路他们也炸。
+
+@end
+
+@option stock_the_strongpoints
+@label 追加弹药：每个据点配十四天
+@hint 要从别处抽。抽的是本土军的机动预备队。
+@effects
+  stat.air_defense += 1
+  people.alan_brooke.trust += 2
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "海岸据点的弹药只够七天。我让军需部补到十四天。"
+@end
+
+@option trust_the_plan
+@label 不动：按原方案执行
+@hint 布鲁克会照办。他会每星期看一次弹药表。
+@effects
+  people.alan_brooke.respect += 2
+  mind.stress += 2
+  diary.add "据点的弹药我没有追加。布鲁克说，石头不会自己动。"
+@end
+
+@scene echo_sealion_mobile
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.sealion_mobile && flagdays.sealion_mobile >= 14 && flagdays.sealion_mobile <= 120
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你把主力收在岛中央。海岸只留哨兵。"
+@brief "布鲁克带来一份公路通行报告。"
+
+@text
+地图室。布鲁克把一张公路图摊在桌上，上面画满了红圈。
+
+> 艾伦·布鲁克：首相，这是我们十个师的机动路线。
+> 丘吉尔：红圈是什么？
+> 艾伦·布鲁克：桥梁和公路枢纽。德国人第一天就会炸这些。
+
+他用铅笔在两个红圈之间画了一条线。
+
+> 艾伦·布鲁克：从岛中央到东南海岸，最快的一路要走十一个小时。
+> 丘吉尔：德国人上岸后多久能站稳？
+> 艾伦·布鲁克：十二个小时。
+
+他把铅笔放下。
+
+> 艾伦·布鲁克：首相，这个方案赌的是我们比他们快一个小时。
+> 艾伦·布鲁克：赌赢了，德国人在滩头上被压回去。
+> 艾伦·布鲁克：赌输了，岛中央的十个师就成了别人的。
+
+@end
+
+@option fix_the_bridges
+@label 让工兵提前加固桥梁、准备浮桥
+@hint 要钢要人。修桥本身也会被炸。
+@effects
+  people.alan_brooke.trust += 3
+  stat.national_will += 1
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "机动方案差一个小时。我让工兵加固桥梁、准备浮桥。"
+@end
+
+@option accept_the_risk
+@label 不改：赌那一个小时
+@hint 布鲁克会照办。他会把这句话记在心里。
+@effects
+  people.alan_brooke.respect += 2
+  mind.stress += 2
+  mind.meaning_sources.destiny += 0.02
+  diary.add "机动方案差一个小时。我没有改。"
+@end
+
+@scene echo_sealion_alert
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay portal
+@when flag.sealion_keep_alert && flagdays.sealion_keep_alert >= 18 && flagdays.sealion_keep_alert <= 140
+@once
+@weight 340
+@cooldown 9999
+
+@brief ""海狮"推迟了。你没有撤滩头的兵。"
+@brief "波特尔带来一份冬季防空报告。"
+
+@text
+地图室。波特尔把一份报告摊在桌上。
+
+> 波特尔：首相，"海狮"推迟以后，德国人的空军在转场。
+> 丘吉尔：转去哪儿？
+> 波特尔：一部分去东线。
+# TODO-VERIFY: 1940 年 10 月德国空军转场的时间表
+> 波特尔：大部分还在原地。
+
+伊斯梅在旁边。
+
+> 伊斯梅：沿海的部队已经连续警戒了四个月。人力损耗在报表上。
+> 丘吉尔：报表上怎么写？
+> 伊斯梅：写成"病假"。没有人愿意写成"撑不住"。
+
+波特尔把报告翻到最后一页。
+
+> 波特尔：首相，我的意思是，冬天来了，滩头的人该轮换一次。
+> 波特尔：不是撤。是换。
+
+@end
+
+@option rotate_the_troops
+@label 批准轮换：滩头部队下来休整
+@hint 冬季德国人不会登陆。人力会缓过来。
+@effects
+  body.energy += 0
+  stat.national_will += 1
+  people.portal.trust += 2
+  people.ismay.trust += 2
+  mind.stress -= 2
+  diary.add "海狮推迟。我批准滩头部队轮换休整。"
+@end
+
+@option hold_the_line
+@label 不换：警戒不能松
+@hint 人会继续损耗。报表上还是"病假"。
+@effects
+  mind.stress += 3
+  people.ismay.resentment += 2
+  mind.meaning_sources.duty += 0.03
+  diary.add "滩头部队没有轮换。伊斯梅说，报表上还是"病假"。"
+@end
+
+# ---------------- 1941：克里特与叙利亚 ----------------
+
+@scene echo_crete_fleet_first
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast cunningham somerville
+@when flag.crete_fleet_first && flagdays.crete_fleet_first >= 6 && flagdays.crete_fleet_first <= 60
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你选了舰队优先：只留岸上部队。"
+@brief "坎宁安发来一封电报。字数不多。"
+
+@text
+地图室。坎宁安的电报放在你手边。
+
+> 坎宁安（电报）：「舰队已按令撤出。岛上部队尚在。」
+
+萨默维尔站在海图旁边。
+
+> 萨默维尔：首相，舰队撤出来的时候，德国人的飞机一直在头上。
+> 丘吉尔：损失呢？
+> 萨默维尔：两条驱逐舰沉了。一条巡洋舰重创。
+
+他把海图上的克里特岛指给你看。
+
+> 萨默维尔：岛上有四万多人。舰队一撤，他们就只能走山路，或者等着被俘。
+> 丘吉尔：我知道。
+> 萨默维尔：我不是说这个决定错。我是说，岛上的人现在知道我们走了。
+
+@end
+
+@option send_the_fleet_back
+@label 让舰队再回去一趟：能接多少接多少
+@hint 海军要再赔一次。德国人的飞机还在那里。
+@effects
+  stat.naval -= 0.05
+  war.naval.escorts -= 6
+  people.cunningham.trust += 3
+  mind.stress += 5
+  mind.meaning_sources.friendship += 0.03
+  diary.add "舰队撤出了克里特。我让坎宁安再回去一趟。"
+@end
+
+@option accept_it
+@label 不再派：舰队不能毁在岛上
+@hint 岛上的人会知道。也会记住。
+@effects
+  mind.loss += 0.8
+  mind.stress += 4
+  people.cunningham.resentment += 2
+  diary.add "舰队没有再回克里特。"
+@end
+
+@scene echo_crete_counter
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.crete_counter && flagdays.crete_counter >= 5 && flagdays.crete_counter <= 50
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你下令立刻反冲击：用伞兵对伞兵。"
+@brief "二十四小时后，伊斯梅带来一份战报。"
+
+@text
+地图室。伊斯梅把战报摆在你面前，纸上有两处涂改。
+
+> 伊斯梅：反冲击打了一天一夜。
+> 丘吉尔：结果？
+> 伊斯梅：马莱迈机场我们拿回来了半天。
+
+布鲁克在另一头。
+
+> 艾伦·布鲁克：然后德国人又空投了一个团。
+> 伊斯梅：是。他们落地的时候，我们的人正在挖工事。
+> 艾伦·布鲁克：首相，反冲击本身没有错。
+
+他停了一下。
+
+> 艾伦·布鲁克：错的是我们以为空降兵落地以后没有重炮。他们有补给机。
+
+@end
+
+@option learn_the_lesson
+@label 记下：空降兵落地后四十八小时最脆弱
+@hint 一条教训。它会在诺曼底被用上。
+@effects
+  mind.insight += 0.04
+  stat.intelligence += 1
+  people.alan_brooke.trust += 2
+  mind.stress += 3
+  diary.add "克里特的反冲击打了一天一夜。教训：空降兵落地后四十八小时最脆弱。"
+@end
+
+@option press_on
+@label 继续反冲击：再压一次
+@hint 岛上的人会多打一天。也会多死一天。
+@effects
+  stat.naval -= 0.02
+  mind.loss += 0.5
+  mind.stress += 4
+  people.alan_brooke.resentment += 2
+  diary.add "我下令在克里特再压一次反冲击。"
+@end
+
+@scene echo_crete_evacuated
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast cunningham ismay
+@when flag.crete_evacuated && flagdays.crete_evacuated >= 6 && flagdays.crete_evacuated <= 60
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你下令全面撤离：能接走多少接走多少。"
+@brief "接走的人到了亚历山大。留下的人还在山上。"
+
+@text
+地图室。伊斯梅把名单推到桌子中间。
+
+> 伊斯梅：这是接出来的。这是没接出来的。
+
+坎宁安的电报压在下面。
+
+> 坎宁安（电报）：「舰队已完成撤离。岛上的新西兰部队未能全部撤出。」
+> 丘吉尔：留下多少人？
+> 伊斯梅：具体数字要等岛上的人出来。
+# TODO-VERIFY: 克里特撤离与被俘人数
+
+他又抽出第二页。
+
+> 伊斯梅：首相，我们救出来的人里，有一个营是新西兰人。他们上岸的时候一句话也没说。
+> 丘吉尔：他们说什么？
+> 伊斯梅：他们说，岛上还有他们的人。
+
+@end
+
+@option record_the_names
+@label 让陆军部把留下的部队番号记下来
+@hint 一份名单。战后会有人要看。
+@effects
+  mind.meaning_sources.friendship += 0.03
+  mind.loss += 0.4
+  people.ismay.trust += 2
+  diary.add "克里特留下的部队，我让陆军部把番号记下来。"
+@end
+
+@option move_on
+@label 不再提：下一场仗更重要
+@hint 你会记得那两份名单。不会有人问起。
+@effects
+  mind.loss += 0.6
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "克里特的事我没有再提。"
+@end
+
+@scene echo_syria_invaded
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast de_gaulle wavell
+@when flag.syria_invaded && flagdays.syria_invaded >= 14 && flagdays.syria_invaded <= 90
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你批准了"输出者行动"：英军与自由法国部队联合进攻叙利亚。"
+@brief "法国人在打法国的维希军。"
+
+@text
+地图室。韦维尔的电报搁在桌上。
+
+> 韦维尔（电报）：「大马士革已占。维希军仍在抵抗。」
+> 戴高乐：首相，我的人在叙利亚打的是法国人。
+> 丘吉尔：我知道。
+> 戴高乐：您知道他们怎么称呼我们吗？他们叫我们"英国人的雇佣兵"。
+
+他停了一下。
+
+> 戴高乐：更难听的话还在后头——他们说得对。
+> 戴高乐：没有英国的飞机和大炮，我们进不去大马士革。
+
+韦维尔的第二封电报压在上面。
+
+> 戴高乐：首相，我要的不是道歉。我要的是：仗打完以后，叙利亚归自由法国。
+
+@end
+
+@option promise_syria
+@label 答应他：战后叙利亚归自由法国
+@hint 一句承诺。外交部会有意见。
+@effects
+  stat.free_france += 4
+  people.de_gaulle.trust += 5
+  people.eden.resentment += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "戴高乐要叙利亚。我答应了：战后归自由法国。"
+@end
+
+@option defer_the_question
+@label 推后：等仗打完再说
+@hint 他会接受。他会把这句话记很久。
+@effects
+  people.de_gaulle.resentment += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "叙利亚的归属我推到了战后。"
+@end
+
+# ---------------- 罗盘行动 ----------------
+
+@scene echo_compass_expanded
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast wavell o_connor ismay
+@when flag.compass_expanded && flagdays.compass_expanded >= 12 && flagdays.compass_expanded <= 110
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你把目标扩大到班加西。一千公里的补给线。"
+@brief "奥康纳发来一封电报，说的不是胜利。"
+
+@text
+地图室。奥康纳的电报摊在桌上。
+
+> 奥康纳（电报）：「已抵班加西。补给线自图卜鲁格延伸七百余公里。」
+> 丘吉尔：他说什么？
+> 伊斯梅：他说，他的卡车不够了。
+
+韦维尔在另一头看地图。
+
+> 韦维尔：首相，班加西拿下来以后，意大利人退到了的黎波里。
+> 韦维尔：再往前，港口不够用。
+> 丘吉尔：需要多少船？
+> 韦维尔：不是船。是卡车。卡车要油，油要船运，船要护航。
+
+他把地图卷起来一半。
+
+> 韦维尔：我不是在说这个决定错。我是在说，这个决定现在每走一步，都在花别人的钱。
+
+@end
+
+@option prioritise_trucks
+@label 把卡车和油料优先给中东
+@hint 大西洋的护航会再少几艘。
+@effects
+  war.theater.middle_east.strength += 0.1
+  war.naval.escorts -= 4
+  people.wavell.trust += 2
+  mind.stress += 3
+  diary.add "罗盘行动打到了班加西。我把卡车和油料优先给了中东。"
+@end
+
+@option hold_at_tobruk
+@label 就地转入防御：不再往前
+@hint 奥康纳会失望。补给线会短一半。
+@effects
+  people.o_connor.resentment += 2
+  war.theater.middle_east.strength += 0.05
+  mind.meaning_sources.duty += 0.02
+  diary.add "罗盘行动在班加西停下。我让奥康纳就地转入防御。"
+@end
+
+# ---------------- 图卜鲁格 ----------------
+
+@scene echo_tobruk_last_man
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast wavell ismay
+@when flag.tobruk_last_man && flagdays.tobruk_last_man >= 14 && flagdays.tobruk_last_man <= 130
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在下院宣布：图卜鲁格死守，战至最后一人，最后一发子弹。"
+@brief "守军的回电到了。只有一句话。"
+
+@text
+地图室。伊斯梅把一封电报放在你手边。
+
+> 伊斯梅：图卜鲁格守军的回电。
+> 丘吉尔：念。
+> 伊斯梅：「遵命。」
+
+韦维尔站在海图旁边。
+
+> 韦维尔：首相，他们守了二十六天。补给靠驱逐舰夜里送。
+> 韦维尔：每送一次，海军就要冒一次险。
+> 丘吉尔：海军愿意吗？
+> 韦维尔：海军愿意。他们只问一句话：城里的人还能撑多久。
+
+伊斯梅把另一张纸推过来。
+
+> 伊斯梅：这是守军的口粮表。按现在的量，还能撑三个星期。
+> 伊斯梅：三个星期以后，就要靠驱逐舰了。
+
+@end
+
+@option keep_the_rations
+@label 让海军部按周送补给，不问代价
+@hint 驱逐舰会损失。城里的人会活着。
+@effects
+  war.naval.escorts -= 5
+  stat.national_will += 2
+  people.wavell.trust += 3
+  mind.stress += 4
+  diary.add "图卜鲁格的口粮还能撑三个星期。我让海军按周送补给。"
+@end
+
+@option prepare_relief
+@label 让韦维尔准备一次解围行动
+@hint 沙漠里要穿过敌人的防线。准备要时间。
+@effects
+  people.wavell.respect += 2
+  war.theater.middle_east.strength -= 0.05
+  mind.meaning_sources.destiny += 0.02
+  diary.add "我让韦维尔准备解围图卜鲁格。"
+@end
+
+# ---------------- 1942：加扎拉与阿拉曼 ----------------
+
+@scene echo_gazala_retreat
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast ritchie alan_brooke
+@when flag.gazala_retreat && flagdays.gazala_retreat >= 8 && flagdays.gazala_retreat <= 70
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你同意退向埃及：保住集团军，丢掉整个昔兰尼加。"
+@brief "撤退的路上，图卜鲁格被绕过去了。"
+
+@text
+地图室。布鲁克把一张地图摊开。
+
+> 艾伦·布鲁克：首相，集团军退过了埃及边境。
+> 丘吉尔：图卜鲁格呢？
+> 艾伦·布鲁克：留在后面了。
+
+里奇尔的电报压在地图角上。
+
+> 里奇尔（电报）：「德军已切断图卜鲁格至亚历山大的公路。」
+> 艾伦·布鲁克：图卜鲁格现在是一座孤城。城里有一个师。
+
+他用铅笔在地图上画了一个圈。
+
+> 艾伦·布鲁克：首相，我们保住了集团军。这是这个决定的目的。
+> 艾伦·布鲁克：代价是，我们把一个师留在了后面。
+
+@end
+
+@option order_a_breakout
+@label 命令图卜鲁格突围：往南走
+@hint 突围会损失一半人。不突围就是被俘。
+@effects
+  mind.loss += 0.8
+  mind.stress += 6
+  stat.national_will += 1
+  people.ritchie.resentment += 2
+  diary.add "图卜鲁格被绕过去了。我下令突围。"
+@end
+
+@option hold_the_fort
+@label 不突围：守住等反攻
+@hint 那个师会等到八月。或者等不到。
+@effects
+  mind.loss += 0.5
+  mind.stress += 5
+  mind.meaning_sources.duty += 0.03
+  diary.add "图卜鲁格的守军没有突围。我让他们守住等反攻。"
+@end
+
+@scene echo_alamein_pressed
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast montgomery alan_brooke
+@when flag.alamein_pressed && flagdays.alamein_pressed >= 4 && flagdays.alamein_pressed <= 50
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你催了进度：每多一天，德军就多修一道防线。"
+@brief "蒙哥马利的回电是当天到的。"
+
+@text
+地图室。蒙哥马利的回电摆在你面前。
+
+> 蒙哥马利（电报）：「攻势按计划进行。催促无益。」
+> 艾伦·布鲁克：首相，他用的是"无益"这个词。
+> 丘吉尔：我看到了。
+
+布鲁克把另一份文件放在旁边。
+
+> 艾伦·布鲁克：这是他昨天送来的作战计划。计划里写着：十月三十日以前不发动全面进攻。
+> 丘吉尔：他写的是"不早于"。
+> 艾伦·布鲁克：他写的是"不早于"。
+
+他停了一下。
+
+> 艾伦·布鲁克：首相，他的计划和您的电报没有冲突。他只是不打算改。
+> 艾伦·布鲁克：我要提醒一句：现在换计划，前面的准备工作就白做了。
+
+@end
+
+@option accept_his_pace
+@label 不再催：按他的计划来
+@hint 蒙哥马利会松一口气。斯大林会继续问。
+@effects
+  people.montgomery.trust += 4
+  people.alan_brooke.trust += 2
+  mind.stress -= 2
+  diary.add "蒙哥马利回电：催促无益。我不再催了。"
+@end
+
+@option press_once_more
+@label 再催一次：措辞加重
+@hint 他会再回一封更短的电报。
+@effects
+  people.montgomery.resentment += 3
+  mind.stress += 3
+  stat.ussr += 1
+  diary.add "我又给蒙哥马利发了一封电报，措辞更重。"
+@end
+
+# ---------------- 轰炸 ----------------
+
+@scene echo_bombing_precision
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast lindemann portal
+@when flag.bombing_precision && flagdays.bombing_precision >= 16 && flagdays.bombing_precision <= 140
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你坚持精确轰炸：加装导航设备、换目标体系。"
+@brief "林德曼带来一份新装的试飞报告。"
+
+@text
+书房。林德曼把一份试飞报告推到桌子中间。
+
+> 教授：首相，新装的导航设备上周试飞了。
+> 丘吉尔：效果？
+> 教授：夜里投弹，误差从一英里降到三分之一英里。
+# TODO-VERIFY: 导航设备改进的时间与效果
+> 波特尔：设备要装三个月。三个月里，我们的轰炸机还是按老办法飞。
+
+林德曼推了推眼镜。
+
+> 教授：换了设备以后，飞行员要重新训练。
+> 丘吉尔：训练多久？
+> 教授：六个星期。
+
+波特尔把报告翻到最后一页。
+
+> 波特尔：首相，这六个月里，我们的战果会很难看。报纸会问为什么。
+
+@end
+
+@option keep_the_programme
+@label 顶住：六个月难看，换以后的准
+@hint 报纸会骂。也会有人写进战后。
+@effects
+  stat.air_defense += 2
+  mind.meaning_sources.civilization += 0.04
+  headline.press -= 2
+  people.lindemann.trust += 3
+  mind.stress += 3
+  diary.add "精确轰炸的导航设备要装三个月、训练六个星期。我顶住了。"
+@end
+
+@option compromise
+@label 折中：一半机组改装，一半照旧
+@hint 两边都不满意。
+@effects
+  stat.air_defense += 1
+  people.lindemann.resentment += 2
+  people.portal.trust += 1
+  diary.add "导航设备改装改成一半机组。"
+@end
+
+@scene echo_area_bombing_rejected
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast harris attlee
+@when flag.area_bombing_rejected && flagdays.area_bombing_rejected >= 12 && flagdays.area_bombing_rejected <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你拒绝了区域轰炸：继续精确轰炸，加装导航设备。"
+@brief "哈里斯把一份德国城市名单放在你面前。"
+
+@text
+内阁会议室。哈里斯把一张纸搁在桌上。上面是城市和工厂的名字。
+
+> 哈里斯：首相，这是德国三十座城市的工业密度图。
+> 丘吉尔：你要我照着炸。
+> 哈里斯：我要您看一眼。精确轰炸打的是工厂。工厂会搬走。
+> 哈里斯：城市搬不走。
+
+艾德礼在另一头。
+
+> 艾德礼：将军，您说的"城市搬不走"，指的是房子还是人？
+> 哈里斯：两者都是。
+
+艾德礼把那张纸翻过来。
+
+> 艾德礼：首相，我不是在替德国人说话。我是在替战后说话。
+> 艾德礼：战后我们要在德国重建。到那时候，这张纸会被拿出来。
+
+@end
+
+@option hold_the_line
+@label 坚持精确轰炸：这张纸不进档案
+@hint 哈里斯会继续争。你会睡得着。
+@effects
+  mind.meaning_sources.civilization += 0.05
+  people.harris.resentment += 4
+  people.attlee.trust += 3
+  mind.stress += 4
+  diary.add "哈里斯把德国三十座城市的工业密度图放在我面前。我坚持精确轰炸。"
+@end
+
+@option review_later
+@label 让参谋部再评估一次
+@hint 评估会拖三个月。哈里斯会继续准备。
+@effects
+  people.harris.trust += 2
+  people.attlee.resentment += 2
+  mind.stress += 2
+  diary.add "区域轰炸的事，我让参谋部再评估一次。"
+@end
+
+# ---------------- 新加坡与迪耶普 ----------------
+
+@scene echo_singapore_announced
+@kind daily
+@level B
+@place commons_chamber
+@cg commons_chamber
+@music theme_darkest_hour
+@cast attlee morrison
+@when flag.singapore_announced && flagdays.singapore_announced >= 6 && flagdays.singapore_announced <= 70
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你在下院如实说明了新加坡的陷落。"
+@brief "下院没有为难你。后排有人哭。"
+
+@text
+下院。休会。艾德礼从后排走过来。
+
+> 艾德礼：首相，今天没有人攻击您。
+> 丘吉尔：我知道。
+> 艾德礼：因为他们都在听。
+
+莫里森在旁边，手里是一份名单。
+
+> 莫里森：这是今天递上来的问题。三十一个。
+> 丘吉尔：问什么？
+> 莫里森：问的是同一个：为什么不早点增援。
+
+艾德礼把其中一张抽出来。
+
+> 艾德礼：这一张是工党后座写的。他问的是："如果当初派的是一艘航母，而不是两艘战列舰？"
+> 丘吉尔：答案是：没有人问过我。
+> 艾德礼：首相，这句话不要在议会上说。
+
+@end
+
+@option answer_in_commons
+@label 照实回答：没有人问过我
+@hint 海军部会记恨。议会会记住你的坦率。
+@effects
+  headline.commons += 2
+  headline.press += 2
+  people.pound.resentment += 3
+  mind.meaning_sources.civilization += 0.03
+  mind.stress += 3
+  diary.add "新加坡的质询我照实回答了：没有人问过我。"
+@end
+
+@option let_attlee_handle
+@label 让艾德礼去答
+@hint 他会答得比你软。也会答得更稳。
+@effects
+  people.attlee.trust += 3
+  headline.commons += 1
+  mind.stress -= 2
+  diary.add "新加坡的质询交给艾德礼去答。"
+@end
+
+@scene echo_singapore_inquiry
+@kind daily
+@level B
+@place cabinet_room
+@cg cabinet_room
+@music theme_politics
+@cast attlee bevin
+@when flag.singapore_inquiry && flagdays.singapore_inquiry >= 16 && flagdays.singapore_inquiry <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你成立了调查委员会。责任要有人承担。"
+@brief "委员会的报告先到了你的桌上。"
+
+@text
+内阁会议室。艾德礼把一份报告摊在桌上。封面上印着"机密"。
+
+> 艾德礼：委员会的报告。结论有三条。
+> 丘吉尔：念第一条。
+> 艾德礼：增援不足。派去的两艘战列舰没有航空掩护。
+> 丘吉尔：第二条。
+> 艾德礼：决策过程没有留下书面记录。
+
+贝文在另一头。
+
+> 贝文：第三条写的是：首相本人曾要求增派航空母舰，未获执行。
+> 丘吉尔：这是事实。
+> 贝文：首相，第三条要是公开，您就没事了。
+> 贝文：要是不公开，将来有人会拿前两条说事。
+
+@end
+
+@option publish_in_full
+@label 全文公布：包括第三条
+@hint 海军部会难堪。你会清白。
+@effects
+  headline.commons += 3
+  headline.press += 2
+  people.pound.resentment += 4
+  people.attlee.trust += 3
+  mind.stress -= 2
+  diary.add "新加坡调查委员会的报告全文公布，包括提到我的那一条。"
+@end
+
+@option publish_a_summary
+@label 只公布结论摘要
+@hint 体面。也会有人继续问。
+@effects
+  people.attlee.resentment += 2
+  mind.stress += 2
+  headline.press -= 1
+  diary.add "新加坡的报告只公布了摘要。"
+@end
+
+@scene echo_dieppe_recon
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_darkest_hour
+@cast alan_brooke ismay
+@when flag.dieppe_recon && flagdays.dieppe_recon >= 12 && flagdays.dieppe_recon <= 90
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你把迪耶普定性为"侦察性突击"。"
+@brief "加拿大人来了。他们带来一份名单。"
+
+@text
+地图室。伊斯梅把一份名单放在你手边。
+
+> 伊斯梅：加拿大第 2 师。参战六千多人。
+# TODO-VERIFY: 迪耶普加拿大部队的伤亡数字
+> 丘吉尔：回来多少？
+> 伊斯梅：不到一半。
+
+布鲁克在海图旁边。
+
+> 艾伦·布鲁克：首相，"侦察性突击"这四个字是我建议的。
+> 丘吉尔：是我同意的。
+> 艾伦·布鲁克：我知道。我要说的是另一件事：加拿大总理今天发来电报。
+> 伊斯梅：他没有抗议。他只是问，我们打算怎么跟加拿大议会解释。
+
+伊斯梅把名单翻到第二页。
+
+> 伊斯梅：第二页是军官的名字。阵亡的。
+
+@end
+
+@option write_to_ottawa
+@label 亲自给麦肯齐·金写信说明
+@hint 一封信。会花掉一个晚上。
+@effects
+  stat.dominions += 3
+  people.king.trust += 4
+  mind.meaning_sources.friendship += 0.04
+  mind.stress += 3
+  diary.add "迪耶普。我给麦肯齐·金写了一封信，说明"侦察性突击"这四个字的来历。"
+@end
+
+@option leave_it_to_the_war_office
+@label 让陆军部统一解释
+@hint 加拿大人会读陆军部的稿子。不会读你的。
+@effects
+  stat.dominions -= 1
+  people.king.resentment += 2
+  mind.stress += 2
+  diary.add "迪耶普的说明交给陆军部了。"
+@end
+
+# ---------------- 第二战场与霸王 ----------------
+
+@scene echo_second_front_refused
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden maisky
+@when flag.second_front_refused_1942 && flagdays.second_front_refused_1942 >= 10 && flagdays.second_front_refused_1942 <= 100
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你坚持：1942 年在欧洲登陆是自杀。"
+@brief "你赢了争论。迈斯基在伦敦把话说给报纸听。"
+
+@text
+书房。艾登把一份剪报摆在你面前。
+
+> 艾登：迈斯基先生今天在记者招待会上说了一句话。
+> 丘吉尔：什么话？
+> 艾登：他说，英国人"宁可等德国人打累了再动手"。
+
+你把剪报拿起来。
+
+> 艾登：首相，这是莫斯科放出来的。他们没有提我们的理由。
+> 丘吉尔：我们的理由是什么？
+> 艾登：船不够，登陆艇不够，制空权不够。
+> 丘吉尔：这些他们都知道。
+
+艾登把剪报收回去。
+
+> 艾登：他们知道，但他们不写。写了，读者会问：那么是谁的错。
+
+@end
+
+@option state_the_case_publicly
+@label 把三条理由公开讲一遍
+@hint 数字会说服一部分人。也会被骂成替自己开脱。
+@effects
+  headline.press += 2
+  headline.commons += 1
+  stat.ussr -= 1
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "我把不登陆的三条理由公开讲了：船、登陆艇、制空权。"
+@end
+
+@option say_nothing
+@label 不解释：让时间证明
+@hint 迈斯基的话会传很久。
+@effects
+  stat.ussr -= 2
+  mind.stress += 2
+  diary.add "第二战场的事我没有公开解释。"
+@end
+
+@scene echo_overlord_1942
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound ismay
+@when flag.overlord_1942_option && flagdays.overlord_1942_option >= 16 && flagdays.overlord_1942_option <= 150
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你保留了 1942 年的应急方案。两头都留着。"
+@brief "庞德把护航舰的分配表放在你桌上。"
+
+@text
+地图室。庞德把一张表推到桌子中间。
+
+> 庞德：首相，这是本月护航舰的分配。
+> 丘吉尔：两头都要顾。
+> 庞德：两头都要顾，就等于两边都少。
+
+伊斯梅站在旁边。
+
+> 伊斯梅：美国的参谋部问我们，1942 年的方案是不是还作数。
+> 丘吉尔：怎么回答？
+> 伊斯梅：照实说：作数，但没有船。
+
+庞德用铅笔在表上点了点。
+
+> 庞德：首相，我的意见是：要么把方案定死在某一天，要么把它收起来。
+> 庞德：留着它，我们每个月都要为它留船。
+
+@end
+
+@option fix_the_date_or_drop
+@label 明确告诉美方：1942 年不登陆
+@hint 一句准话。美国人会记住。
+@effects
+  stat.usa += 1
+  stat.ussr -= 1
+  people.pound.trust += 3
+  mind.stress += 2
+  diary.add "我明确告诉美方：1942 年不登陆。"
+@end
+
+@option keep_the_option
+@label 继续留着：灵活一点
+@hint 庞德每个月都会来一次。
+@effects
+  people.pound.resentment += 2
+  war.naval.escorts -= 3
+  mind.meaning_sources.destiny += 0.02
+  diary.add "1942 年的应急方案继续留着。庞德说，留着它就要留船。"
+@end
+
+# ---------------- 斯大林格勒与库尔斯克 ----------------
+
+@scene echo_uranus_congratulated
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden maisky
+@when flag.uranus_congratulated && flagdays.uranus_congratulated >= 10 && flagdays.uranus_congratulated <= 80
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你致电祝贺斯大林格勒，并要求苏方通报后续计划。"
+@brief "回电到了。没有提计划。"
+
+@text
+书房。艾登把回电搁在桌上。
+
+> 艾登：斯大林先生的回电。三十一个字。
+> 丘吉尔：他说了什么？
+> 艾登：他谢了。没有提计划。
+
+迈斯基的名字在另一份电报上。
+
+> 艾登：还有一封，是迈斯基先生通过外交渠道转来的。
+> 丘吉尔：念。
+> 艾登：他说，苏方认为没有必要向盟国通报细节。
+
+艾登把两张纸对齐。
+
+> 艾登：首相，我们祝贺了，也问了。问的结果是：以后别问。
+
+@end
+
+@option keep_asking
+@label 继续通过军事渠道问
+@hint 莫斯科会觉得英国人在盯他们。
+@effects
+  stat.ussr -= 1
+  mind.meaning_sources.friendship += 0.02
+  mind.stress += 2
+  diary.add "斯大林格勒之后，我让参谋部继续通过军事渠道问苏方计划。"
+@end
+
+@option stop_asking
+@label 不再问：各打各的
+@hint 省下电报。也省下信任。
+@effects
+  stat.ussr += 1
+  mind.meaning_sources.duty += 0.02
+  diary.add "苏方的计划我不再问了。"
+@end
+
+@scene echo_kursk_aluks
+@kind daily
+@level C
+@place cabinet_room
+@cg cabinet_room
+@music theme_war
+@cast lindemann portal
+@when flag.kursk_aluks && flagdays.kursk_aluks >= 12 && flagdays.kursk_aluks <= 110
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你给莫斯科送了铝和航空器材。"
+@brief "仓库空了。轰炸机司令部来要货。"
+
+@text
+内阁会议室。波特尔把一份请领单摊在桌上。
+
+> 波特尔：首相，我们送出去的铝，是轰炸机司令部下个月的备料。
+> 丘吉尔：俄国人的飞机也在天上飞。
+> 波特尔：我知道。我只是要说，下个月我们的轰炸机要少飞两个晚上。
+
+林德曼推了推眼镜。
+
+> 教授：首相，铝土矿从哪儿来，您知道吗？
+> 丘吉尔：加拿大。
+> 教授：加拿大。船要走大西洋。
+
+波特尔把请领单收回。
+
+> 波特尔：我不是要您把铝要回来。我是要您知道，这个月少飞的这两个晚上，是谁的决定。
+
+@end
+
+@option accept_the_shortfall
+@label 接受：轰炸机少飞两个晚上
+@hint 斯大林会记得。波特尔会记得。
+@effects
+  stat.ussr += 3
+  people.stalin.trust += 2
+  people.portal.resentment += 2
+  mind.meaning_sources.friendship += 0.03
+  diary.add "给莫斯科的铝让轰炸机少飞两个晚上。我没有把铝要回来。"
+@end
+
+@option replace_it
+@label 从加拿大追加一船铝土矿
+@hint 船要走大西洋。护航舰又要抽。
+@effects
+  war.naval.escorts -= 3
+  people.portal.trust += 2
+  stat.ussr += 1
+  mind.stress += 2
+  diary.add "我让加拿大追加一船铝土矿。"
+@end
+
+# ---------------- 合金管 ----------------
+
+@scene echo_tube_alloys_full
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast lindemann anderson
+@when flag.tube_alloys_full && flagdays.tube_alloys_full >= 20 && flagdays.tube_alloys_full <= 160
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你决定全力推进英国本土计划。工厂要电、要钢、要人。"
+@brief "安德森把三个部门的请领单放在一张桌上。"
+
+@text
+书房。安德森把三张请领单摊在你面前。
+
+> 安德森：首相，电、钢、人。三家都在要。
+> 丘吉尔：他们要多少？
+> 安德森：合金管要的电，等于一个中等城市。
+
+林德曼站在窗边。
+
+> 教授：首相，我们现在做的只是分离。要到武器，还差很多年。
+> 丘吉尔：那就更该早开始。
+> 安德森：可是这三年里，钢和电不会去别处。
+
+他把单子叠成一摞。
+
+> 安德森：我不反对这个决定。我反对的是没有人告诉其他两家：这三年的钢去哪儿了。
+
+@end
+
+@option explain_to_cabinet
+@label 在内阁说明：这三年的钢去哪儿
+@hint 会有人反对。也会有人不再问。
+@effects
+  mind.meaning_sources.destiny += 0.04
+  people.anderson.trust += 3
+  politics.cabinet_unity -= 1
+  mind.stress += 3
+  diary.add "合金管计划要的电等于一个中等城市。我在内阁说明了这件事。"
+@end
+
+@option keep_it_quiet
+@label 不说：让它占着
+@hint 三年以后会有人问。
+@effects
+  people.anderson.resentment += 2
+  mind.meaning_sources.destiny += 0.02
+  diary.add "合金管计划占用的钢和电，我没有在内阁说明。"
+@end
+
+# ---------------- 普洛耶什蒂 ----------------
+
+@scene echo_ploesti_stop
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast harris harriman
+@when flag.ploesti_stop && flagdays.ploesti_stop >= 6 && flagdays.ploesti_stop <= 60
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你劝美国人停手，改打别处。"
+@brief "哈里曼把华盛顿的回电放在你桌上。"
+
+@text
+地图室。哈里曼把一份回电摆在你面前。
+
+> 哈里曼：首相，华盛顿的答复。
+> 丘吉尔：念。
+> 哈里曼：「行动已经执行。」
+
+哈里斯在海图旁边。
+
+> 哈里斯：他们昨天就飞了。
+# TODO-VERIFY: 普洛耶什蒂行动的执行日期
+> 哈里曼：损失很大。低空进入，油田没有炸掉多少。
+> 丘吉尔：我劝过他们。
+> 哈里曼：我知道您劝过。我也知道他们为什么没有听。
+
+他把回电翻过来。
+
+> 哈里曼：首相，我要把话说清楚：现在去要美国人解释，英国人会被认为是在替自己省钱。
+> 哈里曼：他们不会听。而且这句话会留在华盛顿。
+
+@end
+
+@option send_help_anyway
+@label 不提这件事：把我们的情报整理一份送过去
+@hint 不争对错，只给下一轮行动的东西。
+@effects
+  stat.usa += 2
+  people.harriman.trust += 3
+  stat.intelligence += 1
+  mind.meaning_sources.friendship += 0.03
+  diary.add "普洛耶什蒂我没有再提。我让人把油田的侦察照片整理一份送了过去。"
+@end
+
+@option press_the_point
+@label 再提一次：说明我们是为他们好
+@hint 华盛顿会记住这句话。
+@effects
+  stat.usa -= 2
+  people.harriman.resentment += 3
+  mind.stress += 3
+  diary.add "普洛耶什蒂的事我又向华盛顿提了一次。"
+@end
+
+# ---------------- 开罗与缅甸 ----------------
+
+@scene echo_cairo_defer
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden chiang
+@when flag.cairo_defer && flagdays.cairo_defer >= 10 && flagdays.cairo_defer <= 100
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你推迟了决定：等德黑兰与斯大林谈完再定。"
+@brief "蒋介石在开罗等到了你的答复。"
+
+@text
+书房。艾登把一份会谈记录推到桌子中间。
+
+> 艾登：委员长今天说了一句话。
+> 丘吉尔：他说什么？
+> 艾登：他说，中国已经等了六年。
+
+他停了一下。
+
+> 艾登：首相，"海盗"行动现在没有船。地中海的登陆艇要留给欧洲。
+> 丘吉尔：我知道。
+> 艾登：可是我在开罗不能这么说。我只能说：再等一等。
+
+艾登把记录翻到最后一页。
+
+> 艾登：他说，他会把这句话带回重庆。
+> 丘吉尔：他会怎么跟重庆说？
+> 艾登：他会说，英国人让我们再等。
+
+@end
+
+@option offer_air_lift
+@label 改提空运：把物资从印度翻山送进去
+@hint 运输机不够。缅甸的雨季快到了。
+@effects
+  stat.india += 2
+  people.chiang.trust += 2
+  war.air.losses_week += 4
+  mind.stress += 3
+  diary.add "开罗的登陆承诺推后了。我改提空运。"
+@end
+
+@option hold_the_line
+@label 不改口：欧洲优先
+@hint 蒋介石会把这句话带回重庆。
+@effects
+  stat.india -= 2
+  people.chiang.resentment += 4
+  mind.meaning_sources.duty += 0.03
+  diary.add "开罗的事我没有改口。艾登说，他会说英国人让我们再等。"
+@end
+
+@scene echo_chindit_expanded
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast slim wingate
+@when flag.chindit_expanded && flagdays.chindit_expanded >= 16 && flagdays.chindit_expanded <= 150
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你支持温盖特：扩大钦迪特，靠空运在缅甸作战。"
+@brief "斯利姆带来一份运输机分配表。"
+
+@text
+地图室。斯利姆把一张表搁在桌上。
+
+> 斯利姆：首相，这是下个月的运输机分配。
+> 丘吉尔：钦迪特要多少？
+> 斯利姆：一半。
+
+温盖特站在旁边。他没有看那张表。
+
+> 温盖特：将军，我的人靠空运吃饭。没有运输机，就没有钦迪特。
+> 斯利姆：我知道。我也知道驼峰航线上的运输机，每天都在往下掉。
+> 温盖特：那就多派几架。
+
+斯利姆把表推到你面前。
+
+> 斯利姆：首相，运输机给缅甸，地中海就要少一个中队的补给。
+> 斯利姆：这不是我一个人的事。是整个印度的事。
+
+@end
+
+@option back_wingate
+@label 照温盖特说的办：运输机优先给缅甸
+@hint 地中海会少一个中队。缅甸会多一支队伍。
+@effects
+  stat.india += 3
+  people.wingate.trust += 4
+  people.slim.resentment += 2
+  war.theater.mediterranean.strength -= 0.05
+  diary.add "运输机优先给了缅甸。斯利姆说，地中海要少一个中队。"
+@end
+
+@option split_the_difference
+@label 折中：一半给缅甸
+@hint 两边都不够用。
+@effects
+  people.wingate.resentment += 2
+  people.slim.trust += 1
+  mind.stress += 2
+  diary.add "运输机缅甸和地中海各一半。"
+@end
+
+# ---------------- 萨莱诺与那不勒斯 ----------------
+
+@scene echo_salerno_reinforced
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast cunningham alexander
+@when flag.salerno_reinforced && flagdays.salerno_reinforced >= 4 && flagdays.salerno_reinforced <= 50
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你把预备队全部压上了萨莱诺。滩头撑住了。"
+@brief "坎宁安发来一封关于舰队的电报。"
+
+@text
+地图室。坎宁安的电报摊在桌上。
+
+> 坎宁安（电报）：「滩头已稳。舰队在滩头外海维持火力支援。」
+> 亚历山大：首相，预备队上去以后，德国人退了。
+
+他指着海图。
+
+> 亚历山大：可是舰队现在每天都在滩头外面顶着。德国人的飞机从那不勒斯起飞，二十分钟就到。
+> 丘吉尔：舰队撑得住吗？
+> 亚历山大：撑得住。代价是船。
+
+坎宁安的第二封电报压在下面。
+
+> 亚历山大：首相，我不是在抱怨。预备队不上，滩头就丢了。
+> 亚历山大：我只是要您知道：现在每一天，海军都在替陆军挡。
+
+@end
+
+@option acknowledge_the_navy
+@label 给地中海舰队发一份嘉奖电
+@hint 一封电报。船不会少。
+@effects
+  people.cunningham.trust += 4
+  stat.naval += 0.03
+  mind.meaning_sources.friendship += 0.03
+  diary.add "萨莱诺的滩头稳住了。我给地中海舰队发了嘉奖电。"
+@end
+
+@option shift_fire_support
+@label 让空军接手对地支援，舰队后撤
+@hint 飞机不够。滩头的火力会弱。
+@effects
+  war.naval.escorts += 3
+  stat.air_defense -= 1
+  people.alexander.resentment += 2
+  diary.add "我让空军接手萨莱诺的对地支援，舰队后撤。"
+@end
+
+@scene echo_naples_push
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alexander ismay
+@when flag.naples_push_north && flagdays.naples_push_north >= 10 && flagdays.naples_push_north <= 70
+@once
+@weight 360
+@cooldown 9999
+
+@brief "你下令不停步：立刻向沃尔图尔诺河推进。"
+@brief "补给线还挂在萨莱诺。"
+
+@text
+地图室。伊斯梅把一份补给报告放在你手边。
+
+> 伊斯梅：首相，那不勒斯港还在修。德国人走的时候把码头炸了。
+> 丘吉尔：修好要多久？
+> 伊斯梅：六个星期。
+
+亚历山大在海图旁边。
+
+> 亚历山大：部队已经过了那不勒斯。补给现在从萨莱诺用卡车拉。
+> 伊斯梅：一趟两百公里。
+> 亚历山大：而且是冬天。
+
+他把地图上那条线指给你看。
+
+> 亚历山大：首相，再往前三十公里就是沃尔图尔诺河。河对岸有工事。
+> 亚历山大：我的看法是：停一停，把港口修好。
+> 丘吉尔：德国人也在修。
+
+@end
+
+@option let_them_stop
+@label 同意停下：先修港口
+@hint 德国人会多修两周工事。我们会多一条补给线。
+@effects
+  people.alexander.trust += 3
+  war.theater.mediterranean.strength += 0.05
+  mind.stress -= 2
+  diary.add "那不勒斯以北的推进停下了。港口先修。"
+@end
+
+@option keep_pushing
+@label 不停：抢在德国人修好之前
+@hint 卡车会在泥里陷住。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.destiny += 0.02
+  people.alexander.resentment += 3
+  war.theater.mediterranean.strength -= 0.05
+  diary.add "我坚持向沃尔图尔诺河推进。"
+@end
+
+# ---------------- 柏林 ----------------
+
+@scene echo_berlin_hold_back
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast colville portal
+@when flag.berlin_hold_back && flagdays.berlin_hold_back >= 10 && flagdays.berlin_hold_back <= 80
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你忍下了那口气：不炸柏林。"
+@brief "德国人明天照样来。"
+
+@text
+书房。波特尔把一份战报摆在你面前。
+
+> 波特尔：首相，柏林我们没有去。德国人的广播今天说，柏林是安全的。
+> 丘吉尔：让他们说。
+> 波特尔：可是有一件事。德国人把话说得太满了。
+
+柯尔维尔在门边。
+
+> 柯尔维尔：首相，德国人的广播里有一句："英国人不敢来。"
+> 丘吉尔：他们是在激我。
+> 柯尔维尔：我知道。
+
+波特尔把战报翻过来。
+
+> 波特尔：首相，飞行员里有几个是伦敦人。他们的家在东区。
+> 波特尔：他们不会说这件事。他们只是每次出航都问一句：今天去柏林吗。
+
+@end
+
+@option explain_to_the_crews
+@label 让波特尔向机组解释为什么不去
+@hint 解释得通。也会有人不满意。
+@effects
+  people.portal.trust += 2
+  mind.meaning_sources.duty += 0.03
+  mind.stress += 3
+  diary.add "我让波特尔向机组解释为什么不去柏林。飞行员里有人家在东区。"
+@end
+
+@option change_your_mind
+@label 改主意：下一次去柏林
+@hint 你会出一口气。也会赔上机组。
+@effects
+  flag.berlin_hold_back = false
+  war.air.losses_week += 8
+  headline.public += 3
+  mind.meaning_sources.destiny += 0.03
+  diary.add "我改主意了：下一次去柏林。"
+@end
+
+@scene echo_berlin_industrial
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast lindemann portal
+@when flag.berlin_industrial && flagdays.berlin_industrial >= 12 && flagdays.berlin_industrial <= 110
+@once
+@weight 340
+@cooldown 9999
+
+@brief "你改炸工业目标：合成油厂和轴承厂。"
+@brief "没有人会因此记住这一天。"
+
+@text
+书房。林德曼把一张照片推到桌子中间。上面是油厂。
+
+> 教授：首相，这是合成油厂。炸掉它，德国人的飞机少一半油。
+> 丘吉尔：需要多少架次？
+> 教授：按现在的精度，三百架次。
+
+波特尔在旁边。
+
+> 波特尔：三百架次是打柏林的两倍。
+> 教授：因为柏林只有一座城市，油厂分散在七个地方。
+> 波特尔：而且七个地方都有防空。
+
+林德曼推了推眼镜。
+
+> 教授：首相，打柏林是出一口气。打油厂是打德国的战争机器。
+> 教授：可是报纸不会登油厂。报纸只登柏林。
+
+@end
+
+@option stay_the_course
+@label 坚持炸油厂
+@hint 战果来得很慢。也会很实在。
+@effects
+  stat.air_defense += 1
+  war.air.losses_week += 6
+  people.lindemann.trust += 3
+  mind.meaning_sources.duty += 0.03
+  diary.add "我坚持炸合成油厂。林德曼说，报纸不会登油厂。"
+@end
+
+@option split_the_target_list
+@label 一半炸油厂，一半炸柏林
+@hint 两样都要。两样都不够。
+@effects
+  headline.public += 2
+  people.lindemann.resentment += 2
+  mind.stress += 2
+  diary.add "目标表改了一半油厂一半柏林。"
+@end

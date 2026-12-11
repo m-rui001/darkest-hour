@@ -1,0 +1,59 @@
+# 构建产物
+core/build*/
+frontend/dist*/
+frontend/node_modules/
+node_modules/
+*.exe
+*.obj
+*.o
+*.a
+WebView2Loader.dll
+
+# 运行期数据（存档、截图、日志、调试状态）
+saves/
+shots/
+scratch/
+.dbg_saves/
+.dbg_state.json
+.dbg_serve.log
+.pi/
+*.log
+cap.txt
+cap1.txt
+profiles.txt
+state_t5.json
+t5_*
+
+# 本机工作记录与一次性脚本（不属于工程）
+MEMORY.md
+scratch_clean.py
+tools/_*
+!tools/_no_ledger.py
+!tools/_scan_patterns.py
+!tools/_illust_prompts*.json
+!tools/_portrait_prompts.json
+tools/assets/_*
+tools/agents/
+tools/mapgen/cache/
+tools/_wiki*/
+tools/_t7_bak/
+
+# 素材管线的工作目录与原始素材（成品与授权登记在 assets/ 下）
+assets/_backup/
+assets/_contact/
+assets/_gen/
+assets/music/_old/
+assets/raw/**/*.jpg
+assets/raw/**/*.mp3
+frontend/.v4check/
+
+# 各轮开发进度日志（工作记录，不是文档）
+docs/progress_*.md
+
+# 编辑器 / 系统
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

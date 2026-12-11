@@ -1,0 +1,442 @@
+# 分支回响（四）：内政与个人生活
+# 规则同 echo_people.scn。
+
+# ---------------- 贝弗里奇报告 ----------------
+
+@scene echo_beveridge
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast attlee bevin
+@when flag.beveridge_embraced && flagdays.beveridge_embraced >= 21 && flagdays.beveridge_embraced <= 240
+@once
+@weight 400
+@cooldown 9999
+
+@brief "艾德礼和贝文一起进来。这本身就很少见。"
+@brief "他们要你把贝弗里奇报告印成白皮书。"
+
+@text
+书房。艾德礼和贝文一起进来。这本身就很少见。
+
+> 艾德礼：首相，我们要求把贝弗里奇报告印成白皮书。
+> 丘吉尔：现在？
+> 贝文：现在。报告已经印了十万份，工人在传。
+
+贝文把一张报纸放在桌上。上面是报告的摘要。
+
+> 贝文：您要是压着，工会会以为我们不想给他们。
+> 艾德礼：您要是印了，保守党后排会说这是工党的纲领。
+
+@end
+
+@option publish_white_paper
+@label 印成白皮书：这是政府的承诺
+@hint 工党会记你的好。保守党后排会记你的仇。
+@effects
+  flag.beveridge_principle = true
+  stat.public += 2
+  stat.commons += 1
+  people.attlee.trust += 5
+  people.bevin.trust += 5
+  stat.opposition_threat += 2
+  diary.add "我把贝弗里奇报告印成了白皮书。"
+  toast "发表贝弗里奇白皮书"
+@end
+
+@option postpone
+@label 压到战后再说
+@hint 工人会失望。工党会记住。
+@effects
+  people.attlee.trust -= 3
+  people.bevin.resentment += 5
+  stat.public -= 1.5
+  diary.add "我决定把贝弗里奇报告压到战后。"
+@end
+
+# ---------------- 18B 拘留 ----------------
+
+@scene echo_detention_18b
+@kind daily
+@level C
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee
+@when flag.detention_18b_wide && flagdays.detention_18b_wide >= 21 && flagdays.detention_18b_wide <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "下院有人问起 18B 拘留的人数。艾德礼替你挡了一半。"
+@brief "他说数字本身不是问题，问题是数字在涨。"
+
+@text
+下院。有人问起 18B 拘留的人数。
+
+> 艾德礼：首相，今天的数字是两千一百人。
+> 丘吉尔：上个月呢？
+> 艾德礼：一千四百。
+
+他压低了声音。
+
+> 艾德礼：数字本身不是问题，首相。问题是数字在涨。
+> 丘吉尔：战争需要。
+> 艾德礼：我知道战争需要。我只是提醒您，涨到三千的时候，会有人问为什么。
+
+@end
+
+@option narrow_the_scope
+@label 收紧范围：只拘留明确支持轴心的人
+@hint 人数会降下来。安全部门会抱怨。
+@effects
+  flag.detention_18b_limited = true
+  stat.commons += 1
+  people.attlee.trust += 3
+  diary.add "18B 拘留的人数在涨。我下令收紧范围。"
+@end
+
+@option keep_wide
+@label 维持现状：战争时期不冒险
+@hint 人数会继续涨。议会会继续问。
+@effects
+  stat.commons -= 1
+  stat.opposition_threat += 1
+  diary.add "18B 拘留的人数在涨。我决定维持现状。"
+@end
+
+# ---------------- 国民服役 ----------------
+
+@scene echo_national_service
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast bevin
+@when flag.national_service_extended && flagdays.national_service_extended >= 21 && flagdays.national_service_extended <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "贝文把一份名单放在你面前：五十万女工，分布在六百个工厂。"
+@brief "他说她们现在每周工作六天。"
+
+@text
+书房。贝文把一份名单放在你面前。
+
+> 贝文：五十万女工，六百个工厂。
+> 丘吉尔：她们每周工作几天？
+> 贝文：六天。
+
+他用手指敲了敲名单。
+
+> 贝文：首相，我需要您批两件事。一是把童工年龄降到十四岁，二是允许工厂二十四小时开工。
+> 丘吉尔：这两件事艾德礼会怎么看？
+> 贝文：艾德礼会说这是工党不该做的事。
+
+@end
+
+@option approve_both
+@label 两件都批：产能优先
+@hint 产量会上去。工党会记住这是你批的。
+@effects
+  stat.public -= 1
+  stat.national_will += 1
+  people.bevin.trust += 3
+  people.attlee.respect -= 2
+  diary.add "我批准了童工年龄降到十四岁和工厂二十四小时开工。"
+@end
+
+@option approve_one
+@label 只批二十四小时开工
+@hint 折中。两边都不满意。
+@effects
+  people.bevin.respect -= 1
+  people.attlee.trust += 1
+  diary.add "我只批准了工厂二十四小时开工，没有动童工年龄。"
+@end
+
+# ---------------- 帝国特惠 ----------------
+
+@scene echo_imperial_preference
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast amery
+@when flag.imperial_preference_principle && flagdays.imperial_preference_principle >= 21 && flagdays.imperial_preference_principle <= 240
+@once
+@weight 360
+@cooldown 9999
+
+@brief "阿默里带来一份统计：自治领的订单多了，本土的工厂主在抱怨。"
+@brief "他说这是同一枚硬币的两面。"
+
+@text
+书房。阿默里带来一份统计。
+
+> 艾默里：自治领的订单这个季度多了三成。
+> 丘吉尔：本土呢？
+> 艾默里：本土的工厂主在抱怨。他们说订单被抢走了。
+
+他把统计翻到最后一页。
+
+> 艾默里：首相，这是同一枚硬币的两面。帝国特惠让我们在战争里不至于饿死，也让自治领觉得伦敦还记得他们。
+> 丘吉尔：代价呢？
+> 艾默里：代价是战后。这套东西战后是会被美国人拆掉的。
+
+@end
+
+@option keep_preference
+@label 维持帝国特惠
+@hint 自治领会站在你这边。战后会有麻烦。
+@effects
+  stat.imperial_integrity += 2
+  stat.dominions += 2
+  people.amery.trust += 4
+  diary.add "我决定维持帝国特惠。"
+@end
+
+@option phase_it_out
+@label 开始逐步取消
+@hint 自治领会失望。美国人会高兴。
+@effects
+  stat.dominions -= 2
+  stat.usa += 2
+  people.amery.respect -= 3
+  diary.add "我决定逐步取消帝国特惠。"
+@end
+
+# ---------------- 圣诞 ----------------
+
+@scene echo_christmas
+@kind daily
+@level C
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_family
+@cast clementine mary
+@when flag.christmas_family && flagdays.christmas_family >= 3 && flagdays.christmas_family <= 60
+@once
+@weight 420
+@cooldown 9999
+
+@brief "圣诞夜。查特韦尔。玛丽在摆蜡烛，克莱门汀在厨房。"
+@brief "你说要回伦敦，红盒子在等你。"
+
+@text
+圣诞夜。查特韦尔。玛丽在摆蜡烛，克莱门汀在厨房。
+
+壁炉里的火已经烧了一个钟头。
+
+> 玛丽：爸爸，你今晚不回伦敦吧？
+> 丘吉尔：红盒子还在等我。
+> 玛丽：红盒子每天都等你。
+
+克莱门汀从厨房出来，手里端着一盘东西。
+
+> 克莱门汀：坐下。吃完再说。
+> 丘吉尔：吃完我就走。
+> 克莱门汀：吃完你就走。
+
+她把盘子放在你面前。是烤鹅，配着越橘酱。
+
+@end
+
+@option stay_the_night
+@label 留下：今晚不看红盒子
+@hint 红盒子会堆到明天早上。壁炉会一直烧着。
+@effects
+  mind.stress -= 6
+  mind.valence += 0.05
+  body.energy += 6
+  people.clementine.intimacy += 5
+  people.mary.intimacy += 4
+  headline.political_capital -= 1
+  diary.add "圣诞夜。我留在查特韦尔，没有看红盒子。"
+@end
+
+@option go_back_to_london
+@label 吃完回伦敦
+@hint 她们会送到门口。路上会下雪。
+@effects
+  people.clementine.resentment += 4
+  people.mary.resentment += 2
+  mind.stress += 2
+  headline.political_capital += 1
+  diary.add "圣诞夜吃完饭，我回了伦敦。"
+@end
+
+# ---------------- 年末 ----------------
+
+@scene echo_year_end
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast clementine
+@when flag.year_end_family && flagdays.year_end_family >= 3 && flagdays.year_end_family <= 60
+@once
+@weight 380
+@cooldown 9999
+
+@brief "除夕。她把一封信放在你面前。信没有写完。"
+@brief "她说她想写给孩子们。"
+
+@text
+除夕。书房。她把一封信放在你面前。信没有写完。
+
+> 克莱门汀：我想写给孩子们。
+> 丘吉尔：写什么？
+> 克莱门汀：写这一年。
+
+信纸上有三行字，后面空着。
+
+> 克莱门汀：写到这里写不下去了。
+> 丘吉尔：为什么？
+> 克莱门汀：因为我不知道这一年该怎么向孩子们解释。
+
+她把笔放下。
+
+> 克莱门汀：你替我写完吧。你一向会写。
+
+@end
+
+@option write_for_her
+@label 替她写完这封信
+@hint 你会写得很漂亮。她会照着寄出去。
+@effects
+  mind.meaning_sources.family += 0.05
+  mind.stress -= 3
+  people.clementine.intimacy += 6
+  people.clementine.trust += 3
+  diary.add "除夕。我替克莱门汀写完了给孩子们的那封信。"
+@end
+
+@option tell_her_to_write
+@label 让她自己写：你写的是你的这一年
+@hint 她会写完。会写得比你的更真。
+@effects
+  people.clementine.intimacy += 3
+  people.clementine.respect += 3
+  diary.add "除夕。我让克莱门汀自己写完给孩子们的那封信。"
+@end
+
+# ---------------- 闪电战里的作息 ----------------
+
+@scene echo_blitz_working
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_depression
+@cast clementine thompson
+@when flag.blitz_kept_working && flagdays.blitz_kept_working >= 21 && flagdays.blitz_kept_working <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "空袭警报响的时候你还在楼上。汤姆在楼梯口等你。"
+@brief "他说这是这个星期第三次了。"
+
+@text
+空袭警报响的时候你还在楼上。
+
+汤姆在楼梯口等你。他跟了你二十二年。
+
+> 汤普森：首相，请下楼。
+> 丘吉尔：我在做事。
+> 汤普森：这是这个星期第三次了。
+
+他没有让路。
+
+> 汤普森：首相，我不是在劝您。我是在告诉您，地下室里的人都在等您下去。
+> 丘吉尔：让他们等。
+> 汤普森：他们等的是首相，您顶上去怕是不管用。
+
+警报声里，你听见楼下有人在挪椅子。
+
+@end
+
+@option go_down
+@label 下楼：和他们坐在一起
+@hint 你会在地下室里待两个钟头。没有人会打扰你。
+@effects
+  mind.stress -= 4
+  stat.public += 1
+  people.thompson.trust += 5
+  people.clementine.trust += 3
+  diary.add "空袭警报。我下楼和他们坐在一起。"
+@end
+
+@option keep_working
+@label 继续做事：让汤姆去地下室
+@hint 他不会走。他会站在门口。
+@effects
+  people.thompson.resentment += 4
+  people.thompson.trust -= 2
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "空袭警报。我让汤姆去地下室，自己继续做事。"
+@end
+
+# ---------------- 东区 ----------------
+
+@scene echo_east_end
+@kind daily
+@level C
+@place east_end_street
+@cg east_end_street
+@music theme_war
+@cast ismay
+@when flag.east_end_stayed_long && flagdays.east_end_stayed_long >= 7 && flagdays.east_end_stayed_long <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在东区待了四个钟头。伊斯梅在车上等你。"
+@brief "他说白厅打了七个电话。"
+
+@text
+东区。你在一间被炸掉半边的客厅里坐了四个钟头。
+
+伊斯梅在车上等你。
+
+> 伊斯梅：首相，白厅打了七个电话。
+> 丘吉尔：谁？
+> 伊斯梅：布鲁克将军三个，海军部两个，新闻部一个，还有一个我没问。
+
+车窗外有人在清理碎玻璃。
+
+> 伊斯梅：刚才那位老太太问了我一句话。
+> 丘吉尔：什么话？
+> 伊斯梅：她问，首相今天吃饭了没有。
+
+@end
+
+@option answer_the_calls
+@label 回白厅：把七个电话接完
+@hint 你会忙到半夜。东区的人会记得你今天来过。
+@effects
+  mind.stress += 3
+  stat.public += 1.5
+  stat.press += 1
+  people.ismay.trust += 3
+  diary.add "在东区待了四个钟头。回白厅接了七个电话。"
+@end
+
+@option stay_longer
+@label 再待一个钟头
+@hint 白厅会继续等。东区的人会继续说话。
+@effects
+  stat.public += 2
+  mind.meaning_sources.civilization += 0.03
+  mind.stress += 2
+  people.ismay.respect -= 1
+  diary.add "在东区又待了一个钟头。"
+@end

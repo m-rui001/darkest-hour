@@ -1,0 +1,122 @@
+# 1941-07-01 白天 · 唐宁街十号书房
+# 韦维尔调任印度，奥金莱克接任中东总司令。丘吉尔对韦维尔的不满起于 1941 年春天的希腊与北非失利。
+# 史料：丘吉尔《第二次世界大战回忆录》第三卷《伟大的同盟》第 9 章；Alan Brooke《War Diaries》1941 年 6–7 月；
+#       Martin Gilbert《Winston S. Churchill》第 6 卷；韦维尔《The Wavell Papers》；John Colville《The Fringes of Power》。
+# 本场为基于史料的文学再现：书房里的对话措辞与先后次序均为虚构。
+#       韦维尔当日在开罗，本场按 docs/08 条目保留其 cast 位置，他只出现在电报纸上（电话会议在 1941 年并不可靠）。
+#       史实上撤换是以电报与信件方式告知的，韦维尔的回电措辞据其本人文件。
+# TODO-VERIFY: 撤换决定与对外公布的日期（一般记 1941 年 6 月下旬决定、7 月 1 日前后生效）；
+#              奥金莱克抵达开罗的日期；韦维尔回电的确切措辞。
+
+@scene 1941-07-01-auchinleck
+@kind decision
+@level B
+@date 1941-07-01
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast wavell auchinleck ismay alan_brooke
+@once
+@priority 80
+
+@text
+书房桌上摊着两份文件。左边是韦维尔从开罗发来的例行战报，右边是帝国总参谋部起草的任命草案，墨迹还没干透。
+
+（韦维尔。埃及的征服者。一九四〇年冬天，他用一个装甲师把意大利的十个师赶出了昔兰尼加。现在他是那个丢掉希腊、丢掉克里特、把班加西让给隆美尔的人。）
+
+（你在这半年里给他发过十几封电报。有一封你写的是"你到底在等什么"。那封电报后来被收进了档案。）
+
+> 伊斯梅：首相，韦维尔将军的任期到六月底。帝国总参谋部的意见是，中东需要一个更愿意进攻的人。
+> 艾伦·布鲁克：我同意。问题在规模。中东司令部现在管着埃及、苏丹、巴勒斯坦、叙利亚、伊拉克，还有东非。一个人在开罗管不了这么多。
+> 丘吉尔：印度呢？
+> 伊斯梅：印度缺一个总司令。韦维尔将军在那边会很合适。他在开罗已经两年了。
+
+（合适。这个词用得很省。你听得出来。）
+
+（奥金莱克坐在靠门的位置上。他上个月才从印度回伦敦述职。他一直没有说话。）
+
+> 丘吉尔：奥金莱克将军，如果我把中东交给你，你打算怎么打？
+> 奥金莱克：先守住埃及。首相，隆美尔现在离亚历山大只有几天的路程。图卜鲁格还在我们手里，那是个钉子。只要补给线不断，他撑不过秋天。
+> 丘吉尔：我要的是进攻。
+> 奥金莱克：进攻需要坦克。我们现在没有坦克。给我坦克，我秋天进攻；不给我坦克，我秋天也会进攻，只是死的人更多。
+
+（他说这话的时候没有抬高嗓门，也没有看桌上的任命草案。）
+
+{mood:manic}
+你已经决定了。名单在你脑子里排好了：奥金莱克去开罗，韦维尔去德里，布鲁克留在伦敦。三个位置，三个人，一次换完。你甚至已经在想下一封给奥金莱克的电报该怎么开头。
+{/mood}
+{mood:depressive}
+你看着韦维尔的战报。字很干净，数字很准确，没有一句推卸责任的话。一九四〇年十二月他给你发来的那些捷报。那时候你也是这样在桌前读他的电报的。
+{/mood}
+
+@page
+
+（马丁把一份刚译好的回电放在你手边。）
+
+> 韦维尔：首相钧鉴。承蒙简任印度，谨当遵命。请勿以我为念。开罗之事，已尽我力。
+
+（很短。韦维尔一向写得很短。）
+
+> 艾伦·布鲁克：他会接受的。他是个体面人。
+> 丘吉尔：他是个体面人。所以这件事才这么难看。
+
+（奥金莱克站起来了。他把椅子推回原位，动作很轻。）
+
+> 奥金莱克：首相，我还有一个请求。到了开罗以后，中东的补给与运输归谁管？
+> 丘吉尔：归你。坦克、汽油、弹药，都归你。我会让海军部照办。
+> 奥金莱克：那么我接受。
+
+（他走出去以后，书房里只剩下你和伊斯梅。窗外有辆出租马车的铃声。）
+
+> 伊斯梅：首相，新闻怎么发？
+> 丘吉尔：照实发。"韦维尔将军另有任命"。不要多写一个字。
+
+@end
+
+@option sack_wavell
+@label 撤换：奥金莱克接任中东，韦维尔调往印度
+@hint 撤换韦维尔！他会服从命令，也会记住这件事，报纸准会追问为什么。
+@effects
+  flag.wavell_sacked = true
+  people.wavell.resentment += 6
+  people.wavell.trust -= 3
+  people.auchinleck.trust += 4
+  people.auchinleck.respect += 2
+  politics.generals -= 3
+  mind.stress += 8
+  mind.meaning_sources.duty += 0.02
+  headline.press -= 1
+  diary.add "韦维尔调往印度，奥金莱克接任中东。他回电只有四行字。"
+  toast "1941年7月1日：奥金莱克接任中东总司令"
+@end
+
+@option keep_wavell
+@label 留任：给韦维尔再配一个装甲军
+@hint 再留韦维尔一阵子吧，他会感激我，打仗也会更小心——只怕隆美尔不肯等。
+@effects
+  people.wavell.trust += 5
+  people.wavell.resentment -= 3
+  politics.generals += 3
+  war.theater.middle_east.strength += 0.1
+  mind.stress += 5
+  headline.press -= 2
+  people.auchinleck.resentment += 3
+  diary.add "决定留用韦维尔。奥金莱克回印度去了，没有说什么。"
+  toast "韦维尔留任中东总司令"
+@end
+
+@option split_command
+@label 拆分：埃及与近东分成两个司令部
+@hint 把指挥权拆开，少了一个人的重担，却多了一道协调的缝隙。
+@effects
+  mind.stress += 6
+  politics.whitehall += 2
+  politics.generals -= 1
+  people.alan_brooke.trust += 3
+  people.auchinleck.trust += 2
+  people.wavell.resentment += 3
+  war.theater.middle_east.morale -= 0.02
+  diary.add "中东司令部一分为二。布鲁克说协调会出问题，他说得对。"
+  toast "中东司令部改组"
+@end

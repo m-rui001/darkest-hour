@@ -1,0 +1,654 @@
+# 分支回响（十一）：1940–42 年的重大决定
+# 规则同其他 echo 文件：玩家做了决定（flag），若干天之后演它的后果。
+# 说明：对话为基于史料的文学再现；不确定处标 TODO-VERIFY。
+
+# ---------------- 加来的命令 ----------------
+
+@scene echo_calais_order
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.calais_order_given && flagdays.calais_order_given >= 10 && flagdays.calais_order_given <= 120
+@once
+@weight 440
+@cooldown 9999
+
+@brief "加来守军的家属信到了。伊斯梅把它们一封封摆在你桌上。"
+@brief "你说：念。"
+
+@text
+地图室。加来守军的家属信到了，伊斯梅把它们一封封摆在你桌上。
+
+> 伊斯梅：三十四封。有几封是写给首相本人的。
+> 丘吉尔：念。
+> 伊斯梅：……"我丈夫在加来，我们已经四天没有他的消息。"
+
+他把信放下。
+
+> 艾伦·布鲁克：首相，加来那道命令是我拟的稿。
+> 丘吉尔：是我签的字。
+> 艾伦·布鲁克：我知道。我只是想说，如果再来一次，我还是会拟。
+
+窗外有卡车驶过，柴油味从百叶窗缝里进来。
+
+> 丘吉尔：告诉他们实话。守军没有白守，敦刻尔克多撤了一万多人。
+> 伊斯梅：实话他们已经听过了，首相。他们要的是人。
+
+@end
+
+@option write_to_families
+@label 给每家回信
+@hint 你的时间会被吃掉，心力会耗。但这是你欠他们的。
+@effects
+  mind.stress += 4
+  mind.meaning_sources.duty += 0.03
+  people.ismay.trust += 2
+  stat.public += 1
+  diary.add "加来守军的家属来信。我让秘书处拟了回信，每家一封，签名是我。"
+@end
+
+@option let_the_office_reply
+@label 让陆军部统一回复
+@hint 体面、省事。你不去看那些信。
+@effects
+  mind.stress += 1
+  people.alan_brooke.trust += 1
+  diary.add "加来守军的家属来信。我让陆军部统一回复。"
+@end
+
+# ---------------- 敦刻尔克之后 ----------------
+
+@scene echo_dynamo_started
+@kind daily
+@level B
+@place map_room
+@cg map_room
+@music theme_war
+@cast ismay alan_brooke
+@when flag.dynamo_started && flagdays.dynamo_started >= 14 && flagdays.dynamo_started <= 150
+@once
+@weight 440
+@cooldown 9999
+
+@brief "发电机行动结束了。三十三万八千人回到英国，装备留在对岸。"
+@brief "陆军现在是一支没有枪的军队。"
+
+@text
+地图室。发电机行动的最后一艘船靠岸了。
+
+> 伊斯梅：三十三万八千二百二十六人。法国人四万。
+> 丘吉尔：装备呢？
+> 伊斯梅：坦克一百二十辆，运输车不到两千。火炮——
+> 艾伦·布鲁克：火炮基本没有。
+
+布鲁克把一张清单推过来。
+
+> 艾伦·布鲁克：首相，我们现在有一支没有枪的军队。德国人如果明天就渡海，我们只能用刺刀和瓶子。
+> 丘吉尔：那就把枪造出来。
+> 艾伦·布鲁克：造出来要时间。雷诺说法国还要打，他也在等我们的枪。
+
+你看着地图上那条窄窄的海峡。
+
+@end
+
+@option give_france_the_rifles
+@label 先给法国人
+@hint 法军还在打。给了他们，我们自己就少一批。
+@effects
+  stat.free_france += 2
+  stat.national_will += 1
+  war.theater.france.strength += 0.15
+  people.alan_brooke.respect -= 1.5
+  diary.add "发电机行动结束。我把第一批步枪送去了法国。"
+@end
+
+@option keep_them_home
+@label 先武装我们自己
+@hint 英国本土是最后一道防线。
+@effects
+  war.theater.home.strength += 0.2
+  stat.free_france -= 1.5
+  people.alan_brooke.trust += 2
+  diary.add "发电机行动结束。第一批步枪留在了本土。"
+@end
+
+# ---------------- "少数人"那篇演说 ----------------
+
+@scene echo_few_spoken
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast colville park
+@when flag.few_spoken && flagdays.few_spoken >= 7 && flagdays.few_spoken <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "下院那篇演说的回声到了。帕克给你带来一封空军中队的信。"
+@brief "他们把那句话抄在了食堂的墙上。"
+
+@text
+唐宁街书房。帕克站在门口，手里捏着一顶飞行帽。
+
+> 帕克：首相，第 32 中队让我带句话。
+> 丘吉尔：什么话？
+> 帕克：他们把您那句话抄在了食堂的墙上。"在人类冲突的领域里，从未有如此多的人欠如此少的人如此之多。"
+> 丘吉尔：这话是他们说的，我一个字也没改。
+> 帕克：他们不认，说那是您的话。
+
+科尔维尔在门口记笔记，笔尖沙沙地响。
+
+> 柯尔维尔：首相，下院今天有人问，空军还能撑多久。
+> 丘吉尔：告诉他们，能撑到我们造出足够的飞机。
+
+@end
+
+@option visit_the_squadrons
+@label 去中队看看
+@hint 你会占用一整个下午。但他们需要看见你。
+@effects
+  mind.stress -= 2
+  stat.war_support += 1
+  people.park.trust += 3
+  diary.add "下院那篇演说之后，我去了第 32 中队。他们把那句话抄在了食堂的墙上。"
+@end
+
+@option send_a_message
+@label 写一封短信送过去
+@hint 省下时间，效果差一点。
+@effects
+  people.park.trust += 1.5
+  stat.press += 0.5
+  diary.add "下院那篇演说之后，我给第 32 中队写了一封短信。"
+@end
+
+# ---------------- 东区之行 ----------------
+
+@scene echo_east_end_visited
+@kind daily
+@level C
+@place east_end_street
+@cg east_end_street
+@music theme_war
+@cast morrison
+@when flag.east_end_visited && flagdays.east_end_visited >= 14 && flagdays.east_end_visited <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "东区的女人们给你寄来一双手织的袜子。莫里森把它放在你桌上。"
+@brief "他说：她们不缺袜子，她们缺的是看到你。"
+
+@text
+唐宁街。莫里森把一个牛皮纸包放在你桌上。
+
+> 莫里森：东区寄来的。一双袜子，织得很密。
+> 丘吉尔：谁寄的？
+> 莫里森：一位住在白教堂的女人。她在信里说，那天您在街上跟她们站了一会儿。
+> 丘吉尔：我记得。她们在哭。
+> 莫里森：她说现在不哭了。她们在等。
+
+他把袜子推到你面前。
+
+> 莫里森：首相，内政部可以安排您再去一次。但每次去，报纸就会登一次。
+> 丘吉尔：登就登。
+> 莫里森：德国人也会登。他们会说您在做戏。
+
+@end
+
+@option go_again_quietly
+@label 再去一次，不带记者
+@hint 没有人会知道，除了东区的人。
+@effects
+  mind.stress -= 2
+  stat.public += 1.5
+  people.morrison.trust += 2
+  diary.add "东区寄来一双手织的袜子。我又去了一次，这次没有带记者。"
+@end
+
+@option send_the_money
+@label 捐一笔钱给东区的救济基金
+@hint 体面，但她们要的不是钱。
+@effects
+  stat.public += 0.5
+  mind.stress += 1
+  diary.add "东区寄来一双手织的袜子。我给东区的救济基金捐了一笔钱。"
+@end
+
+# ---------------- 国王在阿克斯布里奇 ----------------
+
+@scene echo_king_at_uxbridge
+@kind daily
+@level C
+@place uxbridge_ops
+@cg uxbridge_ops
+@music theme_war
+@cast george_vi park
+@when flag.king_at_uxbridge && flagdays.king_at_uxbridge >= 7 && flagdays.king_at_uxbridge <= 120
+@once
+@weight 400
+@cooldown 9999
+
+@brief "国王在作战室站了一整天。回宫之后，他让人送来一张便条。"
+@brief "便条上只有一句话。"
+
+@text
+唐宁街。国王的便条是傍晚送到的，字迹很轻。
+
+> 丘吉尔：（念）"我今天看到了我的人民在做什么。请替我谢谢他们。"
+
+帕克站在一旁，飞行帽还捏在手里。
+
+> 帕克：那天国王问了我一句话，首相。
+> 丘吉尔：什么话？
+> 帕克：他问，如果德国人冲进来，我们怎么办。我说，我们只能靠最后那几个人。
+> 丘吉尔：他怎么说？
+> 帕克：他没说话。他只是站着看表。
+
+@end
+
+@option tell_the_king_the_truth
+@label 回信：把真实的数字告诉他
+@hint 国王不该被蒙在鼓里。
+@effects
+  people.george_vi.trust += 3
+  stat.crown += 1
+  diary.add "国王从阿克斯布里奇回宫后送来一张便条。我回信把空军的真实损耗告诉了他。"
+@end
+
+@option reassure_him
+@label 回信：只说我们守得住
+@hint 让他睡个好觉。
+@effects
+  people.george_vi.trust += 1.5
+  mind.stress += 1
+  diary.add "国王从阿克斯布里奇回宫后送来一张便条。我回信说我们守得住。"
+@end
+
+# ---------------- 乔治十字勋章 ----------------
+
+@scene echo_george_cross_created
+@kind daily
+@level C
+@place buckingham_palace
+@cg buckingham_palace
+@music theme_politics
+@cast george_vi
+@when flag.george_cross_created && flagdays.george_cross_created >= 20 && flagdays.george_cross_created <= 180
+@once
+@weight 400
+@cooldown 9999
+
+@brief "第一批乔治十字勋章要发了。国王问你要不要亲自去。"
+@brief "名单上有一个十四岁的男孩。"
+
+@text
+白金汉宫。授勋名单摊在桌上，名字密密麻麻。
+
+> 乔治六世：第一个是托马斯·奥尔德森，空袭警报员。他在废墟里刨了四个人出来。
+> 丘吉尔：还有呢？
+> 乔治六世：还有一个男孩，十四岁，在布里斯托尔。他不肯说自己的名字。
+> 丘吉尔：为什么？
+> 乔治六世：他说他只是做了该做的事。
+
+国王把名单合上。
+
+> 乔治六世：首相，你要不要来？
+> 丘吉尔：这是您的勋章，陛下。
+> 乔治六世：勋章是我的，人是您的。
+
+@end
+
+@option attend_the_ceremony
+@label 去，站在国王身后
+@hint 公众会看到你。但这不是你的场合。
+@effects
+  stat.public += 1
+  stat.crown += 1
+  people.george_vi.trust += 2
+  diary.add "第一批乔治十字勋章颁发。我站在国王身后，没有说话。"
+@end
+
+@option leave_it_to_the_king
+@label 不去：让国王一个人发
+@hint 这是他的时刻。
+@effects
+  people.george_vi.trust += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "第一批乔治十字勋章颁发。我没有去，让国王一个人发。"
+@end
+
+# ---------------- 告诉莫兰医生 ----------------
+
+@scene echo_moran_black_dog
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast moran
+@when flag.moran_first_black_dog && flagdays.moran_first_black_dog >= 14 && flagdays.moran_first_black_dog <= 150
+@once
+@weight 440
+@cooldown 9999
+
+@brief "莫兰医生每两周来一次。他不问，你也不说。"
+@brief "但药瓶摆在桌上，你们都看得见。"
+
+@text
+唐宁街书房。莫兰医生在收拾他的包。
+
+> 莫兰医生：首相，这两个星期睡得怎么样？
+> 丘吉尔：还行。
+> 莫兰医生：还行是多少小时？
+> 丘吉尔：……四个。
+> 莫兰医生：四个小时不算还行。
+
+他把一只棕色的小药瓶放在桌上。
+
+> 莫兰医生：巴比妥。睡前半小时一片。不要多吃。
+> 丘吉尔：吃了会怎样？
+> 莫兰医生：会睡。会做梦。醒了之后，您还是您。
+
+你把药瓶拿起来，瓶里的药片沙沙地响。
+
+@end
+
+@option take_the_barbiturate
+@label 收下，按他说的吃
+@hint 睡眠会好转，代价是白天的迟钝。
+@effects
+  mind.meds.barbiturate += 0.25
+  mind.sleep_debt -= 1.5
+  mind.cognition -= 0.02
+  people.moran.trust += 2
+  diary.add "莫兰医生给了我一瓶巴比妥。睡前半小时一片。"
+@end
+
+@option refuse_it
+@label 不吃：把药瓶还给他
+@hint 你不想靠化学的东西睡觉。
+@effects
+  mind.sleep_debt += 1
+  mind.meaning_sources.destiny += 0.02
+  people.moran.respect += 1
+  diary.add "莫兰医生给了我一瓶巴比妥。我没有吃，把药瓶还给了他。"
+@end
+
+# ---------------- 区域轰炸 ----------------
+
+@scene echo_bombing_area
+@kind daily
+@level B
+@place bomber_command
+@cg bomber_command
+@music theme_war
+@cast harris portal
+@when flag.bombing_area && flagdays.bombing_area >= 21 && flagdays.bombing_area <= 200
+@once
+@weight 440
+@cooldown 9999
+
+@brief "哈里斯把一张航拍照片放在你面前。照片上是一座德国城市，一整片屋顶没了。"
+@brief "他说：这就是您要的。"
+
+@text
+轰炸机司令部。哈里斯把一张航拍照片放在你面前。
+
+> 哈里斯：首相，这是吕贝克。整片老城没了。
+> 丘吉尔：工厂呢？
+> 哈里斯：工厂在城外，没碰着。炸的是住人的地方。
+> 波特尔：首相，我们现在的选择很简单：要么炸城市，要么什么都不炸。
+
+你看着照片上那些没有屋顶的房子。
+
+> 哈里斯：您签了字，我们就会一直做下去。您不签，我们现在就停。
+> 丘吉尔：停了，德国人会不会停？
+> 波特尔：不会。他们炸我们的城市已经一年了。
+
+@end
+
+@option stay_the_course
+@label 继续：按计划炸
+@hint 你已经想清楚了。不要再想第二遍。
+@effects
+  mind.stress += 3
+  mind.meaning_sources.civilization -= 0.03
+  war.air.bombers += 2
+  people.harris.trust += 3
+  stat.war_support += 0.5
+  diary.add "吕贝克的航拍照片摆在我面前。我告诉哈里斯：按计划继续。"
+@end
+
+@option restrict_to_factories
+@label 收回命令：只炸工厂
+@hint 哈里斯会认为你在浪费他的机组。
+@effects
+  mind.stress += 2
+  mind.meaning_sources.civilization += 0.03
+  people.harris.trust -= 4
+  people.portal.respect += 2
+  stat.war_support -= 1
+  diary.add "吕贝克的航拍照片摆在我面前。我把命令改成只炸工厂。"
+@end
+
+# ---------------- 合金管计划 ----------------
+
+@scene echo_tube_alloys_pool
+@kind daily
+@level B
+@place bletchley_hut
+@cg bletchley_hut
+@music theme_politics
+@cast lindemann akers
+@when flag.tube_alloys_pool && flagdays.tube_alloys_pool >= 30 && flagdays.tube_alloys_pool <= 240
+@once
+@weight 440
+@cooldown 9999
+
+@brief "合金管计划的档案要装箱了。美国的同行在问：我们的人能不能进你们的实验室。"
+@brief "林德曼说：他们一旦进来，就不会再出去。"
+
+@text
+布莱切利的一间小屋。档案箱堆到了天花板。
+
+> 埃克斯：首相，美国人要的比我们以为的多。他们要的是人，不只是图纸。
+> 丘吉尔：什么人？
+> 埃克斯：科学家。芝加哥那边已经在建反应堆了。
+> 教授：他们一旦进来，就不会再出去。我们的人会变成他们的人。
+
+你看着那些箱子。
+
+> 埃克斯：他们的将军说，如果德国人先做出来，我们两国都没有未来。
+> 丘吉尔：那就把图纸给他们。
+> 教授：图纸可以给。实验室不行。
+
+@end
+
+@option share_everything
+@label 全给：人、图纸、实验室
+@hint 换来的是美国的信任和速度。
+@effects
+  stat.usa += 3
+  stat.intelligence += 1
+  people.lindemann.respect -= 3
+  people.akers.trust += 2
+  diary.add "合金管计划。我决定把图纸、人员和实验室全部向美国开放。"
+@end
+
+@option share_papers_only
+@label 只给图纸，人留在英国
+@hint 美国的进度会慢一点，我们的人不会走。
+@effects
+  stat.usa += 1
+  people.lindemann.trust += 3
+  mind.stress += 1
+  diary.add "合金管计划。我决定只把图纸交给美国，人员留在英国。"
+@end
+
+# ---------------- PQ17 ----------------
+
+@scene echo_pq17_crisis
+@kind daily
+@level B
+@place admiralty_map_room
+@cg admiralty_map_room
+@music theme_war
+@cast pound alan_brooke
+@when flag.pq17_crisis && flagdays.pq17_crisis >= 14 && flagdays.pq17_crisis <= 200
+@once
+@weight 440
+@cooldown 9999
+
+@brief "PQ17 的护航舰撤了，船队散了。二十四艘船沉了。"
+@brief "庞德把电报稿放在你面前，手在抖。"
+
+@text
+海军部地图室。庞德站着，没有坐下。
+
+> 庞德：首相，PQ17 的护航舰撤了，船队奉命分散。
+> 丘吉尔：谁下的令？
+> 庞德：是我。
+> 丘吉尔：为什么？
+> 庞德：因为提尔皮茨出动了。我认为船队会被全歼。
+
+他把电报稿放在你面前，手在抖。
+
+> 艾伦·布鲁克：三十五艘船，沉了二十四艘。运去的坦克、飞机、粮食，全在海底。
+> 庞德：分散的命令是我下的。如果您要一个人负责，那是我。
+> 丘吉尔：我要的是不要再有下一次。
+
+@end
+
+@option keep_pound
+@label 留任庞德
+@hint 他会记着这一天。但海军需要他。
+@effects
+  people.pound.trust += 3
+  people.alan_brooke.respect -= 1.5
+  mind.stress += 3
+  diary.add "PQ17 沉了二十四艘船。我留任了庞德。"
+@end
+
+@option replace_him
+@label 撤换庞德
+@hint 海军需要一个新的思路。
+@effects
+  people.pound.trust -= 8
+  people.alan_brooke.trust += 1
+  stat.political_capital -= 2
+  mind.stress += 4
+  diary.add "PQ17 沉了二十四艘船。我撤换了庞德。"
+@end
+
+# ---------------- 对莫洛托夫的承诺 ----------------
+
+@scene echo_molotov_promise
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast maisky eden
+@when flag.molotov_1943_promised && flagdays.molotov_1943_promised >= 30 && flagdays.molotov_1943_promised <= 300
+@once
+@weight 440
+@cooldown 9999
+
+@brief "迈斯基来喝茶。他没有提第二战场，只是把一份名单放在桌上。"
+@brief "名单上是斯大林格勒的伤员。"
+
+@text
+唐宁街书房。迈斯基把茶杯放下，从口袋里掏出一张纸。
+
+> 迈斯基：首相，我不提第二战场。
+> 丘吉尔：你可以提。
+> 迈斯基：提了您也不会来。我今天来，是为这个。
+
+他把纸推过来。是一份名单，密密麻麻的名字。
+
+> 迈斯基：斯大林格勒的伤员。药品不够，绷带不够，吗啡不够。
+> 艾登：我们可以从地中海调一批。
+> 迈斯基：俄国人会记得是谁送来的。也会记得是谁答应过第二战场。
+
+窗外有雨。
+
+@end
+
+@option send_the_medical_supplies
+@label 立刻发一批药品
+@hint 俄国人会记得。但我们的船队也要用。
+@effects
+  stat.ussr += 2.5
+  war.naval.tonnage -= 0.05
+  people.maisky.trust += 3
+  diary.add "迈斯基带来斯大林格勒伤员的名单。我立刻发了一批药品。"
+@end
+
+@option explain_the_delay
+@label 解释为什么第二战场要等
+@hint 诚实，但俄国人不会喜欢。
+@effects
+  stat.ussr += 0.5
+  people.maisky.respect += 2
+  mind.stress += 2
+  diary.add "迈斯基带来斯大林格勒伤员的名单。我向他解释了第二战场为什么要等。"
+@end
+
+# ---------------- 战时内阁危机之后 ----------------
+
+@scene echo_war_cabinet_crisis
+@kind daily
+@level B
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast halifax chamberlain
+@when flag.war_cabinet_crisis && flagdays.war_cabinet_crisis >= 14 && flagdays.war_cabinet_crisis <= 150
+@once
+@weight 440
+@cooldown 9999
+
+@brief "哈利法克斯在走廊里等你。他没有提那天的事，只是递来一份文件。"
+@brief "张伯伦站在窗边，一直没有转身。"
+
+@text
+唐宁街走廊。哈利法克斯在等你，手里拿着一份文件。
+
+> 哈利法克斯：首相，这是外交部关于意大利的备忘录。
+> 丘吉尔：哪一类的？
+> 哈利法克斯：试探性的。通过墨索里尼。
+> 丘吉尔：我以为我们已经谈过这件事了。
+
+张伯伦站在窗边，一直没有转身。
+
+> 哈利法克斯：那天我说的每一个字，我现在还是那么想。
+> 丘吉尔：我知道。
+> 哈利法克斯：但我接受您的决定。我不会在背后做任何事。
+> 张伯伦：（背对着你们）首相，如果有一天您需要我投反对票，我会投的。
+
+@end
+
+@option accept_the_memorandum
+@label 收下备忘录：听他说完
+@hint 你不必同意，但应该知道外交部在想什么。
+@effects
+  people.halifax.trust += 3
+  people.chamberlain.trust += 1
+  mind.stress += 2
+  diary.add "哈利法克斯递来一份关于意大利的备忘录。我收下了，听他说完。"
+@end
+
+@option refuse_it
+@label 不收：这个话题结束了
+@hint 干净利落。哈利法克斯会记着。
+@effects
+  people.halifax.trust -= 3
+  stat.political_capital += 1
+  diary.add "哈利法克斯递来一份关于意大利的备忘录。我没有收。"
+@end

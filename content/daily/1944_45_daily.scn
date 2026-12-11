@@ -1,0 +1,533 @@
+# 1944–1945 日常片段（C 级）—— D1–D8
+# 规格：docs/13_1944-1945时间线与场景清单.md §二 2.5；效果路径与 lint 规则见同文件 §0.1、docs/08 §0.1/§0.3。
+# 规则：带 @date 的日常不写 @weight/@cooldown；无 @date 的必须写 @weight 与 @cooldown，并按条目写 @when。
+# 史料出处：
+#   丘吉尔《第二次世界大战回忆录》第六卷《胜利与悲剧》（Triumph and Tragedy）；
+#   Martin Gilbert《Winston S. Churchill》第 7 卷下册与第 8 卷；
+#   John Colville《The Fringes of Power》；Charles Moran《The Struggle for Survival》（可靠性有争议）；
+#   Mary Soames《A Daughter's Tale》；Addison《The Road to 1945》；Kynaston《Austerity Britain 1945-51》。
+# 说明：以下对话、书信内容与细节为基于上述史料的文学再现，不照录原始文件；日期、人名、事件梗概与效果数值
+#       依据 docs/13 §二 2.5。丘吉尔的演说与公开言论只作短句引用，不整段转述。
+# TODO-VERIFY: D1 电报的语气与"等一个不会来的好消息"具体指哪件事（1944 年战线上可选的坏消息很多）。
+# TODO-VERIFY: D2 1944-11-30 七十岁生日的地点（本篇按清单用 chequers_drawing）；莫兰当日的检查内容与结论。
+# TODO-VERIFY: D3 玛丽 1944 年在 ATS 的岗位与驻地（混合防空炮兵部队）；信中的具体内容为文学再现。
+# TODO-VERIFY: D4 查特韦尔画室在 1944 年的实际使用情况；丘吉尔 1944 年作画的数量未查证。
+# TODO-VERIFY: D5 1944 年丘吉尔夜间在唐宁街十号的书房作息与雪茄、白兰地的实际消费量。
+# TODO-VERIFY: D6 1945 年 5 月以后丘吉尔收到的信件数量与构成；"骂你的信"的具体内容为文学再现。
+# TODO-VERIFY: D7 1945 年 5 月 24 日以后丘吉尔在查特韦尔的日常安排与写回忆录的起始时间。
+# TODO-VERIFY: D8 1945 年 6 月竞选专列的路线与各站集会；本篇站名与人数为文学再现。
+
+# ---------------- D1 红盒子里的电报 ----------------
+
+@scene daily_1944_wait_for_news
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast colville
+@weight 8
+@cooldown 16
+@when date > "1944-01-01"
+
+@brief "晚上十点，书房只剩你和柯尔维尔。壁炉里的火还旺，窗帘被风吹动了一下。他手里拿着最后一份电报，等你的批示。红盒子的盖子还开着。"
+@brief "红盒子的盖子开着，里面是空的。海军部的通报压在最底下，亚历山大将军的电报问补给船队的日期。你把它按顺序排好，又排了一遍。"
+@brief "楼下的人都下班了，书房只剩你一个。你把电报翻过来看背面，好像背面会写着什么。风从烟囱里灌下来，火星子溅了一下。壁炉上的钟走到十点。"
+@text
+晚上十点。红盒子里的东西已经清过一遍，剩下三份电报和一份海军部的例行通报。
+
+> 柯尔维尔：首相，最后一份是地中海来的。亚历山大将军问补给船队的日期。
+> 丘吉尔：明天再批。
+
+窗外风声紧了起来，壁炉里的橡木火还旺着。你把电报按日期重新码整齐，想了想又顺着号码排了一遍。
+
+> 柯尔维尔：首相，您在等什么？
+> 丘吉尔：等一份好消息。
+> 柯尔维尔：今天没有。
+> 丘吉尔：我知道。
+
+红皮箱的盖子依然敞着，底格已经彻底空了。
+
+@end
+
+@option open_the_box
+@label 再翻一遍红盒子
+@hint 还是给她寄钱吧，她自己会找房子的，给钱可比腾房间省事多了。
+@effects
+  mind.stress += 4
+  mind.sleep_debt += 1
+  diary.pick "夜里把红盒子又翻了一遍。没有新东西。|红盒子翻到底了。柯尔维尔替我把灯拨亮了一点。|把电报按顺序排了两遍。没有一份是新来的。|又去开了一次红盒子。铜扣凉得很。|翻了一遍，底下是空的。壁炉里的火自己灭了。"
+@end
+
+@option paint
+@label 画画
+@hint 人家小两口的事，我这个当爹的还是少插手为妙。
+@effects
+  mind.stress -= 4
+  mind.meaning_sources.art += 0.02
+  body.sleep_quality += 0.03
+  diary.pick "夜里画了半个钟头的画。|夜里在画室待了半个钟头。颜料是现调的。|画了几笔。风把画纸吹得直响。|十点以后画了半个钟头。手上的松节油洗不掉。"
+@end
+
+@option sleep
+@label 上床
+@hint 打开红盒子翻一翻吧，说不定底下压着什么急件，批完今天就熬过去了。
+@effects
+  body.sleep_hours += 1
+  mind.stress -= 3
+  mind.regularity += 0.02
+  diary.pick "十点半上床。今天没有等来好消息。|没等到消息就睡了。闹钟定在六点半。|放下电报上了床。壁炉里的火留给汤普森。"
+@end
+
+# ---------------- D2 七十岁生日 ----------------
+
+@scene daily_1944_birthday_70
+@kind daily
+@level C
+@date 1944-11-30
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine moran
+
+@text
+十一月三十日。契克斯的客厅里生着火，桌上摆着几样东西：一瓶香槟，一摞电报，一幅孩子们送的画。
+
+> 克莱门汀：七十岁。
+> 丘吉尔：七十岁。
+> 克莱门汀：你要不要让莫兰看看你？
+> 莫兰：首相，我建议先量一下脉搏，再喝香槟。
+> 丘吉尔：先喝香槟。
+
+贺电摊了一茶几：白金汉宫国王来的、白宫罗斯福来的、艾登从外交部送来的；最上面还压着一封自马耳他岛军医院寄来的贺笺，末尾密密麻麻签了一群伤兵的姓名。
+
+> 克莱门汀：你今天看起来不痛快。
+> 丘吉尔：我在算。敦刻尔克的时候是六十五。伦敦挨炸的时候是六十六。现在德国人又打到了阿登。
+> 克莱门汀：这些你已经算过了。
+> 丘吉尔：今天想再算一遍。
+
+@end
+
+@option toast
+@label 喝一杯
+@hint 画室就在走廊尽头，趁颜料还没干，去调两笔颜色散散心。
+@effects
+  mind.positive += 4
+  body.alcohol += 0.05
+  people.clementine.intimacy += 3
+  diary.add "七十岁生日。契克斯的客厅里，我敬了孩子们一杯。"
+@end
+
+@option family_only
+@label 只和家人
+@hint 明天一早六点半就得爬起来，今天已经够长了，睡吧。
+@effects
+  mind.stress -= 4
+  mind.meaning_sources.family += 0.03
+  people.clementine.intimacy += 4
+  diary.add "七十岁生日。我只和家里人待了一晚上。"
+@end
+
+@option work_through
+@label 照常办公
+@hint 七十岁了……这一杯敬那些不在了的老伙计，也敬还活着硬撑的人。
+@effects
+  mind.stress += 5
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 1
+  people.clementine.resentment += 2
+  diary.add "七十岁生日。我照常办公到十二点。"
+@end
+
+@option doctor
+@label 让莫兰检查
+@hint 今天的电报留到明天再回吧，这间客厅里，今晚有家人就够了。
+@effects
+  body.health += 0.02
+  mind.stress -= 2
+  people.moran.respect += 2
+  body.alcohol -= 0.03
+  diary.add "七十岁生日。莫兰给我做了一次检查，说我该少喝一点。"
+@end
+
+# ---------------- D3 玛丽从 ATS 寄来的信 ----------------
+
+@scene daily_1944_mary_letters
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast mary
+@weight 6
+@cooldown 20
+@when date > "1944-02-01"
+
+@brief "信封上的字是玛丽的，邮票贴歪了，边角被雨打湿。柯尔维尔把别的公函放在桌上，只把这一封留在你手边。茶已经凉了，你没有喝。拆信刀就在手边。"
+@brief "玛丽的信写了三页：新的驻地，漏雨的屋顶，测高仪。她在最后一行写，妈妈说你又瘦了。你把信纸翻过来，背面是空的。这封信你读了两遍。"
+@brief "邮差下午来过。玛丽的信夹在一叠公函中间，你一眼就认出了她的字。窗外的雨下了半天，桌上的茶已经凉了。钢笔就在手边，回不回由你。"
+@text
+晚上的邮件里有一封玛丽的信。信封上的字是她的，邮票贴歪了。
+
+信里写她的混合防空炮兵连换了驻地，新营房的屋顶漏雨；写她学会了用测高仪换算高度；写她上星期值夜班，在炮位上睡着了，被军士长叫醒。
+
+最后一行写：妈妈说你又瘦了。
+
+你把信纸翻过来——背面什么字也没有。
+
+@end
+
+@option write_back
+@label 回信
+@hint 生日年年都有，可桌上的文件今天不批，明天就得翻倍压过来。
+@effects
+  mind.meaning_sources.family += 0.03
+  mind.stress -= 2
+  people.mary.intimacy += 3
+  diary.pick "给玛丽回了信。信里没提战事。|给玛丽写了两页纸。写的都是家里的事。|给玛丽回信。写到第二页，才发觉钢笔水快没了。|给玛丽回了信，告诉她屋顶漏雨得找人修。"
+@end
+
+@option send_parcel
+@label 寄一个包裹
+@hint 莫兰那老头又要来量脉搏、听心脏，然后板着脸劝我少喝两杯。
+@effects
+  people.mary.intimacy += 2
+  mind.meaning_sources.family += 0.02
+  mind.stress -= 1
+  diary.pick "让人给玛丽寄了一个包裹。|给玛丽寄了包裹。袜子是克莱门汀挑的。|托人明天去邮局寄包裹。里面塞了两双袜子。"
+@end
+
+@option file_it
+@label 收起来
+@hint 今晚就动笔回信！写不了太长，写上两页纸也算个交代。
+@effects
+  mind.stress += 3
+  people.mary.resentment += 1
+  diary.pick "玛丽的信读过了，没有回。|把玛丽的信收进了抽屉。回信的事等忙完这一阵。|玛丽的信夹进了文件夹。它在那里放了三个星期。"
+@end
+
+# ---------------- D4 查特韦尔的画架 ----------------
+
+@scene daily_1944_paint_chartwell
+@kind daily
+@level C
+@phase day
+@place chartwell_studio
+@cg chartwell_studio
+@music theme_darkest_hour
+@weight 7
+@cooldown 18
+@when date > "1944-03-01"
+
+@brief "画架上那幅风景只画了一半：湖，对岸的树，远处的小桥。十点以后光很好，窗外的雾还没散。你把外套脱下来，搭在椅背上。楼下有人在割草。"
+@brief "颜料盘上挤了六种颜色，最边上那管群青快用完了。窗外的草坪刚割过，远处的小桥只勾了一个轮廓。画布上只涂了底色，你把画笔在罐子里涮了涮。"
+@brief "画架上还是那幅没画完的湖。你把群青挤出来，只剩一小段。对岸的树还没有上色，窗子开着，屋里有点凉。湖面的绿色比昨天暗，你站着看了一会儿。"
+@text
+查特韦尔的画室。窗外的光从十点钟起就很好，湖面是绿的，树林还带着一点雾。
+
+画架上是一幅没画完的风景：湖，对岸的树，远处的小桥。颜料盘上挤了六种颜色，最边上那管群青快用完了。你把粗呢外套脱下来，随手搭在椅背上。
+
+@end
+
+@option paint
+@label 画画
+@hint 巧克力、厚袜子、再塞一瓶好酒，交代人明天一早就去寄。
+@effects
+  mind.stress -= 5
+  mind.meaning_sources.art += 0.03
+  body.energy += 0.02
+  diary.pick "在查特韦尔画了一上午。|画了一上午的湖。群青用完了最后一段。|在画室待到中午。画到对岸的树，才停下来。|画了一上午。克莱门汀说小桥画歪了。"
+@end
+
+@option walk
+@label 绕湖走一圈
+@hint 信已经看过了，至于回信嘛……等忙完这一阵再说吧。
+@effects
+  body.energy += 0.03
+  mind.stress -= 3
+  body.sleep_quality += 0.02
+  diary.pick "绕着查特韦尔的湖走了一圈。|绕湖走了一圈。走到小桥那边又折回来。|在湖边走了半个钟头。回来的时候鞋上全是泥。"
+@end
+
+@option work
+@label 回书房办公
+@hint 就给我一个钟头，画画的时候，脑子里什么破事都不许想。
+@effects
+  mind.stress += 3
+  mind.meaning_sources.duty += 0.02
+  mind.meaning_sources.art -= 0.01
+  diary.pick "画架支好了，没有动。回书房办公。|在画架前站了五分钟。文件比湖要紧。|没有动笔。书房里的东西堆了一桌。"
+@end
+
+# ---------------- D5 雪茄、白兰地、两点钟 ----------------
+
+@scene daily_1944_cigar_and_brandy
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast thompson
+@weight 6
+@cooldown 14
+@when date > "1944-01-01"
+
+@brief "书房里只剩一盏灯，雪茄的灰已经长了一寸。你在批一份关于船队护航的备忘录，页边写了两行字。汤普森在门口探过一次头。钟刚敲过两点。"
+@brief "汤普森把白兰地留在桌上，瓶里还有一半。楼里没有人声，只有壁炉的木头偶尔响一下。杯子就放在你手边，杯底还有一点。雪茄的灰快要掉了。"
+@brief "夜里的书房很静，没有电话。你把备忘录翻到下一页，烟灰掉在纸角上。窗外的街上没有人。钟还没到两点，这栋楼里只有你醒着，楼梯上也没有脚步声。"
+@text
+凌晨两点。书房里只剩一盏灯。
+
+> 汤普森：首相，白兰地还有半瓶。
+> 丘吉尔：倒一点。
+> 汤普森：医生说……
+> 丘吉尔：医生睡觉了。
+
+指间雪茄的灰已经积了一寸长，你浑然未觉，只顾着埋头在船队护航备忘录页边批注了两行。
+
+> 汤普森：首相，两点了。
+> 丘吉尔：这一段批完。
+
+@end
+
+@option one_more
+@label 再来一支
+@hint 出去走走也好，虽说一迈开腿，脑子里准又会冒出别的烦心事。
+@effects
+  body.tobacco += 0.06
+  body.alcohol += 0.05
+  mind.sleep_debt += 1
+  mind.activation += 0.02
+  diary.pick "两点钟，又抽了一支。汤普森把酒瓶留在了桌上。|两点以后又点了一支。灰落了一寸长。|批完护航的备忘录，顺手又点了一支雪茄。|两点。汤普森把白兰地留在桌上，没有再劝。"
+@end
+
+@option go_to_bed
+@label 上床
+@hint 画架放那儿又不会长腿跑掉，可红盒子里的文件会误事啊。
+@effects
+  body.sleep_hours += 1
+  body.sleep_quality += 0.03
+  mind.regularity += 0.02
+  mind.stress -= 2
+  diary.pick "两点钟才上床。明天六点半起。|两点钟之前收了笔。闹钟定在六点半。|把备忘录留在桌上，熄灯睡了。"
+@end
+
+@option work
+@label 继续办公
+@hint 批完这一段还有下一段，随烟灰自己掉吧，今晚还得接着熬。
+@effects
+  mind.meaning_sources.duty += 0.02
+  mind.sleep_debt += 2
+  mind.stress += 4
+  body.energy -= 0.03
+  diary.pick "两点钟以后又批了三个钟头的文件。|两点以后没有睡。批到五点，窗纸开始发白。|夜里接着批文件。汤普森进来换过一次水。"
+@end
+
+# ---------------- D6 胜利之后涌进来的信 ----------------
+
+@scene daily_1945_ve_letters
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_darkest_hour
+@cast colville
+@weight 8
+@cooldown 12
+@when date > "1945-05-09"
+
+@brief "三个箱子从门口一路堆到书桌。柯尔维尔说今天又是两百多封，秘书处已经回了大部分。最上面那封的地址是用铅笔写的，你把它拿了起来。"
+@brief "信从全国各地寄来。感谢的最多，也有骂人的。有一封从伯明翰来，说她的儿子在诺曼底没了，她谢谢您把战争打完。箱子是柯尔维尔一箱一箱搬进来的。"
+@brief "三箱信堆在书房，有一封只写了一行字。柯尔维尔说这些不必都看。你还是把最上面那封拿了起来。有的信是手写的，字迹很密，秘书处的回信格式压在箱盖下面。"
+@text
+胜利之后的第三个星期，书房的桌上堆着三个箱子。
+
+> 柯尔维尔：首相，今天又是两百多封。秘书处已经回了大部分。
+> 丘吉尔：都写些什么？
+> 柯尔维尔：感谢的最多。有一个从伯明翰来的女人，说她儿子在诺曼底没了，她谢谢您把战争打完。
+> 丘吉尔：还有呢？
+> 柯尔维尔：还有骂您的。有一封从格拉斯哥来的，说您把国家带进了破产；有一封说您该下台；还有一封只写了一行字，骂您是屠夫。
+
+你伸手拎起压在最上头的那一封，信封正面收件人地址全是用钝铅笔歪歪扭扭写的。
+
+> 柯尔维尔：首相，这些不必都看。
+> 丘吉尔：这一封是谁写的？
+> 柯尔维尔：一个下士的母亲。
+
+@end
+
+@option read_them_all
+@label 全部读完
+@hint 剩下的明天一早再批！明早六点半，浴缸里的水准是热腾腾的。
+@effects
+  mind.stress += 8
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.friendship += 0.02
+  diary.pick "我把三箱信读完了。有一封只有一行字。|读了一上午的信。格拉斯哥那封说我把国家带进了破产。|两百多封信读完了。有一封的地址是铅笔写的。|三箱信读到中午。骂人的比感谢的难读。"
+@end
+
+@option answer_one
+@label 回一封
+@hint 夜里清静，没人打电话来吵，这三个钟头能顶白天半天用。
+@effects
+  mind.meaning_sources.friendship += 0.03
+  mind.stress += 3
+  mind.meaning_sources.civilization += 0.02
+  diary.pick "我给一位阵亡下士的母亲回了信。|给一位母亲回了信。她的儿子在诺曼底没有回来。|亲笔回了一封信。写得很短，怕写长了不像话。"
+@end
+
+@option delegate
+@label 交给秘书处
+@hint 整整三箱、两百多封信……一封封读完，怕是要读到中午了。
+@effects
+  mind.stress -= 2
+  mind.meaning_sources.duty -= 0.01
+  diary.pick "三箱信交给秘书处处理。|信交给秘书处去回。格式他们早就写好了。|让柯尔维尔按格式处理。铅笔写的那一封我留了下来。"
+@end
+
+# ---------------- D7 反对党领袖的早晨 ----------------
+
+@scene daily_1945_opposition_morning
+@kind daily
+@level C
+@phase morning
+@place chartwell_terrace
+@cg chartwell_terrace
+@music theme_black_dog
+@cast clementine thompson
+@weight 7
+@cooldown 15
+@when date > "1945-05-24" && flag.churchill_out
+
+@brief "露台上摆着今天的报纸，没有红盒子。花园的草刚割过，画室的门开着。汤普森把报纸放下，等你说话。报纸还是他一早从门口拿来的，太阳还没照到桌面。"
+@brief "露台上很静。报纸的第二版是艾德礼内阁的住房法案和配给。克莱门汀看了你一眼，什么也没有说。露台上只有一把椅子，咖啡放在扶手旁边。"
+@brief "书房里那台录音机还开着，没有人去关。报纸上写的都是别人的事。花园的草刚割过，味道很重。没有红盒子，八点刚过，露台上只有你一个人。"
+@text
+早晨八点。查特韦尔的露台上摆着报纸，没有红盒子。
+
+> 汤普森：首相，今天的报纸。
+> 丘吉尔：我现在是反对党领袖。报纸上不会有我的事。
+> 克莱门汀：会有的。你看第二版。
+
+第二版密密麻麻排着艾德礼内阁的战后住房法案、肉食配给调整，还有工党在乡下补选里又拿下一席的新闻。
+
+> 克莱门汀：温斯顿，你今天打算做什么？
+> 丘吉尔：不知道。
+> 汤普森：首相，书房里那台录音机还开着。
+> 丘吉尔：让它开着。
+
+露台石栏杆底下，花园草坪刚修剪齐整，画室的木门正虚掩着透进松节油气味。
+
+@end
+
+@option read_the_papers
+@label 读报纸
+@hint 那位阵亡下士的母亲……我亲手给她回这一封吧。
+@effects
+  mind.stress += 4
+  mind.loss += 0.1
+  mind.meaning_sources.duty += 0.01
+  diary.pick "早晨在露台上读完了报纸。上面没有我的事。|在露台读了一个钟头的报纸。第二版是住房法案。|报纸读完了。工党在补选里又赢了一席。"
+@end
+
+@option paint
+@label 画画
+@hint 交给秘书处按格式回吧，反正那套标准格式他们已经用了很久。
+@effects
+  mind.stress -= 4
+  mind.meaning_sources.art += 0.03
+  diary.pick "早晨在查特韦尔画画。|上午在画室。颜料是新开的。|画了一上午。画室的门开着，没有人进来。"
+@end
+
+@option phone_eden
+@label 给艾登打电话
+@hint 第二版报纸全写着别人的胜利，读完它，怕是要耗掉我一个钟头。
+@effects
+  people.eden.trust += 2
+  mind.stress += 3
+  mind.meaning_sources.friendship += 0.02
+  diary.pick "给艾登打了电话，谈了下院的日程。|给艾登打电话。他讲下院的日程，我听着。|跟艾登通了电话。挂断以后在露台上坐了一会儿。"
+@end
+
+@option write_the_book
+@label 写回忆录
+@hint 画室的门开着，新到的颜料就在里头……真想进去待一会儿。
+@effects
+  mind.meaning_sources.destiny += 0.02
+  mind.meaning_sources.art += 0.02
+  mind.stress += 2
+  diary.pick "早晨开始口述回忆录。从一九四〇年五月讲起。|对着录音机讲了一上午。打字员在隔壁，稿纸堆得很快。|口述回忆录。从敦刻尔克讲起，停下来喝了半杯水。"
+@end
+
+# ---------------- D8 竞选专列 ----------------
+
+@scene daily_1945_election_train
+@kind daily
+@level C
+@phase day
+@place train
+@cg train
+@music theme_darkest_hour
+@cast eden colville
+@weight 7
+@cooldown 10
+@when date > "1945-06-01" && date < "1945-07-06" && flag.churchill_out
+
+@brief "专列的车厢里很热，窗外的田野一块一块往后退。下一站还有二十分钟，站台上大约三百人。柯尔维尔在数时间，稿纸还是昨天那份。艾登坐在对面。"
+@brief "站台的轮廓已经能看见了。艾登说工党在每一个站上都贴着同一句话。稿子还是昨天那份，你把它翻到第一页。艾登在等你开口，站台上有人在喊。"
+@brief "车厢里很热。柯尔维尔在数时间，窗外的站台上有人在喊，你听不清他们喊的是什么。稿纸摊在桌上，还是昨天那份，水瓶子已经空了。艾登站在过道里。"
+@text
+竞选专列。车厢里有一张桌子，桌上是稿纸和一瓶水。窗外是一块一块的田野。
+
+> 柯尔维尔：首相，下一站还有二十分钟。站台上来了大约三百人。
+> 艾登：三百人。上星期在另一个站，是六百。
+> 丘吉尔：他们想听什么？
+> 艾登：他们想听住房、养老金、工作。他们不想听雅尔塔。
+> 柯尔维尔：首相，稿子还是昨天那份。
+> 丘吉尔：我知道。
+
+窗外英格兰乡间的绿野正一排排飞速往后退去，远处小镇红砖站台的轮廓已经撞到眼前。
+
+> 艾登：温斯顿，有一件事我得说。工党在每一个站上都贴着同一句话。
+> 丘吉尔：哪一句？
+> 艾登：您六月四日说的那一句。
+
+@end
+
+@option speak
+@label 演讲
+@hint 打电话给艾登，他准又跟我扯下院的日程，其实我根本不想听。
+@effects
+  stat.election_support += 2
+  mind.stress += 5
+  body.energy -= 0.03
+  mind.activation += 0.02
+  diary.pick "在竞选专列上对三百人讲了话。稿子是昨天那份。|站台上讲了话。他们想听住房，不听雅尔塔。|对着三百人念了昨天的稿子。掌声不算热烈。"
+@end
+
+@option listen
+@label 听他们说
+@hint 书房里架着录音机，打字员就在隔壁——趁我还记得住，赶紧口述吧。
+@effects
+  stat.election_support += 1
+  mind.meaning_sources.friendship += 0.02
+  mind.insight += 0.02
+  mind.stress += 3
+  diary.pick "我没有讲话，站在车厢门口听了一个钟头。他们问的是住房和工作。|在车厢门口站了一个钟头，听他们问养老金。|没有上台。站台上的人问工作和住房，我答不上来。"
+@end
+
+@option stay_in_the_carriage
+@label 留在车厢
+@hint 站台上有三百号人等着呢，演讲稿还是昨天那份，直接上去讲吧。
+@effects
+  stat.election_support -= 1
+  mind.stress -= 2
+  mind.loss += 0.2
+  people.eden.respect += 1
+  diary.pick "站台上的人由艾登去见。我留在车厢里。|让艾登去讲。我在车厢里看着窗外的田野。|留在车厢里没有出去。艾登回来的时候什么也没说。"
+@end

@@ -1,0 +1,120 @@
+# 1940-05-18 下午 · 唐宁街十号内阁会议室
+# 魏刚接替甘末林；雷诺改组。
+# 史料：CAB 65/3；丘吉尔《风云紧急》第 6 章；雷诺《战争回忆录》；魏刚《回忆录》。
+# TODO-VERIFY: 雷诺 5 月 18 日改组的范围（是否含达拉第去职、魏刚任国防部长兼总司令）各家记载略有出入。
+# TODO-VERIFY: 丘吉尔当日是否已明确要求撤换甘末林，抑或由雷诺主导。
+
+@scene 1940-05-18-weygand
+@kind decision
+@level B
+@date 1940-05-18
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast halifax chamberlain attlee ismay
+@once
+@priority 100
+
+@text
+甘末林撤职了。巴黎发来的外交照会措辞客气极了，只推说“鉴于统帅健康原因”。
+
+你把电文纸翻来覆去读了两遍，冷笑了一声。三天前在奥赛码头，那位老将军摊开双手时，气色可比雷诺体面得多。
+
+> 伊斯梅：雷诺已急召魏刚将军出山接掌三军。魏刚七十四岁了，一九一八年曾在福煦元帅手下担任参谋长。
+> 丘吉尔：我认得他。二十年前华沙之战前后，他还在我家餐桌上住过两宿。
+
+那年秋天魏刚在你家喝汤的样子还在眼前：这矮小的法国骑兵军官话极少，却把克莱门汀请的厨子夸了一通，饭后在书房地图前一口气同你对谈了两个钟头后勤调度，心思细密得像块瑞士表。
+
+> 哈利法克斯：临阵易帅未尝不是好事。甘末林已经有整整三天拿不出一条像样的反击指令。
+> 张伯伦：换个七十四岁的老手，好歹肯动手拟一份计划出来。
+> 艾德礼：就怕换来换去，只换了个更会写公文解释溃败的人。
+
+{mood:depressive}
+一个月里，法国人已经换到第二位最高统帅。你盯着桌角的电报纸，心里算着另一件事：一位从贝鲁特刚下飞机的老将，要花几天才摸清北方那几十个师到底散落在哪几条河边。
+{/mood}
+{mood:manic}
+魏刚！你霍地推开椅子站起来，“魏刚是真打过硬仗的人！他在波兰见过怎么破装甲冲锋。给他时间写计划？不必等了，**我**来替他画第一条反击箭头！”
+{/mood}
+
+> 丘吉尔：不止是换帅。雷诺还顺手改组了内阁，把达拉第从国防部挪走了。
+> 哈利法克斯：巴黎必须把动摇分子清出政府核心，不然雷诺自己的位子撑不过六月。
+> 艾德礼：首相，恕我直言——眼下我们是把大英帝国的赌注押在法国陆军身上，还是押在他们三天两头换掉的将军身上？
+
+这句话问得平淡，却让绿呢桌两边同时沉下了脸。
+
+> 伊斯梅：魏刚上任头一道急电已经发到伦敦——他要求将英国远征军全权并入法军统一指挥部。
+> 张伯伦：荒唐，万万不能交出去。
+> 艾德礼：话虽如此，戈特勋爵眼下在比利时境内已经同法国第一集团军搅成一团，通信线路七零八落，真打起来谁也顾不上分清指挥链。
+
+戈特。那位平日最板正的近卫军出身将领，近几日发回来的战地电报越写越短，末尾总是一句硬邦邦的“我部仍在原地坚守”。
+
+> 丘吉尔：戈特的主力这会儿到底停在哪儿？
+> 伊斯梅：刚退过布鲁塞尔以西，紧挨着法国第一集团军。首相，远征军的后方补给线已经被切断三天了。
+> 艾伦·布鲁克：他昨晚还附了一笔私信，说不少步兵连的军靴底已经磨穿，全靠绑腿勒着行军。
+
+你在会议室地毯上焦躁地来回踱了两步，皮鞋踩在橡木地板上咚咚作响。不用抬头看墙图，色当、蒙泰尔梅、阿布维尔这三个地名早刻在脑仁里。
+
+> 丘吉尔：回电给戈特——可以协同作战，但英国远征军的指挥权半步不让。
+> 张伯伦：首相，巴黎那头难免会猜疑我们心存戒备。
+> 丘吉尔：随他们去猜。上一回我们在西线把英军子弟交给别人统率，换回来的代价叫作帕森达尔。
+
+@end
+
+@option back_reynaud
+@label 支持雷诺换帅：把赌注押在魏刚身上
+@hint 换魏刚上场吧——反击、坚守，听着像样，可我心里总隐隐觉得这老头也悬。
+@effects
+  flag.weygand_appointed = true
+  flag.weygand_backed = true
+  mind.stress += 6
+  mind.valence += 0.02
+  mind.meaning_sources.duty += 0.04
+  mind.sleep_debt += 1.0
+  people.halifax.trust += 2
+  people.attlee.trust += 2
+  people.ismay.trust += 2
+  politics.cabinet_unity += 1
+  headline.national_will += 2
+  diary.add "甘末林被撤，魏刚接任总司令。雷诺在改组政府。我支持他换帅。"
+  toast "1940年5月18日：魏刚接替甘末林"
+@end
+
+@option keep_gamelin
+@label 反对换帅：临阵换将是兵家大忌
+@hint 法国人的总司令轮不到我来撤，但我的态度必须摆在桌上，让雷诺自己看着办。
+@effects
+  flag.weygand_appointed = true
+  flag.gamelin_defended = true
+  mind.stress += 8
+  mind.valence -= 0.03
+  mind.meaning_sources.duty -= 0.02
+  mind.sleep_debt += 1.5
+  people.halifax.resentment += 4
+  people.attlee.trust -= 2
+  people.ismay.respect -= 2
+  politics.cabinet_unity -= 2
+  headline.political_capital -= 3
+  diary.add "甘末林被撤。我表示反对。雷诺没有回电。"
+  toast "英方反对法军临阵换帅"
+@end
+
+@option press_for_plan
+@label 要求魏刚立刻拿出反击计划
+@hint 换人可以，先把作战方案拍到我桌上！新统帅的见面礼，总得是一张像样的地图。
+@effects
+  flag.weygand_appointed = true
+  flag.weygand_plan_demanded = true
+  mind.stress += 8
+  mind.valence += 0.01
+  mind.meaning_sources.duty += 0.05
+  mind.impulsivity += 0.02
+  mind.sleep_debt += 1.5
+  people.ismay.trust += 3
+  people.halifax.resentment += 3
+  people.attlee.trust += 2
+  headline.war_support += 2
+  headline.generals += 1
+  diary.add "魏刚接任。我要求他二十四小时内拿出反击计划。伊斯梅说法国人不会喜欢这个词。"
+  toast "英方要求法军统帅部提交反击方案"
+@end

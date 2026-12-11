@@ -1,0 +1,117 @@
+# 1940-05-14 下午 · 唐宁街十号内阁会议室
+# 鹿特丹轰炸；荷兰投降（5 月 15 日）。
+# 史料：CAB 65/2；丘吉尔《风云紧急》第 5 章；荷兰王室流亡档案。
+# TODO-VERIFY: 鹿特丹轰炸日期（5 月 14 日）与荷兰军队投降日期（5 月 14 日深夜 / 15 日）各处记载不一，
+#              本场按"14 日轰炸、15 日投降"处理。
+# TODO-VERIFY: 威廉明娜女王抵达伦敦的具体日期。
+
+@scene 1940-05-14-rotterdam
+@kind decision
+@level B
+@date 1940-05-14
+@phase day
+@place cabinet_room
+@cg cabinet_room
+@music theme_darkest_hour
+@cast ismay halifax chamberlain colville
+@once
+@priority 100
+
+@text
+鹿特丹老城在一个小时之内烧成了一片白地。
+
+荷兰人拍来的急电里一个形容词也没用，只冷冰冰报出一串火光冲天的街区名字和伤亡估算。
+
+> 伊斯梅：首相，德国俯冲轰炸机越过防线直扑鹿特丹闹市。海牙方面来电称，城里基本没有像样的军工目标，纯粹是冲着民房和港口去的。
+> 丘吉尔：他们究竟炸塌了哪几条街？
+> 伊斯梅：电文里没来得及分项列举，只写着“市中心一片火海”。
+
+你盯着纸面上那几个绕口的荷兰地名，脑子里忽然跳出一九三七年你在下院痛斥西班牙格尔尼卡惨案的那段发言。当年还有嫌你夸大其词的人在后排冷笑，如今轮到一座北海大港当众被抹平。
+
+{mood:depressive}
+你把电报捏在指缝里反复揉搓，那些读不顺嘴的字母像一群陌生人挤在眼前——一座你一辈子没去过的城市，就这么在午饭前化成了灰。
+{/mood}
+{mood:manic}
+你把电报狠狠按在绿呢桌面上：“他们今天敢这样炸鹿特丹，明天我们就拿柏林赔回去。一条街换一条街，早晚让戈林尝尝滋味！”
+{/mood}
+
+> 哈利法克斯：首相，荷兰陆军总司令温克尔曼将军已经请示停火。
+> 张伯伦：他们既没有多少拦截机，也没有纵深可退。一片被河网割碎的低地平原，光靠步枪是守不住的。
+
+你厌烦这种冷冰冰的地理算术，偏偏一个字也驳不倒他。
+
+> 伊斯梅：还有一件急事，首相——荷兰王室。威廉明娜女王和内阁成员眼下还滞留在海牙。
+> 丘吉尔：这位女王多大年纪了？
+> 伊斯梅：六十岁。她在加急密电里回复我方武官，说她不打算抛下臣民独自离开。
+
+一个六十岁的老妇人，站在伞兵随时可能降落的王宫台阶上，硬着脖子不肯上船。
+
+> 伊斯梅：德国伞兵昨天就在海牙周边空降了。女王若被俘虏，荷兰国体在法理上就等于落进了柏林口袋。
+> 丘吉尔：她的皇家海军呢？还有东印度群岛？
+> 伊斯梅：军舰和商船队大部还在海上。只要女王登舰来伦敦，爪哇的石油、苏门答腊的橡胶和整支远洋船队就全还挂着盟国旗帜。
+> 哈利法克斯：反之，一旦女王签字投降，荷兰就只剩一块任人宰割的占领区。
+> 张伯伦：柏林宣传部正等着拿她的肖像做文章。
+> 丘吉尔：此时此刻，荷兰土地上还有部队在还击吗？
+> 伊斯梅：泽兰省一带的荷兰兵和法国先头部队还在掩护渡口，鹿特丹外围也还有零星枪声。
+
+柯尔维尔走近桌边，放下一份刚送到的《泰晤士报》大样。头版大标题已经排好“鹿特丹惨遭空袭”，二版则是新任战时内阁名单——墨水还带着油墨味，只等白厅决定把荷兰印成“流亡盟友”，还是“又一个倒下的中立国”。
+
+@end
+
+@option invite_wilhelmina
+@label 请女王来英国：把荷兰的政府带过来
+@hint 把威廉明娜女王接来伦敦吧——流亡政府好歹是一张地图，总比留下一张白纸强。
+@effects
+  flag.dutch_surrendered = true
+  flag.wilhelmina_invited = true
+  mind.stress += 8
+  mind.valence -= 0.03
+  mind.meaning_sources.civilization += 0.06
+  mind.meaning_sources.duty += 0.03
+  mind.sleep_debt += 1.5
+  people.halifax.trust += 3
+  people.ismay.trust += 3
+  people.george_vi.trust += 3
+  politics.whitehall += 2
+  headline.national_will += 2
+  diary.add "鹿特丹被炸。荷兰要投降。我请威廉明娜女王来英国——把政府带过来，把海军带过来。"
+  toast "1940年5月14日：鹿特丹遭轰炸"
+@end
+
+@option accept_dutch_surrender
+@label 接受现实：不再要求荷兰人继续打
+@hint 荷兰人已经打完了属于他们的那一仗，我能做的，只有记住这笔血债。
+@effects
+  flag.dutch_surrendered = true
+  flag.dutch_surrender_accepted = true
+  mind.stress += 6
+  mind.valence -= 0.06
+  mind.meaning_sources.civilization -= 0.03
+  mind.sleep_debt += 1.0
+  people.halifax.trust += 2
+  people.attlee.trust -= 2
+  headline.national_will -= 3
+  headline.war_support -= 2
+  diary.add "鹿特丹被炸，荷兰投降。我没有再要求他们什么。"
+  toast "荷兰停止抵抗"
+@end
+
+@option urge_last_resistance
+@label 劝荷兰人再守几天：拖延德军侧翼
+@hint 再咬牙顶几天吧，哪怕多撑四十八小时，也能给比利时那边的联军抢出一条生路。
+@effects
+  flag.dutch_surrendered = true
+  flag.dutch_resistance_urged = true
+  mind.stress += 12
+  mind.valence -= 0.05
+  mind.meaning_sources.duty += 0.03
+  mind.meaning_sources.civilization -= 0.04
+  mind.sleep_debt += 1.5
+  people.halifax.resentment += 4
+  people.attlee.respect -= 3
+  people.george_vi.trust -= 2
+  headline.national_will -= 1
+  headline.political_capital -= 3
+  diary.add "鹿特丹被炸。我发电要求荷兰人再守几天。哈利法克斯没有说话。"
+  toast "英方要求荷兰继续抵抗"
+@end

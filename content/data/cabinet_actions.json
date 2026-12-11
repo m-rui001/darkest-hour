@@ -1,0 +1,121 @@
+{
+  "_doc": "阁员行动（借鉴 EU5 的 Cabinet Action）：每条行动绑定一个职位，要求该职位有人在任，有冷却与政权资本成本，效果落在内阁/派系/战区三层。",
+  "actions": [
+    {
+      "id": "appease_labour",
+      "post": "labour",
+      "name": "安抚工党",
+      "desc": "艾德礼去工会走一趟。工党的好感会涨，内阁会稳一点。",
+      "cooldown": 21,
+      "cost": 2,
+      "when": "",
+      "effects": [
+        "faction.labour.approve labour_in 5 26",
+        "stat.cabinet_unity += 1.5",
+        "people.attlee.trust += 2"
+      ],
+      "diary": "艾德礼去工会走了一趟。"
+    },
+    {
+      "id": "calm_the_backbenches",
+      "post": "foreign",
+      "name": "安抚后排",
+      "desc": "外交大臣在下院走廊里跟后排议员喝茶。反对派的火气会小一点。",
+      "cooldown": 21,
+      "cost": 2,
+      "when": "",
+      "effects": [
+        "modifier.add opposition_threat -2.5 35 安抚后排",
+        "modifier.add commons 1 35 安抚后排"
+      ],
+      "diary": "外交大臣在下院走廊里安抚了后排。"
+    },
+    {
+      "id": "inspect_the_front",
+      "post": "war",
+      "name": "视察前线",
+      "desc": "陆军大臣去一趟战区。部队的士气会涨，将领会更服气。",
+      "cooldown": 28,
+      "cost": 3,
+      "when": "",
+      "effects": [
+        "war.theater.france.strength += 0.2",
+        "war.theater.home.strength += 0.2",
+        "stat.generals += 1.5"
+      ],
+      "diary": "陆军大臣去前线视察。"
+    },
+    {
+      "id": "tighten_censorship",
+      "post": "information",
+      "name": "收紧新闻检查",
+      "desc": "报纸会安静一点。伦敦人会更不高兴。",
+      "cooldown": 30,
+      "cost": 2,
+      "when": "",
+      "effects": [
+        "modifier.add press 2 45 收紧新闻检查",
+        "modifier.add public -1.5 45 收紧新闻检查",
+        "faction.labour.approve press_censor -4 26"
+      ],
+      "diary": "我让新闻大臣收紧了新闻检查。"
+    },
+    {
+      "id": "civil_defence_drill",
+      "post": "home",
+      "name": "民防演练",
+      "desc": "内政大臣组织一次防空演习。民众会安心一点。",
+      "cooldown": 30,
+      "cost": 2,
+      "when": "",
+      "effects": [
+        "modifier.add public 1.5 40 民防演练",
+        "modifier.add national_will 0.5 40 民防演练"
+      ],
+      "diary": "内政大臣组织了一次民防演练。"
+    },
+    {
+      "id": "reorganise_the_staff",
+      "post": "cgs",
+      "name": "整顿参谋部",
+      "desc": "帝国总参谋长把作战计划重新排一遍。准备度会涨。",
+      "cooldown": 28,
+      "cost": 3,
+      "when": "",
+      "effects": [
+        "stat.generals += 2",
+        "stat.whitehall += 1",
+        "war.theater.middle_east.strength += 0.15"
+      ],
+      "diary": "帝国总参谋长整顿了参谋部。"
+    },
+    {
+      "id": "convoy_review",
+      "post": "first_lord",
+      "name": "护航体系复核",
+      "desc": "第一海务大臣重新排一遍护航表。击沉会少一点。",
+      "cooldown": 30,
+      "cost": 3,
+      "when": "",
+      "effects": [
+        "war.naval.escorts += 2",
+        "war.naval.tonnage += 0.1"
+      ],
+      "diary": "第一海务大臣复核了护航体系。"
+    },
+    {
+      "id": "air_defence_review",
+      "post": "air",
+      "name": "防空部署复核",
+      "desc": "空军大臣把战斗机中队重新部署。制空会好一点。",
+      "cooldown": 30,
+      "cost": 3,
+      "when": "",
+      "effects": [
+        "war.air.air_superiority += 0.03",
+        "stat.generals += 0.5"
+      ],
+      "diary": "空军大臣复核了防空部署。"
+    }
+  ]
+}

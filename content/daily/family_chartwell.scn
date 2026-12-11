@@ -1,0 +1,561 @@
+# 查特韦尔家庭与温情/操心日常事件（12 场）
+# 分散于 day / evening / night 时段，聚焦克莱门汀、玛丽、伦道夫、莎拉、戴安娜、玛丽戈尔德、鲁弗斯与纳尔逊及战时家计。
+
+# 1. 克莱门汀深夜直谏与温情
+@scene daily_family_clementine_midnight
+@kind daily
+@level C
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_home
+@cast clementine
+@when day >= 10
+@weight 110
+@cooldown 45
+
+@brief "凌晨一点半，克莱门汀没有睡，桌子上放着一封没有封口的信。"
+
+@text
+夜深了。唐宁街十号二楼的走廊里只剩下一盏壁灯。
+
+克莱门汀坐在床边的扶手椅里，膝上摊着一张信纸。她听见你的脚步声，没有抬头，只把钢笔帽拧上。
+
+> 克莱门汀：温斯顿，你今天下午对参谋长们发脾气了。
+> 丘吉尔：他们把一份本该昨天送到的报告拖到了今天。
+> 克莱门汀：伊斯梅告诉我，你把铅笔摔在了地图上。
+
+她站起身，走过来替你解开领结。她的手指很凉，动作却很稳。
+
+> 克莱门汀：我知道你每天只睡四个小时，我知道你在替所有人扛着天。可是你不能把身边替你干活的人都吓跑。他们怕你，就不会再对你讲真话了。
+> 丘吉尔：我只是急。
+> 克莱门汀：那就对我发脾气，不要对他们。至少我不会辞职。
+
+她把那张信纸折好放进抽屉，替你掀开被子。
+
+@end
+
+@option listen_to_her
+@label 握住她的手，承认自己今天过了火
+@hint 不上台讲话了，就站在车厢门口，听听站台上的老百姓都在问些什么。
+@effects
+  mind.stress -= 4
+  mind.hubris -= 0.02
+  people.clementine.intimacy += 4
+  people.clementine.trust += 3
+  diary.add "深夜克莱门汀劝我收敛脾气。她说得对。"
+
+@option brush_it_off
+@label 拍拍她的肩，说打仗顾不上客气
+@hint 让艾登去讲吧，我今天实在不想再听见自己的声音了。
+@effects
+  mind.stress += 2
+  people.clementine.resentment += 3
+  diary.add "克莱门汀夜里又劝我别对幕僚发火。"
+
+# 2. 查特韦尔砌墙
+@scene daily_family_bricklaying
+@kind daily
+@level C
+@phase day
+@place chartwell_garden
+@cg chartwell_garden
+@music theme_home
+@cast clementine
+@when day >= 15
+@weight 95
+@cooldown 40
+
+@brief "查特韦尔南墙缺了一角，砂浆桶还放在草地上。"
+
+@text
+午后阳光很好，查特韦尔的红砖墙晒得暖烘烘的。
+
+你脱掉外套，挽起衬衫袖子，拿起泥瓦刀在砂浆桶里搅了搅。这一段围墙去年冬天被冻裂了，一直没得空补。
+
+砖块一块块落上去，灰浆从缝里挤出来，再用刀背刮平。耳边清净得很，手里只有砖、灰和铅垂线。
+
+克莱门汀端着一壶茶走过草坪，在几步外停住脚。
+
+> 克莱门汀：你砌得比去年直了。
+> 丘吉尔：我可是拿过砌砖工会会员证的人。
+> 克莱门汀：是，可你的袖口全沾上灰了。
+
+她把茶杯放在石凳上，顺手替你把搭在椅背上的外套抖了抖。
+
+@end
+
+@option finish_the_wall
+@label 再砌完这一行，然后喝茶歇半小时
+@hint 听她把话说完吧，她心里能踏实些，我这股无名火也能降下来。
+@effects
+  mind.stress -= 5
+  mind.sleep_debt -= 0.5
+  people.clementine.intimacy += 3
+  diary.add "下午在查特韦尔砌了一段墙，手沾了灰，心里清净。"
+
+@option back_to_boxes
+@label 放下泥瓦刀，回屋看下午送来的红盒子
+@hint 敷衍过去算了……她不会再多说什么，只会把台灯关掉。
+@effects
+  mind.stress += 2
+  headline.political_capital += 1
+  diary.add "墙砌到一半，还是回去看了公文。"
+
+# 3. 查特韦尔喂金鱼
+@scene daily_family_goldfish
+@kind daily
+@level C
+@phase evening
+@place chartwell_garden
+@cg chartwell_garden
+@music theme_home
+@cast mary
+@when day >= 20
+@weight 90
+@cooldown 35
+
+@brief "傍晚池塘水面很静，几尾金鱼在睡莲叶子底下打转。"
+
+@text
+傍晚的风吹过池塘，水面起了一层细碎的波纹。
+
+你拎着半罐鱼食站在石阶上，往水里撒了一撮。几尾橘红色的金奥尔德金鱼立刻涌上来，在水面上啄出啪嗒啪嗒的响声。
+
+玛丽背着手走过来，蹲在你旁边看水里的鱼。
+
+> 玛丽：爸爸，它们好像又肥了一圈。
+> 丘吉尔：战时配给制还没管到鱼塘里。
+> 玛丽：妈妈说，如果今年秋天土豆收成不好，连这片草坪都要翻出来种菜。
+
+你又撒了一把鱼食。水里的鱼挤成一团，谁也不肯让谁。
+
+> 丘吉尔：等仗打完了，咱们把池塘再往南扩两尺。
+
+@end
+
+@option stay_by_pond
+@label 和玛丽在池塘边坐到天黑
+@hint 把这堵砖墙砌完！手脚酸痛一点，脑子反倒能彻底放空。
+@effects
+  mind.stress -= 4
+  mind.positive += 4
+  people.mary.intimacy += 4
+  diary.add "傍晚和玛丽在查特韦尔喂金鱼。"
+
+@option ask_mary_future
+@label 问她明年是不是真想去女子辅助服务团
+@hint 砖墙明天还能接着砌，可电报机那头等不得啊。
+@effects
+  people.mary.trust += 3
+  people.mary.intimacy += 2
+  diary.add "在池塘边问起玛丽参军的打算。"
+
+# 4. 玛丽参军与家宴
+@scene daily_family_mary_enlist
+@kind daily
+@level C
+@phase evening
+@place no10_dining
+@cg no10_dining
+@music theme_home
+@cast clementine mary
+@when day >= 120
+@once
+@weight 130
+@cooldown 999
+
+@brief "玛丽穿着新领的卡其色制服走进餐厅，帽子夹在腋下。"
+
+@text
+晚饭前，餐厅里的灯刚亮起来。
+
+玛丽站在门口，身上是新领的女子辅助服务团制服，肩章还硬邦邦的。她有些局促地站直了身子，像是在等你检阅。
+
+克莱门汀站在餐桌旁，手里拿着餐巾，眼圈微红，却一直笑着。
+
+> 玛丽：爸爸，下周二我就要去高射炮阵地报到了。
+> 丘吉尔：哪一个阵地？
+> 玛丽：海德公园那边的，或者伦敦南郊。指挥官说要看分配。
+
+你绕过餐桌走过去，替她把领口那颗扣子正了正。她比你记忆里长高了半头。
+
+> 丘吉尔：炮弹落下来的时候，记住先找掩体，别逞强。
+> 玛丽：我是您的女儿，爸爸，我不会给您丢脸的。
+
+@end
+
+@option toast_mary
+@label 举杯敬她，说全家都以她为荣
+@hint 难得有这么个傍晚坐在池塘边，什么战报都别想了。
+@effects
+  mind.positive += 5
+  people.mary.intimacy += 5
+  people.mary.trust += 4
+  people.clementine.intimacy += 3
+  diary.add "玛丽穿上了制服。我们一家人吃了顿晚饭。"
+
+@option warn_her_gently
+@label 叮嘱她每天晚上给家里写一张明信片
+@hint 问问玛丽以后有什么打算——这丫头会认认真真回答我的。
+@effects
+  mind.stress -= 2
+  people.mary.intimacy += 4
+  people.clementine.trust += 2
+  diary.add "玛丽要去高炮阵地了，我嘱咐她常写信。"
+
+# 5. 伦道夫电报与父子隔阂
+@scene daily_family_randolph_telegram
+@kind daily
+@level C
+@phase night
+@place no10_study
+@cg no10_study
+@music theme_black_dog
+@cast colville
+@when day >= 90
+@weight 85
+@cooldown 50
+
+@brief "桌角压着一封伦道夫从开罗发来的电报，字里行间火药味很重。"
+
+@text
+夜里十一点，柯尔维尔把最后一叠电报放在桌上，犹豫了一下，把最底下那份抽出来单独摆在你手边。
+
+> 柯尔维尔：首相，这是伦道夫少校从开罗发来的。
+
+你拆开看了一遍。伦道夫在电报里抱怨中东司令部的参谋官僚气太重，又抱怨你在下院没有替他说过一句公道话，末了还顺带问了一句家里的开销。
+
+你把电报往桌上一扔。这小子三十岁了，说话还是跟二十岁一样冲。可你心里清楚，他越是急着在战场上证明自己，就越像年轻时候的你。
+
+@end
+
+@option reply_firmly
+@label 亲手回电：让他闭嘴打仗，少对司令部指手画脚
+@hint 举杯敬玛丽！这顿饭她会记在心里的。
+@effects
+  mind.stress += 2
+  people.colville.trust += 1
+  diary.add "伦道夫从开罗发来牢骚电报，我回电训了他几句。"
+
+@option send_warm_note
+@label 批一句“注意安全，家里一切安好”，让柯尔维尔发出去
+@hint 敲打她两句，这丫头嘴上嫌我唠叨，心里其实高兴着呢。
+@effects
+  mind.stress -= 2
+  mind.positive += 2
+  diary.add "伦道夫来电报了。我让他注意安全。"
+
+# 6. 莎拉与戴安娜
+@scene daily_family_sarah_diana
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_home
+@cast clementine
+@when day >= 60
+@weight 80
+@cooldown 55
+
+@brief "莎拉和戴安娜下午来唐宁街喝茶，客厅里难得这么吵闹。"
+
+@text
+下午四点，客厅里难得听见女孩子的笑声。
+
+戴安娜刚从战时救济站赶过来，大衣上还别着红十字的徽章；莎拉则刚结束一场巡演，正兴致勃勃地比划着剧团在防空洞里演出的窘态。
+
+克莱门汀坐在茶几旁倒茶，时不时插一两句话。你靠在门框上抽着雪茄，看着她们两个争着抢最后一块司康饼。
+
+> 莎拉：爸爸，您别站在门口像个查岗的督察，快过来坐。
+> 戴安娜：是呀，您今天气色比上周好多了。
+
+你走过去坐下。茶已经有点凉了，可这间屋子比会议室里暖和得多。
+
+@end
+
+@option enjoy_tea
+@label 陪她们喝完这壶茶，听莎拉讲完剧团的笑话
+@hint 回信硬气点！伦道夫会恼火几天，但至少不会惹出更大的乱子。
+@effects
+  mind.stress -= 4
+  mind.positive += 4
+  people.clementine.intimacy += 2
+  diary.add "莎拉和戴安娜来喝茶，客厅里热闹了一下午。"
+
+@option leave_for_maproom
+@label 喝两口茶就起身，楼下地图室还有急电
+@hint 写几句温和的话吧，打着仗呢，我不想跟儿子把关系闹僵。
+@effects
+  mind.stress += 1
+  headline.political_capital += 1
+  diary.add "女儿们来喝茶，我坐了十分钟就下楼了。"
+
+# 7. 玛丽戈尔德旧照与怜悯
+@scene daily_family_marigold_photo
+@kind daily
+@level C
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_black_dog
+@cast clementine
+@when day >= 45
+@once
+@weight 100
+@cooldown 999
+
+@brief "整理旧夹克口袋时，摸出一张边角磨白的旧照片。"
+
+@text
+夜里换睡衣的时候，你从那件旧法兰绒夹克的内袋里摸出一张硬纸片。
+
+是玛丽戈尔德。照片上她大概只有两岁，坐在查特韦尔的草地上，手里攥着一朵蒲公英，正冲着镜头笑。那是 1921 年的夏天，她走得太突然，连一张像样的彩色画像都没留下。
+
+你在床沿坐了很久。外面伦敦的探照灯正一下一下扫过夜空。
+
+克莱门汀洗漱完从浴室出来，一眼看见你手里的照片。她没有说话，只是走过来坐在你身边，把头靠在你肩膀上。
+
+> 克莱门汀：她要是活着，今年也该二十一岁了。
+> 丘吉尔：嗯。
+
+@end
+
+@option hold_clementine
+@label 把照片收好，伸手揽住克莱门汀
+@hint 陪外孙们闹腾半小时，比吞一粒安眠药管用多了。
+@effects
+  mind.stress -= 3
+  mind.meaning_gain += 3
+  people.clementine.intimacy += 5
+  people.clementine.trust += 3
+  diary.add "夜里翻出玛丽戈尔德的旧照。克莱门汀陪我坐了一会儿。"
+
+@option put_photo_away
+@label 把照片放回抽屉，熄灯睡觉
+@hint 得回地图室了，她们都体谅我——只是茶还没凉透我就得走。
+@effects
+  mind.stress += 2
+  diary.add "夜里看见玛丽戈尔德的照片，收进了抽屉。"
+
+# 8. 空袭夜与鲁弗斯/纳尔逊
+@scene daily_family_blitz_pets
+@kind daily
+@level C
+@phase night
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_darkest_hour
+@cast clementine
+@when flag.blitz && day >= 130
+@weight 115
+@cooldown 40
+
+@brief "防空警报拉响时，姜黄色的大猫纳尔逊蹲在沙发底下不肯出来。"
+
+@text
+防空警报在十点一刻拉响，高射炮的声音很快从海德公园方向传了过来。
+
+地下室里有点潮。克莱门汀抱着小贵宾犬鲁弗斯坐在行军床上，鲁弗斯一听见闷响就往她怀里钻。而那只叫纳尔逊的姜黄色大猫，这会儿正蹲在沙发底下，两只眼睛在暗处发亮，怎么叫都不肯出来。
+
+> 丘吉尔：纳尔逊，出来！你名字里带个“纳尔逊”，怎么能躲在沙发底下？
+> 克莱门汀：温斯顿，它只是只猫，不懂特拉法尔加海战。
+
+你蹲下身，把一根雪茄盒的木条伸进去逗了逗它。纳尔逊伸出爪子拍了一下，终于慢悠悠地踱出来，跳上你的膝盖蜷成一团。
+
+@end
+
+@option pet_nelson
+@label 顺手摸着纳尔逊的背，等警报解除
+@hint 抱抱克莱米吧……有些伤痛这辈子好不了，两个人扛总比一个人轻点。
+@effects
+  mind.stress -= 4
+  mind.positive += 3
+  people.clementine.intimacy += 2
+  diary.add "空袭夜在地下室，纳尔逊跳到我腿上睡着了。"
+
+@option read_dispatch_in_shelter
+@label 一边抚着猫，一边借着应急灯看今晚的空情简报
+@hint 把照片收起来吧，我不想看她对着相框难过太久。
+@effects
+  mind.stress += 1
+  stat.air_defense += 1
+  diary.add "空袭夜在地下室抱猫看简报。"
+
+# 9. 战时家计操心
+@scene daily_family_household_bills
+@kind daily
+@level C
+@phase day
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast clementine
+@when day >= 75
+@weight 85
+@cooldown 45
+
+@brief "克莱门汀把一叠查特韦尔的缴费单放在书桌一角，用红铅笔圈出了几个数字。"
+
+@text
+上午十点，克莱门汀敲门进了书房。她手里拿着几张从肯特郡寄来的缴费单，神色比平时严肃。
+
+> 克莱门汀：温斯顿，查特韦尔的园丁和管家这个月又该发薪水了。咱们在唐宁街住着，可那边的房子、暖气和税还得照付。我的稿费和你的版税，上个月已经填进去不少。
+> 丘吉尔：把那两幅画卖掉？或者我再给美国杂志写两篇旧文？
+> 克莱门汀：美国杂志现在只登战事新闻，哪有空登你写的历史随笔。我的意思是，查特韦尔北厢房先关掉，暖气停一半，能省一点是一点。
+
+你看着缴费单上密密麻麻的数字，忽然觉得自己这个帝国首相，连自家院子的煤钱都要精打细算。
+
+@end
+
+@option agree_to_cut_costs
+@label 同意她的安排，北厢房先封起来
+@hint 摸摸纳尔逊，这老猫的呼噜声可比外头的高射炮好听多了。
+@effects
+  mind.stress += 1
+  people.clementine.trust += 4
+  people.clementine.intimacy += 2
+  diary.add "克莱门汀来谈查特韦尔的家计，决定先封掉北厢房省煤。"
+
+@option promise_write_more
+@label 让她先撑着，说自己周末抽空赶两篇专栏换稿费
+@hint 怀里抱着猫是暖和，可脑子里转的还是前线的战局。
+@effects
+  mind.stress += 3
+  mind.sleep_debt += 0.5
+  people.clementine.resentment += 2
+  diary.add "家里开销吃紧，我打算抽空写稿补贴。"
+
+# 10. 圣诞家庭片刻
+@scene daily_family_christmas_moment
+@kind daily
+@level C
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_home
+@cast clementine mary
+@when day >= 225 && day <= 240
+@once
+@weight 150
+@cooldown 999
+
+@brief "契克斯的壁炉里烧着橡木，窗外飘着今年第一场小雪。"
+
+@text
+契克斯的客厅里暖烘烘的。
+
+圣诞树不大，上面只挂了几个旧玻璃球和几段银色的锡纸。玛丽正在把一张唱片放进留声机，克莱门汀坐在壁炉边织一条深蓝色的羊毛围巾。
+
+记者一个也没来，内阁大臣们各自在城里过节，连柯尔维尔也被你打发回去了。留声机里放出一段老掉牙的圆舞曲，沙沙的底噪听起来反而让人踏实。
+
+> 玛丽：爸爸，今年圣诞布丁里没放那么多白兰地，配给不够。
+> 丘吉尔：只要火点得着就行。
+
+@end
+
+@option dance_with_clementine
+@label 伸手请克莱门汀在壁炉前跳半支舞
+@hint 答应她削减开销吧，日子紧巴点不要紧，别让她一个人操碎了心。
+@effects
+  mind.stress -= 6
+  mind.positive += 6
+  people.clementine.intimacy += 5
+  people.mary.intimacy += 3
+  diary.add "在契克斯过圣诞，和克莱门汀跳了半支舞。"
+
+@option toast_victory
+@label 举起酒杯，祝愿明年圣诞不再有灯火管制
+@hint 答应她多写信……可我哪来的周末？她也只是叹了口气。
+@effects
+  mind.stress -= 3
+  mind.meaning_gain += 3
+  people.clementine.intimacy += 3
+  diary.add "契克斯圣诞夜，祝愿明年不再有灯火管制。"
+
+# 11. 克莱门汀的来信
+@scene daily_family_clementine_letter
+@kind daily
+@level C
+@phase evening
+@place no10_study
+@cg no10_study
+@music theme_home
+@cast colville
+@when day >= 100
+@weight 80
+@cooldown 40
+
+@brief "克莱门汀回查特韦尔视察防空洞了，晚上托人捎来一封短信。"
+
+@text
+傍晚，柯尔维尔把一封淡蓝色的信封放在你面前。
+
+克莱门汀这两天回查特韦尔安排疏散物资和防空洞修缮，家里空荡荡的。信很短，只有一页纸：
+
+“亲爱的温斯顿：今天下午园丁把菜地又翻了一遍，土豆长势很好。我叮嘱过厨娘，明天给你送两罐新腌的酱菜过去。晚上早点睡，别又在浴缸里背演讲稿。爱你的，克莱米。”
+
+信纸末尾画了一只歪歪扭扭的小猪——那是你们年轻时写信常用的暗号。
+
+@end
+
+@option write_back_pig
+@label 立刻回一张便条，也在末尾画一只小猪
+@hint 拉着克莱米跳支舞吧！玛丽就在旁边拍手笑呢。
+@effects
+  mind.stress -= 3
+  mind.positive += 4
+  people.clementine.intimacy += 4
+  diary.add "收到克莱门汀的信，回了一张带小猪暗号的便条。"
+
+@option keep_letter_in_pocket
+@label 把信折好放进贴身口袋，继续批阅文件
+@hint 敬胜利！屋子里静了一秒，随后大伙儿都举起了酒杯。
+@effects
+  mind.stress -= 1
+  mind.positive += 2
+  diary.add "收到克莱门汀从查特韦尔寄来的信。"
+
+# 12. 查特韦尔的旧画架
+@scene daily_family_old_easel
+@kind daily
+@level C
+@phase day
+@place chartwell_terrace
+@cg chartwell_terrace
+@music theme_home
+@cast clementine
+@when day >= 150
+@weight 80
+@cooldown 45
+
+@brief "露台角落里立着蒙尘的旧画架，颜料盒已经干得打不开盖子。"
+
+@text
+中午难得有半小时太阳。你走到查特韦尔的露台上，看见那个蒙着一层薄灰的旧画架。
+
+从五月十日搬进唐宁街起，你再也没有摸过画笔。调色板上的钴蓝和土黄早就干成了硬块，松节油瓶子空了半截。
+
+> 丘吉尔：克莱米，等打完这一仗，我第一件事就是把露台这面墙画完。
+> 克莱门汀：你每次都这么说。上次去摩洛哥回来，你也说要画十幅。
+
+她拿一块湿布走过来，替你把画架上的灰擦掉。
+
+@end
+
+@option sketch_ten_minutes
+@label 拿炭笔在废纸背面画十分钟速写
+@hint 回一封“小猪”的信，柯尔维尔会替我连夜送过去的。
+@effects
+  mind.stress -= 4
+  mind.positive += 3
+  people.clementine.intimacy += 2
+  diary.add "在查特韦尔露台上画了十分钟炭笔速写。"
+
+@option leave_easel_covered
+@label 拿布重新盖上画架，现在还不是画画的时候
+@hint 把信揣进兜里，心里头暖了一下，手上的钢笔也没停。
+@effects
+  mind.stress += 1
+  diary.add "看了一眼露台上的旧画架，又盖上了。"

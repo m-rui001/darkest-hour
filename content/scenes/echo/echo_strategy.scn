@@ -1,0 +1,418 @@
+# 分支回响（二）：战略选择
+# 规则同 echo_people.scn。玩家选了哪种打法，几周之后这里演它的后果。
+
+# ---------------- 轰炸方针 ----------------
+
+@scene echo_bombing_restraint
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.bombing_restraint && flagdays.bombing_restraint >= 21 && flagdays.bombing_restraint <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "波特尔的报告只有一页：过去两个月，我们没有炸过一座德国城市。"
+@brief "他说飞行员们开始怀疑自己在做什么。"
+
+@text
+地图室。波特尔送来一份只有一页的报告。
+
+> 波特尔：过去两个月，我们没有炸过一座德国城市。
+> 丘吉尔：这是命令。
+> 波特尔：我知道这是命令。我要报告的是另一件事。
+
+他翻到第二页——原来还有一页。
+
+> 波特尔：飞行员们开始怀疑自己在做什么。中队里有人问，如果只炸工厂，为什么要在夜里飞。
+> 丘吉尔：他们想要什么？
+> 波特尔：他们想要一个说得出口的理由。
+
+@end
+
+@option give_reason
+@label 给他们一个理由：写进中队简报
+@hint 士气会回来一点。理由必须是真的。
+@effects
+  stat.generals += 1
+  people.portal.trust += 4
+  mind.meaning_sources.duty += 0.03
+  diary.add "波特尔说飞行员需要一个理由。我让人写进了中队简报。"
+@end
+
+@option lift_restraint
+@label 解除限制：可以炸城市
+@hint 决定会翻过来。飞行员不会反对。
+@effects
+  flag.bombing_restraint = false
+  flag.bombing_area = true
+  people.portal.respect -= 2
+  mind.stress += 3
+  diary.add "我解除了轰炸限制。"
+  toast "解除轰炸限制"
+@end
+
+# ---------------- 海狮计划之后 ----------------
+
+@scene echo_sealion_after
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast alan_brooke ismay
+@when flag.sealion_postponed && flagdays.sealion_postponed >= 20 && flagdays.sealion_postponed <= 150
+@once
+@weight 360
+@cooldown 9999
+
+@brief "海狮计划推迟之后，本土防御的家底要重新清点一遍。"
+@brief "伊斯梅把三份文件摞在一起：本土军、国民自卫军、防空。"
+
+@text
+内阁会议室。海狮计划推迟之后，本土防御的家底要重新清点一遍。
+
+伊斯梅把三份文件摞在一起。
+
+> 伊斯梅：本土军、国民自卫军、防空。三份都要重新排。
+> 艾伦·布鲁克：本土军现在有二十九个师。其中十一个师没有重武器。
+> 丘吉尔：国民自卫军呢？
+> 艾伦·布鲁克：国民自卫军有一百五十万人。步枪够三分之一。
+
+你翻到防空那份。
+
+> 伊斯梅：防空这一份，是三个星期前写的。现在德国人在海峡那边集结了三百艘船。
+
+@end
+
+@option rearm_home_guard
+@label 优先武装国民自卫军
+@hint 步枪会从生产线分走一部分。防线会更像样。
+@effects
+  stat.national_will += 1
+  people.alan_brooke.trust += 3
+  war.theater.home.strength += 0.5
+  diary.add "海狮推迟后，我优先武装国民自卫军。"
+@end
+
+@option prioritise_anti_air
+@label 优先加强防空
+@hint 伦敦会更安全。陆军会觉得被排在后面。
+@effects
+  people.alan_brooke.respect -= 2
+  stat.press += 0.5
+  diary.add "海狮推迟后，我优先加强防空。"
+@end
+
+# ---------------- 克里特 ----------------
+
+@scene echo_crete_after
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.crete_hold && flagdays.crete_hold >= 14 && flagdays.crete_hold <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "克里特守住了。布鲁克把伤亡表放在你面前，没有说话。"
+@brief "他说地中海舰队少了三条船。"
+
+@text
+地图室。克里特守住了。布鲁克把伤亡表放在你面前，没有说话。
+
+> 艾伦·布鲁克：岛上守军损失百分之四十。
+> 丘吉尔：舰队呢？
+> 艾伦·布鲁克：地中海舰队少了三条船。
+
+他把伤亡表翻过去。
+
+> 艾伦·布鲁克：首相，岛上现在是一个绞肉机。德国人每天空投一次，我们每天补给一次。
+> 丘吉尔：能守多久？
+> 艾伦·布鲁克：按现在的消耗，六个星期。
+
+@end
+
+@option hold_six_weeks
+@label 守六个星期：把德国人拖在岛上
+@hint 代价会继续涨。地中海舰队会更薄。
+@effects
+  stat.national_will += 1
+  people.alan_brooke.trust += 2
+  war.theater.mediterranean.strength -= 0.3
+  diary.add "克里特守住了。布鲁克说还能守六个星期。"
+@end
+
+@option evacuate_crete
+@label 撤离：把人和船都撤下来
+@hint 岛会丢。舰队能喘一口气。
+@effects
+  flag.crete_hold = false
+  flag.crete_evacuated = true
+  people.alan_brooke.trust += 4
+  stat.national_will -= 1
+  diary.add "我下令撤离克里特。"
+  toast "撤离克里特"
+@end
+
+# ---------------- 希腊远征 ----------------
+
+@scene echo_greece_refused
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast eden
+@when flag.greece_refused && flagdays.greece_refused >= 14 && flagdays.greece_refused <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "艾登从开罗回来。他带回了希腊人的一句话。"
+@brief "他说希腊人现在知道英国不会去了。"
+
+@text
+书房。艾登从开罗回来。
+
+> 艾登：希腊人问了我一句话。
+> 丘吉尔：什么话？
+> 艾登：他们问，如果英国不来，那他们该怎么办。
+
+他把帽子放在桌上。
+
+> 艾登：我没有回答。首相，我们是不是至少该告诉他们一声？
+> 丘吉尔：告诉他们什么？
+> 艾登：告诉他们我们不会去。
+
+@end
+
+@option tell_athens
+@label 告诉雅典：英国不会派兵
+@hint 希腊人会转向德国。这句话会很难说出口。
+@effects
+  flag.greece_told = true
+  people.eden.trust += 3
+  mind.stress += 3
+  stat.press -= 0.5
+  diary.add "艾登问要不要告诉希腊人。我说了：告诉他们。"
+@end
+
+@option keep_silent
+@label 保持沉默：让他们自己去猜
+@hint 希腊人会在猜疑中倒向另一边。
+@effects
+  people.eden.respect -= 2
+  mind.stress += 2
+  diary.add "艾登问要不要告诉希腊人。我保持沉默。"
+@end
+
+# ---------------- 新加坡 ----------------
+
+@scene echo_singapore
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast pound
+@when flag.singapore_priority && flagdays.singapore_priority >= 21 && flagdays.singapore_priority <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "庞德把一份清单放在桌上：新加坡要塞的火炮、弹药、驻军。"
+@brief "他说数字比三个月前好，但比需要的还差一半。"
+
+@text
+地图室。庞德把一份清单放在桌上。
+
+> 庞德：新加坡要塞的火炮、弹药、驻军。数字比三个月前好。
+> 丘吉尔：比需要的呢？
+> 庞德：差一半。
+
+他用手指按住其中一行。
+
+> 庞德：这一行是弹药。按现在的消耗速度，三个月后我们会开始数子弹。
+> 丘吉尔：那就再运。
+> 庞德：运不运得过去，要看大西洋。
+
+@end
+
+@option prioritise_convoys
+@label 给新加坡加派护航
+@hint 船要绕路。北大西洋会薄一点。
+@effects
+  war.naval.tonnage -= 0.3
+  stat.national_will += 0.5
+  people.pound.trust += 3
+  diary.add "庞德说新加坡的弹药只够三个月。我加派了护航。"
+@end
+
+@option accept_risk
+@label 接受风险：优先大西洋
+@hint 新加坡会继续缺弹药。
+@effects
+  people.pound.respect -= 2
+  diary.add "庞德说新加坡的弹药只够三个月。我选择优先大西洋。"
+@end
+
+# ---------------- 第二战场 ----------------
+
+@scene echo_second_front
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.second_front_promised_1943 && flagdays.second_front_promised_1943 >= 20 && flagdays.second_front_promised_1943 <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "伊斯梅把两份文件并排放在桌上：一份是给斯大林的承诺，一份是总参谋部的实际计划。"
+@brief "两份的日期差着八个月。"
+
+@text
+书房。伊斯梅把两份文件并排放在桌上。
+
+> 伊斯梅：这一份是您给斯大林的承诺：1943 年。
+> 丘吉尔：这一份呢？
+> 伊斯梅：这一份是总参谋部的实际计划。
+
+两份的日期差着八个月。
+
+> 伊斯梅：首相，我不是要您改承诺。我是要您知道，参谋部现在按哪一份在准备。
+> 丘吉尔：他们按哪一份？
+> 伊斯梅：按后一份。
+
+@end
+
+@option align_plan
+@label 让参谋部按承诺准备
+@hint 登陆准备会加快。登陆船会不够。
+@effects
+  people.ismay.trust += 4
+  people.alan_brooke.respect -= 2
+  mind.stress += 3
+  diary.add "我让总参谋部按给斯大林的承诺准备第二战场。"
+@end
+
+@option keep_both
+@label 两份都留着：到时候再说
+@hint 伊斯梅会把这句话记在纪要里。
+@effects
+  people.ismay.trust -= 2
+  mind.stress += 1
+  diary.add "第二战场的承诺和计划差八个月。我让两份都留着。"
+@end
+
+# ---------------- 柏林 ----------------
+
+@scene echo_berlin_raid
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.berlin_raid_ordered && flagdays.berlin_raid_ordered >= 14 && flagdays.berlin_raid_ordered <= 120
+@once
+@weight 380
+@cooldown 9999
+
+@brief "柏林空袭之后，波特尔送来照片。"
+@brief "他说效果比预想的好。他说这句话的时候没有笑。"
+
+@text
+地图室。柏林空袭之后，波特尔送来照片。
+
+> 波特尔：效果比预想的好。
+> 丘吉尔：好多少？
+> 波特尔：西门子城的厂房停了三天。铁路编组站停了五天。
+
+他翻到下一张。
+
+> 波特尔：这一张是居民区。
+> 丘吉尔：……
+> 波特尔：我不打算说这不是我们干的。是我们干的。
+
+@end
+
+@option continue_berlin
+@label 继续：柏林是德国的心脏
+@hint 战果会继续。照片会继续拍。
+@effects
+  flag.berlin_strike_again = true
+  people.portal.trust += 3
+  mind.stress += 2
+  diary.add "柏林空袭的效果比预想的好。我下令继续。"
+@end
+
+@option hold_back
+@label 收手：只炸工厂和铁路
+@hint 战果会慢。波特尔会松一口气。
+@effects
+  flag.berlin_hold_back = true
+  people.portal.respect += 3
+  mind.meaning_sources.civilization += 0.02
+  diary.add "我下令停止轰炸柏林居民区。"
+@end
+
+# ---------------- 欧洲优先 ----------------
+
+@scene echo_pacific_first
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast pound alan_brooke
+@when flag.pacific_first && flagdays.pacific_first >= 21 && flagdays.pacific_first <= 180
+@once
+@weight 380
+@cooldown 9999
+
+@brief "庞德和布鲁克第一次在同一个问题上意见一致：太平洋不能再抽调舰艇。"
+@brief "他们把两份报告并排放在你面前。"
+
+@text
+内阁会议室。庞德和布鲁克站在桌子的同一侧。这很少见。
+
+> 庞德：首相，太平洋的舰艇不能再抽调了。
+> 艾伦·布鲁克：我同意。
+
+两份报告并排放在你面前。
+
+> 庞德：美国人伸手要的是我们的人力，我们的船他们不稀罕。
+> 艾伦·布鲁克：他们要的是我们的船。而我们只有一支舰队。
+> 丘吉尔：那就告诉他们，我们只有一支舰队。
+
+@end
+
+@option tell_washington
+@label 告诉华盛顿：英国只有一支舰队
+@hint 罗斯福会理解。美国的将军们不会。
+@effects
+  people.pound.trust += 4
+  people.alan_brooke.trust += 3
+  stat.usa -= 2
+  diary.add "庞德和布鲁克一致反对抽调太平洋舰艇。我告诉了华盛顿。"
+@end
+
+@option send_what_we_can
+@label 象征性地派两艘
+@hint 两边都不满意。
+@effects
+  people.pound.respect -= 2
+  people.alan_brooke.respect -= 2
+  stat.usa += 1
+  diary.add "太平洋要舰艇。我派了两艘。"
+@end

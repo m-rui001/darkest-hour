@@ -1,0 +1,88 @@
+# 1940-05-10 深夜 · 海军部 —— 推辞之后的回话
+# 玩家在 0510_night 选了"请国王改任哈利法克斯"。这条路不能把故事带下去：
+# 丘吉尔推辞过一次，接下来只会纠结，不会真的把国家交出去。
+#
+# 通用做法（所有明显偏离主线、剧情接不下去的选项都这么处理）：
+#   1. 偏离的选项用 scene.open 打开一场"再想想"；
+#   2. 这场戏只有两条路：回到主线，或者 scene.open 自己再来一遍；
+#   3. 场景标 @loop，所以可以反复打开；措辞按 stat.pm_refusals 换，不至于每遍一字不差。
+
+@scene 1940-05-10-night-second-thought
+@kind setpiece
+@level A
+@date 1940-05-10
+@phase night
+@place admiralty_boardroom
+@cg admiralty_boardroom
+@music theme_darkest_hour
+@cast colville thompson
+@when !flag.pm_appointed
+@loop
+@priority 150
+
+@text
+十一点。海军部顶楼那张窄铁床，你躺下又坐起来。
+
+下午在白金汉宫，你说了不愿意。国王没有勉强，只说了一句：那我再问问别人。
+
+{if stat.pm_refusals == 1}
+第一个回话在十一点差一刻到：哈利法克斯勋爵回绝了。理由是上院议员没法领导战时内阁，工党不会进一个由他掌舵的政府。
+{/if}
+{if stat.pm_refusals == 2}
+第二个回话在十一点半到：哈利法克斯还是那句话。国王的侍从官在电话里补了一句，陛下问您是不是再想想。
+{/if}
+{if stat.pm_refusals >= 3}
+这一回是国王的侍从官直接打来的。勋爵仍旧不肯接。侍从官没有再问您想不想，只说陛下还在等。
+{/if}
+
+柯尔维尔把电话记录放在桌上，没有走。
+
+> 柯尔维尔：大臣，张伯伦先生刚才也来过电话。他说工党只认您。
+> 丘吉尔：艾德礼下午在电话里也是这么说的。
+> 柯尔维尔：大臣，天亮以后德国人不会等我们把这件事谈完。
+@page
+壁炉里的煤烧塌了一角。汤普森把一杯白兰地放在桌角，没有说话。
+
+{mood:depressive}
+你盯着那杯酒。三十年里你等的就是这一天，真到了手边，你却先把它推开了。胸口那阵发闷又上来了，连抬手去拿酒杯的力气都凑不齐。
+{/mood}
+{mood:manic}
+你在长桌和壁炉之间走了两个来回。下午的每一句话都在脑子里过了一遍：国王的手是凉的，窗外停着两辆车。每一句都清楚，清楚得让人坐不住。
+{/mood}
+
+你想起哈利法克斯说过的话：法国人完了。他要是真坐上这把椅子，头一个月就会派人去罗马敲门。
+
+> 汤普森：大臣，车还在楼下。去白金汉宫，或者回公寓。
+
+@end
+
+@option accept_after_all
+@label 去白金汉宫：接下任命
+@hint 话已经说出去了，收回来要付代价。可这把椅子上，眼下没有别人能坐。
+@effects
+  flag.pm_appointed = true
+  mind.meaning_sources.destiny += 0.06
+  mind.meaning_sources.duty += 0.05
+  mind.stress += 6
+  people.george_vi.trust -= 4
+  people.halifax.resentment += 3
+  people.colville.trust += 2
+  politics.cabinet_unity += 1
+  headline.political_capital += 3
+  diary.add "国王召见。我推辞过一次，午夜前又回到白金汉宫，接下了任命。"
+  toast "1940年5月10日：丘吉尔出任首相"
+@end
+
+@option insist
+@label 让贤：还是请陛下另请高明
+@hint 勋爵不肯接，工党只认我。这句话再说一遍，国王不会拦，可天就亮了。
+@effects
+  scene.open 1940-05-10-night-second-thought
+  stat.pm_refusals += 1
+  mind.stress += 3
+  mind.sleep_debt += 0.5
+  people.george_vi.trust -= 3
+  people.chamberlain.trust -= 2
+  diary.add "午夜前我又回绝了国王一次。"
+  toast "国王还在等回话"
+@end

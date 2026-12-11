@@ -1,0 +1,411 @@
+# 分支回响（十一）：地中海与东线
+# 规则同 echo_people.scn。
+
+# ---------------- 哈士奇行动（西西里） ----------------
+
+@scene echo_husky
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke montgomery
+@when flag.husky_planned && flagdays.husky_planned >= 10 && flagdays.husky_planned <= 150
+@once
+@weight 420
+@cooldown 9999
+
+@brief "西西里登陆的计划摆在你面前。蒙哥马利要自己指挥。"
+@brief "亚历山大要整体指挥。两个人都站在桌子旁边。"
+
+@text
+地图室。西西里登陆的计划摆在你面前。
+
+蒙哥马利和亚历山大都站在桌子旁边。
+
+> 蒙哥马利：首相，我的第八集团军从东边登陆。
+> 亚历山大：整体指挥在我这里。
+> 蒙哥马利：整体指挥可以在登陆以后再说。
+
+两个人都没有看对方。
+
+> 艾伦·布鲁克：首相，这个计划本身没有问题。问题在于谁说了算。
+
+@end
+
+@option give_montgomery
+@label 让蒙哥马利指挥登陆
+@hint 他会打好这一仗。亚历山大会有想法。
+@effects
+  flag.husky_montgomery = true
+  people.montgomery.trust += 5
+  mind.stress += 2
+  diary.add "西西里登陆。我让蒙哥马利指挥。"
+@end
+
+@option keep_alexander
+@label 维持亚历山大的整体指挥
+@hint 蒙哥马利会记仇。协同会更好。
+@effects
+  flag.husky_alexander = true
+  people.montgomery.resentment += 5
+  people.alan_brooke.trust += 3
+  diary.add "西西里登陆。我维持亚历山大的整体指挥。"
+@end
+
+# ---------------- 萨莱诺：撤离 ----------------
+
+@scene echo_salerno_evac
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.salerno_evacuated && flagdays.salerno_evacuated >= 7 && flagdays.salerno_evacuated <= 150
+@once
+@weight 420
+@cooldown 9999
+
+@brief "萨莱诺的滩头撤下来了。布鲁克把撤离的名单放在你面前。"
+@brief "他说撤下来的人比预想的多。"
+
+@text
+地图室。萨莱诺的滩头撤下来了。
+
+布鲁克把撤离的名单放在你面前。
+
+> 艾伦·布鲁克：撤下来的人比预想的多。
+> 丘吉尔：装备呢？
+> 艾伦·布鲁克：装备留在滩头了。
+
+他停了一下。
+
+> 艾伦·布鲁克：首相，撤离是成功的。但意大利人现在知道英国人也会撤。
+> 丘吉尔：他们本来就该知道。
+
+@end
+
+@option say_it_plainly
+@label 对外承认：这是一次撤退
+@hint 诚实会赢得一些尊重。
+@effects
+  stat.press += 1
+  people.alan_brooke.trust += 3
+  mind.stress += 2
+  diary.add "萨莱诺撤离。我对外承认这是一次撤退。"
+@end
+
+@option call_it_redeployment
+@label 说成"重新部署"
+@hint 报纸会照着写。布鲁克会沉默。
+@effects
+  stat.press += 0.5
+  people.alan_brooke.respect -= 2
+  diary.add "萨莱诺撤离。我对报纸说这是重新部署。"
+@end
+
+# ---------------- 多德卡尼斯：放弃 ----------------
+
+@scene echo_dodecanese
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.dodecanese_abandoned && flagdays.dodecanese_abandoned >= 10 && flagdays.dodecanese_abandoned <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "爱琴海的岛屿放弃了。布鲁克说这是唯一的办法。"
+@brief "他说德国人比我们更清楚那里有多重要。"
+
+@text
+地图室。爱琴海的岛屿放弃了。
+
+> 艾伦·布鲁克：这是唯一的办法。
+> 丘吉尔：我们能守住几个？
+> 艾伦·布鲁克：一个都守不住。
+
+他把海图卷起来。
+
+> 艾伦·布鲁克：首相，德国人比我们更清楚那里有多重要。他们在一个星期里把三个岛都拿回去了。
+> 丘吉尔：那我们的伞兵呢？
+> 艾伦·布鲁克：大部分撤出来了。
+
+@end
+
+@option accept_and_move_on
+@label 接受：把兵力用在意大利本土
+@hint 布鲁克会松一口气。
+@effects
+  people.alan_brooke.trust += 4
+  mind.stress -= 2
+  diary.add "爱琴海的岛屿放弃了。我把兵力用在意大利本土。"
+@end
+
+@option try_again_later
+@label 记下：以后再打回来
+@hint 他会照办。这句话会留在档案里。
+@effects
+  people.alan_brooke.respect -= 1
+  mind.meaning_sources.destiny += 0.02
+  diary.add "爱琴海的岛屿放弃了。我记下以后再打回来。"
+@end
+
+# ---------------- 那不勒斯 ----------------
+
+@scene echo_naples
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke
+@when flag.naples_relief && flagdays.naples_relief >= 10 && flagdays.naples_relief <= 150
+@once
+@weight 380
+@cooldown 9999
+
+@brief "那不勒斯解放了。布鲁克说港口的起重机只剩两台能用。"
+@brief "他说城里在闹伤寒。"
+
+@text
+地图室。那不勒斯解放了。
+
+> 艾伦·布鲁克：港口的起重机只剩两台能用。
+> 丘吉尔：粮食呢？
+> 艾伦·布鲁克：城里在闹伤寒。
+
+他把一份报告放在桌上。
+
+> 艾伦·布鲁克：首相，我们现在有一个选择：把港口修好，还是先送药。
+> 丘吉尔：不能两样都做？
+> 艾伦·布鲁克：船只有那么多。
+
+@end
+
+@option send_medicine
+@label 先送药
+@hint 那不勒斯人会记住。港口会慢一点。
+@effects
+  stat.public += 1.5
+  mind.meaning_sources.civilization += 0.03
+  war.theater.mediterranean.strength -= 0.2
+  diary.add "那不勒斯解放。我先送药。"
+@end
+
+@option repair_the_port
+@label 先修港口
+@hint 补给会更快。城里会继续病。
+@effects
+  war.theater.mediterranean.strength += 0.3
+  stat.public -= 1
+  diary.add "那不勒斯解放。我先修港口。"
+@end
+
+# ---------------- V-1 / V-2 ----------------
+
+@scene echo_v_campaign
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_war
+@cast ismay
+@when flag.v_campaign && flagdays.v_campaign >= 10 && flagdays.v_campaign <= 200
+@once
+@weight 420
+@cooldown 9999
+
+@brief "V-1 开始落下来。伊斯梅说它们没有声音，直到熄火。"
+@brief "他说防空炮打不下来多少。"
+
+@text
+内阁会议室。V-1 开始落下来。
+
+> 伊斯梅：首相，它们没有声音，直到熄火。
+> 丘吉尔：防空炮呢？
+> 伊斯梅：打下来一些。不多。
+
+他把一张图表放在桌上。
+
+> 伊斯梅：每天落下来几十枚。伦敦人现在管它叫"嗡嗡弹"。
+> 丘吉尔：他们还笑吗？
+> 伊斯梅：还笑。但房子没了。
+
+@end
+
+@option evacuate_more
+@label 再撤一批人出伦敦
+@hint 城里会空一些。士气会受影响。
+@effects
+  stat.public -= 1
+  stat.national_will += 0.5
+  mind.meaning_sources.duty += 0.02
+  diary.add "V-1 落下来。我下令再撤一批人出伦敦。"
+@end
+
+@option strike_launch_sites
+@label 集中空军打发射场
+@hint 飞机要从别处抽。
+@effects
+  war.air.air_superiority -= 0.03
+  people.ismay.trust += 3
+  diary.add "V-1 落下来。我下令集中空军打发射场。"
+@end
+
+# ---------------- 库尔斯克：第二战场 ----------------
+
+@scene echo_kursk_front
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.kursk_second_front && flagdays.kursk_second_front >= 14 && flagdays.kursk_second_front <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "你向斯大林提了第二战场的具体计划。回电来了。"
+@brief "伊斯梅说斯大林只问了一个问题：哪一天。"
+
+@text
+书房。你向斯大林提了第二战场的具体计划。回电来了。
+
+> 伊斯梅：斯大林只问了一个问题。
+> 丘吉尔：什么问题？
+> 伊斯梅：哪一天。
+
+他把电报放下。
+
+> 伊斯梅：首相，我们还没有确定哪一天。总参谋部给的是"1944 年春天"。
+> 丘吉尔：那就回"1944 年春天"。
+> 伊斯梅：他会问第二遍。
+
+@end
+
+@option give_a_month
+@label 给一个月份：1944 年 5 月
+@hint 承诺会变成日程。
+@effects
+  flag.overlord_may_1944 = true
+  stat.ussr += 2
+  mind.stress += 3
+  diary.add "斯大林问第二战场哪一天。我给了 1944 年 5 月。"
+@end
+
+@option keep_it_vague
+@label 只说"春天"
+@hint 他会再问。你会保留余地。
+@effects
+  stat.ussr -= 1
+  mind.stress += 1
+  diary.add "斯大林问第二战场哪一天。我只说了"春天"。"
+@end
+
+# ---------------- 莫斯科：霸王行动说定 ----------------
+
+@scene echo_moscow_overlord
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast ismay
+@when flag.moscow_overlord_agreed && flagdays.moscow_overlord_agreed >= 14 && flagdays.moscow_overlord_agreed <= 240
+@once
+@weight 400
+@cooldown 9999
+
+@brief "德黑兰会议上，斯大林当面问了第二战场。"
+@brief "伊斯梅说罗斯福替你答了。"
+
+@text
+书房。德黑兰会议上，斯大林当面问了第二战场。
+
+> 伊斯梅：罗斯福总统替您答了。
+> 丘吉尔：他怎么答的？
+> 伊斯梅：他说"1944 年 5 月"。
+
+他把会议记录放在桌上。
+
+> 伊斯梅：首相，这不是我们定的日期。这是美国人定的。
+> 丘吉尔：现在是我们定的了。
+
+@end
+
+@option confirm_publicly
+@label 公开确认：1944 年 5 月
+@hint 斯大林会满意。日期被锁死。
+@effects
+  flag.overlord_may_1944 = true
+  stat.ussr += 2
+  stat.usa += 1
+  mind.stress += 3
+  diary.add "德黑兰之后，我公开确认第二战场在 1944 年 5 月。"
+@end
+
+@option leave_it_to_the_staff
+@label 让总参谋部去定
+@hint 保留余地。斯大林会不满。
+@effects
+  stat.ussr -= 1
+  people.ismay.trust += 2
+  diary.add "德黑兰之后，我把日期交给总参谋部去定。"
+@end
+
+# ---------------- 莫洛托夫 ----------------
+
+@scene echo_molotov
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.molotov_refused && flagdays.molotov_refused >= 10 && flagdays.molotov_refused <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "莫洛托夫来要第二战场。艾登说他拍桌子了。"
+@brief "他说莫洛托夫最后说了一句：你们会后悔的。"
+
+@text
+书房。莫洛托夫来要第二战场。
+
+> 艾登：他拍桌子了。
+> 丘吉尔：他说了什么？
+> 艾登：他说"你们会后悔的"。
+
+艾登把帽子放在桌上。
+
+> 艾登：首相，我得说，他这句话不是威胁。
+> 丘吉尔：那是什么？
+> 艾登：是他真的相信我们会后悔。
+
+@end
+
+@option send_a_pledge
+@label 给他一封亲笔信：承诺 1944
+@hint 他会拿给斯大林看。
+@effects
+  flag.molotov_1943_promised = true
+  stat.ussr += 2
+  mind.stress += 2
+  diary.add "莫洛托夫拍桌子之后，我给他写了一封亲笔信。"
+@end
+
+@option hold_the_line
+@label 不让步：英国不会替别人打仗
+@hint 艾登会同意。斯大林会记着。
+@effects
+  people.eden.trust += 3
+  stat.ussr -= 2
+  diary.add "莫洛托夫拍桌子之后，我没有让步。"
+@end

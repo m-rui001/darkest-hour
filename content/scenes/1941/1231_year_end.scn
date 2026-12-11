@@ -1,0 +1,91 @@
+# 1941-12-31 晚 · 契克斯
+# 1941 年结束。年度回顾。
+# 史料：丘吉尔《伟大的同盟》；Gilbert《丘吉尔传》第 6 卷；柯尔维尔《权力边缘》1941-12-31 条。
+# 对话为基于史料的文学再现。
+# TODO-VERIFY: 丘吉尔 1941 年 12 月 27–28 日自华盛顿返英，除夕是否在契克斯。
+# TODO-VERIFY: 1941 年 12 月 30 日丘吉尔致斯大林新年贺电的内容。
+
+@scene 1941-12-31-year-end
+@kind decision
+@level B
+@date 1941-12-31
+@phase evening
+@place chequers_drawing
+@cg chequers_drawing
+@music theme_darkest_hour
+@cast clementine colville
+@once
+@priority 100
+
+@text
+十二月三十一日。契克斯。夜里十一点。
+
+你三天前才从华盛顿飞回来。时差还没有倒过来。
+
+（桌上一张纸，是你自己列的。）
+
+国家意志：{var:headline.national_will}。内阁团结：{var:politics.cabinet_unity}。商船吨位：{var:stat.tonnage} 百万吨。超级机密：{var:stat.ultra}。
+
+{flag:lend_lease}
+三月十一日，罗斯福签了租借法案。美国的工厂从那天起是我们的。
+{/flag}
+{flag:barbarossa}
+六月二十二日，德国人进了俄国。你在当天晚上九点坐到麦克风前，说我们只有一个目标。
+{/flag}
+{flag:force_z_sunk}
+十二月十日，威尔士亲王号和反击号在关丹外海沉了。八百四十人。主力舰第一次被飞机单独击沉。
+{/flag}
+{flag:pearl_harbor}
+十二月七日，珍珠港。你在契克斯的餐桌旁听见的。柯尔维尔说你像年轻人一样跳了起来。
+{/flag}
+
+> 克莱门汀：温斯顿，你今年六十七了。
+> 丘吉尔：我知道。
+> 克莱门汀：医生怎么说你的心脏？
+> 丘吉尔：他说感冒。
+
+（她没有笑。她把织针停了一下，又继续织。）
+
+> 柯尔维尔：首相，莫斯科的贺电要不要今晚发？
+
+（窗外没有钟声。战争期间，教堂的钟只在入侵警报时才敲。）
+
+（你想的是：这一年你丢了一个帝国的一角，换来了两个盟国。）
+
+（你不知道哪一个更重。）
+@end
+
+@option telegram_to_stalin
+@label 给斯大林发新年贺电
+@hint 给斯大林发封礼节性的新年贺电吧，虽说那头多半连个回音都没有。
+@effects
+  stat.ussr += 2
+  mind.meaning_sources.duty += 0.02
+  mind.stress += 2
+  diary.add "一九四一年最后一天。给斯大林发了新年贺电。"
+  toast "1941年12月31日：丘吉尔致电斯大林"
+@end
+
+@option letter_to_roosevelt
+@label 给罗斯福写信
+@hint 给罗斯福写封信，三天前在华盛顿刚见过面，趁热乎再聊聊明年。
+@effects
+  stat.usa += 2
+  people.roosevelt.trust += 1
+  mind.meaning_sources.friendship += 0.02
+  mind.sleep_debt += 1.0
+  diary.add "一九四一年最后一天。给罗斯福写信。"
+  toast "1941年12月31日：丘吉尔致信罗斯福"
+@end
+
+@option sit_with_clementine
+@label 和克莱门汀坐一会儿
+@hint 新年钟声还没敲，壁炉里的火还旺着，就这么陪克莱米坐会儿吧。
+@effects
+  mind.stress -= 4
+  mind.sleep_debt -= 1.0
+  people.clementine.intimacy += 3
+  mind.meaning_sources.family += 0.03
+  diary.add "一九四一年最后一天。和克莱门汀在壁炉前坐到十二点。"
+  toast "1941年12月31日"
+@end

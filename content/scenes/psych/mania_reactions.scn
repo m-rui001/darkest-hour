@@ -1,0 +1,440 @@
+# 躁狂发作时身边的人（心理分支）
+# 规则：@once_episode = 每次发作只演一次；@when 用 attack（发作类型）与 mind.episode_days（发作第几天）卡窗口。
+# 史料：柯尔维尔《顺流而下》日记；艾伦·布鲁克《战争日记》；莫兰《生存之战》（可靠性有争议）；
+#       克莱门汀致丘吉尔信（1940 年 6 月、1941 年 4 月等）；布拉克回忆。
+# 说明：具体对话为基于史料的文学再现；药名与剂量按当时的处方习惯写，不作医学建议。
+
+# ---------------- 克莱门汀：凌晨两点 ----------------
+
+@scene psych_mania_clementine
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_mania
+@cast clementine
+@when attack == "mania" && mind.episode_days <= 6
+@once_episode
+@weight 300
+@cooldown 30
+
+@brief "凌晨两点。你在卧室里走了四十分钟，地毯上散着三张稿纸。克莱门汀在床上坐着，没有开灯。"
+@brief "又是两点。她把灯打开又关上。她说你今天换了四次衣服。"
+@brief "她没有睡。她在等你把话说完——而你还有两页要口授。"
+
+@text
+凌晨两点。你在卧室里来回走，手里有三张纸，第四张在地板上。
+
+柯尔维尔在门口站着，笔记本翻开着。他已经站了二十分钟。
+
+> 丘吉尔：把这一段再打一遍。"我们将在海滩上战斗"——不，后面那句要改。
+> 柯尔维尔：首相，现在是两点一刻。
+> 丘吉尔：两点一刻还早。你去睡，我再口授两页。
+
+克莱门汀从床上坐起来，没有开灯。
+
+> 克莱门汀：温斯顿。
+> 丘吉尔：我知道你要说什么。
+> 克莱门汀：你不知道。你今天换了四次衣服，洗了两次澡。午饭你没有吃。你在浴缸里唱歌，汤姆在门外听见了。
+> 丘吉尔：我在想事情。
+> 克莱门汀：你在想事情的时候，我们已经三个星期没有一起吃过晚饭了。
+
+她下床，把地毯上那张纸捡起来，扫了一眼。
+
+> 克莱门汀：这是明天的议程。上面有六件事。你昨夜在楼下已经批了四件。
+> 丘吉尔：那四件都是对的。
+> 克莱门汀：我知道是对的。我担心的是你。
+
+她把纸放在桌上，没有还给你。
+
+> 克莱门汀：莫兰医生明天九点半来。你要见他。
+> 丘吉尔：我不需要——
+> 克莱门汀：这不是商量。你要么在九点半见他，要么我给布鲁克打电话，说你今天不进内阁会议室。
+
+@end
+
+@option see_moran
+@label 答应她：明天九点半见莫兰
+@hint 去下院露个面！我只要站上讲台一次，就能压住半个月的流言。
+@effects
+  mind.insight += 0.05
+  mind.stress -= 3
+  people.clementine.intimacy += 4
+  people.clementine.trust += 3
+  people.clementine.resentment -= 5
+  people.moran.trust += 2
+  diary.add "凌晨两点。克莱门汀要我去见莫兰。我答应了。"
+  toast "答应见莫兰医生"
+@end
+
+@option put_her_off
+@label 敷衍："我明天再看"
+@hint 写篇稿子登报算了，虽说议会那帮人准会记我一笔缺席。
+@effects
+  mind.stress += 3
+  mind.sleep_debt += 1.5
+  mind.insight -= 0.03
+  people.clementine.intimacy -= 4
+  people.clementine.resentment += 8
+  diary.add "凌晨两点。我答应她明天再看。她把灯关了。"
+@end
+
+@option snap_at_her
+@label 发火："这个国家在打仗，你管我换几次衣服"
+@hint 去见见莫兰吧，克莱米的火气能消一点，无非是我少睡一个上午。
+@effects
+  mind.stress += 6
+  mind.valence += 0.03
+  mind.impulsivity += 0.03
+  mind.insight -= 0.06
+  people.clementine.intimacy -= 9
+  people.clementine.trust -= 5
+  people.clementine.resentment += 14
+  diary.add "凌晨两点。我对克莱门汀发了火。她没有再说话。"
+  toast "克莱门汀记下了这一夜"
+@end
+
+# ---------------- 内阁：四十分钟 ----------------
+
+@scene psych_mania_cabinet
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast alan_brooke attlee chamberlain
+@when attack == "mania" && mind.episode_days >= 2 && mind.episode_days <= 12
+@once_episode
+@weight 220
+@cooldown 30
+
+@brief "你讲了四十分钟，换了三个话题。布鲁克的笔没有停过，笔记本上有六行被划掉。"
+@brief "艾德礼提醒你议程已经改过两次。张伯伦在看你的手。"
+@brief "布鲁克把笔记本合上，说今天由艾德礼主持。"
+
+@text
+会议室里七个人。你讲了四十分钟，从挪威讲到巴尔干，中间换了三个话题，没有一次回到原来的问题上。
+
+布鲁克在记笔记，笔尖一直没有停过。
+
+> 艾伦·布鲁克：首相，我需要确认一件事。刚才您说要把第二师从法国调回来——
+> 丘吉尔：我说的是"考虑"。
+> 艾伦·布鲁克：您说的是"今天就调"。我记下来了。
+
+他把笔记本转过来给你看。上面有六行被划掉。
+
+> 艾德礼：首相，也许我们该按议程来。
+> 丘吉尔：议程是我定的。
+> 艾德礼：议程是您昨天定的。今天您已经改了两次。
+
+张伯伦没有说话。他看了一眼自己的手表，又看向你的手。
+
+> 张伯伦：首相，您今天早上吃药了吗？
+> 丘吉尔：吃了。
+> 张伯伦：吃的哪一种？
+
+没有人接话。布鲁克把笔记本合上。
+
+> 艾伦·布鲁克：今天的会议我建议由艾德礼主持。您休息半天。
+
+@end
+
+@option hand_to_attlee
+@label 让艾德礼主持：自己回楼上睡两个小时
+@hint 先把她支开，我接着口授到凌晨四点——今晚这事她准会记恨我。
+@effects
+  mind.sleep_debt -= 1.0
+  mind.stress -= 4
+  mind.insight += 0.04
+  people.attlee.trust += 5
+  people.attlee.respect += 4
+  people.alan_brooke.trust += 3
+  people.chamberlain.respect += 2
+  headline.political_capital -= 1
+  diary.add "内阁会议。我讲了四十分钟。布鲁克建议由艾德礼主持，我同意了。"
+  toast "艾德礼代为主持内阁"
+@end
+
+@option chair_it_yourself
+@label 坚持自己主持：把议程从头再过一遍
+@hint 话一出口我就后悔了，这句重话怕是要在她心里扎很久的刺。
+@effects
+  mind.stress += 5
+  mind.sleep_debt += 1.0
+  mind.impulsivity += 0.03
+  people.alan_brooke.trust -= 4
+  people.alan_brooke.respect -= 3
+  people.attlee.trust -= 2
+  people.chamberlain.respect -= 3
+  diary.add "内阁会议。我坚持自己主持。布鲁克把笔记本合上了。"
+@end
+
+@option adjourn
+@label 宣布休会：下午再议
+@hint 交给艾德礼去主持吧，内阁照样转，顶多我错过今天的红盒子。
+@effects
+  mind.stress += 2
+  people.alan_brooke.respect -= 1
+  people.attlee.trust -= 1
+  headline.political_capital -= 1
+  diary.add "内阁会议。我宣布休会，下午再议。"
+@end
+
+# ---------------- 柯尔维尔：命令簿 ----------------
+
+@scene psych_mania_colville
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_mania
+@cast colville
+@when attack == "mania" && mind.episode_days >= 1 && mind.episode_days <= 14
+@once_episode
+@weight 180
+@cooldown 30
+
+@brief "口授比平时快一倍。命令簿上同一条命令出现了三次，日期分别是今天、今天、明天。"
+@brief "他把三张便条按日期排好，没有问你要哪一张。"
+@brief "他在日记本上写了一行，又用钢笔涂掉了。"
+
+@text
+书房。你口授，他记。你的语速比平时快一倍，他不得不把缩写改成全称。
+
+写完第四页，他把稿纸按顺序排好，停在其中一张上。
+
+> 柯尔维尔：首相，这一条您今天已经下过两次了。
+> 丘吉尔：那就再下一次。
+> 柯尔维尔：命令簿上现在有三条一样的。日期分别是今天、今天、明天。
+> 丘吉尔：明天那条是给明天准备的。
+> 柯尔维尔：是。
+
+他没有再问，把三张便条都夹进了命令簿。
+
+> 柯尔维尔：今天下午有两个电话，一个是布鲁克将军的，一个是海军部的。海军部那个是关于护航舰的。
+> 丘吉尔：护航舰怎么了？
+> 柯尔维尔：您上午已经批了。批的是"照准"。
+> 丘吉尔：那就再批一次。
+> 柯尔维尔：好。
+
+他合上命令簿，走到门口又停下来。
+
+> 柯尔维尔：首相，我今晚把日记写完就睡。您也睡吧。
+
+门关上以后，你看见他的日记本摊在桌上，最上面一行被钢笔涂掉了。
+
+@end
+
+@option thank_him
+@label 向他道谢："你去睡吧"
+@hint 我自己来主持！我看上去精力充沛得很，至于布鲁克要在日记里怎么骂我，随他。
+@effects
+  mind.insight += 0.03
+  mind.stress -= 2
+  people.colville.trust += 5
+  people.colville.respect += 3
+  diary.add "柯尔维尔把命令簿理好了。他让我也去睡。"
+@end
+
+@option dismiss_him
+@label 挥手让他走：继续口授
+@hint 先散会吧，谁都不必把话说破，反正事情堆到明天再说。
+@effects
+  mind.stress += 3
+  mind.sleep_debt += 1.0
+  mind.impulsivity += 0.02
+  people.colville.trust -= 2
+  diary.add "柯尔维尔让我去睡。我让他先走。"
+@end
+
+# ---------------- 莫兰：药箱 ----------------
+
+@scene psych_mania_moran
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_darkest_hour
+@cast moran
+@when attack == "mania" && mind.episode_days >= 3
+@once_episode
+@weight 160
+@cooldown 30
+
+@brief "莫兰把血压计收起来，没有先谈药。他先问了你太太的电话。"
+@brief "他说白色那种药现在该停了。他说这话的时候没有看你。"
+
+@text
+九点半。莫兰把血压计收起来，没有先谈药。
+
+> 莫兰医生：您太太昨天给我打过电话。
+> 丘吉尔：她说什么？
+> 莫兰医生：她说您三天没有在饭桌上出现过。
+
+（他把药箱打开，又合上。）
+
+> 莫兰医生：首相，白色那一种，从今天起停掉。
+> 丘吉尔：我停了会怎样？
+> 莫兰医生：您会累。头两天会很难受。
+> 丘吉尔：我没有时间累。
+> 莫兰医生：您有时间生病吗？
+
+（他说完这句就站起来，去洗他的手。）
+
+> 莫兰医生：我不是您的医生，我是您太太请来的医生。您要是不听我的，她会再打来。
+
+@end
+
+@option stop_stimulant
+@label 停掉白色的药片
+@hint 谢谢他吧，他把这一夜记下来，本身就是一种照应。
+@effects
+  mind.meds.amphetamine -= 0.2
+  mind.activation -= 0.08
+  mind.valence -= 0.05
+  mind.sleep_debt -= 1.0
+  mind.insight += 0.05
+  people.moran.trust += 6
+  people.clementine.trust += 4
+  people.clementine.resentment -= 4
+  diary.add "莫兰要我停掉白色的药片。我停了。"
+  toast "停用苯丙胺"
+@end
+
+@option keep_stimulant
+@label 照旧吃："我没有时间累"
+@hint 让他下去吧，他准会在日记里写，我今天一天都没停过。
+@effects
+  mind.meds.amphetamine += 0.1
+  mind.activation += 0.05
+  mind.sleep_debt += 1.0
+  mind.insight -= 0.04
+  people.moran.trust -= 5
+  people.moran.resentment += 5
+  people.clementine.resentment += 5
+  diary.add "莫兰要我停药。我说没有时间累。"
+@end
+
+# ---------------- 议会走廊：布拉克 ----------------
+
+@scene psych_mania_press
+@kind daily
+@level C
+@place commons_lobby
+@cg commons_lobby
+@music theme_politics
+@cast bracken
+@when attack == "mania" && mind.episode_days >= 5
+@once_episode
+@weight 120
+@cooldown 30
+
+@brief "布拉克把你拉到柱子后面。他说后排有人在传一句话。"
+@brief "他说话很快，一只手按着你的袖子。"
+
+@text
+下院走廊。布拉克把你拉到一根柱子后面，一只手按着你的袖子。
+
+> 布拉肯：首相，后排今天在传一句话。
+> 丘吉尔：什么话？
+> 布拉肯：说您"喝了"。
+> 丘吉尔：谁说的？
+> 布拉肯：不知道。传了三排了。
+
+他往走廊两头看了一眼。
+
+> 布拉肯：还有一句更难听的。说您上星期在地图室待到凌晨四点，第二天早上把海军部的命令改了三遍。
+> 丘吉尔：那是真的。
+> 布拉肯：是真的不要紧。要紧的是他们现在把这两件事连起来说。
+
+他把手松开。
+
+> 布拉肯：您今天下午在院里少说话。让我去说。
+
+@end
+
+@option let_bracken_speak
+@label 让布拉克去说：自己少开口
+@hint 把提神药停了吧，头两天准难受得要命，但睡眠总会回来的。
+@effects
+  people.bracken.trust += 5
+  people.bracken.respect += 3
+  headline.political_capital += 1
+  mind.stress -= 2
+  stat.commons += 0.5
+  diary.add "布拉克说后排有人在传我"喝了"。我让他去说。"
+@end
+
+@option speak_yourself
+@label 自己去说：站起来反驳
+@hint 接着吃！莫兰肯定会记下来，还会跑去向克莱米告状。
+@effects
+  mind.stress += 4
+  mind.impulsivity += 0.03
+  stat.commons += 1.0
+  stat.press -= 1.0
+  people.bracken.resentment += 3
+  diary.add "我在下院走廊里反驳了那些话。布拉克没有拦我。"
+@end
+
+# ---------------- 玛丽：花园 ----------------
+
+@scene psych_mania_mary
+@kind daily
+@level C
+@place no10_garden
+@cg no10_garden
+@music theme_family
+@cast mary
+@when attack == "mania" && mind.episode_days >= 4
+@once_episode
+@weight 100
+@cooldown 30
+
+@brief "玛丽在花园里等你。她穿着 ATS 的制服，手里拿着两顶帽子。"
+@brief "她说她明天要调防。她没有说去哪里。"
+
+@text
+花园。玛丽在等你。她穿着辅助女子服务团的制服，手里拿着两顶帽子。
+
+> 玛丽：爸爸。
+> 丘吉尔：你什么时候走？
+> 玛丽：明天早上。调防。
+> 丘吉尔：去哪里？
+> 玛丽：不能说的。
+
+她把其中一顶帽子递给你。
+
+> 玛丽：妈妈说你这几天睡得很少。
+> 丘吉尔：妈妈说得对。
+> 玛丽：你今天早上在餐厅里唱歌了。
+> 丘吉尔：我唱了什么？
+> 玛丽：不知道。汤姆说挺好听的。
+
+她笑了一下，随即收住。
+
+> 玛丽：爸爸，你能不能今天早点睡？就今天。
+
+@end
+
+@option promise_early
+@label 答应她：今晚十二点前上床
+@hint 让布雷肯先替我挡一天吧，虽说外头的流言不会立刻消停。
+@effects
+  mind.sleep_debt -= 0.8
+  mind.stress -= 3
+  mind.insight += 0.03
+  people.mary.intimacy += 5
+  people.mary.trust += 3
+  people.clementine.trust += 2
+  diary.add "玛丽明天调防。她要我今晚早点睡。我答应了。"
+@end
+
+@option give_her_money
+@label 塞给她二十镑："到了那边买点好的"
+@hint 我自己站出去讲！这一场我赢定了，代价是让更多人盯上我。
+@effects
+  people.mary.intimacy += 1
+  mind.valence += 0.02
+  diary.add "玛丽明天调防。我给了她二十镑。"
+@end

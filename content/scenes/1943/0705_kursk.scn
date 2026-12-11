@@ -1,0 +1,126 @@
+# 1943-07-05 白天 · 唐宁街十号地图室
+# 史料：丘吉尔《第二次世界大战回忆录》第五卷《紧缩包围圈》第 12 章；Glantz《The Battle of Kursk》；
+#       Gilbert《Winston S. Churchill》第 7 卷下册；Kimball 编通信集第 2 卷（1943-06 至 07 的斯大林往返电报）；
+#       Erickson《The Road to Berlin》；Stalin《The Great Patriotic War》。
+# 本场为基于史料的文学再现：地图室内的对话措辞、人物站位与先后次序均为虚构；事件轮廓与取舍结构取自史料。
+# 史实说明：07-05 德军"堡垒"行动开始，德军投入约 90 万兵员、近 3,000 辆坦克与突击炮；
+#           苏军在库尔斯克突出部构筑多道纵深防御地带。07-12 普罗霍罗夫卡坦克战，07-13 希特勒取消"堡垒"行动。
+# 史实说明：丘吉尔在 1943 年上半年多次收到斯大林要求第二战场的电报；英方对苏方的答复始终围绕北非与地中海。
+# 丘吉尔演说只作短句引用。
+# TODO-VERIFY: 苏军防御地带的道数（常见说法为八道）与地雷、坦克的数量。
+# TODO-VERIFY: 德军参战兵员与坦克数（各来源在 78 万–90 万、2,900–3,000 辆之间）。
+# TODO-VERIFY: 斯大林 1943 年 6–7 月致丘吉尔电报的确切日期与措辞。
+# TODO-VERIFY: 英国在 1943 年 7 月实际运抵苏联的铝与航空器材的数量。
+
+@scene 1943-07-05-kursk
+@kind decision
+@level B
+@date 1943-07-05
+@phase day
+@place map_room
+@cg map_room
+@music theme_black_dog
+@cast ismay alan_brooke eden
+@once
+@priority 80
+
+@text
+七月五日，地图室。东线的图今天换了一张新的：库尔斯克突出部，一个向西凸出去的弧形，德军从南北两面压过来。
+
+（莫斯科没有告诉我们进攻的具体日期。日子是英国人自己从德国人的电报里读出来的，图上用红铅笔标了三个箭头。）
+
+> 伊斯梅：首相，希特勒把东线的装甲师和俯冲轰炸机都集中到这一段。突出部里的苏军挖了纵深工事，埋了成片的地雷。
+> 艾伦·布鲁克：德国人这是最后一次在东线动手。打完这一仗，主动权就不在他们手里了。
+> 艾登：斯大林给我们的电报里只有一句话：他在等第二战场。
+> 丘吉尔：第二战场。我们在意大利半岛上正在打的就是第二战场。
+> 艾登：他不这么算。他要的是法国。
+
+（你在图上量了量。从库尔斯克到英吉利海峡，两千多公里。从西西里到那不勒斯，五百公里。）
+
+（你知道斯大林为什么不满意。意大利半岛在德国人的地图上是次要的，德国人在那里的兵力是抽出来的。斯大林要的是德国人不能抽兵的地方。）
+
+> 伊斯梅：首相，还有一件。俄国人现在缺铝，缺航空汽油，缺飞机零件。我们的仓库里有。
+> 艾伦·布鲁克：那些是我们自己轰炸机司令部要用的。哈里斯每个星期都在喊铝不够。
+> 丘吉尔：缺铝卡住的是他的炸弹，飞机那边还供得上。
+
+（你在图前走了两步。库尔斯克的弧线像一只弓，弓弦就是德军的两只钳子。）
+
+（你记得一九四一年的冬天。德国人离莫斯科三十公里的时候，俄国人的兵力簿上已经没有番号了。现在他们在同一个战场上埋了几十万颗地雷等着德国人来踩。）
+
+（这个变化只用了两年。这两年里，英国人在北非打了两场大仗，丢了一个新加坡。）
+
+> 艾伦·布鲁克：首相，如果俄国人这一仗打赢了，东线的德国人就只能往回走。他们往回走，意大利的压力就小了。
+> 艾登：他们往回走，斯大林就会问：英美在意大利磨蹭什么。
+> 伊斯梅：土耳其人也在看。俄国人打赢了，土耳其人就得重新考虑跟谁站在一起。
+
+（三个方向同时在动。俄国人要人，土耳其人要保证，意大利要船和飞机。）
+
+（你手里的东西只有这么多：铝、几个航空中队、北非的机场、还有一个正在意大利半岛上推进的集团军。）
+
+{mood:manic}
+你把红铅笔按在库尔斯克的南端。俄国人打他们的，我们打我们的，这是两个战场，同一个时间表。铝给斯大林，飞机留在地中海，土耳其人的门留着缝。德国人两头都要顾，顾不过来。
+{/mood}
+{mood:depressive}
+你在图前站了很久。东线这一仗不管谁赢，死的人都在东边，死的人是俄国人和德国人，英国人在旁边看着。斯大林要的第二战场，我们在地图上指不出来。
+{/mood}
+
+@end
+
+@option send_aluks
+@label 给莫斯科送铝和航空器材
+@hint 俄国人缺铝。仓库里的铝是轰炸机司令部也在要的。
+@effects
+  flag.kursk_aluks = true
+  stat.ussr += 5
+  war.theater.russia.morale += 0.05
+  war.air.bombers -= 10
+  stat.bomber_crew_loss += 0.01
+  people.harris.resentment += 2
+  mind.stress += 4
+  mind.meaning_sources.friendship += 0.02
+  diary.add "库尔斯克。我把仓库里的铝和航空器材拨给莫斯科。哈里斯会不高兴，他每个星期都在要铝。"
+  toast "1943年7月5日：德军开始进攻库尔斯克"
+@end
+
+@option second_front_now
+@label 趁东线开打，催斯大林把压力接过去
+@hint 把话说明白：我们在地中海打，你们在东线打。斯大林不会喜欢这个算法。
+@effects
+  flag.kursk_second_front = true
+  stat.second_front_pressure += 6
+  stat.ussr -= 4
+  stat.balkans_lobby += 5
+  mind.stress += 7
+  people.eden.respect -= 1
+  diary.add "库尔斯克。我告诉莫斯科：地中海就是第二战场。艾登说这句话斯大林不会听。"
+  toast "1943年7月5日：德军开始进攻库尔斯克"
+@end
+
+@option observe
+@label 派观察员，把苏军的打法学回来
+@hint 花的时间长，见效慢。德国人的新式坦克会先打到我们头上。
+@effects
+  flag.kursk_observe = true
+  stat.intelligence += 4
+  stat.kursk_pressure += 5
+  politics.generals += 2
+  mind.meaning_sources.destiny -= 0.02
+  mind.stress += 3
+  diary.add "库尔斯克。我让总参谋部派人去东线看俄国人怎么打。总比在地图上猜强。"
+  toast "1943年7月5日：德军开始进攻库尔斯克"
+@end
+
+@option press_turkey
+@label 趁德军陷在东线，压土耳其参战
+@hint 土耳其人要的是看得见的保证。俄国人打赢了，土耳其人自己会慌。
+@effects
+  flag.kursk_press_turkey = true
+  stat.turkey += 5
+  stat.balkans_lobby += 8
+  stat.ussr -= 2
+  war.theater.middle_east.strength -= 0.1
+  mind.stress += 6
+  mind.meaning_sources.destiny += 0.02
+  diary.add "库尔斯克。德国人的兵都在东线，我让安卡拉看清楚这个时候该站在哪一边。"
+  toast "1943年7月5日：德军开始进攻库尔斯克"
+@end

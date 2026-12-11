@@ -1,0 +1,415 @@
+# 分支回响（十二）：内政、情报与人事
+# 规则同 echo_people.scn。
+
+# ---------------- 贝弗里奇报告：1943 年的另一支 ----------------
+
+@scene echo_beveridge_1943
+@kind daily
+@level C
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee bevin
+@when flag.beveridge_embraced_1943 && flagdays.beveridge_embraced_1943 >= 21 && flagdays.beveridge_embraced_1943 <= 300
+@once
+@weight 400
+@cooldown 9999
+
+@brief "白皮书发出去三个月了。艾德礼说工党现在把"从摇篮到坟墓"写进了每次集会。"
+@brief "他说保守党后排开始紧张。"
+
+@text
+下院。白皮书发出去三个月了。
+
+> 艾德礼：工党现在把"从摇篮到坟墓"写进了每次集会。
+> 丘吉尔：我知道。
+> 艾德礼：保守党后排开始紧张。
+
+贝文在旁边点头。
+
+> 贝文：首相，士兵们也在谈这个。他们在问，仗打完了以后会怎么样。
+> 丘吉尔：告诉他们，仗还没打完。
+> 贝文：他们知道仗没打完。他们只是想有个盼头。
+
+@end
+
+@option promise_the_white_paper
+@label 承诺：战后一定推行
+@hint 士兵会更有盼头。保守党会更紧张。
+@effects
+  flag.beveridge_principle_1943 = true
+  stat.public += 2
+  stat.war_support += 1
+  stat.opposition_threat += 2
+  people.bevin.trust += 4
+  diary.add "白皮书发表三个月。我承诺战后一定推行。"
+@end
+
+@option keep_it_as_a_plan
+@label 强调：这只是一份计划
+@hint 保守党会松一口气。工党会失望。
+@effects
+  people.attlee.respect -= 2
+  stat.opposition_threat -= 1
+  diary.add "白皮书发表三个月。我强调这只是一份计划。"
+@end
+
+# ---------------- 印度：释放之后 ----------------
+
+@scene echo_quit_india_released
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast amery
+@when flag.quit_india_released && flagdays.quit_india_released >= 21 && flagdays.quit_india_released <= 300
+@once
+@weight 400
+@cooldown 9999
+
+@brief "甘地和尼赫鲁出狱了。阿默里说印度现在有两套政府。"
+@brief "他说国大党在开会，英国人在开会，两边都在等对方先动。"
+
+@text
+书房。甘地和尼赫鲁出狱了。
+
+> 艾默里：印度现在有两套政府。
+> 丘吉尔：哪两套？
+> 艾默里：国大党在开会，我们在开会。两边都在等对方先动。
+
+他把一份电报放在桌上。
+
+> 艾默里：首相。日本人在缅甸推进，印度人中间有人在算另一件事。
+> 丘吉尔：什么事？
+> 艾默里：如果英国人走了，日本人会不会停。
+
+@end
+
+@option open_negotiations
+@label 开启谈判：战后自治
+@hint 印度会平静一些。保守党会反对。
+@effects
+  stat.india += 5
+  stat.imperial_integrity -= 2
+  people.amery.trust += 3
+  stat.opposition_threat += 1.5
+  diary.add "甘地出狱后，我开启了战后自治的谈判。"
+@end
+
+@option hold_the_line
+@label 不谈：战争期间不谈独立
+@hint 印度会更乱。
+@effects
+  stat.india -= 3
+  stat.imperial_integrity += 1
+  people.amery.respect -= 2
+  diary.add "甘地出狱后，我拒绝谈判。"
+@end
+
+# ---------------- 超级机密：与美国人共享 U 艇情报 ----------------
+
+@scene echo_ultra_uboat
+@kind daily
+@level C
+@place bletchley_hut
+@cg bletchley_hut
+@music theme_politics
+@cast ismay
+@when flag.ultra_uboat_shared && flagdays.ultra_uboat_shared >= 14 && flagdays.ultra_uboat_shared <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "U 艇的密码情报给了美国海军。伊斯梅说他们的护航从下个月开始改航线。"
+@brief "他说布莱切利的人有点意见。"
+
+@text
+布莱切利。U 艇的密码情报给了美国海军。
+
+> 伊斯梅：他们的护航从下个月开始改航线。
+> 丘吉尔：击沉呢？
+> 伊斯梅：还没有数。要一个月。
+
+他停了一下。
+
+> 伊斯梅：布莱切利的人有点意见。
+> 丘吉尔：什么意见？
+> 伊斯梅：他们说，我们把三十年的心血交给了一个三年前还不存在的海军。
+
+@end
+
+@option visit_bletchley
+@label 去布莱切利一趟：当面道谢
+@hint 半天。破译员会记一辈子。
+@effects
+  stat.ultra += 2
+  people.ismay.trust += 3
+  mind.meaning_sources.duty += 0.02
+  diary.add "我把 U 艇情报给了美国之后，去了布莱切利一趟。"
+@end
+
+@option send_a_message
+@label 写一封公开的表扬信
+@hint 成本低。效果也小。
+@effects
+  stat.ultra += 1
+  diary.add "我给布莱切利写了一封表扬信。"
+@end
+
+# ---------------- 火炬行动：戴高乐 ----------------
+
+@scene echo_torch_gaulle
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast de_gaulle
+@when flag.torch_de_gaulle_included && flagdays.torch_de_gaulle_included >= 10 && flagdays.torch_de_gaulle_included <= 150
+@once
+@weight 400
+@cooldown 9999
+
+@brief "戴高乐知道火炬行动了。他来见你，站得很直。"
+@brief "他说法国人应该自己登陆。"
+
+@text
+书房。戴高乐知道火炬行动了。
+
+他站得很直。
+
+> 戴高乐：首相，法国人应该自己登陆。
+> 丘吉尔：法国人现在没有船。
+> 戴高乐：法国人有北非。
+
+他停了一下。
+
+> 戴高乐：你们打算和达尔朗打交道。
+> 丘吉尔：他是法国海军的上将。
+> 戴高乐：他是维希的人。
+
+@end
+
+@option back_de_gaulle
+@label 支持戴高乐：只和他合作
+@hint 自由法国会更团结。达尔朗会倒向德国。
+@effects
+  stat.free_france += 4
+  people.de_gaulle.trust += 6
+  mind.stress += 2
+  diary.add "火炬行动。我决定只和戴高乐合作。"
+@end
+
+@option deal_with_darlan
+@label 现实一点：和达尔朗打交道
+@hint 登陆会顺利。戴高乐会记仇。
+@effects
+  flag.darlan_negotiated = true
+  stat.free_france -= 2
+  people.de_gaulle.resentment += 6
+  diary.add "火炬行动。我决定和达尔朗打交道。"
+@end
+
+# ---------------- 达尔朗 ----------------
+
+@scene echo_darlan
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast eden
+@when flag.darlan_negotiated && flagdays.darlan_negotiated >= 10 && flagdays.darlan_negotiated <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "达尔朗在阿尔及尔遇刺了。艾登把消息放在你面前。"
+@brief "他说这是法国人自己干的。"
+
+@text
+书房。达尔朗在阿尔及尔遇刺了。
+
+> 艾登：法国人自己干的。
+> 丘吉尔：谁？
+> 艾登：不知道。可能是保皇党，可能是戴高乐的人。
+
+他把电报放下。
+
+> 艾登：首相，我们和一个遇刺的人签了协议。现在北非需要一个主人。
+> 丘吉尔：吉罗？
+> 艾登：吉罗带兵，不碰政治；戴高乐玩的是政治，兵只是他的本钱。
+
+@end
+
+@option push_gaulle_giraud
+@label 推动两人合作
+@hint 艾登会赞成。戴高乐会要价。
+@effects
+  flag.gaulle_giraud_pushed = true
+  stat.free_france += 2
+  people.eden.trust += 3
+  diary.add "达尔朗遇刺后，我推动戴高乐与吉罗合作。"
+@end
+
+@option let_the_french_sort_it
+@label 让法国人自己解决
+@hint 你会省事。北非会乱一阵。
+@effects
+  stat.free_france -= 1
+  mind.stress -= 1
+  diary.add "达尔朗遇刺后，我让法国人自己解决。"
+@end
+
+# ---------------- 鲁尔水坝 ----------------
+
+@scene echo_dams
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast portal
+@when flag.dams_authorized && flagdays.dams_authorized >= 10 && flagdays.dams_authorized <= 200
+@once
+@weight 400
+@cooldown 9999
+
+@brief "鲁尔的水坝炸开了。波特尔说十九架轰炸机没有回来。"
+@brief "他说下游的德国工厂停了。"
+
+@text
+地图室。鲁尔的水坝炸开了。
+
+> 波特尔：十九架轰炸机没有回来。
+> 丘吉尔：效果呢？
+> 波特尔：下游的工厂停了。德国人现在用铁路运煤。
+
+他把照片放在桌上。
+
+> 波特尔：首相，这是一次漂亮的行动。但我们用最好的飞行员换了几座水坝。
+> 丘吉尔：还有别的办法吗？
+> 波特尔：没有。所以我说它漂亮。
+
+@end
+
+@option commend_the_crews
+@label 表彰机组：给他们勋章
+@hint 空军会记住。代价已经付了。
+@effects
+  stat.generals += 1.5
+  people.portal.trust += 4
+  mind.stress -= 2
+  diary.add "鲁尔水坝之后，我表彰了机组。"
+@end
+
+@option keep_the_lesson
+@label 记下教训：这类行动代价太高
+@hint 波特尔会同意。以后会更谨慎。
+@effects
+  people.portal.respect += 3
+  diary.add "鲁尔水坝之后，我让波特尔记下教训。"
+@end
+
+# ---------------- 迪耶普：承认失败 ----------------
+
+@scene echo_dieppe_admit
+@kind daily
+@level C
+@place commons_chamber
+@cg commons_chamber
+@music theme_politics
+@cast attlee
+@when flag.dieppe_failure_admitted && flagdays.dieppe_failure_admitted >= 10 && flagdays.dieppe_failure_admitted <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "你在下院承认了迪耶普的失败。艾德礼说加拿大人在鼓掌。"
+@brief "他说保守党后排有人在笑。"
+
+@text
+下院。你承认了迪耶普的失败。
+
+> 艾德礼：加拿大人在鼓掌。
+> 丘吉尔：他们该鼓掌。他们付了代价。
+> 艾德礼：保守党后排有人在笑。
+
+他压低声音。
+
+> 艾德礼：首相，我得说一句。您今天说的那句"我们学到了教训"，是我在下院听过的最贵的一句话。
+> 丘吉尔：因为它值两千人。
+> 艾德礼：是的。所以它值。
+
+@end
+
+@option visit_canada_house
+@label 去加拿大驻军处慰问
+@hint 加拿大人会记住。自治领的信任会涨。
+@effects
+  stat.dominions += 3
+  people.attlee.trust += 2
+  mind.stress += 2
+  diary.add "承认迪耶普失败之后，我去慰问了加拿大驻军。"
+@end
+
+@option leave_it
+@label 不再提：话说一次就够
+@hint 艾德礼会同意。
+@effects
+  people.attlee.respect += 2
+  diary.add "承认迪耶普失败之后，我没有再提。"
+@end
+
+# ---------------- Z 部队 ----------------
+
+@scene echo_force_z
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_war
+@cast ismay
+@when flag.force_z_announced && flagdays.force_z_announced >= 10 && flagdays.force_z_announced <= 200
+@once
+@weight 380
+@cooldown 9999
+
+@brief "Z 部队成立了。伊斯梅说他们的第一项任务已经定下来。"
+@brief "他说任务的目标在法国。"
+
+@text
+书房。Z 部队成立了。
+
+> 伊斯梅：第一项任务已经定下来。
+> 丘吉尔：目标在哪里？
+> 伊斯梅：法国。
+
+他把一份文件放在桌上。
+
+> 伊斯梅：首相，这支部队不归战区司令管，直接归您。
+> 丘吉尔：这是我的意思。
+> 伊斯梅：我知道这是您的意思。我只是要确认，您知道这意味着什么。
+
+@end
+
+@option keep_personal_control
+@label 亲自掌握：每项任务都要我看
+@hint 你会更累。行动会更谨慎。
+@effects
+  flag.force_z_reinforce = true
+  stat.intelligence += 2
+  mind.stress += 3
+  mind.meaning_sources.destiny += 0.02
+  diary.add "Z 部队成立。我要每项任务都亲自过目。"
+@end
+
+@option delegate_to_ismay
+@label 交给伊斯梅：不必事事找我
+@hint 你会轻松。行动会更快。
+@effects
+  people.ismay.trust += 5
+  mind.stress -= 2
+  diary.add "Z 部队成立。我把日常指挥交给伊斯梅。"
+@end

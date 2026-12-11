@@ -1,0 +1,149 @@
+/* ============================================================================
+ * 设计令牌 —— docs/03_技术架构与接口契约.md §10
+ * 第一段为契约冻结值：12 色 + 5 字体栈 + 2 圆角 + 1 阴影。不得修改。
+ * 第二段为派生令牌（通道值、回退字体栈、语义色、间距、材质、动效）。
+ * 派生令牌只能由冻结令牌经 color-mix / rgb() 合成，不得引入新的基准色。
+ * ========================================================================== */
+
+:root {
+  /* ---- 冻结令牌（§10，原样） ---- */
+  --ink: #1a1714;
+  --paper: #d9c7a0;
+  --paper-2: #c9b48a;
+  --cream: #efe6d2;
+  --baize: #1f3a2e;
+  --baize-2: #2c4a3b;
+  --navy: #16263d;
+  --brass: #b08d3e;
+  --brass-2: #c9a24a;
+  --war-red: #8c1c13;
+  --war-red-2: #a3221a;
+  --dog: #3a4248;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", serif;
+  --font-sans: "Source Han Sans SC", "Noto Sans SC", sans-serif;
+  --font-kai: "LXGW WenKai", "Kaiti SC", serif;
+  --font-display: "Playfair Display", "Source Han Serif SC", serif;
+  --font-type: "Special Elite", "Courier New", monospace;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --shadow-paper: 0 1px 0 #00000022, 0 8px 24px #00000044;
+}
+
+:root {
+  /* ---- 通道值（半透明合成用） ---- */
+  --ink-rgb: 26 23 20;
+  --paper-rgb: 217 199 160;
+  --paper-2-rgb: 201 180 138;
+  --cream-rgb: 239 230 210;
+  --baize-rgb: 31 58 46;
+  --baize-2-rgb: 44 74 59;
+  --navy-rgb: 22 38 61;
+  --brass-rgb: 176 141 62;
+  --brass-2-rgb: 201 162 74;
+  --war-red-rgb: 140 28 19;
+  --war-red-2-rgb: 163 34 26;
+  --dog-rgb: 58 66 72;
+
+  /* ---- 字体栈（契约栈 + 系统回退；/assets/fonts/*.woff2 缺失时仍可排版） ---- */
+  --serif: var(--font-serif), "Songti SC", "STSong", "SimSun";
+  --sans: var(--font-sans), "PingFang SC", "Microsoft YaHei", "SimHei";
+  --kai: var(--font-kai), "KaiTi", "STKaiti", "楷体";
+  --display: var(--font-display), "Noto Serif SC", "Songti SC", "SimSun";
+  --type: var(--font-type), "Courier New", "Consolas", monospace;
+
+  /* ---- 语义色（由冻结色派生） ---- */
+  --ok: color-mix(in srgb, var(--baize-2) 46%, var(--cream));
+  --ok-deep: color-mix(in srgb, var(--baize-2) 82%, var(--cream));
+  --warn: var(--brass-2);
+  --bad: color-mix(in srgb, var(--war-red-2) 76%, var(--cream));
+  --bad-deep: var(--war-red-2);
+  --mute: color-mix(in srgb, var(--paper) 52%, var(--dog));
+
+  /* ---- 尺度 ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --fs-2xs: 0.8rem;
+  --fs-xs: 0.82rem;
+  --fs-sm: 0.92rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.5rem;
+  --fs-4xl: 3.5rem;
+  --lh-ui: 1.4;
+  --lh-tight: 1.25;
+  --lh-body: 1.95;
+
+  /* ---- 材质 ---- */
+  /* 内联 SVG 噪声：粗颗粒（纸纤维）与细颗粒（台呢绒面），不依赖任何外部图片 */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0 0.06  0 0 0 0.34 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.42  0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+  --brass-face: linear-gradient(180deg, var(--brass-2) 0%, var(--brass) 52%, color-mix(in srgb, var(--brass) 62%, var(--ink)) 100%);
+  --brass-edge: rgb(var(--brass-rgb) / 0.5);
+  --hairline: 1px solid rgb(var(--brass-rgb) / 0.42);
+  --hairline-soft: 1px solid rgb(var(--ink-rgb) / 0.16);
+  --shadow-card: 0 1px 0 rgb(var(--ink-rgb) / 0.18), 0 6px 18px rgb(var(--ink-rgb) / 0.34);
+  --shadow-lift: 0 2px 0 rgb(var(--ink-rgb) / 0.2), 0 16px 36px rgb(var(--ink-rgb) / 0.5);
+  --shadow-inset: inset 0 1px 0 rgb(var(--cream-rgb) / 0.14), inset 0 -1px 0 rgb(var(--ink-rgb) / 0.5);
+
+  /* ---- 动效 ---- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 640ms;
+}
+
+/* ---- 情绪透镜：由根元素 data-mood 驱动，调色 / 饱和 / 暗角 / 动画速度 ---- */
+:root {
+  --lens-sat: 1;
+  --lens-bright: 1;
+  --lens-vig: 0.5;
+  --lens-glow: 0;
+  --lens-speed: 1;
+  --lens-accent: var(--brass);
+  --lens-tint: transparent;
+}
+:root[data-mood="mania"] {
+  --lens-sat: 1.22;
+  --lens-bright: 1.05;
+  --lens-vig: 0.3;
+  --lens-glow: 0.55;
+  --lens-speed: 1.5;
+  --lens-accent: var(--brass-2);
+  --lens-tint: rgb(var(--brass-2-rgb) / 0.1);
+}
+:root[data-mood="depressive"] {
+  --lens-sat: 0.42;
+  --lens-bright: 0.92;
+  --lens-vig: 0.82;
+  --lens-glow: 0;
+  --lens-speed: 0.7;
+  --lens-accent: var(--dog);
+  --lens-tint: rgb(var(--dog-rgb) / 0.16);
+}
+:root[data-mood="mixed"] {
+  --lens-sat: 1.18;
+  --lens-bright: 0.98;
+  --lens-vig: 0.76;
+  --lens-glow: 0.25;
+  --lens-speed: 1.25;
+  --lens-accent: var(--war-red-2);
+  --lens-tint: rgb(var(--war-red-rgb) / 0.1);
+}
+
+/* 减少动效：游戏设置或系统偏好 */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}

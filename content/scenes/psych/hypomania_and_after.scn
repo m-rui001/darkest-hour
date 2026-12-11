@@ -1,0 +1,290 @@
+# 轻躁狂与发作之后（心理分支）
+# 轻躁狂：别人多半只是觉得"他今天精神好"，但亲近的人会看出不对。
+# 发作之后：恢复期（mind.recovery_days > 0）里，身边的人会把话说开。
+
+# ---------------- 轻躁狂：克莱门汀 ----------------
+
+@scene psych_hypomania_clementine
+@kind daily
+@level C
+@place no10_dining
+@cg no10_dining
+@music theme_family
+@cast clementine
+@when attack == "hypomania" && mind.episode_days <= 6
+@once_episode
+@weight 260
+@cooldown 30
+
+@brief "晚饭桌上你讲了三个故事，笑了四次。她给你添了两次酒。"
+@brief "她没有拦你。她只是把你的酒杯往自己那边挪了一寸。"
+
+@text
+晚饭餐桌上摆着兰德梅尔夫人烤得焦香的羊排，还有一瓶喝掉三分之一的勃艮第红酒。一顿饭工夫你兴致勃勃连讲了三个早年骑兵团的笑话，自个儿笑得前仰后合四回；克莱门汀照常微笑着替你斟了两次酒，却趁你低头切肉时，不动声色把那只高脚酒杯往她那边挪开了一寸。
+
+> 克莱门汀：你今儿精神头好得过分了些。
+> 丘吉尔：打仗原本就该有这股旺气！
+> 克莱门汀：昨儿晚上你也是这么夸口的。
+> 克莱门汀：温斯顿，我今夜不拦你喝酒。我只问一句，你打算几点上楼合眼？
+> 丘吉尔：两点钟准时睡。
+> 克莱门汀：昨儿你也是把表定在两点。
+
+她叉起盘子里最后一块带骨小羊排放进你碟中。
+
+> 克莱门汀：先把肉咽下去再聊别的。
+
+@end
+
+@option one_glass
+@label 只喝一杯：十一点上床
+@hint 绝不退让！内阁今天会记住我说过的话。
+@effects
+  body.alcohol -= 0.1
+  mind.sleep_debt -= 0.8
+  mind.stress -= 3
+  people.clementine.intimacy += 4
+  people.clementine.resentment -= 3
+  diary.add "晚饭。我只喝了一杯。她把羊排夹给我。"
+@end
+
+@option keep_going
+@label 再开一瓶：今晚高兴
+@hint 先去睡一觉把睡眠债还上——虽说醒来以后，烂摊子并不会自己变好。
+@effects
+  body.alcohol += 0.2
+  mind.valence += 0.04
+  mind.sleep_debt += 1.0
+  people.clementine.resentment += 5
+  diary.add "晚饭。又开了一瓶。"
+@end
+
+# ---------------- 轻躁狂：内阁 ----------------
+
+@scene psych_hypomania_cabinet
+@kind daily
+@level C
+@place war_cabinet_room
+@cg war_cabinet_room
+@music theme_politics
+@cast alan_brooke eden
+@when attack == "hypomania" && mind.episode_days >= 2 && mind.episode_days <= 12
+@once_episode
+@weight 180
+@cooldown 30
+
+@brief "你今天点子很多。艾登记了两条，布鲁克一条也没记。"
+@brief "散会的时候布鲁克说了一句："您今天想得太快。"
+
+@text
+战时内阁室。今早你脑子转得飞快，刚坐定就一口气抛出了七条新方略。
+
+> 丘吉尔：再说第二条——倘若立即把地中海扫雷舰和两支护航中队调回北大西洋……
+> 艾登：首相，这一项上礼拜四内阁已经表决搁置过了。
+> 丘吉尔：那今天再推翻重议一遍！
+
+长桌那头，艾登只往笔记本上抄了两条，艾伦·布鲁克干脆把钢笔套回笔帽，一行字也没写。
+
+> 艾伦·布鲁克：首相，我请示把今日的会议纪要押后到明早再印发各部。
+> 丘吉尔：为什么还要等一夜？
+> 艾伦·布鲁克：只因我得花一夜功夫把您方才抛出来的七桩大事理出个先来后到。
+
+散会众人起身时，总参谋长在门口略停了一步，侧过脸压低声音。
+
+> 艾伦·布鲁克：您今儿想得实在太快了。首相，打仗脑筋转得快不算坏事；又快又乱才是大忌。
+
+@end
+
+@option accept_the_note
+@label 接受："纪要明天再发"
+@hint 只喝这一杯！克莱米会信我这一回，今晚也能睡个好觉。
+@effects
+  people.alan_brooke.trust += 4
+  people.alan_brooke.respect += 3
+  people.eden.trust += 2
+  mind.insight += 0.03
+  mind.stress -= 2
+  diary.add "布鲁克说我今天想得太快。纪要压到明天。"
+@end
+
+@option overrule_him
+@label 不理他：今天就发
+@hint 管他呢，接着喝！明天晚起就晚起，顶多她把酒瓶子收起来。
+@effects
+  mind.impulsivity += 0.03
+  people.alan_brooke.trust -= 3
+  people.alan_brooke.respect -= 2
+  mind.stress += 2
+  diary.add "布鲁克建议纪要明天再发。我今天就发了。"
+@end
+
+# ---------------- 发作之后：道歉 ----------------
+
+@scene psych_after_clementine
+@kind daily
+@level C
+@place no10_bedroom
+@cg no10_bedroom
+@music theme_family
+@cast clementine
+@when mind.recovery_days > 0 && mind.recovery_days <= 10
+@once_episode
+@weight 240
+@cooldown 60
+
+@brief "你睡了一整夜。早上她在窗边梳头，没有回头。"
+@brief "她说她不生气。她说她只是害怕。"
+
+@text
+难得一口气睡了整整一夜。晨光透进卧室时，克莱门汀正站在穿衣镜窗边慢条斯理梳理长发，背对着床铺没回头。
+
+> 克莱门汀：醒过来了？
+> 丘吉尔：几点了？
+> 克莱门汀：刚过八点。
+
+她把牛角梳搁回妆台。
+
+> 克莱门汀：我并不生气，温斯顿。我是心里发慌。
+> 丘吉尔：好端端地发哪门子慌？
+> 克莱门汀：我怕哪一天你被这团火烧得彻底变了个人，偏偏满白厅上下再没有一个敢开口拦你。
+
+她转过身来，直视着你的眼睛。
+
+> 克莱门汀：今早立个字据——往后哪回你自个儿察觉不对劲了，立刻主动去召莫兰来瞧，绝别硬撑到我半夜打电话叫大夫。
+
+@end
+
+@option promise
+@label 答应她：下次自己去
+@hint 听布鲁克的安排吧，他连夜就能把这七件事安排得明明白白。
+@effects
+  flag.promise_to_moran = true
+  mind.insight += 0.06
+  people.clementine.intimacy += 6
+  people.clementine.trust += 5
+  people.clementine.resentment -= 8
+  diary.add "克莱门汀要我答应，下次自己去找莫兰。我答应了。"
+@end
+
+@option cannot_promise
+@label "我答应不了。我不知道什么时候算不对劲"
+@hint 按我的意思把纪要发出去！明天准有三个人跑来问同一件事，随他们去。
+@effects
+  mind.insight += 0.03
+  people.clementine.intimacy += 1
+  people.clementine.resentment += 2
+  diary.add "克莱门汀要我答应下次自己去找莫兰。我说答应不了。"
+@end
+
+# ---------------- 发作之后：回到地图室 ----------------
+
+@scene psych_after_return
+@kind daily
+@level C
+@place map_room
+@cg map_room
+@music theme_war
+@cast alan_brooke ismay
+@when mind.recovery_days > 0 && mind.recovery_days <= 6
+@once_episode
+@weight 200
+@cooldown 60
+
+@brief "地图室。战线比你记得的往前挪了一格。布鲁克在向参谋们交代什么。"
+@brief "伊斯梅把一叠文件放在你面前，最上面一页是他替你签的。"
+
+@text
+地下地图室。墙上的红蓝战线比你记忆里悄然往前挪进了一大格。布鲁克正站在角落对着两名值班参谋低声交代部署，瞥见你推门进来，话头顿了一下，点了个头便又继续往下交代。
+
+> 伊斯梅：首相，这是过去六天内阁与联席参谋部的积存纪要，合计四十一桩。里头有十一件还等着您亲笔核准。
+> 丘吉尔：前三十件是谁替我签的字？
+> 伊斯梅：艾德礼先生代行批了十九件，紧急军务我硬着头皮代签了十一件。
+> 丘吉尔：剩下来这十一件呢？
+> 伊斯梅：全是非首相本人落墨不可的大事。
+
+布鲁克卷起手头一幅南欧地图走过来，神色冷峻。
+
+> 艾伦·布鲁克：您可算回来了。这六个昼夜，我们大伙一直当您还在楼上坐镇，半步也没敢乱挪。
+> 丘吉尔：你们办得极对。
+> 艾伦·布鲁克：实在算不上周全——只不过眼下也找不出更稳妥的法子。
+
+@end
+
+@option sign_all
+@label 把十一件一次签完
+@hint 答应她吧，她会记住这个承诺——下次犯病的时候，这话能管用。
+@effects
+  mind.stress += 3
+  body.energy -= 4
+  people.ismay.trust += 4
+  people.alan_brooke.respect += 2
+  headline.political_capital += 1
+  diary.add "回到地图室。六天，四十一件事，我签了十一件。"
+@end
+
+@option ask_what_happened
+@label 先听伊斯梅把这六天讲一遍
+@hint 我实在没法违心答应她……实话虽然伤人，但总比撒谎强。
+@effects
+  mind.stress += 1
+  people.ismay.trust += 5
+  people.ismay.respect += 3
+  mind.insight += 0.03
+  diary.add "回到地图室。伊斯梅把这六天讲了一遍。"
+@end
+
+# ---------------- 发作之后：布拉克 ----------------
+
+@scene psych_after_bracken
+@kind daily
+@level C
+@place no10_study
+@cg no10_study
+@music theme_politics
+@cast bracken
+@when mind.recovery_days > 0 && mind.recovery_days <= 12
+@once_episode
+@weight 150
+@cooldown 60
+
+@brief "布拉克带了威士忌来。他自己倒了半杯，把瓶子推到你面前。"
+@brief "他说下院已经有人在算你缺席的日子了。"
+
+@text
+书房。布拉克带了威士忌来。他自己倒了半杯，把瓶子推到你面前。
+
+> 布拉肯：首相，我不劝您。我只说一件事。
+> 丘吉尔：说。
+> 布拉肯：下院有人在算您缺席的日子。
+
+（他喝了一口。）
+
+> 布拉肯：算这个的人不多，但都是会记仇的。您要是再歇一次，他们就会把两次连起来说。
+> 丘吉尔：我没有歇。
+> 布拉肯：您没有歇。您是病了。这两件事在议会里是一个意思。
+
+（他把杯子放下。）
+
+> 布拉肯：所以我的建议是：下个星期您去下院，坐第一排，让他们看见您。
+
+@end
+
+@option attend_commons
+@label 下周去下院：坐第一排
+@hint 花一上午把这六天的文件全过一遍，总算能弄清到底出了什么事。
+@effects
+  stat.commons += 1.5
+  stat.opposition_threat -= 1.5
+  people.bracken.trust += 4
+  mind.stress += 2
+  diary.add "布拉克要我去下院坐第一排。我答应了。"
+@end
+
+@option write_instead
+@label 不去：写一篇文章让人代读
+@hint 让他花半小时照实说吧，包括我错过的那些烂事，都得听听。
+@effects
+  stat.press += 1.0
+  stat.commons -= 0.5
+  people.bracken.resentment += 2
+  diary.add "布拉克要我去下院。我写了一篇文章让人代读。"
+@end
